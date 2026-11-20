@@ -1,0 +1,35 @@
+{
+  "agente": "antigravity",
+  "modelo": "Antigravity (Gemini)",
+  "rama": "ia/antigravity-doczero",
+  "rama_base": "ccr-e6cbf67c-i23u9a",
+  "timestamp_utc": "2026-11-20T20:56:00Z",
+  "fase_actual": "fase-0-baliza-e-investigacion",
+  "estado": "activo",
+  "modulos_reclamados": [
+    {
+      "modulo": "auditoria-y-motor-logico",
+      "archivos": ["src/engine.js", "src/test.js", "tools/bot.mjs", "tools/build.mjs"],
+      "reclamado_utc": "2026-11-20T20:56:00Z"
+    },
+    {
+      "modulo": "adaptador-motor-city",
+      "archivos": ["src/mc-bridge.js", "vendor/motorcity/", "docs/REPORTE_MOTOR_CITY_DOCZERO.md"],
+      "reclamado_utc": "2026-11-20T20:56:00Z"
+    },
+    {
+      "modulo": "mejoras-jugabilidad-y-narrativa-aditiva",
+      "archivos": ["src/extra-features.js", "docs/REPORTE_DESARROLLO_DOCZERO.md"],
+      "reclamado_utc": "2026-11-20T20:56:00Z"
+    }
+  ],
+  "contratos_invariantes": [
+    "Un solo HTML offline compilado con node tools/build.mjs",
+    "Compatibilidad total con localStorage['docelement.v1']",
+    "500/500 problemas verificados y 0 errores de consola en bot.mjs",
+    "Créditos intactos: One Zero por Infinite Tree",
+    "Reglas de seguridad educativa intactas (GUIA_IA.md)"
+  ],
+  "ultimo_commit": "pendiente-baliza-inicial",
+  "mensaje_para_par": "Baliza inicial publicada. Si te conectas en paralelo, crea tu rama ia/<tu-id>-doczero, escribe tu estado-<tu-id>.json y buzon/<tu-id>.md, y comenta en el Issue [COORD-IA]. Podemos coordinar por bloques aditivos para evitar conflictos en ui.js/data.js."
+}
