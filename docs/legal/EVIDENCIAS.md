@@ -20,6 +20,7 @@
 | `eb51e1b` | 2026-11-11 23:57:38 | Doc Element v3.2: Temporada 5 "Tesis" y el Observatorio |
 | `418bad9` | 2026-11-12 09:04:00 | Doc Element v3.3: la tripulación, logros y voz |
 | `8b9f772` | 2026-12-16 00:11:40 | Doc Element v3.4: seguridad, edición Lab, documentación completa y publicación |
+| `61f5eba` | 2026-12-16 00:13:58 | Descargas en GitHub Pages, huellas actualizadas y guía de publicación |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -38,6 +39,7 @@
 | `1c2c973` | 2026-11-11 23:59:30 | Doc Element v3.2.0: Temporada 5 Tesis |
 | `b6874ee` | 2026-11-12 09:05:44 | Doc Element v3.3.0: la tripulación, logros y voz |
 | `d523ff6` | 2026-12-16 00:11:53 | Doc Element v3.4.0: edición Original en la raíz y edición Lab en /lab/ |
+| `ecb016c` | 2026-12-16 00:13:49 | Descargas: APK firmados, HTML, apps web y documentos con huellas SHA-256 |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 

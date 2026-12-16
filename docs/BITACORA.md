@@ -7,7 +7,7 @@
    - El service worker queda acotado a su carpeta.
    - Android endurecido: sin tráfico sin cifrar, sin copias de la partida por ADB o la nube, sin depuración.
    - Llaves de firma fuera del repositorio; `SECURITY.md`, `LICENSE` propietaria y `NOTICE.md` con las licencias de terceros.
-   - Ramas `main` y `gh-pages` protegidas.
+   - Protección de ramas, alertas de Dependabot y reporte privado: pendientes de activar por el dueño en la configuración de GitHub (pasos en `SECURITY.md`); la sesión no tiene permiso para cambiarla.
 2. **Dos ediciones del mismo juego:**
    - **Original** (la del autor, `com.infinitetree.docelement`).
    - **Lab** (`com.infinitetree.docelement.lab`, otra firma). Añade ayuda adaptativa, letra grande, alto contraste, modo sin animaciones, repaso rápido, copias automáticas y modo aula. La primera vez trae la partida de la Original.

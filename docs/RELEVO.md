@@ -13,7 +13,7 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 | Pruebas | `node tools/bot.mjs 40` y `--edition lab`: 500/500 problemas, 80 partidas al azar por edición, 0 errores, 0 bloqueos de la CSP |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/` (Original) y `…/doczero/lab/` (Lab), en la rama `gh-pages` |
 | Android | APK y AAB firmados para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Los APK se descargan en `…/doczero/descargas/`; los AAB los guarda el autor. **El APK no se ha probado en un teléfono físico** |
-| Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido, secretos fuera del repositorio y ramas protegidas |
+| Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
 | Estrategia | `docs/estrategia/`: investigación, simulación y plan de lanzamiento |
 
@@ -70,7 +70,8 @@ docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordin
 5. **Versión en inglés.**
 6. **Temporada 6, Fase Dios** (niveles 51–100).
 7. Registrar la **marca** en la SIC y los **derechos de autor** en la DNDA: lo hace el autor con `docs/legal/`.
-8. Anuncios y donaciones reales: `CFG.DONATE_URL` y `CFG.ADS` siguen apagados por decisión del autor.
+8. Activar en GitHub la protección de ramas `main` y `gh-pages`, las alertas de Dependabot y el reporte privado de vulnerabilidades (pasos en `SECURITY.md`). La sesión de IA no pudo hacerlo porque no tiene permiso para cambiar la configuración del repositorio.
+9. Anuncios y donaciones reales: `CFG.DONATE_URL` y `CFG.ADS` siguen apagados por decisión del autor.
 
 ## 6. Coordinación con otras IA
 

@@ -9,7 +9,7 @@
 
 ## Cómo reportar una vulnerabilidad
 
-No abras un *issue* público. Usa **Security → Report a vulnerability** en este repositorio (reporte privado de vulnerabilidades de GitHub). Responderemos en un máximo de 7 días y publicaremos el arreglo con crédito para quien lo reporte, si lo desea.
+No abras un *issue* público. Usa **Security → Report a vulnerability** en este repositorio (reporte privado de vulnerabilidades de GitHub, si está activado; si no, escribe al contacto de la página oficial). Responderemos en un máximo de 7 días y publicaremos el arreglo con crédito para quien lo reporte, si lo desea.
 
 ## Qué protege el juego (v3.4)
 
@@ -36,7 +36,9 @@ No abras un *issue* público. Usa **Security → Report a vulnerability** en est
 **En el repositorio**
 - Las llaves de firma y sus contraseñas **nunca** se suben. `.gitignore` bloquea `*.jks`, `*.keystore`, `*.p12`, `*.pem`, `*.key`, `.env` y `keystore.properties`. La compilación de lanzamiento las lee de variables de entorno (`tools/apk.sh`).
 - El escaneo de secretos de GitHub y la protección contra subir secretos están activos.
-- Las ramas `main` y `gh-pages` están protegidas: no se pueden borrar ni reescribir con *force push*.
+- **Pendiente de activar por el dueño del repositorio** (la sesión de IA no tiene permiso para cambiar la configuración de GitHub):
+  1. **Settings → Branches → Add branch ruleset** (o *Add rule*) para `main` y `gh-pages`: marcar «Block force pushes» y «Restrict deletions».
+  2. **Settings → Code security**: activar *Dependabot alerts*, *Private vulnerability reporting* y *Secret scanning → non-provider patterns*.
 - No hay datos personales en el código ni en la documentación. Los documentos legales usan campos para rellenar a mano.
 
 ## Buenas prácticas para quien continúe el proyecto
