@@ -29,6 +29,7 @@ src/data.js    contenido: elementos, valencias, etiquetas, 79 compuestos, 10 pol
 src/engine.js  sin DOM: SMILES propio, grafos, hash WL, grupos funcionales (incl. aromático), híbridos, layout2D/blueprint (planos), REACT (ecuaciones), SORT (destilación + solucionador), NUC (forja), BAT (batalla con crítico y propagación), estado
 src/chars.js   retratos SVG de Doc y ÉTER; Doc de cuerpo entero (body/full)
 src/ship.js    la nave Ouroboros en corte: salas-botón, interiores, Doc, ÉTER y durmientes
+src/lab.js     extras de la edición Lab (solo con CFG.ED === 'lab'): ayuda adaptativa, accesibilidad, repaso, copias, modo aula
 src/ui.js      DOM: portada, historia con retratos, laboratorio guiado, reactor, forja, destilación, frascos, mapa, batalla, panel lateral, menú
 src/test.js    bot: selfTest(), solver() (sigue la guía en niveles guiados), monkey(n)
 tools/build.mjs → index.html (≈300 KB)   tools/bot.mjs → Playwright: móvil horizontal 740×360, PC 1366×768 y móvil vertical
@@ -219,6 +220,29 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
   - Los premios del espejo se declaran en `DE.CH.OPT[k].ach = { valor: idLogro }`.
 - `VOZ.say(texto, quién, forzar)` usa speechSynthesis (es). No suena en pruebas ni en modo silencioso. `S.set.voz` lo activa. La Escuela llama a `K().voz`.
 - Para clics de prueba sobre personajes animados de la nave, usar `force: true` (se mueven).
+
+## 7k. Seguridad, dos ediciones y publicación (v3.4)
+- **Ediciones:** `CFG.ED` vale `'original'` o `'lab'`. Lo cambia `tools/build.mjs --edition lab`, que además:
+  - cambia nombre, íconos `assets/lab-*` y manifiesto;
+  - usa su propia caché de service worker (`doc-element-lab-v…`);
+  - publica en `/doczero/lab/`.
+  - La partida Lab se guarda en `docelement.lab.v1`; la primera vez copia la de la Original.
+- **Ayuda adaptativa (Lab):** `startProblem` pide `DE.lab.boost(L, i)`. Con 2 o más fallos (`S.pt[k].f`), la variable `BOOST` cambia lo que devuelve `dOf(L)` solo para ese problema (más guía, `fail: 0`, menos regeneración). `win` y `lose` la anulan.
+- **Ajustes Lab:** `S.set.big`, `hc`, `calm` y `aula`; las clases del `body` son `a-big`, `a-hc` y `a-calm`.
+  - `DE.lab.aula(true)` abre todos los niveles, elementos y núcleos.
+  - `DE.problemOpen` se envuelve cuando el modo aula está activo.
+- **Seguridad:**
+  - `sanitize()` (engine.js) reconstruye la partida campo por campo con listas blancas: nada de HTML, tipos y rangos correctos, ids que existen. Se prueba con un archivo malicioso.
+  - `build.mjs` pone una CSP con el SHA-256 de cada `<script>`. Si agregas un archivo a `files`, la huella se calcula sola.
+  - El bot cuenta como error cualquier bloqueo de la CSP.
+- **Android:** `tools/apk.sh [original|lab] [debug|release]`.
+  - `apk_patch.py` aplica: sin tráfico sin cifrar, `allowBackup=false`, reglas de extracción y configuración de red estricta.
+  - La firma de lanzamiento se lee de `DOC_KEYSTORE`, `DOC_KEY_ALIAS` y `DOC_KEY_PASS`.
+  - Las llaves **nunca** van al repositorio: `.gitignore` las bloquea y el autor guarda las copias.
+  - Usa el Gradle instalado si existe; si no, el wrapper.
+- **Publicación en gh-pages:** `dist/web/` va en la raíz y `dist/web-lab/` en `lab/`. Hay que conservar `.nojekyll` y `404.html`.
+- **Releases:** se publican con `gh api` (REST), con APK, AAB, HTML y zip web de cada edición.
+- **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 
 ## 8. Cómo agregar contenido
 - **Compuesto:** fila en `COMPOUNDS`: `[id, fórmula, nombre, SMILES (alternativas separadas por espacio), 'etiq3,etiq1', descripción, 'M' si es monómero]`. El bot verifica que el SMILES dé la fórmula y que la clave no se repita.

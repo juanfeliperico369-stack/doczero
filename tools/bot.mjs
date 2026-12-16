@@ -1,4 +1,5 @@
-// Bot de pruebas de Doc Element (Playwright). Uso: node tools/bot.mjs [partidas] [--shots carpeta]
+// Bot de pruebas de Doc Element (Playwright). Uso: node tools/bot.mjs [partidas] [--shots carpeta] [--edition lab]
+// Además de errores de página y de consola, cuenta como error cualquier bloqueo de la política de seguridad (CSP).
 // 1) compila  2) prueba la UI con clics reales en móvil y PC  3) valida datos  4) resuelve los 100 problemas  5) N partidas aleatorias
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -6,9 +7,10 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
-execFileSync('node', [root + 'tools/build.mjs'], { stdio: 'inherit' });
+const LABED = process.argv.includes('--edition') && process.argv[process.argv.indexOf('--edition') + 1] === 'lab';
+execFileSync('node', [root + 'tools/build.mjs', ...(LABED ? ['--edition', 'lab'] : [])], { stdio: 'inherit' });
 const N = +process.argv[2] || 100, shotsAt = process.argv.indexOf('--shots'), shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
-const url = 'file://' + root + 'index.html?test=1';
+const url = 'file://' + root + (LABED ? 'dist/DocElementLab.html' : 'index.html') + '?test=1';
 const browser = await chromium.launch();
 const views = [{ name: 'movil-h', viewport: { width: 740, height: 360 }, hasTouch: true, isMobile: true }, { name: 'pc', viewport: { width: 1366, height: 768 } }, { name: 'movil-v', viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, quick: true }];
 let fails = 0;

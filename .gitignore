@@ -1,2 +1,13 @@
 dist/
 node_modules/
+# llaves de firma y contraseñas: NUNCA en el repositorio
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+local.properties
+claves.txt
+.env
+.env.*

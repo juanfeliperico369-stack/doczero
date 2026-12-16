@@ -592,3 +592,14 @@ input{-webkit-user-select:text;user-select:text}
 .ach .tbar{display:block;margin-top:3px}
 .crewc{display:flex;flex-direction:column;align-items:center;gap:3px;width:86px;text-align:center}
 .crewc .por{width:62px;height:62px}.crewc small{font-size:10.5px;color:var(--ink2)}.crewc.off .por{opacity:.25;background:#05010b}
+/* ---------- edición Lab: marca y accesibilidad ---------- */
+.labtag{font-style:normal;font-family:var(--fd);font-size:.42em;vertical-align:super;margin-left:.25em;padding:0 .3em;background:var(--amb);color:#0a0418;border-radius:4px;letter-spacing:.04em;text-shadow:none}
+.ed-lab #hud{background:linear-gradient(90deg,#0b3a2a,var(--pn) 40%)}
+body.a-big{font-size:16px}
+body.a-big .cb p,body.a-big #mis .dsc,body.a-big .sheet p,body.a-big .fbk{font-size:15px;line-height:1.45}
+body.a-big .btn{font-size:20px}body.a-big .at .n,body.a-big .rs{font-size:11px}body.a-big .chip{font-size:13px}
+body.a-hc{--dim:#a7b4dc;--ink2:#cfe0ff;--pur2:#8a4fe0;--pn:#07020f}
+body.a-hc .btn.gh{color:#fff;border-color:#a42cff}body.a-hc .m{color:#d9e6ff}
+body.a-calm *,body.a-calm *:before,body.a-calm *:after{animation:none!important;transition:none!important}
+.at .s.s2{font-size:19px;margin-top:5px;letter-spacing:-.02em}
+@media (max-height:520px){.at .s.s2{font-size:16px;margin-top:6px}}

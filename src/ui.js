@@ -7,10 +7,11 @@
 const D = DE, { DB, NUC, BAT, REACT, SORT, esc, fHTML } = D;
 const Q = new URLSearchParams(location.search);
 const TEST = Q.has('test'), FAST = TEST || Q.has('fast');
-const KEY = TEST ? 'docelement.test' : CFG.SAVE_KEY, MAXE = CFG.MAX_ENERGY;
+const LAB = CFG.ED === 'lab', KEY = TEST ? 'docelement.test' + (LAB ? '.lab' : '') : LAB ? 'docelement.lab.v1' : CFG.SAVE_KEY, MAXE = CFG.MAX_ENERGY;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let S = D.newState(), QUIET = false;
-const dOf = L => DIFF[(L || S.cur) - 1] || DIFF[0];
+let BOOST = null; // ayuda adaptativa (solo edición Lab): cambios de dificultad para el problema en curso
+const dOf = L => { const d = DIFF[(L || S.cur) - 1] || DIFF[0]; return BOOST && BOOST.L === (L || S.cur) ? Object.assign({}, d, BOOST.d) : d; };
 const curL = () => MIS ? MIS.L : S.cur;
 const COMMON = ['H', 'Li', 'C', 'N', 'O', 'F', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ca', 'Fe', 'Cu'];
 let CH = null;
@@ -19,7 +20,7 @@ const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart
 const PT0 = {};
 
 /* ---------- guardado ---------- */
-function load() { try { const raw = localStorage.getItem(KEY); S = D.sanitize(raw ? JSON.parse(raw) : null); } catch (e) { S = D.newState(); } S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); }
+function load() { try { const raw = localStorage.getItem(KEY) || (LAB && !TEST ? localStorage.getItem(CFG.SAVE_KEY) : null); S = D.sanitize(raw ? JSON.parse(raw) : null); } catch (e) { S = D.newState(); } S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); }
 let saveT = 0;
 function save(now) { if (QUIET) return; clearTimeout(saveT); const f = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }; if (now) f(); else saveT = setTimeout(f, 300); }
 
@@ -457,7 +458,7 @@ function bindCanvas() {
 }
 function renderTray() {
   const els = labEls();
-  let h = els.map(s => { const z = D.SYM[s], v = D.valence(s); return `<button class="at" style="--c:${colOf(s)}" data-act="spawn" data-arg="${s}" aria-label="${esc(D.elem(z).name)}"><span class="z">${z}</span><span class="v">${v[0] ? '✋' + Math.max(...v) : '·'}</span><span class="s">${s}</span><span class="n">${esc(D.elem(z).name)}</span></button>`; }).join('');
+  let h = els.map(s => { const z = D.SYM[s], v = D.valence(s); return `<button class="at" style="--c:${colOf(s)}" data-act="spawn" data-arg="${s}" aria-label="${esc(D.elem(z).name)}"><span class="z">${z}</span><span class="v">${v[0] ? '✋' + Math.max(...v) : '·'}</span><span class="s${s.length > 1 ? ' s2' : ''}">${s}</span><span class="n">${esc(D.elem(z).name)}</span></button>`; }).join('');
   const monos = Object.keys(S.fr).filter(id => DB.comp[id] && DB.comp[id].mono);
   if ((S.unl >= 8 || S.set.sandbox) && monos.length) h += '<span class="tsec">Monómeros</span>' + monos.map(id => `<button class="at mono" style="--c:#2dffb3" data-act="mono" data-arg="${id}"><span class="s">${fHTML(DB.comp[id].f)}</span><span class="n">${esc(DB.comp[id].name)}</span></button>`).join('');
   const t = $('#tray'); if (t) t.innerHTML = h; redraw();
@@ -604,6 +605,7 @@ function nextOpen() { for (let L = 1; L <= S.unl; L++) for (let i = 0; i < 10; i
 function startProblem(L, i) {
   closeModal(); const p = LEVELS[L - 1].P[i]; if (!p) return;
   if (!D.problemOpen(S, L, i)) return toast('Resuelve primero el problema anterior', 'bad');
+  BOOST = LAB && DE.lab ? DE.lab.boost(L, i) : null;
   if (CH) chalEnd(true);
   if (L === 41 && !S.seen.s5i) { S.seen.s5i = 1; save(); if (!QUIET) { slides(STORY.s5i, () => { levelTalk(41); startProblem(L, i); }); return; } }
   if (L === 31 && !S.seen.s4i) { S.seen.s4i = 1; save(); if (!QUIET) { slides(STORY.s4i, () => { levelTalk(31); startProblem(L, i); }); return; } }
@@ -672,6 +674,7 @@ function chalEnd(quit) {
   if (c.onEnd) c.onEnd(total);
 }
 function win(L, i, stars, bonus) {
+  BOOST = null;
   const k = D.pk(L, i), was = D.levelDone(S, L), prev = S.prog[k] || 0;
   S.prog[k] = Math.max(prev, stars); { const t = S.pt[k] || (S.pt[k] = {}); t.w = (t.w || 0) + 1; if (PT0[k]) { t.s = (t.s || 0) + (Date.now() - PT0[k]) / 1000; delete PT0[k]; } }
   const sc = 100 * stars + bonus; S.sc += sc; S.en = D.clamp(S.en + 20 + 10 * stars, 0, MAXE); S.st.win++;
@@ -685,6 +688,7 @@ function win(L, i, stars, bonus) {
   renderMap(); renderTray(); renderSide(); if (up) levelTalk(L + 1);
 }
 function lose(L, i, why, hint) {
+  BOOST = null;
   S.st.fail++; { const t = S.pt[D.pk(L, i)] || (S.pt[D.pk(L, i)] = {}); t.f = (t.f || 0) + 1; } save(); sfx('lose'); vib(120); say('lose');
   ADS.inter(() => modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced bad-b">Fallo</div><h2 class="mega">${esc(LEVELS[L - 1].P[i].t)}</h2><p class="w">${esc(why)}</p><div class="film">ÉTER: ${hint}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="go" data-arg="${L},${i}">Reintentar ▸</button><button class="btn gh" data-act="close">Laboratorio</button></div></div></div>`));
 }
@@ -1035,7 +1039,7 @@ function txLevel(L) {
 function cover() {
   const c = document.createElement('div'); c.className = 'cover'; c.id = 'cover'; const has = S.intro || Object.keys(S.prog).length;
   c.innerHTML = `<div class="cband"><div>${esc(CFG.STUDIO)}</div><div>Temporadas 1–5 · Núcleo, Fármacos, Genes, Organismos y Tesis</div></div>
-  <svg class="cship" viewBox="0 0 1280 600" aria-hidden="true">${DE.ship.hull(1)}</svg><div class="cgrid"><div class="ctitle"><div class="srf">Química real, núcleos, polímeros, vida, ficción y más</div><h1 class="mega">Doc</h1><h1 class="mega b2">Element</h1><span class="kick">¿Sabes de qué está hecho todo?</span></div>
+  <svg class="cship" viewBox="0 0 1280 600" aria-hidden="true">${DE.ship.hull(1)}</svg><div class="cgrid"><div class="ctitle"><div class="srf">Química real, núcleos, polímeros, vida, ficción y más</div><h1 class="mega">Doc</h1><h1 class="mega b2">Element${LAB ? '<i class="labtag">LAB</i>' : ''}</h1><span class="kick">¿Sabes de qué está hecho todo?</span></div>
   <div class="cside"><div class="cpor"><div class="por">${D.CH.doc('loco', 2)}</div><div class="por">${D.CH.eter('feliz')}</div></div><div class="ctag">Crea elementos.<br>Resuelve el universo.</div><div class="cbtns">${has ? '<button class="btn pri" data-act="cont">Continuar ▸</button>' : ''}<button class="btn ${has ? 'gh' : 'pri'}" data-act="newgame">${has ? 'Nueva partida' : 'Despertar ▸'}</button>${has ? '<button class="btn gh" data-act="schoolC">🍼 Química para bebés (1 min)</button>' : ''}</div></div></div>
   <div class="cfoot"><span class="pag">Por: ${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</span><span class="adv">Lab advisory<b>Verídico</b>Contenido seguro</span><span class="mega">El laboratorio más actual</span></div>`;
   document.body.appendChild(c);
@@ -1053,15 +1057,15 @@ function enterGame() {
   if (!S.intro) { S.intro = 1; save(); slides(STORY.intro, () => custom(() => { const go = () => { levelTalk(1); startProblem(1, 0); }; if (DE.school && !S.seen.school) DE.school.start(go); else go(); })); }
   else { levelTalk(S.cur); if (!TQ.length) say('win'); }
 }
-function menu() { modal(`<div class="pag">Ouroboros · menú</div><h2 class="mega">Menú</h2><div class="grid g3">${[['custom', '🪞 Tu personaje'], ['logros', '🏅 Logros'], ['school', '🍼 Química para bebés'], ['daily', '🔥 Reto diario'], ['duel', '⚔ Duelo LAN / Bluetooth'], ['cards', '🃏 Cartas imprimibles'], ['guide', '📖 Guía'], ['credits', '✦ Créditos'], ['settings', '⚙ Ajustes'], ['donate', '☕ Apoyar'], ['diag', '🤖 Bot de pruebas'], ['tocover', '⌂ Portada']].map(([a, t]) => `<button class="btn gh" data-act="${a}">${t}</button>`).join('')}</div><div class="film" style="margin-top:12px">Rango: ${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · reacciones ${S.st.react || 0} · fusiones ${S.st.fuse} · híbridos ${S.st.hyb} · victorias ${S.st.win} · fallos ${S.st.fail}</div>`); }
+function menu() { modal(`<div class="pag">Ouroboros · menú</div><h2 class="mega">Menú</h2><div class="grid g3">${[...(LAB ? [['labAbout', '✦ Edición Lab'], ['labQuiz', '🧠 Repaso rápido'], ['labBak', '💾 Copias']] : []), ['custom', '🪞 Tu personaje'], ['logros', '🏅 Logros'], ['school', '🍼 Química para bebés'], ['daily', '🔥 Reto diario'], ['duel', '⚔ Duelo LAN / Bluetooth'], ['cards', '🃏 Cartas imprimibles'], ['guide', '📖 Guía'], ['credits', '✦ Créditos'], ['settings', '⚙ Ajustes'], ['donate', '☕ Apoyar'], ['diag', '🤖 Bot de pruebas'], ['tocover', '⌂ Portada']].map(([a, t]) => `<button class="btn gh" data-act="${a}">${t}</button>`).join('')}</div><div class="film" style="margin-top:12px">Rango: ${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · reacciones ${S.st.react || 0} · fusiones ${S.st.fuse} · híbridos ${S.st.hyb} · victorias ${S.st.win} · fallos ${S.st.fail}</div>`); }
 function guide() { modal(`<div class="pag">Manual de ÉTER</div><h2 class="mega">Guía</h2><div class="gcols">` + GUIDE.map(([t, x]) => `<div><div class="sec-t">${esc(t)}</div><p>${esc(x)}</p></div>`).join('') + '</div>'); }
 function credits() {
-  modal(`<div class="pag">Doc Element · v${CFG.VERSION} · Temporadas 1–3: Núcleo, Fármacos y Genes</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
-  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros.</p></div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos y la isla de estabilidad son ficción casi real.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>El juego es gratis. Donación voluntaria en la Página Oficial.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
+  modal(`<div class="pag">Doc Element${LAB ? ' · Edición Lab' : ''} · v${CFG.VERSION} · Temporadas 1–5: Núcleo, Fármacos, Genes, Organismos y Tesis</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
+  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Ingeniera Vega, Farmacéutico Ibarra, Bióloga Nakamura, Doctor Adeyemi y Astrónoma Ríos.</p>${LAB ? '<div class="sec-t">Edición Lab</div><p>Propuesta de mejoras sobre el juego original: ayuda adaptativa, accesibilidad, repaso, copias y modo aula.</p>' : ''}</div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos y la isla de estabilidad son ficción casi real.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>El juego es gratis. Donación voluntaria en la Página Oficial.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
 }
 function settings() {
   const tg = (k, t) => `<button class="btn ${S.set[k] ? 'pri' : 'gh'}" data-act="set" data-arg="${k}">${t}: ${S.set[k] ? 'Sí' : 'No'}</button>`;
-  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}</div><p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button></div>`);
+  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}${LAB ? tg('big', '🔠 Letra grande') + tg('hc', '◐ Alto contraste') + tg('calm', '☾ Sin animaciones') + tg('aula', '🎓 Modo aula') : ''}</div>${LAB ? '<p class="m sm">Modo aula: abre todos los niveles, elementos y núcleos en el equipo del profe.</p>' : ''}<p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button></div>`);
   $('#impF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = o; S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); save(true); closeModal(); hud(); renderTray(); setTab(TAB); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); });
 }
 function download(text, fname, mime) { try { const b = new Blob([text], { type: mime || 'text/plain' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('Archivo: ' + esc(fname), 'ok'); return true; } catch (e) { toast('No se pudo guardar el archivo', 'bad'); return false; } }
@@ -1116,7 +1120,7 @@ const ACT = {
   abandon: () => { if (MIS) failMission('Abandonaste la misión.'); }, tomap: () => { closeModal(); setTab('bt'); }, toship: () => { closeModal(); setTab('nave'); },
   det: id => detail(id), filt: f => { FF = f; renderFr(); }, txl: L => txLevel(+L), talk: () => nextLine(),
   menu: () => menu(), guide: () => guide(), credits: () => credits(), settings: () => settings(), diag: () => diag(), fs: () => fullscreen(), vok: () => document.body.classList.add('vok'),
-  set: k => { S.set[k] = S.set[k] ? 0 : 1; save(); settings(); if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
+  set: k => { if (k === 'aula' && !S.set.aula && DE.lab && !DE.lab.aula(true)) return; S.set[k] = S.set[k] ? 0 : 1; save(); settings(); if (DE.lab) { DE.lab.apply(); if (k === 'aula') { hud(); renderTray(); } } if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
   daily: () => { if (!D.levelDone(S, 1)) return toast('Completa el nivel 1 primero'); closeModal(); const d = new Date(); startChallenge('daily', d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); },
   chskip: () => chalSkip(), chquit: () => chalEnd(true), cards: () => printCards(), report: () => download(reportCSV(), 'informe-doc-element-' + dateKey() + '.csv', 'text/csv'), dshare: t => shareOut(t),
   export: () => exportSave(), reset: () => { if (confirm('¿Borrar toda tu partida? No se puede deshacer.')) { S = D.newState(); save(true); location.reload(); } },
@@ -1165,9 +1169,9 @@ function frame(t) {
 
 /* ---------- arranque ---------- */
 function boot() {
-  load(); giftLevel(1);
+  load(); giftLevel(1); if (DE.lab) setTimeout(() => DE.lab.apply(), 0);
   document.body.innerHTML = `<div id="app">
-  <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b></div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
+  <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b>${LAB ? '<i class="labtag">LAB</i>' : ''}</div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
   <main id="stage">
    <div class="tab" id="t-nave"><div id="hub"></div><div id="hubCom"></div><div id="hubGo"></div><div id="hubList"></div></div>
    <div class="tab" id="t-lab">

@@ -4,8 +4,9 @@
    ============================================================ */
 'use strict';
 const CFG = {
-  VERSION: '3.3.0',
+  VERSION: '3.4.0',
   URL: 'https://juanfeliperico369-stack.github.io/doczero/',
+  ED: 'original',           // edición: 'original' (la del autor) o 'lab' (la compila tools/build.mjs --edition lab)
   EDITION: 'free',          // 'free' = con anuncios · 'pro' = sin anuncios (3 USD en tiendas)
   DONATE_URL: '',           // Página Oficial → donaciones (vacío = "próximamente")
   CHANNEL_URL: '',          // canal multiplataforma con los videos de cada nivel

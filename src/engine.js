@@ -366,17 +366,54 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
+/* Valida una partida (de localStorage o importada de un archivo) campo por campo.
+   Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
 function sanitize(S) {
   const d = newState();
-  if (!S || typeof S !== 'object' || S.v !== 1) return d;
-  for (const k in d) if (S[k] === undefined || typeof S[k] !== typeof d[k]) S[k] = d[k];
-  for (const k in d.set) if (S.set[k] === undefined) S.set[k] = d.set[k];
-  for (const k in d.st) if (typeof S.st[k] !== 'number') S.st[k] = 0;
-  S.en = clamp(+S.en || 0, 0, CFG.MAX_ENERGY); S.sc = Math.max(0, +S.sc || 0);
-  S.unl = clamp(S.unl | 0, 1, LEVELS.length); S.cur = clamp(S.cur | 0, 1, S.unl);
-  return S;
+  if (!S || typeof S !== 'object' || Array.isArray(S) || S.v !== 1) return d;
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  const num = (x, lo, hi, def) => { x = +x; return Number.isFinite(x) ? clamp(x, lo, hi) : def; };
+  const int = (x, lo, hi, def) => Math.round(num(x, lo, hi, def));
+  const txt = (x, n) => String(x == null ? '' : x).replace(/[<>"'`&\\\u0000-\u001f\u007f]/g, '').slice(0, n);
+  const key = (k, n) => typeof k === 'string' && k.length <= (n || 40) && /^[A-Za-z0-9_:+.\-]+$/.test(k);
+  const haveDB = DB && DB.comp && Object.keys(DB.comp).length > 0, U126 = elem(126).sym;
+  d.intro = S.intro ? 1 : 0; d.eternio = S.eternio ? 1 : 0;
+  d.unl = clamp(S.unl | 0, 1, LEVELS.length); d.cur = clamp(S.cur | 0, 1, d.unl);
+  d.en = num(S.en, 0, CFG.MAX_ENERGY, d.en); d.sc = num(S.sc, 0, 1e9, 0); d.end = int(S.end, 0, 20, 0);
+  for (const [k, v] of Object.entries(obj(S.prog))) { const m = /^(\d{1,3})-(\d)$/.exec(k), n = v | 0; if (m && +m[1] >= 1 && +m[1] <= LEVELS.length && n >= 1 && n <= 3) d.prog[k] = n; }
+  for (const [k, v] of Object.entries(obj(S.el))) if ((SYM[k] || k === U126) && (v === 1 || v === 'det')) d.el[k] = v;
+  for (const k of Object.keys(obj(S.nuc))) if (key(k, 12) && NUC.parse(k)) d.nuc[k] = 1;
+  const tags = t => { const o = {}; for (const [k, v] of Object.entries(obj(t))) if (TAGS[k]) o[k] = int(v, 0, 3, 0); return o; };
+  for (const [k, h] of Object.entries(obj(S.hyb))) {
+    if (!key(k) || !h || typeof h !== 'object') continue;
+    d.hyb[k] = { id: k, key: txt(h.key, 200), f: txt(h.f, 80), name: txt(h.name, 80), tags: tags(h.tags), desc: txt(h.desc, 400), groups: Array.isArray(h.groups) ? h.groups.slice(0, 8).map(g => txt(g, 40)) : [], hyb: 1 };
+    const cn = {}; for (const [e, n] of Object.entries(obj(h.cnt))) if (SYM[e]) cn[e] = int(n, 0, 500, 0); d.hyb[k].cnt = cn; if (Number.isFinite(+h.mass)) d.hyb[k].mass = num(h.mass, 0, 1e6, 0);
+    if (h.poly) d.hyb[k].poly = 1; if (Number.isFinite(+h.heavy)) d.hyb[k].heavy = int(h.heavy, 0, 200, 0); if (Number.isFinite(+h.atoms)) d.hyb[k].atoms = int(h.atoms, 0, 400, 0);
+  }
+  const lay = l => { if (!l || !Array.isArray(l.a) || !Array.isArray(l.b) || l.a.length > 200 || l.b.length > 400) return undefined;
+    const okEl = e => typeof e === 'string' && (SYM[e] || (/^\*[A-Za-z0-9]{1,20}$/.test(e) && (!haveDB || (DB.comp[e.slice(1)] && DB.comp[e.slice(1)].mono))));
+    const a = l.a.filter(x => Array.isArray(x) && okEl(x[0]) && Number.isFinite(+x[1]) && Number.isFinite(+x[2])).map(x => [x[0], +x[1], +x[2]]); if (!a.length) return undefined;
+    const b = l.b.filter(x => Array.isArray(x) && [0, 1, 2].every(i => Number.isInteger(x[i])) && x[0] < a.length && x[1] < a.length && x[2] >= 1 && x[2] <= 3).map(x => [x[0], x[1], x[2]]);
+    return { a, b }; };
+  for (const [k, e] of Object.entries(obj(S.fr))) {
+    if (!key(k) || !(haveDB ? DB.comp[k] || DB.poly[k] || d.hyb[k] : true)) continue;
+    const o = { c: int(obj(e).c, 1, 1e7, 1), t: num(obj(e).t, 0, 9e15, 0) }, l = lay(obj(e).lay); if (l) o.lay = l; d.fr[k] = o;
+  }
+  for (const k in d.set) d.set[k] = obj(S.set)[k] === undefined ? d.set[k] : (obj(S.set)[k] ? 1 : 0);
+  for (const [k, v] of Object.entries(obj(S.ach))) if (/^[a-z0-9]{1,24}$/.test(k)) d.ach[k] = num(v, 0, 9e15, 0);
+  for (const [k, v] of Object.entries(obj(S.seen))) {
+    if (k === 'rooms') d.seen.rooms = String(v).split(',').filter(x => /^[a-z]{2,12}$/.test(x)).slice(0, 40).join(',');
+    else if (/^[a-z0-9_]{1,24}$/i.test(k)) d.seen[k] = v ? 1 : 0;
+  }
+  for (const [k, t] of Object.entries(obj(S.pt))) if (/^\d{1,3}-\d$/.test(k)) { const o = {}; for (const f of ['a', 'w', 'f', 'h', 's']) if (obj(t)[f] != null) o[f] = num(obj(t)[f], 0, 1e9, 0); d.pt[k] = o; }
+  const dl = obj(S.daily); d.daily.last = /^\d{4}-\d{2}-\d{2}$/.test(dl.last) ? dl.last : ''; d.daily.streak = int(dl.streak, 0, 100000, 0);
+  for (const [k, v] of Object.entries(obj(dl.best))) if (/^\d{4}-\d{2}-\d{2}$/.test(k)) d.daily.best[k] = num(v, 0, 1e9, 1e9);
+  d.name = txt(S.name, 16).trim() || 'Doc';
+  for (const [k, v] of Object.entries(obj(S.look))) if (/^[a-z]{1,8}$/.test(k) && (typeof v === 'number' || (typeof v === 'string' && /^[a-z]{1,16}$/.test(v)))) d.look[k] = v;
+  for (const k in d.st) d.st[k] = int(obj(S.st)[k], 0, 1e9, 0);
+  return d;
 }
 const pk = (L, i) => L + '-' + i;
 function levelDone(S, L) { for (let i = 0; i < 10; i++) if (!S.prog[pk(L, i)]) return false; return true; }

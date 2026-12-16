@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0cAgF/eZ4jS7YMB5PiOWsyXQKRuu05y4UDgjSWlGlCE=' 'sha256-bg1aiO25IiJR0/Ah/0eqzefw8Z9hJX/3WhDfCfk5wMo=' 'sha256-iwE1eQZ+04QtbtoNYpZEmRnXXjHKSz9aCXhoFR4syh0=' 'sha256-cqUvVvnB0UBm+X7uzxbn/2o1/c4dc8FIEb+P0jf66dU=' 'sha256-1JKINjAPFAlbiIKjU/TRigl9hlW7JFnNZGSJm62qIxI=' 'sha256-poN5AiNqPnNnQRLVtT8gN5hlBy8xV4GjUeelYtnq1o0=' 'sha256-KIKbhPoLNRG0vgAeBguJ6Vi8kfnrXempNcDsKuhCovc=' 'sha256-csKqmyTrNjwrUKSwvvHpgZ2PZH9vt86cCL1uOaQveG8=' 'sha256-eAhYajRkqWLcDdR7AFZJmkMRivDIsnnEdHyQ4oBi5XU=' 'sha256-Muw8avhR8ddPbUrFTtjdDyUCFEcI4MDWlbd7Uxkq7p8=' 'sha256-tFnM0xFbZP5mvkBayosK/Rqx1z8rvnqeXolyBxJKQ0c=' 'sha256-De68QWEUUY6ReLTSONrvz15BEDzMU9qHJqJuvKU7Ew0=' 'sha256-Je/g7eCL//kzexaP5bMYqx6tQm5DSvO36ojFHCubKVw=' 'sha256-y0ivkjKCqyGoYokQ1OPEN8bCLgYrmfFMvRM99T9PHg8=' 'sha256-jcLqV2pwHKPGXPkAJIOplr0COt40CUsk6qbUD7MKXGk=' 'sha256-UBvJAz/DegHsTeYyvBl/hmwqchLPsRhuNv4xE+Nxd84=' 'sha256-+uCzHaK3m/7ReIc/6b/7SsGg7TQXfnDOEusTfPNAayw=' 'sha256-ldPIb673z97rfUTY0sUoHvxttWYVTMyLs/7cdVOmHw0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
 <meta name="description" content="Doc Element: crea elementos, moléculas y polímeros con química real y resuelve los problemas del universo. Juego educativo gratis, sin internet.">
@@ -7,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Doc Element"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DOC ELEMENT</title>
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <style>
 /* DOC ELEMENT · estilo revista (EMSAY / INDUSTRY ART) llevado a neón: negro total, bordes morados, letra azul. Horizontal primero. */
 @font-face{font-family:"Titulos";src:url(data:font/woff;base64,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) format("woff");font-display:swap}
@@ -603,6 +605,17 @@ input{-webkit-user-select:text;user-select:text}
 .ach .tbar{display:block;margin-top:3px}
 .crewc{display:flex;flex-direction:column;align-items:center;gap:3px;width:86px;text-align:center}
 .crewc .por{width:62px;height:62px}.crewc small{font-size:10.5px;color:var(--ink2)}.crewc.off .por{opacity:.25;background:#05010b}
+/* ---------- edición Lab: marca y accesibilidad ---------- */
+.labtag{font-style:normal;font-family:var(--fd);font-size:.42em;vertical-align:super;margin-left:.25em;padding:0 .3em;background:var(--amb);color:#0a0418;border-radius:4px;letter-spacing:.04em;text-shadow:none}
+.ed-lab #hud{background:linear-gradient(90deg,#0b3a2a,var(--pn) 40%)}
+body.a-big{font-size:16px}
+body.a-big .cb p,body.a-big #mis .dsc,body.a-big .sheet p,body.a-big .fbk{font-size:15px;line-height:1.45}
+body.a-big .btn{font-size:20px}body.a-big .at .n,body.a-big .rs{font-size:11px}body.a-big .chip{font-size:13px}
+body.a-hc{--dim:#a7b4dc;--ink2:#cfe0ff;--pur2:#8a4fe0;--pn:#07020f}
+body.a-hc .btn.gh{color:#fff;border-color:#a42cff}body.a-hc .m{color:#d9e6ff}
+body.a-calm *,body.a-calm *:before,body.a-calm *:after{animation:none!important;transition:none!important}
+.at .s.s2{font-size:19px;margin-top:5px;letter-spacing:-.02em}
+@media (max-height:520px){.at .s.s2{font-size:16px;margin-top:6px}}
 
 </style></head><body><noscript>Doc Element necesita JavaScript activado.</noscript>
 <script>
@@ -623,8 +636,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    ============================================================ */
 'use strict';
 const CFG = {
-  VERSION: '3.3.0',
+  VERSION: '3.4.0',
   URL: 'https://juanfeliperico369-stack.github.io/doczero/',
+  ED: 'original',           // edición: 'original' (la del autor) o 'lab' (la compila tools/build.mjs --edition lab)
   EDITION: 'free',          // 'free' = con anuncios · 'pro' = sin anuncios (3 USD en tiendas)
   DONATE_URL: '',           // Página Oficial → donaciones (vacío = "próximamente")
   CHANNEL_URL: '',          // canal multiplataforma con los videos de cada nivel
@@ -2385,17 +2399,54 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
+/* Valida una partida (de localStorage o importada de un archivo) campo por campo.
+   Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
 function sanitize(S) {
   const d = newState();
-  if (!S || typeof S !== 'object' || S.v !== 1) return d;
-  for (const k in d) if (S[k] === undefined || typeof S[k] !== typeof d[k]) S[k] = d[k];
-  for (const k in d.set) if (S.set[k] === undefined) S.set[k] = d.set[k];
-  for (const k in d.st) if (typeof S.st[k] !== 'number') S.st[k] = 0;
-  S.en = clamp(+S.en || 0, 0, CFG.MAX_ENERGY); S.sc = Math.max(0, +S.sc || 0);
-  S.unl = clamp(S.unl | 0, 1, LEVELS.length); S.cur = clamp(S.cur | 0, 1, S.unl);
-  return S;
+  if (!S || typeof S !== 'object' || Array.isArray(S) || S.v !== 1) return d;
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  const num = (x, lo, hi, def) => { x = +x; return Number.isFinite(x) ? clamp(x, lo, hi) : def; };
+  const int = (x, lo, hi, def) => Math.round(num(x, lo, hi, def));
+  const txt = (x, n) => String(x == null ? '' : x).replace(/[<>"'`&\\\u0000-\u001f\u007f]/g, '').slice(0, n);
+  const key = (k, n) => typeof k === 'string' && k.length <= (n || 40) && /^[A-Za-z0-9_:+.\-]+$/.test(k);
+  const haveDB = DB && DB.comp && Object.keys(DB.comp).length > 0, U126 = elem(126).sym;
+  d.intro = S.intro ? 1 : 0; d.eternio = S.eternio ? 1 : 0;
+  d.unl = clamp(S.unl | 0, 1, LEVELS.length); d.cur = clamp(S.cur | 0, 1, d.unl);
+  d.en = num(S.en, 0, CFG.MAX_ENERGY, d.en); d.sc = num(S.sc, 0, 1e9, 0); d.end = int(S.end, 0, 20, 0);
+  for (const [k, v] of Object.entries(obj(S.prog))) { const m = /^(\d{1,3})-(\d)$/.exec(k), n = v | 0; if (m && +m[1] >= 1 && +m[1] <= LEVELS.length && n >= 1 && n <= 3) d.prog[k] = n; }
+  for (const [k, v] of Object.entries(obj(S.el))) if ((SYM[k] || k === U126) && (v === 1 || v === 'det')) d.el[k] = v;
+  for (const k of Object.keys(obj(S.nuc))) if (key(k, 12) && NUC.parse(k)) d.nuc[k] = 1;
+  const tags = t => { const o = {}; for (const [k, v] of Object.entries(obj(t))) if (TAGS[k]) o[k] = int(v, 0, 3, 0); return o; };
+  for (const [k, h] of Object.entries(obj(S.hyb))) {
+    if (!key(k) || !h || typeof h !== 'object') continue;
+    d.hyb[k] = { id: k, key: txt(h.key, 200), f: txt(h.f, 80), name: txt(h.name, 80), tags: tags(h.tags), desc: txt(h.desc, 400), groups: Array.isArray(h.groups) ? h.groups.slice(0, 8).map(g => txt(g, 40)) : [], hyb: 1 };
+    const cn = {}; for (const [e, n] of Object.entries(obj(h.cnt))) if (SYM[e]) cn[e] = int(n, 0, 500, 0); d.hyb[k].cnt = cn; if (Number.isFinite(+h.mass)) d.hyb[k].mass = num(h.mass, 0, 1e6, 0);
+    if (h.poly) d.hyb[k].poly = 1; if (Number.isFinite(+h.heavy)) d.hyb[k].heavy = int(h.heavy, 0, 200, 0); if (Number.isFinite(+h.atoms)) d.hyb[k].atoms = int(h.atoms, 0, 400, 0);
+  }
+  const lay = l => { if (!l || !Array.isArray(l.a) || !Array.isArray(l.b) || l.a.length > 200 || l.b.length > 400) return undefined;
+    const okEl = e => typeof e === 'string' && (SYM[e] || (/^\*[A-Za-z0-9]{1,20}$/.test(e) && (!haveDB || (DB.comp[e.slice(1)] && DB.comp[e.slice(1)].mono))));
+    const a = l.a.filter(x => Array.isArray(x) && okEl(x[0]) && Number.isFinite(+x[1]) && Number.isFinite(+x[2])).map(x => [x[0], +x[1], +x[2]]); if (!a.length) return undefined;
+    const b = l.b.filter(x => Array.isArray(x) && [0, 1, 2].every(i => Number.isInteger(x[i])) && x[0] < a.length && x[1] < a.length && x[2] >= 1 && x[2] <= 3).map(x => [x[0], x[1], x[2]]);
+    return { a, b }; };
+  for (const [k, e] of Object.entries(obj(S.fr))) {
+    if (!key(k) || !(haveDB ? DB.comp[k] || DB.poly[k] || d.hyb[k] : true)) continue;
+    const o = { c: int(obj(e).c, 1, 1e7, 1), t: num(obj(e).t, 0, 9e15, 0) }, l = lay(obj(e).lay); if (l) o.lay = l; d.fr[k] = o;
+  }
+  for (const k in d.set) d.set[k] = obj(S.set)[k] === undefined ? d.set[k] : (obj(S.set)[k] ? 1 : 0);
+  for (const [k, v] of Object.entries(obj(S.ach))) if (/^[a-z0-9]{1,24}$/.test(k)) d.ach[k] = num(v, 0, 9e15, 0);
+  for (const [k, v] of Object.entries(obj(S.seen))) {
+    if (k === 'rooms') d.seen.rooms = String(v).split(',').filter(x => /^[a-z]{2,12}$/.test(x)).slice(0, 40).join(',');
+    else if (/^[a-z0-9_]{1,24}$/i.test(k)) d.seen[k] = v ? 1 : 0;
+  }
+  for (const [k, t] of Object.entries(obj(S.pt))) if (/^\d{1,3}-\d$/.test(k)) { const o = {}; for (const f of ['a', 'w', 'f', 'h', 's']) if (obj(t)[f] != null) o[f] = num(obj(t)[f], 0, 1e9, 0); d.pt[k] = o; }
+  const dl = obj(S.daily); d.daily.last = /^\d{4}-\d{2}-\d{2}$/.test(dl.last) ? dl.last : ''; d.daily.streak = int(dl.streak, 0, 100000, 0);
+  for (const [k, v] of Object.entries(obj(dl.best))) if (/^\d{4}-\d{2}-\d{2}$/.test(k)) d.daily.best[k] = num(v, 0, 1e9, 1e9);
+  d.name = txt(S.name, 16).trim() || 'Doc';
+  for (const [k, v] of Object.entries(obj(S.look))) if (/^[a-z]{1,8}$/.test(k) && (typeof v === 'number' || (typeof v === 'string' && /^[a-z]{1,16}$/.test(v)))) d.look[k] = v;
+  for (const k in d.st) d.st[k] = int(obj(S.st)[k], 0, 1e9, 0);
+  return d;
 }
 const pk = (L, i) => L + '-' + i;
 function levelDone(S, L) { for (let i = 0; i < 10; i++) if (!S.prog[pk(L, i)]) return false; return true; }
@@ -2759,10 +2810,11 @@ DE.ship = { svg, hull, ROOMS, ROOM, HULL };
 const D = DE, { DB, NUC, BAT, REACT, SORT, esc, fHTML } = D;
 const Q = new URLSearchParams(location.search);
 const TEST = Q.has('test'), FAST = TEST || Q.has('fast');
-const KEY = TEST ? 'docelement.test' : CFG.SAVE_KEY, MAXE = CFG.MAX_ENERGY;
+const LAB = CFG.ED === 'lab', KEY = TEST ? 'docelement.test' + (LAB ? '.lab' : '') : LAB ? 'docelement.lab.v1' : CFG.SAVE_KEY, MAXE = CFG.MAX_ENERGY;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let S = D.newState(), QUIET = false;
-const dOf = L => DIFF[(L || S.cur) - 1] || DIFF[0];
+let BOOST = null; // ayuda adaptativa (solo edición Lab): cambios de dificultad para el problema en curso
+const dOf = L => { const d = DIFF[(L || S.cur) - 1] || DIFF[0]; return BOOST && BOOST.L === (L || S.cur) ? Object.assign({}, d, BOOST.d) : d; };
 const curL = () => MIS ? MIS.L : S.cur;
 const COMMON = ['H', 'Li', 'C', 'N', 'O', 'F', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ca', 'Fe', 'Cu'];
 let CH = null;
@@ -2771,7 +2823,7 @@ const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart
 const PT0 = {};
 
 /* ---------- guardado ---------- */
-function load() { try { const raw = localStorage.getItem(KEY); S = D.sanitize(raw ? JSON.parse(raw) : null); } catch (e) { S = D.newState(); } S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); }
+function load() { try { const raw = localStorage.getItem(KEY) || (LAB && !TEST ? localStorage.getItem(CFG.SAVE_KEY) : null); S = D.sanitize(raw ? JSON.parse(raw) : null); } catch (e) { S = D.newState(); } S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); }
 let saveT = 0;
 function save(now) { if (QUIET) return; clearTimeout(saveT); const f = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }; if (now) f(); else saveT = setTimeout(f, 300); }
 
@@ -3209,7 +3261,7 @@ function bindCanvas() {
 }
 function renderTray() {
   const els = labEls();
-  let h = els.map(s => { const z = D.SYM[s], v = D.valence(s); return `<button class="at" style="--c:${colOf(s)}" data-act="spawn" data-arg="${s}" aria-label="${esc(D.elem(z).name)}"><span class="z">${z}</span><span class="v">${v[0] ? '✋' + Math.max(...v) : '·'}</span><span class="s">${s}</span><span class="n">${esc(D.elem(z).name)}</span></button>`; }).join('');
+  let h = els.map(s => { const z = D.SYM[s], v = D.valence(s); return `<button class="at" style="--c:${colOf(s)}" data-act="spawn" data-arg="${s}" aria-label="${esc(D.elem(z).name)}"><span class="z">${z}</span><span class="v">${v[0] ? '✋' + Math.max(...v) : '·'}</span><span class="s${s.length > 1 ? ' s2' : ''}">${s}</span><span class="n">${esc(D.elem(z).name)}</span></button>`; }).join('');
   const monos = Object.keys(S.fr).filter(id => DB.comp[id] && DB.comp[id].mono);
   if ((S.unl >= 8 || S.set.sandbox) && monos.length) h += '<span class="tsec">Monómeros</span>' + monos.map(id => `<button class="at mono" style="--c:#2dffb3" data-act="mono" data-arg="${id}"><span class="s">${fHTML(DB.comp[id].f)}</span><span class="n">${esc(DB.comp[id].name)}</span></button>`).join('');
   const t = $('#tray'); if (t) t.innerHTML = h; redraw();
@@ -3356,6 +3408,7 @@ function nextOpen() { for (let L = 1; L <= S.unl; L++) for (let i = 0; i < 10; i
 function startProblem(L, i) {
   closeModal(); const p = LEVELS[L - 1].P[i]; if (!p) return;
   if (!D.problemOpen(S, L, i)) return toast('Resuelve primero el problema anterior', 'bad');
+  BOOST = LAB && DE.lab ? DE.lab.boost(L, i) : null;
   if (CH) chalEnd(true);
   if (L === 41 && !S.seen.s5i) { S.seen.s5i = 1; save(); if (!QUIET) { slides(STORY.s5i, () => { levelTalk(41); startProblem(L, i); }); return; } }
   if (L === 31 && !S.seen.s4i) { S.seen.s4i = 1; save(); if (!QUIET) { slides(STORY.s4i, () => { levelTalk(31); startProblem(L, i); }); return; } }
@@ -3424,6 +3477,7 @@ function chalEnd(quit) {
   if (c.onEnd) c.onEnd(total);
 }
 function win(L, i, stars, bonus) {
+  BOOST = null;
   const k = D.pk(L, i), was = D.levelDone(S, L), prev = S.prog[k] || 0;
   S.prog[k] = Math.max(prev, stars); { const t = S.pt[k] || (S.pt[k] = {}); t.w = (t.w || 0) + 1; if (PT0[k]) { t.s = (t.s || 0) + (Date.now() - PT0[k]) / 1000; delete PT0[k]; } }
   const sc = 100 * stars + bonus; S.sc += sc; S.en = D.clamp(S.en + 20 + 10 * stars, 0, MAXE); S.st.win++;
@@ -3437,6 +3491,7 @@ function win(L, i, stars, bonus) {
   renderMap(); renderTray(); renderSide(); if (up) levelTalk(L + 1);
 }
 function lose(L, i, why, hint) {
+  BOOST = null;
   S.st.fail++; { const t = S.pt[D.pk(L, i)] || (S.pt[D.pk(L, i)] = {}); t.f = (t.f || 0) + 1; } save(); sfx('lose'); vib(120); say('lose');
   ADS.inter(() => modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced bad-b">Fallo</div><h2 class="mega">${esc(LEVELS[L - 1].P[i].t)}</h2><p class="w">${esc(why)}</p><div class="film">ÉTER: ${hint}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="go" data-arg="${L},${i}">Reintentar ▸</button><button class="btn gh" data-act="close">Laboratorio</button></div></div></div>`));
 }
@@ -3787,7 +3842,7 @@ function txLevel(L) {
 function cover() {
   const c = document.createElement('div'); c.className = 'cover'; c.id = 'cover'; const has = S.intro || Object.keys(S.prog).length;
   c.innerHTML = `<div class="cband"><div>${esc(CFG.STUDIO)}</div><div>Temporadas 1–5 · Núcleo, Fármacos, Genes, Organismos y Tesis</div></div>
-  <svg class="cship" viewBox="0 0 1280 600" aria-hidden="true">${DE.ship.hull(1)}</svg><div class="cgrid"><div class="ctitle"><div class="srf">Química real, núcleos, polímeros, vida, ficción y más</div><h1 class="mega">Doc</h1><h1 class="mega b2">Element</h1><span class="kick">¿Sabes de qué está hecho todo?</span></div>
+  <svg class="cship" viewBox="0 0 1280 600" aria-hidden="true">${DE.ship.hull(1)}</svg><div class="cgrid"><div class="ctitle"><div class="srf">Química real, núcleos, polímeros, vida, ficción y más</div><h1 class="mega">Doc</h1><h1 class="mega b2">Element${LAB ? '<i class="labtag">LAB</i>' : ''}</h1><span class="kick">¿Sabes de qué está hecho todo?</span></div>
   <div class="cside"><div class="cpor"><div class="por">${D.CH.doc('loco', 2)}</div><div class="por">${D.CH.eter('feliz')}</div></div><div class="ctag">Crea elementos.<br>Resuelve el universo.</div><div class="cbtns">${has ? '<button class="btn pri" data-act="cont">Continuar ▸</button>' : ''}<button class="btn ${has ? 'gh' : 'pri'}" data-act="newgame">${has ? 'Nueva partida' : 'Despertar ▸'}</button>${has ? '<button class="btn gh" data-act="schoolC">🍼 Química para bebés (1 min)</button>' : ''}</div></div></div>
   <div class="cfoot"><span class="pag">Por: ${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</span><span class="adv">Lab advisory<b>Verídico</b>Contenido seguro</span><span class="mega">El laboratorio más actual</span></div>`;
   document.body.appendChild(c);
@@ -3805,15 +3860,15 @@ function enterGame() {
   if (!S.intro) { S.intro = 1; save(); slides(STORY.intro, () => custom(() => { const go = () => { levelTalk(1); startProblem(1, 0); }; if (DE.school && !S.seen.school) DE.school.start(go); else go(); })); }
   else { levelTalk(S.cur); if (!TQ.length) say('win'); }
 }
-function menu() { modal(`<div class="pag">Ouroboros · menú</div><h2 class="mega">Menú</h2><div class="grid g3">${[['custom', '🪞 Tu personaje'], ['logros', '🏅 Logros'], ['school', '🍼 Química para bebés'], ['daily', '🔥 Reto diario'], ['duel', '⚔ Duelo LAN / Bluetooth'], ['cards', '🃏 Cartas imprimibles'], ['guide', '📖 Guía'], ['credits', '✦ Créditos'], ['settings', '⚙ Ajustes'], ['donate', '☕ Apoyar'], ['diag', '🤖 Bot de pruebas'], ['tocover', '⌂ Portada']].map(([a, t]) => `<button class="btn gh" data-act="${a}">${t}</button>`).join('')}</div><div class="film" style="margin-top:12px">Rango: ${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · reacciones ${S.st.react || 0} · fusiones ${S.st.fuse} · híbridos ${S.st.hyb} · victorias ${S.st.win} · fallos ${S.st.fail}</div>`); }
+function menu() { modal(`<div class="pag">Ouroboros · menú</div><h2 class="mega">Menú</h2><div class="grid g3">${[...(LAB ? [['labAbout', '✦ Edición Lab'], ['labQuiz', '🧠 Repaso rápido'], ['labBak', '💾 Copias']] : []), ['custom', '🪞 Tu personaje'], ['logros', '🏅 Logros'], ['school', '🍼 Química para bebés'], ['daily', '🔥 Reto diario'], ['duel', '⚔ Duelo LAN / Bluetooth'], ['cards', '🃏 Cartas imprimibles'], ['guide', '📖 Guía'], ['credits', '✦ Créditos'], ['settings', '⚙ Ajustes'], ['donate', '☕ Apoyar'], ['diag', '🤖 Bot de pruebas'], ['tocover', '⌂ Portada']].map(([a, t]) => `<button class="btn gh" data-act="${a}">${t}</button>`).join('')}</div><div class="film" style="margin-top:12px">Rango: ${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · reacciones ${S.st.react || 0} · fusiones ${S.st.fuse} · híbridos ${S.st.hyb} · victorias ${S.st.win} · fallos ${S.st.fail}</div>`); }
 function guide() { modal(`<div class="pag">Manual de ÉTER</div><h2 class="mega">Guía</h2><div class="gcols">` + GUIDE.map(([t, x]) => `<div><div class="sec-t">${esc(t)}</div><p>${esc(x)}</p></div>`).join('') + '</div>'); }
 function credits() {
-  modal(`<div class="pag">Doc Element · v${CFG.VERSION} · Temporadas 1–3: Núcleo, Fármacos y Genes</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
-  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros.</p></div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos y la isla de estabilidad son ficción casi real.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>El juego es gratis. Donación voluntaria en la Página Oficial.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
+  modal(`<div class="pag">Doc Element${LAB ? ' · Edición Lab' : ''} · v${CFG.VERSION} · Temporadas 1–5: Núcleo, Fármacos, Genes, Organismos y Tesis</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
+  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Ingeniera Vega, Farmacéutico Ibarra, Bióloga Nakamura, Doctor Adeyemi y Astrónoma Ríos.</p>${LAB ? '<div class="sec-t">Edición Lab</div><p>Propuesta de mejoras sobre el juego original: ayuda adaptativa, accesibilidad, repaso, copias y modo aula.</p>' : ''}</div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos y la isla de estabilidad son ficción casi real.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>El juego es gratis. Donación voluntaria en la Página Oficial.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
 }
 function settings() {
   const tg = (k, t) => `<button class="btn ${S.set[k] ? 'pri' : 'gh'}" data-act="set" data-arg="${k}">${t}: ${S.set[k] ? 'Sí' : 'No'}</button>`;
-  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}</div><p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button></div>`);
+  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}${LAB ? tg('big', '🔠 Letra grande') + tg('hc', '◐ Alto contraste') + tg('calm', '☾ Sin animaciones') + tg('aula', '🎓 Modo aula') : ''}</div>${LAB ? '<p class="m sm">Modo aula: abre todos los niveles, elementos y núcleos en el equipo del profe.</p>' : ''}<p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button></div>`);
   $('#impF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = o; S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); save(true); closeModal(); hud(); renderTray(); setTab(TAB); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); });
 }
 function download(text, fname, mime) { try { const b = new Blob([text], { type: mime || 'text/plain' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('Archivo: ' + esc(fname), 'ok'); return true; } catch (e) { toast('No se pudo guardar el archivo', 'bad'); return false; } }
@@ -3868,7 +3923,7 @@ const ACT = {
   abandon: () => { if (MIS) failMission('Abandonaste la misión.'); }, tomap: () => { closeModal(); setTab('bt'); }, toship: () => { closeModal(); setTab('nave'); },
   det: id => detail(id), filt: f => { FF = f; renderFr(); }, txl: L => txLevel(+L), talk: () => nextLine(),
   menu: () => menu(), guide: () => guide(), credits: () => credits(), settings: () => settings(), diag: () => diag(), fs: () => fullscreen(), vok: () => document.body.classList.add('vok'),
-  set: k => { S.set[k] = S.set[k] ? 0 : 1; save(); settings(); if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
+  set: k => { if (k === 'aula' && !S.set.aula && DE.lab && !DE.lab.aula(true)) return; S.set[k] = S.set[k] ? 0 : 1; save(); settings(); if (DE.lab) { DE.lab.apply(); if (k === 'aula') { hud(); renderTray(); } } if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
   daily: () => { if (!D.levelDone(S, 1)) return toast('Completa el nivel 1 primero'); closeModal(); const d = new Date(); startChallenge('daily', d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); },
   chskip: () => chalSkip(), chquit: () => chalEnd(true), cards: () => printCards(), report: () => download(reportCSV(), 'informe-doc-element-' + dateKey() + '.csv', 'text/csv'), dshare: t => shareOut(t),
   export: () => exportSave(), reset: () => { if (confirm('¿Borrar toda tu partida? No se puede deshacer.')) { S = D.newState(); save(true); location.reload(); } },
@@ -3917,9 +3972,9 @@ function frame(t) {
 
 /* ---------- arranque ---------- */
 function boot() {
-  load(); giftLevel(1);
+  load(); giftLevel(1); if (DE.lab) setTimeout(() => DE.lab.apply(), 0);
   document.body.innerHTML = `<div id="app">
-  <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b></div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
+  <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b>${LAB ? '<i class="labtag">LAB</i>' : ''}</div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
   <main id="stage">
    <div class="tab" id="t-nave"><div id="hub"></div><div id="hubCom"></div><div id="hubGo"></div><div id="hubList"></div></div>
    <div class="tab" id="t-lab">
@@ -4541,6 +4596,93 @@ DE.ACTX.cmNext = () => next();
 DE.ACTX.cmSkip = () => finish(false);
 DE.ACTX.school = () => school(() => K().renderSide());
 DE.school = { start: school, frame, blocking: () => !!RUN, state: () => RUN ? { key: RUN.key, i: RUN.i, n: RUN.steps.length, btn: !!RUN.steps[RUN.i].btn, t: RUN.steps[RUN.i].t } : null, next, finish, skipTips, run };
+})();
+
+</script>
+<script>
+/* ============================================================
+   DOC ELEMENT · EDICIÓN LAB (solo activa si CFG.ED === 'lab'; la compila tools/build.mjs --edition lab)
+   Mismo juego, misma historia y mismos 500 problemas, con mejoras propuestas:
+   1. Ayuda adaptativa: si fallas un problema, ÉTER sube la ayuda y quita la presión del reloj en ese problema.
+   2. Accesibilidad: letra grande, alto contraste y sin animaciones.
+   3. Repaso rápido: 8 preguntas sobre lo que ya descubriste (repetición espaciada sencilla).
+   4. Copias de seguridad automáticas de la partida (3 últimas) y restauración.
+   5. Modo aula: abre todos los niveles, elementos y núcleos en el dispositivo del profe.
+   6. Trae sola la partida de la edición original la primera vez.
+   ============================================================ */
+'use strict';
+(function () {
+if (CFG.ED !== 'lab') { DE.lab = null; return; }
+const K = () => DE.k, esc = DE.esc;
+const BAK = 'docelement.lab.bak';
+/* 1. ayuda adaptativa: devuelve cambios de dificultad para este problema según cuántas veces falló */
+function boost(L, i) {
+  const S = K().S(), t = S.pt[DE.pk(L, i)] || {}, f = t.f || 0; if (f < 2) return null;
+  const d = DIFF[L - 1] || DIFF[0], n = f >= 4 ? 2 : 1;
+  K().toast(`ÉTER ajustó la ayuda (fallaste ${f} veces): ${n > 1 ? 'plano completo y' : 'más pistas y'} sin prisa.`, 'ok');
+  return { L, d: { g: Math.min(3, d.g + n), fail: 0, rg: (d.rg || 0) * (n > 1 ? .4 : .65), crit: d.crit } };
+}
+/* 2. accesibilidad */
+function apply() { const s = K().S().set, b = document.body.classList; b.toggle('a-big', !!s.big); b.toggle('a-hc', !!s.hc); b.toggle('a-calm', !!s.calm); }
+/* 3. repaso rápido: preguntas generadas con lo que el jugador ya conoce */
+let QZ = null;
+const shuffle = (a, r) => { for (let q = a.length - 1; q > 0; q--) { const j = Math.floor(r() * (q + 1)); [a[q], a[j]] = [a[j], a[q]]; } return a; };
+function questions() {
+  const S = K().S(), r = DE.mulberry(Date.now() & 0xffff), out = [];
+  const els = Object.keys(S.el).filter(s => S.el[s] === 1 && DE.SYM[s]), comps = Object.keys(S.fr).filter(id => DE.DB.comp[id]);
+  const pick = (arr, n, not) => shuffle(arr.filter(x => x !== not), r).slice(0, n);
+  for (let q = 0; q < 24 && out.length < 8; q++) {
+    const kind = Math.floor(r() * 4);
+    if (kind === 0 && els.length >= 4) { const s = els[Math.floor(r() * els.length)], e = DE.elem(DE.SYM[s]); out.push({ q: `¿Qué elemento tiene el símbolo <b>${esc(s)}</b>?`, ok: e.name, opts: shuffle([e.name, ...pick(els, 3, s).map(x => DE.elem(DE.SYM[x]).name)], r) }); }
+    else if (kind === 1 && els.length >= 2) { const s = els.filter(x => DE.valence(x)[0] > 0)[Math.floor(r() * els.length)] || 'O', v = Math.max(...DE.valence(s)); out.push({ q: `¿Cuántas manos (enlaces) suele tener <b>${esc(DE.elem(DE.SYM[s]).name)}</b>?`, ok: String(v), opts: shuffle([...new Set([String(v), '1', '2', '3', '4'])].slice(0, 4), r) }); }
+    else if (kind === 2 && comps.length >= 4) { const id = comps[Math.floor(r() * comps.length)], c = DE.DB.comp[id]; out.push({ q: `¿Cómo se llama <b>${DE.fHTML(c.f)}</b>?`, ok: c.name, opts: shuffle([c.name, ...pick(comps, 3, id).map(x => DE.DB.comp[x].name)], r) }); }
+    else if (kind === 3 && comps.length >= 4) { const id = comps[Math.floor(r() * comps.length)], c = DE.DB.comp[id], tg = Object.keys(c.tags)[0]; if (!tg) continue; const others = Object.keys(TAGS).filter(t => !c.tags[t]); out.push({ q: `${esc(c.name)} es sobre todo…`, ok: TAGS[tg][0], opts: shuffle([TAGS[tg][0], ...pick(others, 3).map(t => TAGS[t][0])], r) }); }
+  }
+  const seen = new Set(); return out.filter(x => !seen.has(x.q) && seen.add(x.q)).slice(0, 8);
+}
+function quiz() { const qs = questions(); if (qs.length < 3) return K().toast('Descubre más elementos y compuestos para tener repaso', 'bad'); QZ = { qs, i: 0, ok: 0 }; qview(); }
+function qview(fb) {
+  const k = K(), z = QZ; if (!z) return; const q = z.qs[z.i];
+  if (!q) { const S = k.S(), en = z.ok * 5; S.en = Math.min(CFG.MAX_ENERGY, S.en + en); k.save(); k.hud(); QZ = null;
+    return k.modal(`<div class="pag">Repaso rápido</div><h2 class="mega">${z.ok} / ${z.qs.length}</h2><p>${z.ok === z.qs.length ? '¡Perfecto! Lo tienes dominado.' : z.ok >= z.qs.length / 2 ? 'Bien. Repasa lo que fallaste en la Bodega.' : 'Vuelve a la Bodega y mira tus frascos: mañana te irá mejor.'}</p><p class="ok">+⚡${en} de energía</p><div class="row"><button class="btn pri" data-act="labQuiz">Otro repaso</button><button class="btn gh" data-act="close">Cerrar</button></div>`); }
+  k.modal(`<div class="pag">Repaso rápido · ${z.i + 1} de ${z.qs.length} · aciertos ${z.ok}</div><h2 class="mega" style="font-size:clamp(24px,4.6vw,38px)">${q.q}</h2>${fb ? `<p class="${fb[0]}">${fb[1]}</p>` : ''}<div class="grid">${q.opts.map(o => `<button class="btn" data-act="labAns" data-arg="${esc(o)}">${esc(o)}</button>`).join('')}</div>`);
+}
+function answer(o) { const z = QZ, k = K(); if (!z) return; const q = z.qs[z.i]; const good = o === q.ok; if (good) { z.ok++; k.sfx('ok'); } else { k.sfx('bad'); k.vib(40); } z.i++; qview(good ? ['ok', '✓ ¡Correcto!'] : ['bad', '✕ Era: ' + esc(q.ok)]); }
+/* 4. copias de seguridad: guarda una instantánea cada 5 min si la partida cambió (máximo 3) */
+let lastSnap = '';
+function snapshot(force) {
+  try { const S = JSON.stringify(K().S()); if (!force && S === lastSnap) return; const list = JSON.parse(localStorage.getItem(BAK) || '[]').filter(x => x && x.t && x.d);
+    list.unshift({ t: Date.now(), d: S }); localStorage.setItem(BAK, JSON.stringify(list.slice(0, 3))); lastSnap = S; } catch (e) { }
+}
+function backups() {
+  let list = []; try { list = JSON.parse(localStorage.getItem(BAK) || '[]'); } catch (e) { }
+  K().modal(`<div class="pag">Copias automáticas · se guardan cada 5 minutos</div><h2 class="mega">Copias</h2>${list.length ? list.map((x, j) => { let s = {}; try { s = JSON.parse(x.d); } catch (e) { } return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--pur2);padding:6px 0"><span>${new Date(x.t).toLocaleString()} · nivel ${(+s.unl) | 0} · ${Object.keys(s.prog || {}).length} problemas</span><button class="btn sm" data-act="labRestore" data-arg="${j}">Restaurar</button></div>`; }).join('') : '<p class="m">Todavía no hay copias: se crean solas mientras juegas.</p>'}<div class="row" style="margin-top:8px"><button class="btn gh" data-act="labSnap">Guardar copia ahora</button></div>`);
+}
+function restore(j) {
+  let list = []; try { list = JSON.parse(localStorage.getItem(BAK) || '[]'); } catch (e) { } const x = list[+j]; if (!x) return;
+  if (!confirm('¿Volver a esta copia? Perderás lo que hiciste después.')) return;
+  snapshot(true); try { DE.ui.setState(JSON.parse(x.d)); K().save(true); K().closeModal(); K().toast('Copia restaurada', 'ok'); } catch (e) { K().toast('Copia dañada', 'bad'); }
+}
+/* 5. modo aula */
+function aula(on) {
+  const k = K(), S = k.S();
+  if (on) {
+    if (!confirm('Modo aula abre TODOS los niveles, elementos y núcleos en este dispositivo para enseñar. Úsalo en el equipo del profe. ¿Activar?')) return false;
+    S.unl = LEVELS.length; Object.keys(DE.SYM).forEach(s => { if (DE.valence(s).length && DE.SYM[s] <= 92) S.el[s] = 1; }); LEVELS.forEach(l => (l.gift || []).forEach(s => S.el[s] = 1));
+    LEVELS.forEach(l => l.P.forEach(p => { if (p.k === 'f') p.r.split('+').filter(x => !/^\d+n$/.test(x)).forEach(x => { if (DE.NUC.parse(x)) S.nuc[x] = 1; }); }));
+  }
+  return true;
+}
+const origOpen = DE.problemOpen; DE.problemOpen = (S, L, i) => !!(S.set && S.set.aula) || origOpen(S, L, i);
+/* novedades de la edición */
+function about() {
+  K().modal(`<div class="pag">Doc Element · Edición Lab</div><h2 class="mega">Edición Lab</h2><p class="kick">El mismo juego, con mejoras para aprender mejor</p>
+   <div class="achs">${[['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
+}
+Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
+setInterval(() => { if (K() && !K().quiet()) snapshot(false); }, 300000);
+DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about };
 })();
 
 </script>

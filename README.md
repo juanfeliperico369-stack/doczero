@@ -1,13 +1,57 @@
 # Doc Element
 
-Juego educativo arcade y offline de química real: forja elementos, construye moléculas, medicinas y polímeros, balancea reacciones y resuelve los problemas del universo a bordo de la nave alquimista Ouroboros. Temporada 1: Núcleo (niveles 1–10) · Temporada 2: Fármacos (11–20) · Temporada 3: Genes (21–30) · Temporada 4: Organismos (31–40) · Temporada 5: Tesis (41–50). Desde la v3.0 la nave dibujada es el menú: cada sala es un botón.
+**Juego educativo arcade de química real, gratis y sin internet.** Despiertas de la criogenia en la nave alquimista **Ouroboros** y aprendes química construyendo de verdad:
 
-**One Zero por Infinite Tree.**
+- forjas elementos uniendo núcleos;
+- armas moléculas átomo por átomo;
+- balanceas reacciones;
+- separas mezclas;
+- lees genes, estudias microbios y miras la luz de las estrellas.
 
-- **Jugar en línea / instalar:** https://juanfeliperico369-stack.github.io/doczero/ (funciona sin internet después de la primera visita).
-- **HTML autónomo:** `index.html` (ábrelo como archivo).
-- **Compilar:** `node tools/build.mjs` → `index.html` + `dist/web/` (app web para GitHub Pages).
-- **Probar:** `node tools/bot.mjs 100` (UI en móvil y PC, datos, 100 problemas, duelo LAN, 100 partidas aleatorias) · `node tools/verify-pages.mjs` (sitio publicado).
-- **APK:** `ANDROID_HOME=~/android-sdk bash tools/apk.sh`.
-- Contexto completo para continuar: [`docs/GUIA_IA.md`](docs/GUIA_IA.md) · Cambios: [`docs/BITACORA.md`](docs/BITACORA.md).
-- Librerías incluidas: qrcode-generator (MIT, Kazuhiko Arase) y jsQR (Apache-2.0, ver `src/vendor/jsQR.LICENSE`).
+Lo que construyes es tu arma contra los problemas de la nave.
+
+**One Zero por Infinite Tree.** · *Crea elementos. Resuelve el universo.*
+
+| | Original (la del autor) | Lab (mejoras propuestas) |
+|---|---|---|
+| Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ | https://juanfeliperico369-stack.github.io/doczero/lab/ |
+| Android | `DocElement-v3.4.0.apk` (Releases) | `DocElement-Lab-v3.4.0.apk` (Releases) |
+| HTML autónomo | `index.html` | `DocElementLab.html` (Releases) |
+| Identificador | `com.infinitetree.docelement` | `com.infinitetree.docelement.lab` |
+
+**Contenido:**
+
+| Temporada | Niveles |
+|---|---|
+| Núcleo | 1–10 |
+| Fármacos | 11–20 |
+| Genes | 21–30 |
+| Organismos | 31–40 |
+| Tesis | 41–50 |
+
+En total son 500 problemas, 148 compuestos, 60 reacciones, 13 salas y 7 personajes. Además: escuela para principiantes, reto diario, duelo LAN por QR, personaje personalizable, logros, tripulación y voz.
+
+## Para desarrolladores
+
+```bash
+node tools/build.mjs                    # edición Original → index.html y dist/web/
+node tools/build.mjs --edition lab      # edición Lab → dist/DocElementLab.html y dist/web-lab/
+node tools/bot.mjs 100 [--edition lab]  # pruebas: UI real en móvil y PC, 500 problemas, partidas al azar, duelo LAN
+node tools/verify-pages.mjs [url]       # verifica el sitio publicado: carga, offline, service worker, instalable
+bash tools/apk.sh [original|lab] [debug|release]   # Android (release lee la llave de variables de entorno)
+```
+
+## Documentación
+
+| Documento | Para qué |
+|---|---|
+| [`docs/BIBLIA.md`](docs/BIBLIA.md) | La biblia del proyecto: visión, historia, personajes, mecánicas, arte y reglas |
+| [`docs/RELEVO.md`](docs/RELEVO.md) | Reporte de relevo: estado, llaves, cómo publicar y pendientes |
+| [`docs/GUIA_IA.md`](docs/GUIA_IA.md) | Guía técnica completa para continuar el desarrollo |
+| [`docs/BITACORA.md`](docs/BITACORA.md) | Historial de versiones |
+| [`docs/estrategia/`](docs/estrategia/ESTRATEGIA_Y_LANZAMIENTO.md) | Mercado, simulación de escenarios y plan de lanzamiento |
+| [`docs/legal/`](docs/legal/DERECHOS_DE_AUTOR.md) | Derechos de autor, propiedad intelectual y patentes, evidencias |
+| [`SECURITY.md`](SECURITY.md) | Seguridad, privacidad y cómo reportar vulnerabilidades |
+| [`LICENSE`](LICENSE) · [`NOTICE.md`](NOTICE.md) | Licencia (todos los derechos reservados) y componentes de terceros |
+
+© 2026 One Zero · Infinite Tree. Todos los derechos reservados. Este repositorio es público para jugar y conocer el proyecto; no es software libre (ver `LICENSE`).

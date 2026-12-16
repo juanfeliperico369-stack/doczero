@@ -1,5 +1,32 @@
 # Bitácora de Doc Element
 
+## v3.4.0 — Seguridad, dos ediciones, documentación completa y publicación (2026-12-16)
+1. **Seguridad:**
+   - Las partidas (guardadas o importadas) se validan campo por campo; un archivo manipulado ya no puede inyectar HTML.
+   - Política de seguridad de contenido con la huella SHA-256 de cada script.
+   - El service worker queda acotado a su carpeta.
+   - Android endurecido: sin tráfico sin cifrar, sin copias de la partida por ADB o la nube, sin depuración.
+   - Llaves de firma fuera del repositorio; `SECURITY.md`, `LICENSE` propietaria y `NOTICE.md` con las licencias de terceros.
+   - Ramas `main` y `gh-pages` protegidas.
+2. **Dos ediciones del mismo juego:**
+   - **Original** (la del autor, `com.infinitetree.docelement`).
+   - **Lab** (`com.infinitetree.docelement.lab`, otra firma). Añade ayuda adaptativa, letra grande, alto contraste, modo sin animaciones, repaso rápido, copias automáticas y modo aula. La primera vez trae la partida de la Original.
+   - Web: `/doczero/` y `/doczero/lab/`.
+3. **APK y AAB firmados** con llaves propias para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Están en GitHub Releases.
+4. **Correcciones:**
+   - Los créditos y la imagen para compartir decían temporadas viejas.
+   - Los símbolos de dos letras de los frascos chocaban con el número de manos.
+   - Compilación de Android sin descargar el wrapper de Gradle.
+5. **Documentación:**
+   - Biblia del proyecto con un anexo generado desde los datos.
+   - Derechos de autor (registro, pruebas y plantillas de reclamación).
+   - Propiedad intelectual y patentes (análisis y estrategia).
+   - Evidencias con huellas.
+   - Investigación de mercado, simulación de 24 meses y plan de lanzamiento.
+   - Reporte de relevo.
+6. **Publicación:** la rama `main` ahora contiene el juego completo.
+7. **Pruebas:** 500/500 problemas y 80 partidas al azar por edición, 0 errores y 0 bloqueos de la CSP.
+
 ## v3.3.0 — La tripulación: logros, tripulantes y voz (2026-11-12)
 1. Tripulación: al terminar cada temporada despierta un tripulante con su propio aspecto. Se queda en su sala de la nave y, si lo tocas, da un consejo por el intercomunicador.
    - Temporada 1: Ingeniera Vega (Forja).

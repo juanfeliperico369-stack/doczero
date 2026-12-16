@@ -1,0 +1,28 @@
+Doc Element — Licencia de uso (software propietario)
+
+Copyright © 2026 One Zero · Infinite Tree. Todos los derechos reservados.
+
+Este repositorio es público para que cualquiera pueda JUGAR y CONOCER el proyecto, pero NO es software libre.
+
+Se permite:
+  1. Jugar Doc Element de forma personal o en clase, sin fines de lucro, desde su página oficial o desde los
+     archivos publicados por sus autores.
+  2. Leer el código y la documentación con fines de estudio.
+  3. Compartir el enlace oficial del juego.
+
+No se permite, sin autorización escrita de One Zero · Infinite Tree:
+  1. Copiar, modificar, redistribuir, publicar en tiendas, vender o sublicenciar el juego, su código, su arte,
+     sus personajes (Doc, ÉTER, la tripulación de la Ouroboros), su historia, sus textos o su música.
+  2. Usar los nombres "Doc Element", "Doc Element Lab", "One Zero" o "Infinite Tree" ni su imagen para otros productos.
+  3. Crear obras derivadas o versiones modificadas con fines comerciales.
+
+Componentes de terceros (conservan su propia licencia; ver NOTICE.md y docs/licencias/):
+  - TeX Gyre Heros Condensed — GUST Font License
+  - Inter — SIL Open Font License 1.1
+  - qrcode-generator (Kazuhiko Arase) — MIT
+  - jsQR (Cosmo Wolfe) — Apache License 2.0
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO. El contenido es educativo y no constituye
+consejo médico, químico ni de seguridad.
+
+Para permisos, licencias para escuelas o prensa: usar el contacto de la página oficial del proyecto.

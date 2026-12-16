@@ -1,0 +1,84 @@
+/* ============================================================
+   DOC ELEMENT · EDICIÓN LAB (solo activa si CFG.ED === 'lab'; la compila tools/build.mjs --edition lab)
+   Mismo juego, misma historia y mismos 500 problemas, con mejoras propuestas:
+   1. Ayuda adaptativa: si fallas un problema, ÉTER sube la ayuda y quita la presión del reloj en ese problema.
+   2. Accesibilidad: letra grande, alto contraste y sin animaciones.
+   3. Repaso rápido: 8 preguntas sobre lo que ya descubriste (repetición espaciada sencilla).
+   4. Copias de seguridad automáticas de la partida (3 últimas) y restauración.
+   5. Modo aula: abre todos los niveles, elementos y núcleos en el dispositivo del profe.
+   6. Trae sola la partida de la edición original la primera vez.
+   ============================================================ */
+'use strict';
+(function () {
+if (CFG.ED !== 'lab') { DE.lab = null; return; }
+const K = () => DE.k, esc = DE.esc;
+const BAK = 'docelement.lab.bak';
+/* 1. ayuda adaptativa: devuelve cambios de dificultad para este problema según cuántas veces falló */
+function boost(L, i) {
+  const S = K().S(), t = S.pt[DE.pk(L, i)] || {}, f = t.f || 0; if (f < 2) return null;
+  const d = DIFF[L - 1] || DIFF[0], n = f >= 4 ? 2 : 1;
+  K().toast(`ÉTER ajustó la ayuda (fallaste ${f} veces): ${n > 1 ? 'plano completo y' : 'más pistas y'} sin prisa.`, 'ok');
+  return { L, d: { g: Math.min(3, d.g + n), fail: 0, rg: (d.rg || 0) * (n > 1 ? .4 : .65), crit: d.crit } };
+}
+/* 2. accesibilidad */
+function apply() { const s = K().S().set, b = document.body.classList; b.toggle('a-big', !!s.big); b.toggle('a-hc', !!s.hc); b.toggle('a-calm', !!s.calm); }
+/* 3. repaso rápido: preguntas generadas con lo que el jugador ya conoce */
+let QZ = null;
+const shuffle = (a, r) => { for (let q = a.length - 1; q > 0; q--) { const j = Math.floor(r() * (q + 1)); [a[q], a[j]] = [a[j], a[q]]; } return a; };
+function questions() {
+  const S = K().S(), r = DE.mulberry(Date.now() & 0xffff), out = [];
+  const els = Object.keys(S.el).filter(s => S.el[s] === 1 && DE.SYM[s]), comps = Object.keys(S.fr).filter(id => DE.DB.comp[id]);
+  const pick = (arr, n, not) => shuffle(arr.filter(x => x !== not), r).slice(0, n);
+  for (let q = 0; q < 24 && out.length < 8; q++) {
+    const kind = Math.floor(r() * 4);
+    if (kind === 0 && els.length >= 4) { const s = els[Math.floor(r() * els.length)], e = DE.elem(DE.SYM[s]); out.push({ q: `¿Qué elemento tiene el símbolo <b>${esc(s)}</b>?`, ok: e.name, opts: shuffle([e.name, ...pick(els, 3, s).map(x => DE.elem(DE.SYM[x]).name)], r) }); }
+    else if (kind === 1 && els.length >= 2) { const s = els.filter(x => DE.valence(x)[0] > 0)[Math.floor(r() * els.length)] || 'O', v = Math.max(...DE.valence(s)); out.push({ q: `¿Cuántas manos (enlaces) suele tener <b>${esc(DE.elem(DE.SYM[s]).name)}</b>?`, ok: String(v), opts: shuffle([...new Set([String(v), '1', '2', '3', '4'])].slice(0, 4), r) }); }
+    else if (kind === 2 && comps.length >= 4) { const id = comps[Math.floor(r() * comps.length)], c = DE.DB.comp[id]; out.push({ q: `¿Cómo se llama <b>${DE.fHTML(c.f)}</b>?`, ok: c.name, opts: shuffle([c.name, ...pick(comps, 3, id).map(x => DE.DB.comp[x].name)], r) }); }
+    else if (kind === 3 && comps.length >= 4) { const id = comps[Math.floor(r() * comps.length)], c = DE.DB.comp[id], tg = Object.keys(c.tags)[0]; if (!tg) continue; const others = Object.keys(TAGS).filter(t => !c.tags[t]); out.push({ q: `${esc(c.name)} es sobre todo…`, ok: TAGS[tg][0], opts: shuffle([TAGS[tg][0], ...pick(others, 3).map(t => TAGS[t][0])], r) }); }
+  }
+  const seen = new Set(); return out.filter(x => !seen.has(x.q) && seen.add(x.q)).slice(0, 8);
+}
+function quiz() { const qs = questions(); if (qs.length < 3) return K().toast('Descubre más elementos y compuestos para tener repaso', 'bad'); QZ = { qs, i: 0, ok: 0 }; qview(); }
+function qview(fb) {
+  const k = K(), z = QZ; if (!z) return; const q = z.qs[z.i];
+  if (!q) { const S = k.S(), en = z.ok * 5; S.en = Math.min(CFG.MAX_ENERGY, S.en + en); k.save(); k.hud(); QZ = null;
+    return k.modal(`<div class="pag">Repaso rápido</div><h2 class="mega">${z.ok} / ${z.qs.length}</h2><p>${z.ok === z.qs.length ? '¡Perfecto! Lo tienes dominado.' : z.ok >= z.qs.length / 2 ? 'Bien. Repasa lo que fallaste en la Bodega.' : 'Vuelve a la Bodega y mira tus frascos: mañana te irá mejor.'}</p><p class="ok">+⚡${en} de energía</p><div class="row"><button class="btn pri" data-act="labQuiz">Otro repaso</button><button class="btn gh" data-act="close">Cerrar</button></div>`); }
+  k.modal(`<div class="pag">Repaso rápido · ${z.i + 1} de ${z.qs.length} · aciertos ${z.ok}</div><h2 class="mega" style="font-size:clamp(24px,4.6vw,38px)">${q.q}</h2>${fb ? `<p class="${fb[0]}">${fb[1]}</p>` : ''}<div class="grid">${q.opts.map(o => `<button class="btn" data-act="labAns" data-arg="${esc(o)}">${esc(o)}</button>`).join('')}</div>`);
+}
+function answer(o) { const z = QZ, k = K(); if (!z) return; const q = z.qs[z.i]; const good = o === q.ok; if (good) { z.ok++; k.sfx('ok'); } else { k.sfx('bad'); k.vib(40); } z.i++; qview(good ? ['ok', '✓ ¡Correcto!'] : ['bad', '✕ Era: ' + esc(q.ok)]); }
+/* 4. copias de seguridad: guarda una instantánea cada 5 min si la partida cambió (máximo 3) */
+let lastSnap = '';
+function snapshot(force) {
+  try { const S = JSON.stringify(K().S()); if (!force && S === lastSnap) return; const list = JSON.parse(localStorage.getItem(BAK) || '[]').filter(x => x && x.t && x.d);
+    list.unshift({ t: Date.now(), d: S }); localStorage.setItem(BAK, JSON.stringify(list.slice(0, 3))); lastSnap = S; } catch (e) { }
+}
+function backups() {
+  let list = []; try { list = JSON.parse(localStorage.getItem(BAK) || '[]'); } catch (e) { }
+  K().modal(`<div class="pag">Copias automáticas · se guardan cada 5 minutos</div><h2 class="mega">Copias</h2>${list.length ? list.map((x, j) => { let s = {}; try { s = JSON.parse(x.d); } catch (e) { } return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--pur2);padding:6px 0"><span>${new Date(x.t).toLocaleString()} · nivel ${(+s.unl) | 0} · ${Object.keys(s.prog || {}).length} problemas</span><button class="btn sm" data-act="labRestore" data-arg="${j}">Restaurar</button></div>`; }).join('') : '<p class="m">Todavía no hay copias: se crean solas mientras juegas.</p>'}<div class="row" style="margin-top:8px"><button class="btn gh" data-act="labSnap">Guardar copia ahora</button></div>`);
+}
+function restore(j) {
+  let list = []; try { list = JSON.parse(localStorage.getItem(BAK) || '[]'); } catch (e) { } const x = list[+j]; if (!x) return;
+  if (!confirm('¿Volver a esta copia? Perderás lo que hiciste después.')) return;
+  snapshot(true); try { DE.ui.setState(JSON.parse(x.d)); K().save(true); K().closeModal(); K().toast('Copia restaurada', 'ok'); } catch (e) { K().toast('Copia dañada', 'bad'); }
+}
+/* 5. modo aula */
+function aula(on) {
+  const k = K(), S = k.S();
+  if (on) {
+    if (!confirm('Modo aula abre TODOS los niveles, elementos y núcleos en este dispositivo para enseñar. Úsalo en el equipo del profe. ¿Activar?')) return false;
+    S.unl = LEVELS.length; Object.keys(DE.SYM).forEach(s => { if (DE.valence(s).length && DE.SYM[s] <= 92) S.el[s] = 1; }); LEVELS.forEach(l => (l.gift || []).forEach(s => S.el[s] = 1));
+    LEVELS.forEach(l => l.P.forEach(p => { if (p.k === 'f') p.r.split('+').filter(x => !/^\d+n$/.test(x)).forEach(x => { if (DE.NUC.parse(x)) S.nuc[x] = 1; }); }));
+  }
+  return true;
+}
+const origOpen = DE.problemOpen; DE.problemOpen = (S, L, i) => !!(S.set && S.set.aula) || origOpen(S, L, i);
+/* novedades de la edición */
+function about() {
+  K().modal(`<div class="pag">Doc Element · Edición Lab</div><h2 class="mega">Edición Lab</h2><p class="kick">El mismo juego, con mejoras para aprender mejor</p>
+   <div class="achs">${[['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
+}
+Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
+setInterval(() => { if (K() && !K().quiet()) snapshot(false); }, 300000);
+DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about };
+})();

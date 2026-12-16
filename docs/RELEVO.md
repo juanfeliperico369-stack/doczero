@@ -1,0 +1,89 @@
+# Reporte de relevo · Doc Element 3.4.0
+
+**Para la persona o la IA que continúe el proyecto** · 16 de diciembre de 2026
+
+Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
+
+## 1. Estado actual
+
+| Tema | Estado |
+|---|---|
+| Juego | 5 temporadas, 50 niveles, 500 problemas, 13 salas, 7 personajes y 19 logros |
+| Ediciones | **Original**: la del autor. **Lab**: mejoras propuestas. El código es el mismo y una bandera `CFG.ED` decide la edición |
+| Pruebas | `node tools/bot.mjs 40` y `--edition lab`: 500/500 problemas, 80 partidas al azar por edición, 0 errores, 0 bloqueos de la CSP |
+| Web | `https://juanfeliperico369-stack.github.io/doczero/` (Original) y `…/doczero/lab/` (Lab), en la rama `gh-pages` |
+| Android | APK y AAB firmados para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Están en GitHub Releases. **El APK no se ha probado en un teléfono físico** |
+| Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido, secretos fuera del repositorio y ramas protegidas |
+| Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
+| Estrategia | `docs/estrategia/`: investigación, simulación y plan de lanzamiento |
+
+## 2. Dónde está cada cosa
+
+```
+src/            código del juego: un archivo por módulo (ver GUIA_IA.md §4)
+src/lab.js      todo lo exclusivo de la edición Lab (solo se activa con CFG.ED === 'lab')
+tools/build.mjs compila: node tools/build.mjs [--edition lab]
+tools/apk.sh    Android: bash tools/apk.sh [original|lab] [debug|release]
+tools/bot.mjs   pruebas: node tools/bot.mjs 100 [--edition lab]
+tools/biblia.mjs     regenera docs/biblia/CONTENIDO.md desde los datos
+tools/simulacion.mjs regenera la simulación de mercado
+tools/evidencias.mjs regenera docs/legal/EVIDENCIAS.md (commits y huellas de los archivos publicados)
+assets/         íconos (los lab-* salen de tools/assets-lab.py)
+docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordinación
+```
+
+## 3. Llaves de firma (IMPORTANTE)
+
+- Hay **dos llaves privadas**: `docelement-original.jks` y `docelement-lab.jks`, ambas con el alias `docelement`.
+- **No están en el repositorio** y nunca deben estarlo. Las tiene el autor; se le entregaron en privado junto con sus contraseñas.
+- Para compilar una versión de lanzamiento:
+  ```
+  DOC_KEYSTORE=/ruta/docelement-original.jks DOC_KEY_ALIAS=docelement DOC_KEY_PASS='…' bash tools/apk.sh original release
+  ```
+- Huellas SHA-256 de los certificados, para comprobar que una app es auténtica:
+
+  | Edición | Huella SHA-256 del certificado |
+  |---|---|
+  | Original | `A3:D8:3A:FA:FE:BC:D9:60:8A:88:14:79:21:7C:B0:84:C9:60:E3:A9:95:BD:D2:25:50:DC:36:AF:AE:60:B1:AA` |
+  | Lab | `D3:9B:AE:B4:A9:CD:62:7D:18:EE:46:F7:92:F5:00:46:EF:AC:F7:98:BE:12:50:9E:5F:88:3C:B5:E7:EE:2F:91` |
+
+- Si se pierde una llave, las actualizaciones de esa edición ya no se pueden instalar encima. En Google Play se recomienda activar **Play App Signing**, que permite reemplazar la llave de subida.
+- Los APK de versiones anteriores a la 3.3.0 firmada (v1.2 a v3.3 con «firma de prueba») tienen otra firma. Para pasar a esta versión hay que **exportar la partida, desinstalar e instalar**, y después importar la partida.
+
+## 4. Cómo publicar una versión nueva (lista de pasos)
+
+1. Sube `VERSION` en `src/data.js`.
+2. `node tools/bot.mjs 100` y `node tools/bot.mjs 100 --edition lab` → `RESULTADO: OK, 0 errores`.
+3. `node tools/biblia.mjs` y, si cambió algo del negocio, `node tools/simulacion.mjs`.
+4. Compila los APK de lanzamiento de las dos ediciones (§3).
+5. Publica la web en `gh-pages`: `dist/web/` en la raíz y `dist/web-lab/` en `lab/`. Mira la §7c de la GUIA_IA.
+6. `node tools/verify-pages.mjs` (Original) y `node tools/verify-pages.mjs https://juanfeliperico369-stack.github.io/doczero/lab/` (Lab).
+7. Crea el GitHub Release con los APK, los AAB, los HTML y los zip web, y regenera `EVIDENCIAS.md`.
+8. Añade una entrada en `docs/BITACORA.md`.
+
+## 5. Pendientes (en orden)
+
+1. **Prueba con jugadores reales**: 5 niños y 2 docentes, con el informe CSV de Ajustes.
+2. **Probar los APK en teléfonos Android físicos**: rotación, cámara del duelo, botón atrás y rendimiento en gama baja.
+3. **Publicar en Google Play**: la cuenta la crea el autor (USD 25); el AAB ya está firmado.
+4. **Modo infantil**, sin referencias a drogas, para el programa de familias de Google Play.
+5. **Versión en inglés.**
+6. **Temporada 6, Fase Dios** (niveles 51–100).
+7. Registrar la **marca** en la SIC y los **derechos de autor** en la DNDA: lo hace el autor con `docs/legal/`.
+8. Anuncios y donaciones reales: `CFG.DONATE_URL` y `CFG.ADS` siguen apagados por decisión del autor.
+
+## 6. Coordinación con otras IA
+
+- Existe la rama `ia/antigravity-doczero`, de otra IA (Antigravity/Gemini). Contiene un protocolo de coordinación en `docs/coordinacion/` y no tiene cambios de código.
+- Este relevo no la modificó.
+- El estado de esta sesión está en `docs/coordinacion/estado-claude.json` y `docs/coordinacion/buzon/claude.md`.
+- El código del juego vive en la rama `main`. La rama de trabajo `ccr-e6cbf67c-i23u9a` contiene el mismo historial, y `gh-pages` es solo la salida compilada.
+
+## 7. Reglas que no se pueden romper
+
+1. Un solo HTML que funcione sin internet y sin librerías de red.
+2. `RESULTADO: OK, 0 errores` en el bot, para las dos ediciones.
+3. Las partidas de versiones anteriores deben seguir cargando: `sanitize` en `engine.js` conserva todos los campos válidos.
+4. Las reglas de seguridad de contenido de la Biblia §9.
+5. Los créditos: **One Zero por Infinite Tree**.
+6. Nada de secretos ni datos personales en el repositorio.
