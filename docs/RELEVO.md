@@ -12,7 +12,7 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 | Ediciones | **Original**: la del autor. **Lab**: mejoras propuestas. El código es el mismo y una bandera `CFG.ED` decide la edición |
 | Pruebas | `node tools/bot.mjs 40` y `--edition lab`: 500/500 problemas, 80 partidas al azar por edición, 0 errores, 0 bloqueos de la CSP |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/` (Original) y `…/doczero/lab/` (Lab), en la rama `gh-pages` |
-| Android | APK y AAB firmados para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Están en GitHub Releases. **El APK no se ha probado en un teléfono físico** |
+| Android | APK y AAB firmados para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Los APK se descargan en `…/doczero/descargas/`; los AAB los guarda el autor. **El APK no se ha probado en un teléfono físico** |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido, secretos fuera del repositorio y ramas protegidas |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
 | Estrategia | `docs/estrategia/`: investigación, simulación y plan de lanzamiento |
@@ -58,7 +58,7 @@ docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordin
 4. Compila los APK de lanzamiento de las dos ediciones (§3).
 5. Publica la web en `gh-pages`: `dist/web/` en la raíz y `dist/web-lab/` en `lab/`. Mira la §7c de la GUIA_IA.
 6. `node tools/verify-pages.mjs` (Original) y `node tools/verify-pages.mjs https://juanfeliperico369-stack.github.io/doczero/lab/` (Lab).
-7. Crea el GitHub Release con los APK, los AAB, los HTML y los zip web, y regenera `EVIDENCIAS.md`.
+7. Copia los APK, los HTML, los zip web y los PDF a `gh-pages/descargas/`, corre `python3 tools/descargas.py <ghp>/descargas` y regenera `EVIDENCIAS.md` (esta sesión no podía crear GitHub Releases ni subir etiquetas).
 8. Añade una entrada en `docs/BITACORA.md`.
 
 ## 5. Pendientes (en orden)

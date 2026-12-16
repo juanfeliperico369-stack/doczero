@@ -19,6 +19,7 @@
 | `29de7c1` | 2026-11-11 13:39:21 | Doc Element v3.1: personaliza a tu personaje |
 | `eb51e1b` | 2026-11-11 23:57:38 | Doc Element v3.2: Temporada 5 "Tesis" y el Observatorio |
 | `418bad9` | 2026-11-12 09:04:00 | Doc Element v3.3: la tripulación, logros y voz |
+| `8b9f772` | 2026-12-16 00:11:40 | Doc Element v3.4: seguridad, edición Lab, documentación completa y publicación |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -36,6 +37,7 @@
 | `553ffba` | 2026-11-11 13:39:42 | Doc Element v3.1.0: personaliza a tu personaje |
 | `1c2c973` | 2026-11-11 23:59:30 | Doc Element v3.2.0: Temporada 5 Tesis |
 | `b6874ee` | 2026-11-12 09:05:44 | Doc Element v3.3.0: la tripulación, logros y voz |
+| `d523ff6` | 2026-12-16 00:11:53 | Doc Element v3.4.0: edición Original en la raíz y edición Lab en /lab/ |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -43,7 +45,7 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-Lab-v3.4.0-web.zip | 702 KB | `484310d5602e78df8309ca8c6a581e441394bfa94a132355488d1b108932babb` |
+| DocElement-Lab-v3.4.0-web.zip | 702 KB | `2d36de9e94b76eb4b519c1d046febacffbde7c3dd20ae1fe82261be8d63714f2` |
 | DocElement-Lab-v3.4.0.aab | 4380 KB | `7712169b15bebbb0501d72ece5e4fe7965f694429c9d37df3cadf985b7773168` |
 | DocElement-Lab-v3.4.0.apk | 4566 KB | `c7f1eec7a2347c155a9a71857b3a0bd8f6d37d19db41418f5938fef85b7b77e0` |
 | DocElement-Lab-v3.4.0.html | 763 KB | `dad18e79d5da3dacac79ad1b37f44c73f05e3a491d963f4b9615d696151f857c` |
@@ -51,7 +53,7 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 | DocElement-v3.3.0.aab | 4304 KB | `dfe85378eb4bde1edb67c7644252b5c9bed74a42922010d0dd218477e3cb36c3` |
 | DocElement-v3.3.0.apk | 4489 KB | `7e72987bb04d77b6e219affd709daff8beb492bd0d01575e0f55c12f6291e00c` |
 | DocElement-v3.3.0.html | 746 KB | `8953e2b1eab610ec8316cc3ba5ae2e4f344ee81020072baaca61f4eb2daef5d6` |
-| DocElement-v3.4.0-web.zip | 845 KB | `5397bf3f91fe6814a459568ff27c9c2367fd6df3c3ebec6cc562c083c6933f04` |
+| DocElement-v3.4.0-web.zip | 845 KB | `c8042989a35cb5b2312920db72f7fedccca070602f9d1ea6b43e421bb0e148ab` |
 | DocElement-v3.4.0.aab | 4482 KB | `cf77e3b2cc302e87f7318afb5b9eb6040b3d885e55f6e36b8d18d28d53960c18` |
 | DocElement-v3.4.0.apk | 4668 KB | `fc1d2e86141abe89ac540fbb16924f28220aad8b196b591c40e512f9144b556e` |
 | DocElement-v3.4.0.html | 763 KB | `13aa5df75a84f0a0e1dd87dc19ca9efdea7222a189ea112f771765e6a2e43f1e` |

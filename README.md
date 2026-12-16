@@ -15,8 +15,8 @@ Lo que construyes es tu arma contra los problemas de la nave.
 | | Original (la del autor) | Lab (mejoras propuestas) |
 |---|---|---|
 | Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ | https://juanfeliperico369-stack.github.io/doczero/lab/ |
-| Android | `DocElement-v3.4.0.apk` (Releases) | `DocElement-Lab-v3.4.0.apk` (Releases) |
-| HTML autónomo | `index.html` | `DocElementLab.html` (Releases) |
+| Android, HTML y web (descargas) | https://juanfeliperico369-stack.github.io/doczero/descargas/ | (misma página) |
+| HTML autónomo | `index.html` | `DocElement-Lab-v3.4.0.html` (descargas) |
 | Identificador | `com.infinitetree.docelement` | `com.infinitetree.docelement.lab` |
 
 **Contenido:**

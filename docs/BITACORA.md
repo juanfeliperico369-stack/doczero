@@ -12,7 +12,7 @@
    - **Original** (la del autor, `com.infinitetree.docelement`).
    - **Lab** (`com.infinitetree.docelement.lab`, otra firma). Añade ayuda adaptativa, letra grande, alto contraste, modo sin animaciones, repaso rápido, copias automáticas y modo aula. La primera vez trae la partida de la Original.
    - Web: `/doczero/` y `/doczero/lab/`.
-3. **APK y AAB firmados** con llaves propias para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Están en GitHub Releases.
+3. **APK y AAB firmados** con llaves propias para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Los APK, los HTML, los zip web y los PDF se descargan en `…/doczero/descargas/`.
 4. **Correcciones:**
    - Los créditos y la imagen para compartir decían temporadas viejas.
    - Los símbolos de dos letras de los frascos chocaban con el número de manos.

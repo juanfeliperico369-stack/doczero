@@ -241,7 +241,7 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
   - Las llaves **nunca** van al repositorio: `.gitignore` las bloquea y el autor guarda las copias.
   - Usa el Gradle instalado si existe; si no, el wrapper.
 - **Publicación en gh-pages:** `dist/web/` va en la raíz y `dist/web-lab/` en `lab/`. Hay que conservar `.nojekyll` y `404.html`.
-- **Releases:** se publican con `gh api` (REST), con APK, AAB, HTML y zip web de cada edición.
+- **Descargas:** los APK, los HTML, los zip web y los PDF van a `gh-pages/descargas/`; `python3 tools/descargas.py` crea la página con sus huellas. Los AAB son para Google Play y los guarda el autor. Esta sesión no podía crear GitHub Releases ni subir etiquetas: si una sesión futura puede, conviene añadirlos.
 - **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 
 ## 8. Cómo agregar contenido
