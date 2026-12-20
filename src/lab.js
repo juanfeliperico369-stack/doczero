@@ -1,12 +1,13 @@
 /* ============================================================
    DOC ELEMENT · EDICIÓN LAB (solo activa si CFG.ED === 'lab'; la compila tools/build.mjs --edition lab)
-   Mismo juego, misma historia y mismos 500 problemas, con mejoras propuestas:
+   Mismo juego, misma historia y mismos 600 problemas, con mejoras propuestas:
    1. Ayuda adaptativa: si fallas un problema, ÉTER sube la ayuda y quita la presión del reloj en ese problema.
    2. Accesibilidad: letra grande, alto contraste y sin animaciones.
    3. Repaso rápido: 8 preguntas sobre lo que ya descubriste (repetición espaciada sencilla).
    4. Copias de seguridad automáticas de la partida (3 últimas) y restauración.
    5. Modo aula: abre todos los niveles, elementos y núcleos en el dispositivo del profe.
    6. Trae sola la partida de la edición original la primera vez.
+   7. Contrarreloj (v3.5): cinco moléculas al azar contra tu récord.
    ============================================================ */
 'use strict';
 (function () {
@@ -72,13 +73,25 @@ function aula(on) {
   return true;
 }
 const origOpen = DE.problemOpen; DE.problemOpen = (S, L, i) => !!(S.set && S.set.aula) || origOpen(S, L, i);
+/* 6. contrarreloj (v3.5): cinco moléculas al azar con el motor del reto diario; el récord vive en este dispositivo */
+const SPR = 'docelement.lab.sprint';
+function sprintBest() { try { const v = +localStorage.getItem(SPR); return v > 0 && v < 1e6 ? v : 0; } catch (e) { return 0; } }
+function sprint() {
+  const k = K(), seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0;
+  k.startChallenge('sprint', seed, { onEnd: total => {
+    const best = sprintBest(), rec = !best || total < best; if (rec) try { localStorage.setItem(SPR, String(Math.round(total * 10) / 10)); } catch (e) { }
+    const S = k.S(); S.en = Math.min(CFG.MAX_ENERGY, S.en + 15); k.save(); k.hud(); k.sfx('win');
+    const f = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+    k.modal(`<div class="pag">Contrarreloj · Edición Lab</div><h2 class="mega">${f(total)}</h2><p>${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Tu récord: ' + f(best)} · ⚡ +15</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labSprint">⏱ Otra vez</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
+  } });
+}
 /* novedades de la edición */
 function about() {
   K().modal(`<div class="pag">Doc Element · Edición Lab</div><h2 class="mega">Edición Lab</h2><p class="kick">El mismo juego, con mejoras para aprender mejor</p>
-   <div class="achs">${[['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
-   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
+   <div class="achs">${[['⏱', 'Contrarreloj (nuevo)', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labSprint">⏱ Contrarreloj</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
 }
-Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
+Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labSprint: () => sprint(), labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
 setInterval(() => { if (K() && !K().quiet()) snapshot(false); }, 300000);
-DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about };
+DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about, sprint, sprintBest };
 })();

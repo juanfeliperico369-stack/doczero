@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import vm from 'node:vm';
 const U = p => new URL('../' + p, import.meta.url);
-const src = ['data', 'season2', 'season3', 'season4', 'season5', 'engine'].map(f => readFileSync(U('src/' + f + '.js'), 'utf8')).join('\n');
+const src = ['data', 'season2', 'season3', 'season4', 'season5', 'season6', 'engine'].map(f => readFileSync(U('src/' + f + '.js'), 'utf8')).join('\n');
 const ctx = { console }; ctx.window = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
 vm.runInContext(src + ';globalThis.__D={LEVELS,COMPOUNDS,POLYMERS,REACTIONS,TAGS,STORY,DIFF,CFG,ELEMENTS:DE.ELEMENTS};', ctx);
 const { LEVELS, COMPOUNDS, POLYMERS, REACTIONS, TAGS, STORY, CFG } = ctx.__D;

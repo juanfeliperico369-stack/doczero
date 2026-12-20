@@ -1,10 +1,10 @@
 {
   "agente": "claude",
-  "rama": "ccr-e6cbf67c-i23u9a (fusionada en main)",
-  "timestamp_utc": "2026-12-16T00:00:00Z",
-  "version": "3.4.0",
-  "estado": "entregado",
-  "resumen": "Seguridad (CSP, sanitize estricto, Android endurecido), ediciones Original y Lab, APK/AAB firmados, biblia, legal, estrategia y relevo.",
-  "invariantes": ["bot.mjs y bot.mjs --edition lab en OK con 0 errores", "partidas v3.3 cargan sin pérdida", "llaves fuera del repositorio", "créditos One Zero por Infinite Tree"],
-  "relevo": "docs/RELEVO.md"
+  "rama": "claude/affectionate-newton-sn6uq8",
+  "timestamp_utc": "2026-12-20T00:00:00Z",
+  "version": "3.5.0",
+  "estado": "fase B: estabilizar",
+  "resumen": "Temporada 6 Génesis (51–60), modo infantil, Contrarreloj Lab, tools/seguridad.mjs y CI.",
+  "invariantes": ["bot.mjs y --edition lab en OK con 0 errores", "seguridad.mjs en 0 problemas", "partidas anteriores cargan", "llaves fuera del repositorio", "créditos One Zero por Infinite Tree"],
+  "relevo": "docs/RELEVO.md §0 y §0b"
 }

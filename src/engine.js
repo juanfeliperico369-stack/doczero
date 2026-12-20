@@ -366,7 +366,7 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
 /* Valida una partida (de localStorage o importada de un archivo) campo por campo.
    Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
@@ -420,7 +420,7 @@ function levelDone(S, L) { for (let i = 0; i < 10; i++) if (!S.prog[pk(L, i)]) r
 function problemOpen(S, L, i) { return L <= S.unl && (i === 0 || !!S.prog[pk(L, i - 1)]); }
 function starsOf(S, L) { let s = 0; for (let i = 0; i < 10; i++) s += S.prog[pk(L, i)] || 0; return s; }
 function totalStars(S) { let s = 0; for (const k in S.prog) s += S.prog[k]; return s; }
-function rankOf(S) { const s = totalStars(S); return s >= 540 ? 'Ente de la Creación' : s >= 420 ? 'Maestro de la Mente' : s >= 330 ? 'Farmacólogo' : s >= 240 ? 'Doc Element' : s >= 140 ? 'Alquimista' : s >= 50 ? 'Aprendiz' : 'Despierto'; }
+function rankOf(S) { const s = totalStars(S); return s >= 640 ? 'Sembrador de Universos' : s >= 540 ? 'Ente de la Creación' : s >= 420 ? 'Maestro de la Mente' : s >= 330 ? 'Farmacólogo' : s >= 240 ? 'Doc Element' : s >= 140 ? 'Alquimista' : s >= 50 ? 'Aprendiz' : 'Despierto'; }
 function labElements(S) {
   if (S.set.sandbox) return ELEMENTS.slice(1).filter(e => e.z <= 30 || ['Ru', 'Ag', 'Au', 'Pb', 'U', 'Br', 'I', 'Sn', 'Pt'].includes(e.sym)).map(e => e.sym);
   return Object.keys(S.el).filter(s => S.el[s] === 1 && SYM[s]).sort((a, b) => SYM[a] - SYM[b]);

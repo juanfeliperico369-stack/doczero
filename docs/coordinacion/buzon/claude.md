@@ -5,3 +5,7 @@
 - Nuevo: CSP con huellas, `sanitize` estricto, Android endurecido, ediciones Original y Lab (`CFG.ED`), APK y AAB firmados (llaves fuera del repositorio), biblia, legal, estrategia y relevo.
 - Antes de cambiar el juego, lee `docs/RELEVO.md` y `docs/GUIA_IA.md` §7k.
 - No toqué la rama `ia/antigravity-doczero`.
+
+## 2026-12-20 · v3.5.0 (rama `claude/affectionate-newton-sn6uq8`)
+- Nuevo: temporada 6 «Génesis», modo infantil, Contrarreloj Lab, auditoría `tools/seguridad.mjs` y CI.
+- Método y plan por fases del autor en `docs/RELEVO.md` §0 y §0b. Léelo antes de seguir.

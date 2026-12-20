@@ -4,8 +4,8 @@
 
 | Versión | Soporte |
 |---|---|
-| 3.4.x (original y Lab) | ✅ Recibe arreglos de seguridad |
-| 3.3.x y anteriores | ❌ Actualiza a la 3.4 |
+| 3.5.x (original y Lab) | ✅ Recibe arreglos de seguridad |
+| 3.4.x y anteriores | ❌ Actualiza a la 3.5 |
 
 ## Cómo reportar una vulnerabilidad
 
@@ -40,6 +40,10 @@ No abras un *issue* público. Usa **Security → Report a vulnerability** en est
   1. **Settings → Branches → Add branch ruleset** (o *Add rule*) para `main` y `gh-pages`: marcar «Block force pushes» y «Restrict deletions».
   2. **Settings → Code security**: activar *Dependabot alerts*, *Private vulnerability reporting* y *Secret scanning → non-provider patterns*.
 - No hay datos personales en el código ni en la documentación. Los documentos legales usan campos para rellenar a mano.
+
+## Auditoría automática (v3.5)
+- `node tools/seguridad.mjs` revisa: llaves y secretos en git, `eval`/red en el código, huellas de las librerías (`docs/legal/huellas-vendor.json`), CSP de las dos ediciones, service worker y endurecimiento de Android.
+- La CI (`.github/workflows/pruebas.yml`) la corre en cada push junto con el bot, con permisos de solo lectura y acciones fijadas por SHA. Dependabot mantiene las acciones al día.
 
 ## Buenas prácticas para quien continúe el proyecto
 
