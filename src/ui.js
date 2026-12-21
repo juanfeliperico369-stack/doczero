@@ -833,11 +833,24 @@ function updTimer() { if (!MIS) return; if (MIS.ch) { const t = $('#mT'); if (t)
    FRASCOS · MAPA · TRANSMISIONES
    ============================================================ */
 let FF = 'all';
+/* diario de descubrimientos (v3.5): cada temporada con sus sustancias; lo que falta aparece como hueco con una pista */
+function renderDiario(box) {
+  const first = {}; LEVELS.forEach(L => L.P.forEach(p => { const ids = p.k === 'm' || p.k === 'p' ? [p.id] : p.k === 'r' && REACT.rx[p.id] ? REACT.rx[p.id].R.map(t => t[1]) : []; ids.forEach(id => { if ((DB.comp[id] || DB.poly[id]) && !first[id]) first[id] = L.n; }); }));
+  const secret = Object.keys(DB.comp).filter(id => !first[id]), seasons = [...new Set(LEVELS.map(L => SEASON(L.n).join('|')))];
+  const card = (id, lv) => { const have = !!S.fr[id], c = DB.comp[id] || DB.poly[id], f = DB.poly[id] ? '[' + fHTML(DB.poly[id].ms.map(m => DB.comp[m].f).join('/')) + ']ₙ' : fHTML(c.f);
+    if (have) return `<button class="card ${DB.poly[id] ? 'poly' : 'mol'}" data-act="det" data-arg="${esc(id)}"><span class="k">✓</span><span class="f">${f}</span><span class="nm">${esc(c.name)}</span></button>`;
+    const open = lv && lv <= S.unl; return `<div class="card off" aria-label="Sin descubrir"><span class="k">${lv ? 'Nivel ' + lv : 'Secreto'}</span><span class="f">${open ? f : '??'}</span><span class="nm">${open ? '¿Cuál será?' : lv ? '???' : 'Experimenta'}</span><span class="tg">${lv ? '' : tagChips(c.tags || {}, 2)}</span></div>`; };
+  const sec = (title, ids, lvOf) => { const got = ids.filter(id => S.fr[id]).length; return `<div class="sec-t">${esc(title)} · ${got} de ${ids.length}${got === ids.length && ids.length ? ' ✓' : ''}</div><div class="grid">${ids.map(id => card(id, lvOf(id))).join('')}</div>`; };
+  const ids = Object.keys(first), have = ids.concat(secret).filter(id => S.fr[id]).length;
+  box.innerHTML = `<div class="sect"><span class="outline">${have}</span><div><div class="pag">de ${ids.length + secret.length} sustancias · los huecos muestran su fórmula cuando abres su nivel</div><h2 class="mega">Diario</h2></div></div>` +
+    seasons.map(sn => { const [n, t] = sn.split('|'); return sec('Temporada ' + n + ' · ' + t, ids.filter(id => SEASON(first[id]).join('|') === sn).sort((a, b) => first[a] - first[b]), id => first[id]); }).join('') +
+    sec('Secretos (no los pide ninguna misión: descúbrelos experimentando)', secret, () => 0);
+}
 function renderFr() {
   const box = $('#frBody'); if (!box) return;
   $$('#t-fr .filt button').forEach(b => b.classList.toggle('on', b.dataset.arg === FF));
   if (FF === 'tab') return renderTable(box);
-  if (FF === 'org') { box.innerHTML = '<div class="sect"><span class="outline">T4</span><div><div class="pag">Temporada 4 · niveles 31–40</div><h2 class="mega">Organismos</h2></div></div><div class="film">Virus, bacterias y criaturas construidas con bloques de vida. Señal cifrada: aún no tienes el nivel.</div>'; return; }
+  if (FF === 'diario') return renderDiario(box);
   const items = [];
   if (FF === 'all' || FF === 'el') Object.keys(S.el).filter(s => S.el[s] === 1).sort((a, b) => (D.SYM[a] || 126) - (D.SYM[b] || 126)).forEach(s => { const z = D.SYM[s] || 126, e = D.elem(z); items.push(`<button class="card el" style="--c:${colOf(D.SYM[s] ? s : 'Og')}" data-act="det" data-arg="el:${s}"><span class="k">Z ${z}</span><span class="f">${esc(s)}</span><span class="nm">${esc(z === 126 && S.eternio ? 'Eternio' : e.name)}</span><span class="tg">${tagChips(D.parseTags(ELTAGS[s] || ''), 2)}</span></button>`); });
   Object.keys(S.fr).sort((a, b) => S.fr[a].t - S.fr[b].t).forEach(id => {
@@ -1182,7 +1195,7 @@ function boot() {
    <div class="tab" id="t-lab">
     <div class="pane" id="molPane"><div id="bstrip" hidden></div><div id="cvWrap"><canvas id="cv"></canvas><div id="coach"></div><div class="cvb panel"><button data-act="zin" aria-label="Acercar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M10 7v6M7 10h6"/></svg><span>Acercar</span></button><button data-act="zout" aria-label="Alejar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M7 10h6"/></svg><span>Alejar</span></button><button data-act="fit" aria-label="Centrar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>Centrar</span></button></div><div class="tools-v panel"><button data-act="undo" aria-label="Deshacer"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 8H3V3"/><path d="M3.6 8A9 9 0 1 1 5 17"/></svg><span>Deshacer</span></button><button data-act="del" aria-label="Quitar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 2l5 15h2l5-15"/><path d="M9.5 12h5"/><circle cx="12" cy="20.5" r="2"/></svg><span>Quitar</span></button><button data-act="clear" aria-label="Vaciar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 9h18l-2.2 9.5a2 2 0 0 1-2 1.5H7.2a2 2 0 0 1-2-1.5z"/><path d="M12 20v2M8 5.5l4-3 4 3"/></svg><span>Vaciar</span></button><button data-act="autoH" id="bAH" aria-label="+H"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 3h6M12 3v2"/><rect x="6.5" y="5" width="11" height="17" rx="3"/><path d="M10 10v7M14 10v7M10 13.5h4"/></svg><span>+H</span></button></div><button class="syn" id="bSyn" data-act="synth" aria-label="Crear la molécula"><span class="sico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 2.5h6M10 2.5v6.5L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9V2.5"/><path d="M6.5 15.5h11"/></svg></span><span class="t">Crear</span></button></div><div id="tray"></div></div>
     <div class="pane" id="reactPane" hidden></div><div class="pane" id="forgePane" hidden></div></div>
-   <div class="tab" id="t-fr"><div class="filt">${[['all', 'Todos'], ['el', 'Elementos'], ['mol', 'Compuestos'], ['med', 'Bio y fármacos'], ['poly', 'Polímeros'], ['hyb', 'Híbridos'], ['org', 'Organismos'], ['tab', 'Tabla periódica']].map(([k, t]) => `<button data-act="filt" data-arg="${k}">${t}</button>`).join('')}</div><div class="scroll" id="frBody"></div></div>
+   <div class="tab" id="t-fr"><div class="filt">${[['all', 'Todos'], ['el', 'Elementos'], ['mol', 'Compuestos'], ['med', 'Bio y fármacos'], ['poly', 'Polímeros'], ['hyb', 'Híbridos'], ['diario', '📖 Diario'], ['tab', 'Tabla periódica']].map(([k, t]) => `<button data-act="filt" data-arg="${k}">${t}</button>`).join('')}</div><div class="scroll" id="frBody"></div></div>
    <div class="tab" id="t-bt"><div class="lvls" id="lvls"></div><div class="scroll" id="mapBody"></div></div>
    <div class="tab" id="t-tx"><div class="scroll" id="txBody"></div></div>
   </main>
