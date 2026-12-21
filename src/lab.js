@@ -1,6 +1,6 @@
 /* ============================================================
    DOC ELEMENT · EDICIÓN LAB (solo activa si CFG.ED === 'lab'; la compila tools/build.mjs --edition lab)
-   Mismo juego, misma historia y mismos 500 problemas, con mejoras propuestas:
+   Mismo juego, misma historia y mismos 600 problemas, con mejoras propuestas:
    1. Ayuda adaptativa: si fallas un problema, ÉTER sube la ayuda y quita la presión del reloj en ese problema.
    2. Accesibilidad: letra grande, alto contraste y sin animaciones.
    3. Repaso rápido: 8 preguntas sobre lo que ya descubriste (repetición espaciada sencilla).

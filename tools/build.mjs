@@ -18,7 +18,7 @@ if (LAB) data = data.replace("ED: 'original'", "ED: 'lab'");
 const VERSION = data.match(/VERSION: '([^']+)'/)[1] + (LAB ? '-lab' : ''), URL0 = data.match(/URL: '([^']+)'/)[1] + (LAB ? 'lab/' : '');
 const NAME = LAB ? 'Doc Element Lab' : 'Doc Element';
 const css = r('src/style.css').toString().replace('__TITULOS__', r('src/fonts/titulos.woff').toString('base64')).replace('__CUERPO__', r('src/fonts/cuerpo.woff2').toString('base64'));
-const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'engine.js', 'chars.js', 'ship.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'school.js', 'lab.js', 'test.js'];
+const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'season6.js', 'engine.js', 'chars.js', 'ship.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'school.js', 'familia.js', 'lab.js', 'test.js'];
 const bodies = files.map(f => '\n' + (f === 'data.js' ? data : r('src/' + f).toString()) + '\n');
 const hash = s => "'sha256-" + createHash('sha256').update(s, 'utf8').digest('base64') + "'";
 const js = bodies.map(b => `<script>${b}</script>`).join('\n');

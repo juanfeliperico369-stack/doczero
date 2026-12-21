@@ -1,5 +1,5 @@
 // busca la mejor solución de cada brote (DFS con memoria; candidatos = sanos a distancia ≤ D del brote)
-const fs = require('fs'); const src = ['data', 'season2', 'season3', 'season4', 'engine'].map(f => fs.readFileSync(__dirname + '/../src/' + f + '.js', 'utf8')).join('\n');
+const fs = require('fs'); const src = ['data', 'season2', 'season3', 'season4', 'season5', 'season6', 'engine'].map(f => fs.readFileSync(__dirname + '/../src/' + f + '.js', 'utf8')).join('\n');
 globalThis.window = globalThis; eval(src + ';globalThis.__L=LEVELS;globalThis.ORG=ORG;');
 function dist(g) { const d = g.c.map(() => 99), q = []; g.c.forEach((v, i) => { if (v === 'X') { d[i] = 0; q.push(i); } }); while (q.length) { const i = q.shift(); ORG.nb(g, i).forEach(j => { if (g.c[j] === '.' && d[j] > d[i] + 1) { d[j] = d[i] + 1; q.push(j); } }); } return d; }
 function solve(p, D) {
