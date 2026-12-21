@@ -8,6 +8,7 @@
    5. Modo aula: abre todos los niveles, elementos y núcleos en el dispositivo del profe.
    6. Trae sola la partida de la edición original la primera vez.
    7. Contrarreloj (v3.5): cinco moléculas al azar contra tu récord.
+   8. Expedición (v3.5): 5 problemas resueltos al azar, 3 vidas y racha (gancho DE.lab.onResult en win/lose).
    ============================================================ */
 'use strict';
 (function () {
@@ -85,13 +86,45 @@ function sprint() {
     k.modal(`<div class="pag">Contrarreloj · Edición Lab</div><h2 class="mega">${f(total)}</h2><p>${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Tu récord: ' + f(best)} · ⚡ +15</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labSprint">⏱ Otra vez</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
   } });
 }
+/* 7. expedición (v3.5): cadena de 5 problemas ya resueltos, al azar y de dificultad creciente, con 3 vidas y multiplicador por racha */
+const EXK = 'docelement.lab.exp';
+let EX = null;
+const exBest = () => { try { const v = +localStorage.getItem(EXK); return v > 0 ? v : 0; } catch (e) { return 0; } };
+function expedition() {
+  const k = K(), S = k.S(), pool = [];
+  LEVELS.forEach(L => L.P.forEach((p, i) => { if ((S.prog[DE.pk(L.n, i)] || 0) > 0) pool.push([L.n, i]); }));
+  if (pool.length < 5) return k.toast('Resuelve al menos 5 problemas para abrir la Expedición', 'bad');
+  const r = DE.mulberry((Date.now() ^ (Math.random() * 1e9)) >>> 0), pick = shuffle(pool.slice(), r).slice(0, 5).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  EX = { list: pick, idx: 0, lives: 3, score: 0, streak: 0 };
+  k.toast('Expedición: 5 problemas, 3 vidas. La racha multiplica los puntos.', 'ok'); next();
+}
+function next() { const k = K(); k.closeModal(); const [L, i] = EX.list[EX.idx]; k.startProblem(L, i); }
+function onResult(L, i, stars, why) {
+  if (!EX) return false; const cur = EX.list[EX.idx]; if (!cur || cur[0] !== L || cur[1] !== i) { EX = null; return false; }
+  const k = K(), hearts = () => '♥'.repeat(EX.lives) + '♡'.repeat(3 - EX.lives);
+  if (stars) { EX.streak++; const pts = stars * 100 * EX.streak; EX.score += pts; EX.idx++;
+    if (EX.idx >= EX.list.length) return end(true);
+    k.modal(`<div class="pag">Expedición · ${EX.idx} de ${EX.list.length} · ${hearts()}</div><h2 class="mega">+${pts}</h2><p>${'★'.repeat(stars)} · racha ×${EX.streak} · total <b class="gold">${EX.score}</b></p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labExNext">Siguiente ▸</button><button class="btn gh" data-act="labExQuit">Terminar</button></div>`);
+  } else { EX.lives--; EX.streak = 0;
+    if (EX.lives <= 0) return end(false);
+    k.modal(`<div class="pag">Expedición · ${hearts()}</div><h2 class="mega">Fallo</h2><p class="w">${esc(why || '')}</p><p>Pierdes una vida y la racha. Te quedan ${EX.lives}.</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labExNext">↻ Reintentar</button><button class="btn gh" data-act="labExQuit">Terminar</button></div>`);
+  }
+  return true;
+}
+function end(done) {
+  const k = K(), sc = EX ? EX.score : 0, best = exBest(), rec = sc > best; EX = null;
+  if (rec) try { localStorage.setItem(EXK, String(sc)); } catch (e) { }
+  const S = k.S(), en = Math.round(sc / 40); S.en = Math.min(CFG.MAX_ENERGY, S.en + en); k.save(); k.hud();
+  k.modal(`<div class="pag">Expedición · Edición Lab</div><h2 class="mega">${sc}</h2><p>${done ? 'Expedición completa.' : 'Te quedaste sin vidas.'} ${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Récord: ' + best} · ⚡ +${en}</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labExp">🧭 Otra expedición</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
+  return true;
+}
 /* novedades de la edición */
 function about() {
   K().modal(`<div class="pag">Doc Element · Edición Lab</div><h2 class="mega">Edición Lab</h2><p class="kick">El mismo juego, con mejoras para aprender mejor</p>
-   <div class="achs">${[['⏱', 'Contrarreloj (nuevo)', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
-   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labSprint">⏱ Contrarreloj</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
+   <div class="achs">${[['🧭', 'Expedición (nuevo)', 'Cinco problemas que ya resolviste, al azar, con 3 vidas: la racha multiplica los puntos.'], ['⏱', 'Contrarreloj (nuevo)', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labSprint">⏱ Contrarreloj</button><button class="btn" data-act="labExp">🧭 Expedición</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
 }
-Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labSprint: () => sprint(), labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
+Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labSprint: () => sprint(), labExp: () => expedition(), labExNext: () => EX && next(), labExQuit: () => { K().closeModal(); end(false); }, labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
 setInterval(() => { if (K() && !K().quiet()) snapshot(false); }, 300000);
-DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about, sprint, sprintBest };
+DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about, sprint, sprintBest, expedition, onResult };
 })();

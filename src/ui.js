@@ -681,6 +681,7 @@ function win(L, i, stars, bonus) {
   const sc = 100 * stars + bonus; S.sc += sc; S.en = D.clamp(S.en + 20 + 10 * stars, 0, MAXE); S.st.win++;
   let up = false; if (!was && D.levelDone(S, L) && S.unl === L && L < LEVELS.length) { S.unl = L + 1; giftLevel(L + 1); up = true; }
   save(true); hud(); sfx('win'); vib([30, 40, 60]);
+  if (DE.lab && DE.lab.onResult && DE.lab.onResult(L, i, stars)) { if (up) S.cur = L + 1; renderMap(); renderTray(); renderSide(); return; }
   const lvl = LEVELS[L - 1], done = !was && D.levelDone(S, L), isEnd = L % 10 === 0 && done; if (up) S.cur = L + 1; const nx = nextOpen();
   say(done ? 'level' : 'win');
   modal(`<div class="res"><div class="por big">${D.CH.doc(stars === 3 ? 'loco' : 'feliz', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced ok-b">Resuelto</div><h2 class="mega">${esc(lvl.P[i].t)}</h2><div class="stars">${[0, 1, 2].map(k => `<span class="${k < stars ? 'on' : 'off'}" style="animation-delay:${.15 + k * .18}s">★</span>`).join('')}</div><p>+${sc} puntos · ⚡ +${20 + 10 * stars}</p>` +
@@ -691,6 +692,7 @@ function win(L, i, stars, bonus) {
 function lose(L, i, why, hint) {
   BOOST = null;
   S.st.fail++; { const t = S.pt[D.pk(L, i)] || (S.pt[D.pk(L, i)] = {}); t.f = (t.f || 0) + 1; } save(); sfx('lose'); vib(120); say('lose');
+  if (DE.lab && DE.lab.onResult && DE.lab.onResult(L, i, 0, why)) return;
   ADS.inter(() => modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced bad-b">Fallo</div><h2 class="mega">${esc(LEVELS[L - 1].P[i].t)}</h2><p class="w">${esc(why)}</p><div class="film">ÉTER: ${hint}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="go" data-arg="${L},${i}">Reintentar ▸</button><button class="btn gh" data-act="close">Laboratorio</button></div></div></div>`));
 }
 
