@@ -14,7 +14,7 @@
 - **Hay una necesidad clara.** En PISA 2022, solo alrededor del **49 % de los estudiantes colombianos** alcanzó el nivel básico (nivel 2) en ciencias, frente al 76 % del promedio de la OCDE.
 - **Hay pocos juegos de química de verdad en español.** La competencia directa es pequeña (ChemCaper, Toca Lab: Elements, Little Alchemy 2) y casi toda está en inglés o es para preescolar.
 - **Doc Element tiene ventajas difíciles de copiar:**
-  - 500 problemas de química real con historia;
+  - 600 problemas de química real con historia;
   - funciona **sin internet** en teléfonos modestos;
   - es gratis y en español;
   - es seguro para menores (sin datos personales ni anuncios).
@@ -47,7 +47,7 @@
 |---|---|---|---|---|
 | **Little Alchemy 2** (Recloak) | Combinar elementos para descubrir objetos | Gratis + extras | Multilenguaje · todas las edades | Doc Element es química **real** (valencias, reacciones, núcleos), no combinaciones libres |
 | **Toca Lab: Elements** (Toca Boca) | Laboratorio de juguete con los elementos | Pago, sin compras dentro | Preescolar y primaria | Doc Element llega hasta el bachillerato y tiene progresión y retos |
-| **ChemCaper** | Juego de rol de química | Pago | Inglés · 10 a 14 años | Doc Element está en español, es gratis, funciona sin internet y tiene 5 temporadas |
+| **ChemCaper** | Juego de rol de química | Pago | Inglés · 10 a 14 años | Doc Element está en español, es gratis, funciona sin internet y tiene 6 temporadas |
 | **PhET** (U. de Colorado) | Simulaciones | Gratis | Multilenguaje | Doc Element es un **juego** con historia, no un simulador |
 | **Labster** | Laboratorios virtuales para universidad | Licencia institucional | Inglés · universidad | Doc Element es para colegio, pesa poco y no necesita internet |
 | **Prodigy, Kahoot!** | Matemáticas y cuestionarios | Gratis + membresía o licencias | Inglés sobre todo | Modelo de negocio a imitar; otra materia |
@@ -58,7 +58,7 @@
 
 | **Fortalezas** | **Debilidades** |
 |---|---|
-| 500 problemas validados automáticamente; química real | Sin pruebas con jugadores reales todavía |
+| 600 problemas validados automáticamente; química real | Sin pruebas con jugadores reales todavía |
 | Funciona sin internet, en teléfonos modestos y en un solo archivo | Solo en español |
 | Estética propia y fuerte (revista neón) | La dificultad no está medida con personas |
 | Seguro para menores: sin datos ni anuncios | Sin presencia en tiendas ni comunidad |

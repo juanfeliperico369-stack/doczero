@@ -217,5 +217,5 @@
 | Integrar las ramas de otras IA (antigravity, eon, portfolio) | Completado |
 | Prueba de navegador `bot.mjs` en las dos ediciones | Pendiente (solo cuando el autor la pida o antes de publicar) |
 | APK de prueba de las dos ediciones (`DocElement[-Lab]-v3.5.0-debug.apk`) | Completado · los firmados para la tienda necesitan las llaves del autor |
-| Biblia, guía, relevo, coordinación y skill `doc-element-desarrollo` al día | Completado · legal y estrategia: En proceso |
+| Biblia, guía, relevo, coordinación, legal, estrategia, seguridad y skill `doc-element-desarrollo` al día | Completado |
 | Publicar en `gh-pages` | Pendiente (después de la prueba completa) |

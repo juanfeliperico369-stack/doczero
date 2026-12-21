@@ -4,14 +4,15 @@
 
 | Versión | Soporte |
 |---|---|
-| 3.4.x (original y Lab) | ✅ Recibe arreglos de seguridad |
-| 3.3.x y anteriores | ❌ Actualiza a la 3.4 |
+| 3.5.x (original y Lab) | ✅ Recibe arreglos de seguridad |
+| 3.4.x | ⚠️ Solo arreglos críticos hasta publicar la 3.5 |
+| 3.3.x y anteriores | ❌ Actualiza a la 3.5 |
 
 ## Cómo reportar una vulnerabilidad
 
 No abras un *issue* público. Usa **Security → Report a vulnerability** en este repositorio (reporte privado de vulnerabilidades de GitHub, si está activado; si no, escribe al contacto de la página oficial). Responderemos en un máximo de 7 días y publicaremos el arreglo con crédito para quien lo reporte, si lo desea.
 
-## Qué protege el juego (v3.4)
+## Qué protege el juego (v3.5)
 
 **En el navegador (web y APK)**
 - **Política de seguridad de contenido (CSP)** en cada página:
