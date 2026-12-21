@@ -14,8 +14,8 @@
 | Fase | Qué | Estado |
 |---|---|---|
 | A | Temporada 6 «Génesis» (51–60), modo infantil, Contrarreloj Lab, auditoría y CI de seguridad | ✅ Completado (v3.5.0, rama `claude/affectionate-newton-sn6uq8`) |
-| B | Estabilizar: unir a `main`, revisar el texto de la temporada 6 con el autor | 🔄 En proceso |
-| C | Compartir las skills del proyecto con los otros repositorios e instrucciones por IA | ⏳ No completado |
+| B | Estabilizar: unir a `main` ✅; revisar el texto de la temporada 6 con el autor | 🔄 En proceso |
+| C | Skills `doc-element-desarrollo` y `metodo-del-autor`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`, `docs/SKILLS.md`; `metodo-del-autor` copiada a los otros 10 repositorios (rama `claude/affectionate-newton-sn6uq8`) | ✅ Completado |
 | D | Investigación de juegos parecidos → ideas para profundidad y diversión (modo carrera, editor de niveles) | ⏳ No completado |
 | E | Temporada 7 (61–70) y versión en inglés | ⏳ No completado |
 | F | Activar en GitHub: reglas de ramas, alertas de Dependabot y reporte privado (el proxy de la sesión de IA lo bloquea; lo hace el dueño, pasos en `SECURITY.md`) | ⏳ No completado |
