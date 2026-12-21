@@ -1,14 +1,29 @@
-# Reporte de relevo · Doc Element 3.4.0
+# Reporte de relevo · Doc Element 3.5.0
 
-**Para la persona o la IA que continúe el proyecto** · 16 de diciembre de 2026
+**Para la persona o la IA que continúe el proyecto** · 21 de diciembre de 2026
 
-Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
+> **Prompt de relevo (cópialo tal cual):** «Asume Doc Element en `juanfeliperico369-stack/doczero`, rama `claude/relaxed-rubin-u82d5q` (la 3.5.0, todavía sin unir a `main`). Lee `docs/RELEVO.md` §0 y §5, después `docs/GUIA_IA.md` §7l. Trabaja con buena sintaxis y archivos bien conectados (`node --check` y `selfTest`), sin pruebas largas salvo que el autor las pida. Cada versión debe quedar profesional y completa, con diseño propio y divertida. Al terminar, marca el estado de cada pedido en `docs/BITACORA.md` y pon al día este prompt».
+
+## 0. Lo nuevo de la 3.5.0 (21‑dic)
+
+| Pedido | Estado |
+|---|---|
+| Temporada 6 «Génesis» (51–60, 100 problemas) en `src/season6.js` | Completado |
+| Modo Familia (`src/familia.js`, ajuste 👪, las dos ediciones) | Completado |
+| Tripulante Cosmóloga Duarte, logro ⑥, rango «Arquitecto de Mundos» | Completado |
+| Ramas de Antigravity, Eón y portafolio unidas a la rama de trabajo | Completado |
+| APK de prueba (firma de depuración) de las dos ediciones | Completado (entregados al autor; no van al repositorio) |
+| Prueba larga `bot.mjs` y prueba en un teléfono | No completado (cuando el autor la pida) |
+| APK y AAB firmados para la tienda | No completado (necesitan las llaves del autor, §3) |
+| Unir a `main` y publicar en `gh-pages` y `/descargas/` | No completado (después de la prueba completa) |
+
+Comprobación rápida sin navegador: carga `src/` en un contexto de Node y llama `DE.test.selfTest()` : `node tools/selftest.cjs` y `node tools/selftest.cjs --familia` validan los 600 problemas en segundos.
 
 ## 1. Estado actual
 
 | Tema | Estado |
 |---|---|
-| Juego | 5 temporadas, 50 niveles, 500 problemas, 13 salas, 7 personajes y 19 logros |
+| Juego | 6 temporadas, 60 niveles, 600 problemas, 13 salas, 8 personajes y 20 logros, con Modo Familia |
 | Ediciones | **Original**: la del autor. **Lab**: mejoras propuestas. El código es el mismo y una bandera `CFG.ED` decide la edición |
 | Pruebas | `node tools/bot.mjs 40` y `--edition lab`: 500/500 problemas, 80 partidas al azar por edición, 0 errores, 0 bloqueos de la CSP |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/` (Original) y `…/doczero/lab/` (Lab), en la rama `gh-pages` |
@@ -66,9 +81,9 @@ docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordin
 1. **Prueba con jugadores reales**: 5 niños y 2 docentes, con el informe CSV de Ajustes.
 2. **Probar los APK en teléfonos Android físicos**: rotación, cámara del duelo, botón atrás y rendimiento en gama baja.
 3. **Publicar en Google Play**: la cuenta la crea el autor (USD 25); el AAB ya está firmado.
-4. **Modo infantil**, sin referencias a drogas, para el programa de familias de Google Play.
+4. ~~Modo infantil~~ Hecho en la 3.5 como Modo Familia (ajuste). Para el programa de familias de Google Play falta decidir si se publica una edición con el modo fijo.
 5. **Versión en inglés.**
-6. **Temporada 6, Fase Dios** (niveles 51–100).
+6. **Fase Dios, temporadas 7–10** (niveles 61–100). La temporada 6, Génesis, ya está hecha.
 7. Registrar la **marca** en la SIC y los **derechos de autor** en la DNDA: lo hace el autor con `docs/legal/`.
 8. Activar en GitHub la protección de ramas `main` y `gh-pages`, las alertas de Dependabot y el reporte privado de vulnerabilidades (pasos en `SECURITY.md`). La sesión de IA no pudo hacerlo porque no tiene permiso para cambiar la configuración del repositorio.
 9. Anuncios y donaciones reales: `CFG.DONATE_URL` y `CFG.ADS` siguen apagados por decisión del autor.

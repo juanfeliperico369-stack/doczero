@@ -1,10 +1,10 @@
 {
   "agente": "claude",
-  "rama": "ccr-e6cbf67c-i23u9a (fusionada en main)",
-  "timestamp_utc": "2026-12-16T00:00:00Z",
-  "version": "3.4.0",
-  "estado": "entregado",
-  "resumen": "Seguridad (CSP, sanitize estricto, Android endurecido), ediciones Original y Lab, APK/AAB firmados, biblia, legal, estrategia y relevo.",
-  "invariantes": ["bot.mjs y bot.mjs --edition lab en OK con 0 errores", "partidas v3.3 cargan sin pérdida", "llaves fuera del repositorio", "créditos One Zero por Infinite Tree"],
+  "rama": "claude/relaxed-rubin-u82d5q",
+  "timestamp_utc": "2026-12-21T00:00:00Z",
+  "version": "3.5.0",
+  "estado": "en proceso: falta prueba completa, firma con llaves del autor y publicación",
+  "resumen": "Temporada 6 Génesis (51–60), Modo Familia, ramas de otras IA unidas, APK de prueba.",
+  "invariantes": ["selfTest OK con Modo Familia encendido y apagado", "partidas v3.4 cargan (fam por defecto 0)", "llaves fuera del repositorio", "créditos One Zero por Infinite Tree"],
   "relevo": "docs/RELEVO.md"
 }

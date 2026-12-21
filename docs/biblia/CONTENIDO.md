@@ -1,8 +1,8 @@
-# Anexo de contenido de Doc Element (v3.4.0)
+# Anexo de contenido de Doc Element (v3.5.0)
 
 > Generado automáticamente por `node tools/biblia.mjs` desde los datos del juego. No editar a mano.
 
-**Totales:** 50 niveles · 500 problemas · 148 compuestos · 13 polímeros · 60 reacciones · 25 propiedades (etiquetas).
+**Totales:** 60 niveles · 600 problemas · 151 compuestos · 13 polímeros · 64 reacciones · 26 propiedades (etiquetas).
 
 ## 1. Niveles
 
@@ -58,6 +58,16 @@
 | 48 | Tesis | CATÁLISIS | Atajos químicos | Reacción 4, Cultivo/Clasificar 2, Batalla 3, Síntesis 1 | La enzima loca |
 | 49 | Tesis | CUÁNTICA | Lo pequeño es raro | Observatorio 5, Síntesis 1, Cultivo/Clasificar 1, Batalla 3 | Ruido cuántico |
 | 50 | Tesis | EL DEMONIO DE MAXWELL | La defensa de la tesis | Batalla 4, Observatorio 3, Forja 1, Reacción 1, Destilación 1 | EL DEMONIO DE MAXWELL |
+| 51 | Génesis | GÉNESIS | Los primeros tres minutos | Forja 3, Cultivo/Clasificar 2, Observatorio 2, Batalla 2, Reacción 1 | La singularidad |
+| 52 | Génesis | MÁS ALLÁ DEL URANIO | Los superpesados | Forja 5, Cultivo/Clasificar 2, Batalla 3 | La fila ocho |
+| 53 | Génesis | LA ISLA DE ESTABILIDAD | Más allá de la tabla | Forja 4, Observatorio 2, Batalla 3, Cultivo/Clasificar 1 | El mar de inestabilidad |
+| 54 | Génesis | ELEMENTOS SIN NOMBRE | Hasta el Eternio | Forja 4, Cultivo/Clasificar 2, Batalla 3, Observatorio 1 | El elemento imposible |
+| 55 | Génesis | SOPA PRIMORDIAL | La química antes de la vida | Síntesis 3, Reacción 4, Batalla 2, Cultivo/Clasificar 1 | La sopa que hierve |
+| 56 | Génesis | EL PRIMER GEN | El mundo de ARN | Síntesis 2, Genética 5, Batalla 3 | La ribozima rebelde |
+| 57 | Génesis | LA PRIMERA CÉLULA | Una pared para la vida | Síntesis 1, Cultivo/Clasificar 5, Batalla 3, Reacción 1 | La burbuja devoradora |
+| 58 | Génesis | EVOLUCIÓN | Copias imperfectas | Cultivo/Clasificar 4, Genética 2, Batalla 4 | La especie perfecta |
+| 59 | Génesis | TERRAFORMAR | Un planeta con aire | Observatorio 1, Reacción 4, Batalla 3, Cultivo/Clasificar 1, Destilación 1 | El planeta que se resiste |
+| 60 | Génesis | EL FALSO VACÍO | El fin de la primera génesis | Batalla 4, Forja 1, Observatorio 1, Reacción 1, Genética 1, Destilación 1, Cultivo/Clasificar 1 | EL FALSO VACÍO |
 
 ## 2. Problemas por nivel
 
@@ -711,18 +721,148 @@
 9. **Kriptón** (Observatorio) — Un gas noble: todos sus pisos llenos.
 10. **EL DEMONIO DE MAXWELL** (Batalla, jefe) — Mide cada molécula que lanzas y abre la compuerta solo a las que le convienen. Varía, mira el escáner y no te repitas.
 
-## 3. Compuestos (148)
+### 51. GÉNESIS
+
+1. **El primer núcleo** (Forja) — Protón + neutrón → deuterio, como en el primer minuto del universo.
+2. **Helio primordial** (Forja) — Dos deuterios → helio-4. Una cuarta parte de la masa del universo terminó así.
+3. **La línea del tiempo** (Cultivo/Clasificar) — Ordena las épocas del universo.
+4. **El gas original** (Observatorio) — Las nubes más viejas del universo solo tienen dos elementos.
+5. **Litio primordial** (Forja) — Helio-4 + deuterio + neutrón: el tercer elemento del universo.
+6. **Radiación de fondo** (Batalla) — Un zumbido de microondas llena la nave.
+7. **Helio** (Observatorio) — Dos electrones en el primer piso: lleno.
+8. **La primera agua** (Reacción) — Cuando hubo oxígeno de las estrellas, apareció el agua: 2 H₂ + O₂.
+9. **¿De dónde viene?** (Cultivo/Clasificar) — Clasifica cada elemento según dónde nació.
+10. **La singularidad** (Batalla, jefe) — Un punto infinitamente denso aparece en la forja.
+
+### 52. MÁS ALLÁ DEL URANIO
+
+1. **Rutherfordio** (Forja) — Uranio-238 + magnesio-24: 104 protones. Vivirá muy poco: basta con detectarlo.
+2. **Seaborgio** (Forja) — Uranio-238 + silicio-28.
+3. **Fila siete** (Cultivo/Clasificar) — Ordena estos elementos por número atómico.
+4. **Darmstatio** (Forja) — Uranio-238 + argón-36.
+5. **Fisión espontánea** (Batalla) — Un núcleo superpesado se parte en dos dentro de la forja.
+6. **Copernicio** (Forja) — Uranio-238 + calcio-40.
+7. **Nombres de la tabla** (Cultivo/Clasificar) — Clasifica cada nombre.
+8. **Oganesón** (Forja) — Carbono-12 + calcio-40 + uranio-238 + 6 neutrones: 118 protones y 176 neutrones, en la orilla de la isla.
+9. **Desintegración alfa** (Batalla) — Los superpesados escupen núcleos de helio por la cubierta.
+10. **La fila ocho** (Batalla, jefe) — Una tabla periódica nueva intenta escribirse sola en el casco.
+
+### 53. LA ISLA DE ESTABILIDAD
+
+1. **Ununennio (119)** (Forja) — Nitrógeno-14 + calcio-40 + uranio-238 + 5 neutrones: el primer elemento de la fila ocho.
+2. **El primo del 119** (Observatorio) — El 119 estaría debajo del francio, en la columna del potasio: un electrón suelto. Llena el potasio.
+3. **Unbinilio (120)** (Forja) — Neón-20 + argón-36 + uranio-238 + 4 neutrones.
+4. **Núcleo deformado** (Batalla) — El 120 vibra como una gota a punto de partirse.
+5. **El primo del 120** (Observatorio) — El 120 iría debajo del radio, en la columna del calcio. Llena el calcio.
+6. **Unbiunio (121)** (Forja) — Calcio-40 + flúor-19 + uranio-238 + 2 neutrones: aquí empezaría un bloque nuevo de la tabla.
+7. **Capas llenas** (Cultivo/Clasificar) — Ordena los números mágicos (el 184 es la predicción de la isla).
+8. **Unbibio (122)** (Forja) — Deuterio + cobre-63 + uranio-238.
+9. **Vida media en cuenta regresiva** (Batalla) — Los relojes de la forja marcan microsegundos.
+10. **El mar de inestabilidad** (Batalla, jefe) — Una ola de núcleos rotos rodea la isla.
+
+### 54. ELEMENTOS SIN NOMBRE
+
+1. **Unbitrio (123)** (Forja) — Deuterio + uranio-238 + zinc-64.
+2. **Lo comprobado** (Cultivo/Clasificar) — Clasifica qué se ha visto en un laboratorio y qué todavía no.
+3. **Unbicuadio (124)** (Forja) — Litio-7 + cobre-63 + uranio-238.
+4. **Electrones relativistas** (Batalla) — Los electrones internos del 124 van casi a la velocidad de la luz.
+5. **Unbipentio (125)** (Forja) — Litio-7 + uranio-238 + zinc-64.
+6. **El metal relativista** (Observatorio) — Es líquido por la relatividad, y su luz llena los tubos fluorescentes.
+7. **Eternio otra vez** (Forja) — Plomo-204 + rutenio-102 + 4 neutrones: vuelve a forjar tu elemento, ahora con sus vecinos.
+8. **El borde de la tabla** (Cultivo/Clasificar) — Ordena hasta el límite.
+9. **Límite de Feynman** (Batalla) — Algo intenta forjar el 138 en tu forja.
+10. **El elemento imposible** (Batalla, jefe) — Un núcleo con 140 protones aparece y desaparece en la forja.
+
+### 55. SOPA PRIMORDIAL
+
+1. **Cianuro de hidrógeno** (Síntesis) — Un carbono con un triple enlace a un nitrógeno y un hidrógeno. Tóxico: solo se estudia.
+2. **Rayo en la atmósfera** (Reacción) — Metano + amoníaco → cianuro de hidrógeno + 3 H₂. Cuesta mucha energía.
+3. **Formamida** (Síntesis) — Un carbono con doble enlace a oxígeno, unido a un NH₂ y a un hidrógeno.
+4. **Charco de formamida** (Reacción) — Cianuro de hidrógeno + agua → formamida.
+5. **Tormenta eléctrica primitiva** (Batalla) — Rayos caen sobre el tanque de gases de la bodega.
+6. **Adenina de Oró** (Reacción) — Cinco cianuros de hidrógeno → una adenina, una letra del ADN.
+7. **Azúcar del espacio** (Síntesis) — Glicolaldehído: dos carbonos, un alcohol y un aldehído.
+8. **Reacción de la formosa** (Reacción) — Dos formaldehídos → glicolaldehído, sin enzimas.
+9. **El frasco de Miller** (Cultivo/Clasificar) — Clasifica lo que entró y lo que salió.
+10. **La sopa que hierve** (Batalla, jefe) — El caldo primordial de la bodega se descontrola.
+
+### 56. EL PRIMER GEN
+
+1. **Ribosa** (Síntesis) — El azúcar del ARN: cinco carbonos en un anillo.
+2. **Copia de ARN** (Genética) — Copia el ADN a ARN: A→U, T→A, G→C, C→G.
+3. **Uracilo** (Síntesis) — La letra que el ARN usa en lugar de la timina.
+4. **Mi primera proteína** (Genética) — Traduce cada codón a su aminoácido y termina con FIN.
+5. **Error de copia** (Batalla) — Una ribozima copia mal su propio gen.
+6. **Mutación sin sentido** (Genética) — Una letra cambiada convirtió un codón en FIN antes de tiempo. Corrígela.
+7. **Doble hebra** (Genética) — Completa la hebra complementaria de ADN.
+8. **Proteína del Doc** (Genética) — Otra proteína corta. Termina con FIN.
+9. **Parásito molecular** (Batalla) — Un ARN corto se copia más rápido que tu gen y lo desplaza.
+10. **La ribozima rebelde** (Batalla, jefe) — Una molécula de ARN corta todos los genes de la bodega.
+
+### 57. LA PRIMERA CÉLULA
+
+1. **Glicerol** (Síntesis) — La columna de las grasas de la membrana.
+2. **La célula mínima** (Cultivo/Clasificar) — Lo indispensable: una membrana, el ADN y los ribosomas.
+3. **Escalones de la vida** (Cultivo/Clasificar) — Ordena los pasos.
+4. **Membrana rota** (Batalla) — Las burbujas de la bodega se revientan.
+5. **¿Qué es la vida?** (Cultivo/Clasificar) — Clasifica cada cosa.
+6. **El que no es célula** (Cultivo/Clasificar) — Un virus no tiene membrana propia ni ribosomas.
+7. **La energía más antigua** (Reacción) — La fermentación, sin oxígeno, es de las formas más viejas de obtener energía.
+8. **La célula con núcleo** (Cultivo/Clasificar) — Mucho después llegaron el núcleo y la mitocondria.
+9. **Cambio de salinidad** (Batalla) — El agua de la bodega se vuelve muy salada.
+10. **La burbuja devoradora** (Batalla, jefe) — Una protocélula gigante se traga a las demás.
+
+### 58. EVOLUCIÓN
+
+1. **El árbol del tiempo** (Cultivo/Clasificar) — Ordena la historia de la vida.
+2. **Una mutación útil** (Genética) — Lleva el gen hacia la variante del objetivo.
+3. **Microbio cambiante** (Batalla) — Su debilidad cambia cada 10 s.
+4. **Las tres piezas** (Cultivo/Clasificar) — Clasifica cada frase.
+5. **Frenar la mutante** (Cultivo/Clasificar) — Una variante resistente se expande. Protege casillas para frenarla.
+6. **Resistencia** (Batalla) — La bacteria ya no responde a lo de siempre.
+7. **La proteína mutante** (Genética) — Traduce la versión nueva del gen.
+8. **Especiación** (Cultivo/Clasificar) — Ordena los pasos.
+9. **Superplaga** (Batalla) — Una especie nueva de pulgón invade el invernadero.
+10. **La especie perfecta** (Batalla, jefe) — Un organismo de la bodega se adapta a todo lo que le lanzas. Varía.
+
+### 59. TERRAFORMAR
+
+1. **Atmósfera ajena** (Observatorio) — La luz que atraviesa su aire muestra dos elementos.
+2. **Oxígeno de emergencia** (Reacción) — Electrólisis del hielo del polo: agua → hidrógeno + oxígeno.
+3. **Algas en el cráter** (Reacción) — Fotosíntesis: 6 CO₂ + 6 H₂O → glucosa + 6 O₂.
+4. **Tormenta de polvo** (Batalla) — Polvo rojo cubre los paneles solares.
+5. **Fertilizante para el suelo** (Reacción) — Nitrógeno + hidrógeno → amoníaco para las primeras plantas.
+6. **Aire respirable** (Cultivo/Clasificar) — Clasifica cada factor.
+7. **Combustible local** (Reacción) — Sabatier: CO₂ + 4 H₂ → metano + agua, combustible para volver a casa.
+8. **Separar la atmósfera** (Destilación) — Seis gases licuados del planeta, mezclados.
+9. **Frío extremo** (Batalla) — De noche el planeta baja a −90 °C.
+10. **El planeta que se resiste** (Batalla, jefe) — Volcanes, polvo y frío a la vez.
+
+### 60. EL FALSO VACÍO
+
+1. **Burbuja de vacío** (Batalla) — Una esfera brillante aparece en la bodega.
+2. **Ancla nuclear** (Forja) — Forja de nuevo el unbinilio para estabilizar la forja.
+3. **Capas cerradas** (Observatorio) — El kriptón: el átomo más tranquilo de tu tesis.
+4. **Las letras de la vida** (Reacción) — Salva la adenina: cinco cianuros → adenina.
+5. **Higgs inestable** (Batalla) — La masa de todo cambia por momentos.
+6. **El gen que no se rinde** (Genética) — Traduce el último gen antes de la tormenta.
+7. **Salvar la sopa** (Destilación) — Ocho moléculas de la génesis, mezcladas.
+8. **Todo lo que creaste** (Cultivo/Clasificar) — Ordena las escalas de la creación.
+9. **Constantes que cambian** (Batalla) — Las reglas de la química cambian cada 10 s.
+10. **EL FALSO VACÍO** (Batalla, jefe) — La burbuja crece hacia la nave. Varía tus moléculas: recuerda lo que lanzas y cambia de debilidad cada 12 s.
+
+## 3. Compuestos (151)
 
 | Id | Fórmula | Nombre | Propiedades | Descripción |
 |---|---|---|---|---|
 | H2 | H2 | Hidrógeno molecular | ♨ Combustible 3 · ψ Cuántico 1 | El combustible más ligero del universo: el hidrógeno forma el 74 % de la materia visible. |
 | O2 | O2 | Oxígeno molecular | ⊕ Oxidante 3 · ✚ Biológico 1 · ❀ Ecológico 1 | Doble enlace O=O. Sin él no hay fuego ni respiración aeróbica. |
-| H2O | H2O | Agua | ≈ Polar / hidrata 3 · ❄ Refrigerante 2 · ⛨ Blindaje 1 · ❀ Ecológico 1 | Molécula polar en ángulo de 104,5°. Disuelve más sustancias que cualquier otro líquido y frena neutrones. |
+| H2O | H2O | Agua | ≈ Polar / hidrata 3 · ❄ Refrigerante 2 · ⛨ Blindaje 1 · ❀ Ecológico 1 · ☼ Prebiótico 1 | Molécula polar en ángulo de 104,5°. Disuelve más sustancias que cualquier otro líquido y frena neutrones. |
 | H2O2 | H2O2 | Peróxido de hidrógeno | ✕ Antiséptico 3 · ⊕ Oxidante 2 | Agua oxigenada: libera oxígeno activo que rompe las paredes de los microbios. |
 | N2 | N2 | Nitrógeno molecular | ◎ Inerte 2 · ❄ Refrigerante 2 | Triple enlace, uno de los más fuertes de la química. 78 % del aire; líquido a −196 °C. |
-| NH3 | NH3 | Amoníaco | pH↑ Base 3 · ❄ Refrigerante 1 · ❀ Ecológico 2 | Base débil. El proceso Haber-Bosch lo fabrica con el aire y alimenta como fertilizante a media humanidad. |
+| NH3 | NH3 | Amoníaco | pH↑ Base 3 · ❄ Refrigerante 1 · ❀ Ecológico 2 · ☼ Prebiótico 1 | Base débil. El proceso Haber-Bosch lo fabrica con el aire y alimenta como fertilizante a media humanidad. |
 | CO2 | CO2 | Dióxido de carbono | ◎ Inerte 2 · ❄ Refrigerante 1 · ❀ Ecológico 1 | Apaga fuegos desplazando el oxígeno. Sólido a −78 °C: hielo seco. |
-| CH4 | CH4 | Metano | ♨ Combustible 3 | Gas natural. En Titán, la luna de Saturno, llueve metano. |
+| CH4 | CH4 | Metano | ♨ Combustible 3 · ☼ Prebiótico 1 | Gas natural. En Titán, la luna de Saturno, llueve metano. |
 | LiOH | LiOH | Hidróxido de litio | pH↑ Base 3 | Absorbió el CO₂ que casi asfixia a la tripulación del Apolo 13 (1970). |
 | LiH | LiH | Hidruro de litio | ♨ Combustible 2 · ⛨ Blindaje 2 | Sólido que guarda hidrógeno; blindaje de neutrones en reactores espaciales. |
 | N2H4 | N2H4 | Hidracina | ♨ Combustible 3 · ✦ Energía 2 | Combustible de satélites y sondas: se descompone sola sobre un catalizador. |
@@ -734,7 +874,7 @@
 | C4H10 | C4H10 | Butano | ♨ Combustible 3 | El gas de los encendedores. |
 | CH3OH | CH4O | Metanol | ♨ Combustible 2 · ≈ Polar / hidrata 1 | Alcohol de madera. Tóxico: puede causar ceguera. Combustible de autos de carrera. |
 | C2H5OH | C2H6O | Etanol | ✕ Antiséptico 2 · ≈ Polar / hidrata 2 · ♨ Combustible 1 · ⚕ Antídoto 2 · ψ Neuroactivo 1 | Al 70 % desnaturaliza las proteínas de bacterias y virus. También es la droga recreativa más consumida del planeta. |
-| CH2O | CH2O | Formaldehído | ✕ Antiséptico 2 | Conserva tejidos biológicos; es tóxico y cancerígeno. |
+| CH2O | CH2O | Formaldehído | ✕ Antiséptico 2 · ☼ Prebiótico 1 | Conserva tejidos biológicos; es tóxico y cancerígeno. |
 | HCOOH | CH2O2 | Ácido fórmico | pH↓ Ácido 2 | El ardor de la picadura de hormiga. |
 | CH3COOH | C2H4O2 | Ácido acético | pH↓ Ácido 2 · ✕ Antiséptico 1 | El vinagre es ácido acético al 5 %. |
 | C3H6O | C3H6O | Acetona | ⌬ Disolvente orgánico 3 · ≈ Polar / hidrata 1 | Disolvente de esmaltes y pinturas; tu cuerpo la produce cuando ayunas. |
@@ -780,13 +920,13 @@
 | CCl2F2 | CCl2F2 | Diclorodifluorometano | ❄ Refrigerante 3 | Freón-12: refrigerante que dañó la capa de ozono; prohibido por el Protocolo de Montreal (1987). |
 | NaF | NaF | Fluoruro de sodio | ℞ Fármaco 1 · ✕ Antiséptico 1 | Fortalece el esmalte dental. |
 | UREA | CH4N2O | Urea | ✚ Biológico 2 · ❀ Ecológico 2 | Wöhler la sintetizó en 1828: la primera molécula orgánica creada en laboratorio desde materia inorgánica. |
-| GLY | C2H5NO2 | Glicina | ✚ Biológico 3 | El aminoácido más simple; la sonda Rosetta lo detectó en el cometa 67P. |
+| GLY | C2H5NO2 | Glicina | ✚ Biológico 3 · ☼ Prebiótico 2 | El aminoácido más simple; la sonda Rosetta lo detectó en el cometa 67P. |
 | ALA | C3H7NO2 | Alanina | ✚ Biológico 3 | Aminoácido abundante en la seda y en tus músculos. |
 | GLU | C6H12O6 | Glucosa | ✚ Biológico 3 · ✦ Energía 2 · ❀ Ecológico 1 | Combustible de tus células: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energía. |
 | LAC | C3H6O3 | Ácido láctico | pH↓ Ácido 1 · ✚ Biológico 1 | Tus músculos lo producen cuando trabajan con poco oxígeno. |
 | GLYC | C3H8O3 | Glicerol | ≈ Polar / hidrata 2 · ✚ Biológico 1 | El esqueleto de todas las grasas y aceites. |
 | CYS | C3H7NO2S | Cisteína | ✚ Biológico 2 · ✕ Antiséptico 1 | Sus átomos de azufre forman los puentes que dan forma al cabello. |
-| ADE | C5H5N5 | Adenina | ✚ Biológico 3 · ψ Cuántico 1 | La letra “A” del ADN; se ha encontrado en meteoritos. |
+| ADE | C5H5N5 | Adenina | ✚ Biológico 3 · ψ Cuántico 1 · ☼ Prebiótico 2 | La letra “A” del ADN; se ha encontrado en meteoritos. |
 | ASP | C9H8O4 | Ácido acetilsalicílico | ℞ Fármaco 3 · ✚ Biológico 1 | La aspirina: Hoffmann la sintetizó en 1897 a partir de una molécula de la corteza del sauce. |
 | CAF | C8H10N4O2 | Cafeína | ψ Neuroactivo 2 · ✦ Energía 2 | El estimulante más consumido del mundo: bloquea los receptores de adenosina que te dan sueño. |
 | PARA | C8H9NO2 | Paracetamol | ℞ Fármaco 3 · ❄ Refrigerante 1 | Analgésico y antifebril. Una sobredosis daña el hígado: la dosis hace al veneno. |
@@ -825,11 +965,11 @@
 | NVP | C6H9NO | N-vinilpirrolidona |  | Monómero de la povidona. |
 | MMA | C5H8O2 | Metacrilato de metilo | ⌬ Disolvente orgánico 1 | Monómero del acrílico: cemento óseo, lentes y prótesis. |
 | HEMA | C6H10O3 | Metacrilato de 2-hidroxietilo | ≈ Polar / hidrata 1 | Monómero del hidrogel de las lentes de contacto blandas. |
-| GUA | C5H5N5O | Guanina | ⚭ Genético 3 · ✚ Biológico 1 | La letra G del ADN. Se empareja con la C mediante tres puentes de hidrógeno. |
-| CYT | C4H5N3O | Citosina | ⚭ Genético 3 · ✚ Biológico 1 | La letra C: siempre frente a una G. |
+| GUA | C5H5N5O | Guanina | ⚭ Genético 3 · ✚ Biológico 1 · ☼ Prebiótico 1 | La letra G del ADN. Se empareja con la C mediante tres puentes de hidrógeno. |
+| CYT | C4H5N3O | Citosina | ⚭ Genético 3 · ✚ Biológico 1 · ☼ Prebiótico 1 | La letra C: siempre frente a una G. |
 | TIM | C5H6N2O2 | Timina | ⚭ Genético 3 · ✚ Biológico 1 | La letra T, exclusiva del ADN. Frente a ella siempre hay una A. |
-| URA | C4H4N2O2 | Uracilo | ⚭ Genético 2 · ✚ Biológico 1 | La letra U: reemplaza a la timina en el ARN. |
-| RIB | C5H10O5 | Ribosa | ⚭ Genético 2 · ✦ Energía 1 | El azúcar del ARN: la "R" de ARN. |
+| URA | C4H4N2O2 | Uracilo | ⚭ Genético 2 · ✚ Biológico 1 · ☼ Prebiótico 1 | La letra U: reemplaza a la timina en el ARN. |
+| RIB | C5H10O5 | Ribosa | ⚭ Genético 2 · ✦ Energía 1 · ☼ Prebiótico 2 | El azúcar del ARN: la "R" de ARN. |
 | DRIB | C5H10O4 | Desoxirribosa | ⚭ Genético 2 · ✦ Energía 1 | La ribosa sin un oxígeno: la "D" de ADN. |
 | SER | C3H7NO3 | Serina | ✚ Biológico 3 | Aminoácido con un –OH; muchas proteínas se activan cuando le ponen un fosfato. |
 | VAL | C5H11NO2 | Valina | ✚ Biológico 3 · ✦ Energía 1 | Aminoácido esencial: tu cuerpo no lo fabrica, viene de la comida. |
@@ -863,6 +1003,9 @@
 | SICL4 | SiCl4 | Tetracloruro de silicio | ϟ Conductor 1 · ⬢ Estructural 1 | Paso intermedio para purificar el silicio de los chips. |
 | TIO2 | TiO2 | Dióxido de titanio | ✺ Luminoso 2 · ⬢ Estructural 1 · ⛨ Blindaje 1 · ψ Cuántico 1 | El blanco de la pintura y de muchos protectores solares. Con luz ultravioleta descompone suciedad. |
 | MGB2 | MgB2 | Diboruro de magnesio | ϟ Conductor 3 · ψ Cuántico 2 | Superconductor descubierto en 2001: por debajo de −234 °C conduce la electricidad sin ninguna resistencia. |
+| HCN | HCN | Cianuro de hidrógeno | ☼ Prebiótico 3 · ✕ Antiséptico 1 | Muy tóxico para nosotros, pero abunda en los cometas y en la nube de Titán. Cinco de sus moléculas juntas forman adenina. |
+| FORM | CH3NO | Formamida | ☼ Prebiótico 3 · ≈ Polar / hidrata 1 | La amida más simple. Algunos científicos creen que en charcos calientes de formamida aparecieron las primeras piezas del ARN. |
+| GLYAL | C2H4O2 | Glicolaldehído | ☼ Prebiótico 2 · ✚ Biológico 1 | El azúcar más pequeño. Se detectó en una nube de gas cerca del centro de la galaxia y alrededor de una estrella joven. |
 
 ## 4. Polímeros (13)
 
@@ -882,7 +1025,7 @@
 | PMMA | MMA | Polimetacrilato de metilo | ⬢ Estructural 2 · ▣ Sellante / aislante 2 · ℞ Fármaco 1 | Acrílico: cemento para fijar prótesis de cadera y lentes intraoculares. |
 | PHEMA | HEMA | Poli-HEMA (hidrogel) | ▣ Sellante / aislante 2 · ≈ Polar / hidrata 2 · ℞ Fármaco 1 | Absorbe agua y se vuelve blando: las lentes de contacto de 1971 en adelante. |
 
-## 5. Reacciones (60)
+## 5. Reacciones (64)
 
 | Id | Nombre | Ecuación | ΔH (kJ) | Descripción |
 |---|---|---|---|---|
@@ -946,6 +1089,10 @@
 | R_AGCL | Fotografía | 2AGCL=2Ag+Cl2 | 254 | La luz rompe el cloruro de plata: aparecen granos de plata oscura, la imagen. |
 | R_TIO2 | Titanio en llamas | Ti+O2=TIO2 | -944 | El titanio arde con luz blanca muy brillante. |
 | R_MGB2 | Superconductor | Mg+2B=MGB2 | -92 | Magnesio y boro forman un material sin resistencia eléctrica cuando se enfría mucho. |
+| R_HCN | Cianuro desde metano | CH4+NH3=HCN+3H2 | 251 | Metano y amoníaco, con mucha energía (rayos, impactos o calor), forman cianuro de hidrógeno. La industria lo hace con un catalizador de platino. |
+| R_FORM | Formamida | HCN+H2O=FORM | -75 | El cianuro de hidrógeno se une con agua y forma formamida, un disolvente de la química prebiótica. |
+| R_ORO | Adenina de Oró | 5HCN=ADE | -230 | En 1960 Joan Oró obtuvo adenina, una letra del ADN, a partir de cianuro: cinco moléculas de HCN se unen en una. |
+| R_FORMOSA | Reacción de la formosa | 2CH2O=GLYAL | -60 | Dos formaldehídos se unen en glicolaldehído: el primer paso de una reacción que fabrica azúcares sin células. |
 
 ## 6. Propiedades (etiquetas de batalla)
 
@@ -974,6 +1121,7 @@
 - ❀ **Ecológico** (`eco`)
 - ✺ **Luminoso** (`luz`)
 - ψ **Cuántico** (`cuant`)
+- ☼ **Prebiótico** (`prebio`)
 
 ## 7. Guion de la historia
 
@@ -1045,3 +1193,16 @@
 - **ÉTER** (sorpresa) · *SEGUNDA LEY* — El demonio cerró su compuerta: para elegir tenía que recordar, y recordar cuesta energía.
 - **Doc** (feliz) · *TESIS APROBADA* — No dominé la realidad. Aprendí sus reglas, que es casi mejor.
 - **ÉTER** (neutral) · *FASE DIOS* — Ahora quieres crear especies, elementos y universos. Niveles 51–100… cuidado con lo que deseas, Doc.
+
+### s6i
+
+- **Doc** (loco) · *FASE DIOS* — Conozco las reglas del universo. Ahora quiero escribir unas nuevas.
+- **ÉTER** (enojado) · *GÉNESIS* — Antes de crear un universo tendrás que repetir el nuestro: el Big Bang, los elementos, la vida.
+- **ÉTER** (neutral) · *SIN SALA NUEVA* — Usarás todas las salas de la nave a la vez. La forja, el reactor, la genética y el cultivo trabajarán juntos.
+- **Doc** (sorpresa) · *TEMPORADA 6: GÉNESIS* — Elementos que nadie ha visto, la sopa primordial, el primer gen y un planeta nuevo.
+
+### s6e
+
+- **ÉTER** (sorpresa) · *EL VACÍO ESTÁ QUIETO* — La burbuja del falso vacío se cerró. Nuestro universo sigue en pie… por ahora.
+- **Doc** (feliz) · *GÉNESIS COMPLETA* — Forjé elementos sin nombre, encendí la vida y le di aire a un planeta.
+- **ÉTER** (neutral) · *LO QUE SIGUE* — Niveles 61–100: especies, universos y tú frente a tu propia creación. La Fase Dios apenas empieza.

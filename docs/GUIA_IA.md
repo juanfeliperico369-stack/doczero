@@ -248,3 +248,9 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - **Compuesto:** fila en `COMPOUNDS`: `[id, fórmula, nombre, SMILES (alternativas separadas por espacio), 'etiq3,etiq1', descripción, 'M' si es monómero]`. El bot verifica que el SMILES dé la fórmula y que la clave no se repita.
 - **Problema:** objeto en `LEVELS[n].P`. El bot verifica que tenga solución con lo que el jugador puede tener en ese momento: elementos regalados, forjados antes y compuestos posibles.
 - Después de cambiar algo: `node tools/bot.mjs 100` debe terminar en `RESULTADO: OK, 0 errores`.
+
+## 7l. Temporada 6 «Génesis» y Modo Familia (v3.5)
+- `src/season6.js` (se carga después de season5.js, dentro de una IIFE): niveles 51–60, etiqueta `prebio` (☼), compuestos `HCN`, `FORM`, `GLYAL` y reacciones `R_HCN`, `R_FORM`, `R_ORO`, `R_FORMOSA`. Reutiliza todas las salas: forja (119–125 en la isla, 104–112 con `det:1`), genética, cultivo y observatorio.
+- ui.js: `SEASON` llega a 6, historia `s6i`/`s6e`, logro `t6`, tripulante 6 en `CREW`. engine.js: rango «Arquitecto de Mundos» a 660★.
+- Las batallas se afinaron con el validador (`selfTest`): bajar `hp` un 8 % por paso hasta que gane la simulación voraz.
+- `src/familia.js`: `DE.fam.sync(on)` intercambia textos (y la síntesis 12‑5 de nicotina por GABA) y los deshace; `hud()` la llama con `S.set.fam`. `DE.fam.check()` entra en `selfTest`. Para agregar un cambio: una fila `[nombre, () => [objeto, campo], texto]` en `CH`.

@@ -207,15 +207,15 @@
 9. Corregido gracias al bot: 3 recetas nucleares con Z mal sumado, 5 batallas imposibles (drenaje rebalanceado), función no exportada, título desbordado en 360 px y benceno etiquetado como "alqueno" (ahora "aromático").
 10. Falta: anuncios y donaciones reales (URL), videos, empaquetado Capacitor/PWA, reacciones A + B → C, temporadas 2–10 y pruebas con jugadores reales para ajustar la dificultad.
 
-## v3.5.0 · 21-dic-2026 · Génesis y Modo Familia (Claude, en proceso)
+## v3.5.0 · 21-dic-2026 · Génesis y Modo Familia (Claude)
 
 | Pedido | Estado |
 |---|---|
 | Temporada 6 «Génesis» (niveles 51–60, 100 problemas: Big Bang, superpesados, isla de estabilidad, elementos 119–125, química prebiótica, mundo de ARN, primera célula, evolución, terraformar, falso vacío) | Completado (`src/season6.js`, validado por `selfTest`) |
 | Tripulación: Cosmóloga Duarte · logro ⑥ · rango «Arquitecto de Mundos» (660★) | Completado |
 | Modo Familia (`src/familia.js`, ajuste 👪 en las dos ediciones; sin alcohol, tabaco ni drogas en los textos) | Completado |
-| Integrar las ramas de otras IA (antigravity, eon, portfolio) | Pendiente |
+| Integrar las ramas de otras IA (antigravity, eon, portfolio) | Completado |
 | Prueba de navegador `bot.mjs` en las dos ediciones | Pendiente (solo cuando el autor la pida o antes de publicar) |
-| APK de las dos ediciones (SDK listo; la firma de lanzamiento necesita las llaves del autor) | Pendiente |
-| Biblia, legal, estrategia y relevo actualizados a la 3.5 | Pendiente |
+| APK de prueba de las dos ediciones (`DocElement[-Lab]-v3.5.0-debug.apk`) | Completado · los firmados para la tienda necesitan las llaves del autor |
+| Biblia, guía, relevo, coordinación y skill `doc-element-desarrollo` al día | Completado · legal y estrategia: En proceso |
 | Publicar en `gh-pages` | Pendiente (después de la prueba completa) |

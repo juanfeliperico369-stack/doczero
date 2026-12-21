@@ -5,3 +5,7 @@
 - Nuevo: CSP con huellas, `sanitize` estricto, Android endurecido, ediciones Original y Lab (`CFG.ED`), APK y AAB firmados (llaves fuera del repositorio), biblia, legal, estrategia y relevo.
 - Antes de cambiar el juego, lee `docs/RELEVO.md` y `docs/GUIA_IA.md` §7k.
 - No toqué la rama `ia/antigravity-doczero`.
+
+## 2026-12-21 · v3.5.0 en proceso
+- Temporada 6 Génesis, Modo Familia y ramas de Antigravity, Eón y portafolio unidas en `claude/relaxed-rubin-u82d5q`.
+- Pendiente: prueba completa, firma con las llaves del autor y publicación. Ver `docs/RELEVO.md` §0.
