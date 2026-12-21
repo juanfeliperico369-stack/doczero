@@ -8,6 +8,7 @@
    5. Modo aula: abre todos los niveles, elementos y núcleos en el dispositivo del profe.
    6. Trae sola la partida de la edición original la primera vez.
    7. Contrarreloj (v3.5): cinco moléculas al azar contra tu récord.
+   9. Medallas de eficiencia (v3.5): sin pistas, sin deshacer y veloz, por problema (DE.lab.medals en completeMission).
    8. Expedición (v3.5): 5 problemas resueltos al azar, 3 vidas y racha (gancho DE.lab.onResult en win/lose).
    ============================================================ */
 'use strict';
@@ -118,13 +119,23 @@ function end(done) {
   k.modal(`<div class="pag">Expedición · Edición Lab</div><h2 class="mega">${sc}</h2><p>${done ? 'Expedición completa.' : 'Te quedaste sin vidas.'} ${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Récord: ' + best} · ⚡ +${en}</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labExp">🧭 Otra expedición</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
   return true;
 }
+/* 8. medallas de eficiencia (v3.5): 🎯 sin pistas · ↺ sin deshacer · ⚡ veloz (menos del 25 % del tiempo). Se guardan por problema */
+const MDK = 'docelement.lab.med', MED = [['🎯', 'Sin pistas'], ['↺', 'Sin deshacer'], ['⚡', 'Veloz']];
+const medGet = () => { try { const o = JSON.parse(localStorage.getItem(MDK) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+function medals(m) {
+  if (!m || m.i < 0 || m.late) return; const got = (!m.hint ? 1 : 0) | (!m.u ? 2 : 0) | (m.T && m.t / m.T >= .75 ? 4 : 0); if (!got) return;
+  const o = medGet(), k = DE.pk(m.L, m.i), prev = (o[k] | 0) & 7, nw = got & ~prev; o[k] = prev | got;
+  try { localStorage.setItem(MDK, JSON.stringify(o)); } catch (e) { }
+  if (nw) setTimeout(() => K().toast('Medallas nuevas: ' + MED.filter((_, j) => nw & (1 << j)).map(x => x[0] + ' ' + x[1]).join(' · '), 'ok'), 400);
+}
+const medCount = () => Object.values(medGet()).reduce((a, v) => a + ((v & 1) + (v >> 1 & 1) + (v >> 2 & 1)), 0);
 /* novedades de la edición */
 function about() {
   K().modal(`<div class="pag">Doc Element · Edición Lab</div><h2 class="mega">Edición Lab</h2><p class="kick">El mismo juego, con mejoras para aprender mejor</p>
-   <div class="achs">${[['🧭', 'Expedición (nuevo)', 'Cinco problemas que ya resolviste, al azar, con 3 vidas: la racha multiplica los puntos.'], ['⏱', 'Contrarreloj (nuevo)', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
+   <div class="achs">${[['🏅', 'Medallas de eficiencia (nuevo)', 'Además de las estrellas: 🎯 sin pistas, ↺ sin deshacer y ⚡ veloz. Llevas ' + medCount() + ' de ' + LEVELS.length * 30 + '.'], ['🧭', 'Expedición (nuevo)', 'Cinco problemas que ya resolviste, al azar, con 3 vidas: la racha multiplica los puntos.'], ['⏱', 'Contrarreloj (nuevo)', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
    <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labSprint">⏱ Contrarreloj</button><button class="btn" data-act="labExp">🧭 Expedición</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
 }
 Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labSprint: () => sprint(), labExp: () => expedition(), labExNext: () => EX && next(), labExQuit: () => { K().closeModal(); end(false); }, labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
 setInterval(() => { if (K() && !K().quiet()) snapshot(false); }, 300000);
-DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about, sprint, sprintBest, expedition, onResult };
+DE.lab = { boost, apply, quiz, questions, backups, snapshot, aula, about, sprint, sprintBest, expedition, onResult, medals, medCount };
 })();

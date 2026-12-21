@@ -3,7 +3,7 @@
 ## v3.5.0 — Temporada 6 «Génesis», modo infantil, Contrarreloj Lab y seguridad automática (2026-12-20)
 1. **Temporada 6 «Génesis»** (niveles 51–60, `src/season6.js`): Big Bang, polvo de estrellas, supernova, elementos nuevos (oganesón), Titán, sopa primordial, mundo de ARN, especies nuevas, mundos habitables y el jefe «La Semilla». Reutiliza todas las salas. +5 compuestos (HCN, formamida, cianoacetileno, glicolaldehído, gliceraldehído), +6 reacciones reales (Oró, formosa, BMA…), etiqueta `cosmo` ✷, tripulante «Cosmólogo Quispe», logro ⑥ y rango «Sembrador de Universos» (640★).
 2. **Modo infantil** (`src/kids.js`, Ajustes → 🧸): la temporada 2 sin drogas, alcohol, tabaco ni adicción; mismos retos y estrellas. Se restaura al apagarlo. Lo prueba el bot.
-3. **Edición Lab:** modo ⏱ Contrarreloj (5 moléculas al azar contra tu récord) y 🧭 Expedición (5 problemas resueltos al azar, 3 vidas y racha; gancho `DE.lab.onResult` en `win`/`lose`).
+3. **Edición Lab:** modo ⏱ Contrarreloj (5 moléculas al azar contra tu récord) 🧭 Expedición (5 problemas resueltos al azar, 3 vidas y racha; gancho `DE.lab.onResult` en `win`/`lose`) y 🏅 medallas de eficiencia (sin pistas, sin deshacer, veloz).
 7. Fase C: skills `doc-element-desarrollo` y `metodo-del-autor`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md` y `docs/SKILLS.md`. Fase D: `docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`.
 4. **Seguridad:** `node tools/seguridad.mjs` (secretos, CSP, librerías fijadas por huella, Android) y CI `.github/workflows/pruebas.yml` (auditoría + bot en las dos ediciones), Dependabot para acciones y CODEOWNERS.
 5. Pruebas: bot Original y Lab → `RESULTADO: OK, 0 errores` (600/600 problemas). Auditoría → 0 problemas.

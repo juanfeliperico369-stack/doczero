@@ -115,7 +115,7 @@ const need = a => { if (a.mono) return 0; const f = D.freeOf(a.el, bsum(a.id)); 
 const bondOf = (x, y) => Lab.bonds.find(b => (b.a === x && b.b === y) || (b.a === y && b.b === x));
 const nbrs = id => Lab.bonds.filter(b => b.a === id || b.b === id).map(b => A(b.a === id ? b.b : b.a)).filter(Boolean);
 function snap() { Lab.hist.push(JSON.stringify([Lab.atoms, Lab.bonds, Lab.uid])); if (Lab.hist.length > 40) Lab.hist.shift(); }
-function undo() { const s = Lab.hist.pop(); if (!s) return toast('Nada que deshacer'); [Lab.atoms, Lab.bonds, Lab.uid] = JSON.parse(s); Lab.sel = null; syncGhost(); redraw(); }
+function undo() { const s = Lab.hist.pop(); if (!s) return toast('Nada que deshacer'); if (MIS) MIS.u = (MIS.u || 0) + 1; [Lab.atoms, Lab.bonds, Lab.uid] = JSON.parse(s); Lab.sel = null; syncGhost(); redraw(); }
 function redraw() { Lab.dirty = true; }
 function syncGhost() { const g = Lab.ghost; if (!g) return; g.atoms.forEach(s => s.f = null); Lab.atoms.forEach(a => { if (a.slot != null && g.atoms[a.slot]) g.atoms[a.slot].f = a.id; }); }
 let CW = 300, CHh = 300, DPR = 1, ctx = null;
@@ -632,7 +632,7 @@ function startProblem(L, i) {
   renderSide(); renderTray();
 }
 function endMission() { MIS = null; Lab.ghost = null; redraw(); renderSide(); }
-function completeMission() { const m = MIS; if (!m) return; if (m.ch) return chalNext(); const used = 1 - m.t / m.T, stars = m.late ? 1 : used <= .4 ? 3 : used <= .7 ? 2 : 1; endMission(); win(m.L, m.i, stars, Math.round(Math.max(0, m.t)) * 2); }
+function completeMission() { const m = MIS; if (!m) return; if (m.ch) return chalNext(); const used = 1 - m.t / m.T, stars = m.late ? 1 : used <= .4 ? 3 : used <= .7 ? 2 : 1; endMission(); if (DE.lab && DE.lab.medals) DE.lab.medals(m); win(m.L, m.i, stars, Math.round(Math.max(0, m.t)) * 2); }
 function failMission(why) {
   const m = MIS; if (!m) return; if (m.ch) { chalEnd(true); return; } endMission(); const p = m.p;
   const hint = p.k === 'f' ? 'Receta posible: ' + esc(p.r.replace(/\+/g, ' + ')) : p.k === 'r' ? 'Ecuación: ' + esc(REACT.rx[p.id].eq.replace(/@/g, '').replace(/\+/g, ' + ').replace('=', ' → ')) : 'Fórmula: ' + fHTML(DB.comp[p.id] ? DB.comp[p.id].f : DB.poly[p.id] ? DB.poly[p.id].mk : p.id) + '. Cuenta las manos de cada átomo.';
@@ -1118,7 +1118,7 @@ const ACT = {
   zin: () => zoom(1.2), zout: () => zoom(1 / 1.2), fit: () => fit(Lab.ghost && !Lab.atoms.length ? Lab.ghost.atoms : null),
   nuc: k => addNuc(k), unslot: i => { Forge.slots[+i] = null; renderForge(); }, flux: d => { Forge.flux = D.clamp(Forge.flux + (+d), 0, 40); renderForge(); }, fuse: () => fuse(), fclear: () => { Forge.slots = [null, null, null]; Forge.flux = 0; renderForge(); },
   rxadd: id => rxAdd(id), rxdel: i => { React_.L.splice(+i, 1); React_.route = 0; syncRx(true); renderReact(); }, rxc: a => { const [s, i, d] = a.split(','); rxCoef(s, +i, +d); }, react: () => react(), rxclear: () => { React_.L = []; React_.R = []; renderReact(); }, rxroute: () => { React_.route++; syncRx(true); renderReact(); }, rxhint: () => useHint(), hint: () => useHint(),
-  stube: k => sortTap(+k), sundo: () => { if (SO && SO.hist.length) { SO.st = SO.hist.pop(); SO.moves++; SO.sel = null; renderSort(); } }, sreset: () => { if (SO) { SO.st = SO.init.map(t => t.slice()); SO.hist = []; SO.sel = null; renderSort(); } }, squit: () => { if (SO) { const s = SO; SO = null; $('#sortOv').hidden = true; lose(s.L, s.i, 'Abandonaste la destilación.', 'Primero libera un tubo vacío; luego agrupa colores de a uno.'); } },
+  stube: k => sortTap(+k), sundo: () => { if (SO && SO.hist.length) { if (MIS) MIS.u = (MIS.u || 0) + 1; SO.st = SO.hist.pop(); SO.moves++; SO.sel = null; renderSort(); } }, sreset: () => { if (SO) { SO.st = SO.init.map(t => t.slice()); SO.hist = []; SO.sel = null; renderSort(); } }, squit: () => { if (SO) { const s = SO; SO = null; $('#sortOv').hidden = true; lose(s.L, s.i, 'Abandonaste la destilación.', 'Primero libera un tubo vacío; luego agrupa colores de a uno.'); } },
   lvl: L => { L = +L; if (L > S.unl) return toast('Completa el nivel ' + (L - 1)); closeModal(); S.cur = L; giftLevel(L); save(); hud(); setTab('bt'); levelTalk(L); },
   open: a => { const [L, i] = two(a); closeModal(); openProblem(L, i); }, go: a => { const [L, i] = two(a); startProblem(L, i); },
   pick: (id, el) => pick(id, el), fight: a => { const [L, i] = two(a); startBattle(L, i); }, throw: k => throwCard(+k), flee: () => flee(),
