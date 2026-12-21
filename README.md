@@ -16,7 +16,7 @@ Lo que construyes es tu arma contra los problemas de la nave.
 |---|---|---|
 | Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ | https://juanfeliperico369-stack.github.io/doczero/lab/ |
 | Android, HTML y web (descargas) | https://juanfeliperico369-stack.github.io/doczero/descargas/ | (misma página) |
-| HTML autónomo | `index.html` | `DocElement-Lab-v3.5.0.html` (descargas) |
+| HTML autónomo | `index.html` | `DocElement-Lab-v3.4.0.html` (descargas) |
 | Identificador | `com.infinitetree.docelement` | `com.infinitetree.docelement.lab` |
 
 **Contenido:**
@@ -30,13 +30,14 @@ Lo que construyes es tu arma contra los problemas de la nave.
 | Tesis | 41–50 |
 | Génesis | 51–60 |
 
-En total son 600 problemas, 151 compuestos, 64 reacciones, 13 salas y 8 personajes, con Modo Familia. Además: escuela para principiantes, reto diario, duelo LAN por QR, personaje personalizable, logros, tripulación y voz.
+En total son 600 problemas, 153 compuestos, 66 reacciones, 13 salas y 8 personajes. Además: modo infantil, escuela para principiantes, reto diario, duelo LAN por QR, personaje personalizable, logros, tripulación y voz.
 
 ## Para desarrolladores
 
 ```bash
 node tools/build.mjs                    # edición Original → index.html y dist/web/
 node tools/build.mjs --edition lab      # edición Lab → dist/DocElementLab.html y dist/web-lab/
+node tools/seguridad.mjs                # auditoría de seguridad (también en la CI)
 node tools/bot.mjs 100 [--edition lab]  # pruebas: UI real en móvil y PC, 600 problemas, partidas al azar, duelo LAN
 node tools/verify-pages.mjs [url]       # verifica el sitio publicado: carga, offline, service worker, instalable
 bash tools/apk.sh [original|lab] [debug|release]   # Android (release lee la llave de variables de entorno)

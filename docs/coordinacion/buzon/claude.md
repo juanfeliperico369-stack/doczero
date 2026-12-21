@@ -6,6 +6,6 @@
 - Antes de cambiar el juego, lee `docs/RELEVO.md` y `docs/GUIA_IA.md` §7k.
 - No toqué la rama `ia/antigravity-doczero`.
 
-## 2026-12-21 · v3.5.0 en proceso
-- Temporada 6 Génesis, Modo Familia y ramas de Antigravity, Eón y portafolio unidas en `claude/relaxed-rubin-u82d5q`.
-- Pendiente: prueba completa, firma con las llaves del autor y publicación. Ver `docs/RELEVO.md` §0.
+## 2026-12-20 · v3.5.0 (rama `claude/affectionate-newton-sn6uq8`)
+- Nuevo: temporada 6 «Génesis», modo infantil, Contrarreloj Lab, auditoría `tools/seguridad.mjs` y CI.
+- Método y plan por fases del autor en `docs/RELEVO.md` §0 y §0b. Léelo antes de seguir.

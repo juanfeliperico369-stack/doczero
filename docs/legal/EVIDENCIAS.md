@@ -66,14 +66,3 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 |---|---|---|
 | Original | CN=Doc Element, OU=One Zero, O=Infinite Tree | A3:D8:3A:FA:FE:BC:D9:60:8A:88:14:79:21:7C:B0:84:C9:60:E3:A9:95:BD:D2:25:50:DC:36:AF:AE:60:B1:AA |
 | Lab | CN=Doc Element Lab, OU=One Zero, O=Infinite Tree | D3:9B:AE:B4:A9:CD:62:7D:18:EE:46:F7:92:F5:00:46:EF:AC:F7:98:BE:12:50:9E:5F:88:3C:B5:E7:EE:2F:91 |
-
-## v3.5.0 (21-dic-2026, rama `claude/relaxed-rubin-u82d5q`, aún sin publicar)
-
-| Archivo | SHA-256 |
-|---|---|
-| DocElement-v3.5.0-debug.apk (firma de prueba) | `5300f42a6d1f992279ee57649c8add3d96e3990bfbef7a54acd7c83591e80ddf` |
-| DocElement-Lab-v3.5.0-debug.apk (firma de prueba) | `9b20e487f2d427ccde1d13b76566d4842a33bd15430f61314b8f09697a795606` |
-| DocElement-v3.5.0.html | `a691a459fc599b4c0e3021c0f1ea9507fbfb3a8fb0cbf81ccc6659520f421b3c` |
-| DocElement-Lab-v3.5.0.html | `e8bfcb928cd3a3232e3a90a76f58b45e0adface612dc581522d15dad49d233b5` |
-
-Las huellas de los archivos firmados con las llaves del autor se añaden al publicar (`node tools/evidencias.mjs`).

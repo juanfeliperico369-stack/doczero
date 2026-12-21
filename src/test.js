@@ -46,6 +46,14 @@ function selfTest() {
   if (LEVELS.length % 10 || DIFF.length !== LEVELS.length || LEVELS.some((L, i) => L.n !== i + 1)) E.push('Niveles y dificultades no cuadran');
   Object.keys(DIALOG).forEach(k => DIALOG[k].forEach(l => { if (!['doc', 'eter'].includes(l[0]) || !l[2]) E.push('Diálogo ' + k + ' mal formado'); }));
   [...STORY.intro, ...STORY.ending, ...(STORY.s2i || []), ...(STORY.s2e || [])].forEach(l => { if (l.length !== 4) E.push('Historia mal formada: ' + l[2]); });
+  if (DE.kids) { /* modo infantil: sin palabras de drogas en los textos de la temporada 2 y se restaura igual al apagarlo */
+    const txt = () => JSON.stringify([LEVELS.slice(10, 20).map(L => [L.t, L.s, L.talk, L.tx, L.P.map(p => [p.t, p.d, p.sc])]), STORY.s2i, STORY.ending, ['C2H5OH', 'NIC', 'ACET', 'DOPA', 'GABA'].map(id => DB.comp[id] && DB.comp[id].desc), ['R_ETOX', 'R_ETHER', 'R_FERM', 'R_VIN'].map(id => REACT.rx[id] && REACT.rx[id].desc)]);
+    const was = DE.kids.on(), before = (DE.kids.apply(false), txt()); DE.kids.apply(true);
+    const bad = txt().match(/.{0,30}(?:droga|alcohol\b|tabaco|resaca|sobredosis|adicci|abstinencia|reca[ií]da|clandestin|licor|euforia).{0,10}/gi);
+    if (bad) E.push('Modo infantil: quedan palabras sensibles: ' + [...new Set(bad.map(w => w.toLowerCase()))].join(', '));
+    DE.kids.apply(false); if (txt() !== before) E.push('Modo infantil: no restaura los textos'); DE.kids.apply(was);
+    [...(STORY.s6i || []), ...(STORY.s6e || []), ...(STORY.s5i || []), ...(STORY.s5e || [])].forEach(l => { if (l.length !== 4) E.push('Historia mal formada: ' + l[2]); });
+  }
   const els = new Set(), nucs = new Set(['p', 'n']), made = new Set(); const n = { m: 0, f: 0, b: 0, r: 0, s: 0, p: 0 };
   LEVELS.forEach(L => {
     (L.gift || []).forEach(s => els.add(s));
@@ -103,7 +111,6 @@ function selfTest() {
       } else E.push(tag + 'tipo desconocido ' + p.k);
     });
   });
-  if (D.fam) D.fam.check().forEach(e => E.push(e));
   if (D.ui && D.ui.chalList) for (let sd = 1; sd <= 40; sd++) { const l = D.ui.chalList(sd * 7919); if (l.length !== 5 || new Set(l).size !== 5 || l.some(id => !DB.comp[id])) E.push('Reto con semilla ' + sd + ' mal formado'); }
   if (D.net) { try { const sdp = 'v=0\r\na=ice-ufrag:abcd\r\na=ice-pwd:0123456789abcdefghijklmn\r\na=fingerprint:sha-256 ' + Array.from({ length: 32 }, (_, i) => ((i * 37) & 255).toString(16).padStart(2, '0').toUpperCase()).join(':') + '\r\na=candidate:1 1 udp 2122260223 192.168.1.20 50000 typ host generation 0\r\n', c = D.net.pack({ type: 'offer', sdp }), u = D.net.unpack(c); if (!/192\.168\.1\.20 50000/.test(u.sdp) || !/ice-pwd:0123456789abcdefghijklmn/.test(u.sdp) || !u.sdp.includes(sdp.match(/sha-256 (\S+)/)[1])) E.push('Código LAN no reconstruye la sesión'); const bt = D.net.btDecode(D.net.btEncode(4242, 83.4)); if (bt.seed !== 4242 || bt.el !== 83.4) E.push('Código Bluetooth no reconstruye el reto'); } catch (e) { E.push('Códigos de duelo: ' + e.message); } }
   return { ok: !E.length, errors: E, warnings: W, stats: Object.keys(DB.comp).length + ' compuestos · ' + Object.keys(DB.poly).length + ' polímeros · ' + Object.keys(REACT.rx).length + ' reacciones · ' + n.m + ' síntesis · ' + n.r + ' reacciones · ' + n.f + ' forjas · ' + n.p + ' polímeros · ' + n.s + ' destilaciones · ' + n.b + ' batallas' };

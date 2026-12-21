@@ -1,219 +1,220 @@
 /* ============================================================
-   DOC ELEMENT · TEMPORADA 6: GÉNESIS (niveles 51–60) · arco FASE DIOS (51–100)
-   El Big Bang en la forja, los superpesados más allá del oganesón, la isla de estabilidad y los
-   elementos sin nombre (119–125), la química prebiótica (cianuro de hidrógeno, formamida,
-   adenina de Oró, glicolaldehído), el primer gen, la primera célula, la evolución, terraformar
-   un planeta y, como jefe final, el falso vacío. Sin sala nueva: reutiliza todas las salas.
-   Seguridad: la química prebiótica es histórica y conceptual (Miller, Oró); sin cantidades ni
-   procedimientos de laboratorio. La vida artificial es ficción educativa.
+   DOC ELEMENT · TEMPORADA 6: GÉNESIS (niveles 51–60) · primera parte de la FASE DIOS (51–100)
+   Del Big Bang a la primera célula: nucleosíntesis, polvo de estrellas, supernovas, elementos nuevos,
+   química de Titán, sopa primordial, el mundo de ARN, especies nuevas, mundos habitables y LA SEMILLA.
+   Reutiliza todas las salas (forja, laboratorio, reactor, destilería, genética, cultivo y observatorio).
+   Va dentro de una función para no chocar con las constantes de las temporadas anteriores (g, o, e, ob).
    ============================================================ */
 'use strict';
-TAGS.prebio = ['Prebiótico', '☼'];
 (function () {
-  const add = (id, t) => { const c = COMPOUNDS.find(c => c[0] === id); if (c) c[4] += ',' + t; };
-  [['ADE', 'prebio2'], ['GLY', 'prebio2'], ['RIB', 'prebio2'], ['URA', 'prebio1'], ['CH2O', 'prebio1'], ['NH3', 'prebio1'], ['CH4', 'prebio1'], ['H2O', 'prebio1'], ['GUA', 'prebio1'], ['CYT', 'prebio1']].forEach(([id, t]) => add(id, t));
-})();
+TAGS.cosmo = ['Cósmico', '✷'];
+Object.assign(ELTAGS, { H: (ELTAGS.H || 'fuel2') + ',cosmo1', He: (ELTAGS.He || 'inert2') + ',cosmo2', Li: (ELTAGS.Li || 'cond1') + ',cosmo1' });
+const add = (id, t) => { const c = COMPOUNDS.find(c => c[0] === id); if (c) c[4] += ',' + t; };
+[['CH4', 'cosmo1'], ['C2H6', 'cosmo1'], ['C2H2', 'cosmo1'], ['NH3', 'cosmo1'], ['H2O', 'cosmo1'], ['GLY', 'cosmo2'], ['ADE', 'cosmo2'], ['RIB', 'cosmo1'], ['CH2O', 'cosmo1'], ['SiO2', 'cosmo1'], ['MGB2', 'cosmo1']].forEach(([id, t]) => add(id, t));
 COMPOUNDS.push(
- ['HCN','HCN','Cianuro de hidrógeno','C#N','prebio3,anti1','Muy tóxico para nosotros, pero abunda en los cometas y en la nube de Titán. Cinco de sus moléculas juntas forman adenina.'],
- ['FORM','CH3NO','Formamida','NC(=O)','prebio3,solv1','La amida más simple. Algunos científicos creen que en charcos calientes de formamida aparecieron las primeras piezas del ARN.'],
- ['GLYAL','C2H4O2','Glicolaldehído','OCC=O','prebio2,bio1','El azúcar más pequeño. Se detectó en una nube de gas cerca del centro de la galaxia y alrededor de una estrella joven.']
+ ['HCN','CHN','Cianuro de hidrógeno','C#N','cosmo2,gen1,oxi1','Muy tóxico para nosotros, pero clave en el origen de la vida: cinco HCN pueden formar adenina. Hay HCN en Titán y en los cometas.'],
+ ['FORM','CH3NO','Formamida','NC=O','cosmo2,gen1,solv1','La amida más simple. Calentada con minerales forma bases del ARN: candidata a «caldo» de la vida.'],
+ ['HC3N','C3HN','Cianoacetileno','C#CC#N','cosmo2,fuel1','Una de las moléculas más abundantes en las nubes entre estrellas; también en la atmósfera de Titán.'],
+ ['GLAL','C2H4O2','Glicolaldehído','OCC=O','cosmo2,nrg1','El azúcar más simple. Se detectó en 2012 alrededor de una estrella joven, a 400 años luz.'],
+ ['GLIC','C3H6O3','Gliceraldehído','OCC(O)C=O','cosmo1,nrg2,bio1','Un azúcar de tres carbonos: pieza del metabolismo de todas las células.']
 );
 REACTIONS.push(
- ['R_HCN','Cianuro desde metano','CH4+NH3=HCN+3H2',251,'Metano y amoníaco, con mucha energía (rayos, impactos o calor), forman cianuro de hidrógeno. La industria lo hace con un catalizador de platino.'],
- ['R_FORM','Formamida','HCN+H2O=FORM',-75,'El cianuro de hidrógeno se une con agua y forma formamida, un disolvente de la química prebiótica.'],
- ['R_ORO','Adenina de Oró','5HCN=ADE',-230,'En 1960 Joan Oró obtuvo adenina, una letra del ADN, a partir de cianuro: cinco moléculas de HCN se unen en una.'],
- ['R_FORMOSA','Reacción de la formosa','2CH2O=GLYAL',-60,'Dos formaldehídos se unen en glicolaldehído: el primer paso de una reacción que fabrica azúcares sin células.']
+ ['R_ORO','Adenina de Oró','5HCN=ADE',-578,'Joan Oró (1960): calentando cianuro de hidrógeno con amoníaco obtuvo adenina, una letra del ADN.'],
+ ['R_FORMOSA','Reacción de la formosa','5CH2O=RIB',-502,'Butlerov (1861): el formaldehído se encadena en azúcares. Con minerales de boro aparece la ribosa del ARN.'],
+ ['R_FORMA','Hidrólisis del cianuro','HCN+H2O=FORM',-103,'El agua convierte el cianuro de hidrógeno en formamida, otro posible caldo de la vida.'],
+ ['R_BMA','Cianuro desde metano','CH4+NH3=HCN+3H2',251,'El metano y el amoníaco, muy calientes y con platino, forman cianuro de hidrógeno (proceso industrial real).'],
+ ['R_TITAN','Lluvia de Titán','2CH4=C2H6+H2',65,'La luz del Sol rompe el metano de Titán: el etano que se forma cae como lluvia y llena sus lagos.'],
+ ['R_GLAL','Azúcar de las estrellas','2CH2O=GLAL',-140,'Dos formaldehídos se unen en el azúcar más simple, el primer paso de la formosa.']
 );
 DIFF.push(
- {g:1,fail:1,ah:10,bal:0,crit:1,rg:1.6},{g:0,fail:1,ah:10,bal:0,crit:1,rg:1.7},{g:0,fail:1,ah:10,bal:0,crit:1,rg:1.8},{g:0,fail:1,ah:10,bal:0,crit:1,rg:1.9},{g:0,fail:1,ah:10,bal:0,crit:1,rg:2},
- {g:0,fail:1,ah:10,bal:0,crit:1,rg:2},{g:0,fail:1,ah:11,bal:0,crit:1,rg:2},{g:0,fail:1,ah:11,bal:0,crit:1,rg:2.1},{g:0,fail:1,ah:11,bal:0,crit:1,rg:2.1},{g:0,fail:1,ah:12,bal:0,crit:1,rg:2.2}
+ {g:0,fail:1,ah:10,bal:0,crit:1,rg:2},{g:0,fail:1,ah:10,bal:0,crit:1,rg:2},{g:0,fail:1,ah:10,bal:0,crit:1,rg:2},{g:0,fail:1,ah:11,bal:0,crit:1,rg:2},{g:0,fail:1,ah:11,bal:0,crit:1,rg:2},
+ {g:0,fail:1,ah:11,bal:0,crit:1,rg:2},{g:0,fail:1,ah:11,bal:0,crit:1,rg:2},{g:0,fail:1,ah:12,bal:0,crit:1,rg:2},{g:0,fail:1,ah:12,bal:0,crit:1,rg:2},{g:0,fail:1,ah:12,bal:0,crit:1,rg:2}
 );
 STORY.s6i = [
-  ['doc','loco','FASE DIOS','Conozco las reglas del universo. Ahora quiero escribir unas nuevas.'],
-  ['eter','enojado','GÉNESIS','Antes de crear un universo tendrás que repetir el nuestro: el Big Bang, los elementos, la vida.'],
-  ['eter','neutral','SIN SALA NUEVA','Usarás todas las salas de la nave a la vez. La forja, el reactor, la genética y el cultivo trabajarán juntos.'],
-  ['doc','sorpresa','TEMPORADA 6: GÉNESIS','Elementos que nadie ha visto, la sopa primordial, el primer gen y un planeta nuevo.']
+  ['doc','loco','FASE DIOS','Tesis aprobada. Ahora sí: voy a crear un universo. Desde el principio.'],
+  ['eter','neutral','EL PRINCIPIO','Para crear uno, primero mira cómo nació este: tres minutos de fuego, estrellas que cocinan elementos y una sopa que aprendió a copiarse.'],
+  ['eter','enojado','REGLA DE ORO','Nada de magia. Cada paso de la Fase Dios cumple las leyes que aprendiste en la tesis.'],
+  ['doc','sorpresa','TEMPORADA 6: GÉNESIS','Big Bang, polvo de estrellas, supernovas, elementos nuevos, Titán, la sopa primordial… y una semilla.']
 ];
 STORY.s6e = [
-  ['eter','sorpresa','EL VACÍO ESTÁ QUIETO','La burbuja del falso vacío se cerró. Nuestro universo sigue en pie… por ahora.'],
-  ['doc','feliz','GÉNESIS COMPLETA','Forjé elementos sin nombre, encendí la vida y le di aire a un planeta.'],
-  ['eter','neutral','LO QUE SIGUE','Niveles 61–100: especies, universos y tú frente a tu propia creación. La Fase Dios apenas empieza.']
+  ['eter','sorpresa','LA SEMILLA GERMINA','Pusiste hidrógeno, leyes y tiempo. Dentro de la esfera ya brillan las primeras estrellas.'],
+  ['doc','feliz','GÉNESIS','No soy un dios. Soy un químico con mucha paciencia… y 13 800 millones de años de apuntes.'],
+  ['eter','neutral','CONTINUARÁ','En tu universo ya hay planetas. Niveles 61–100: especies, mundos y la conciencia. Duerme un poco, Doc.']
 ];
-(function () {
-const g = (mode, x) => Object.assign({ k: 'g', mode }, x);
-const o = (mode, x) => Object.assign({ k: 'o', mode }, x);
 const e = (mode, x) => Object.assign({ k: 'e', mode }, x);
 const ob = (mode, x) => Object.assign({ k: 'o', mode, room: 'obs', ic: '✺' }, x);
+const o = (mode, x) => Object.assign({ k: 'o', mode }, x);
+const g = (mode, x) => Object.assign({ k: 'g', mode }, x);
 LEVELS.push(
-{ n:51, t:'GÉNESIS', s:'Los primeros tres minutos', gift:[],
-  talk:[['doc','loco','Voy a repetir el Big Bang en la forja.'],['eter','neutral','En los primeros minutos solo se formaron hidrógeno, helio y un poco de litio. Lo demás tardó millones de años.']],
-  tx:{ teo:'Hace unos 13 800 millones de años el universo era muy caliente y denso. En sus tres primeros minutos los protones y neutrones se unieron en deuterio, helio y una pizca de litio (nucleosíntesis primordial). Los átomos neutros llegaron 380 000 años después, y su luz todavía nos llega como el fondo cósmico de microondas.',
-       dato:'Cerca del 1 % de la estática de los televisores antiguos venía del Big Bang.',
-       fic:'Encendí la forja a mil millones de grados durante tres minutos. ÉTER dice que la factura de energía la paga el universo.' },
+{ n:51, t:'LOS TRES PRIMEROS MINUTOS', s:'Big Bang', gift:[],
+  talk:[['eter','neutral','Hace 13 800 millones de años todo cabía en un punto más caliente que cualquier estrella.'],['doc','loco','Y en tres minutos se cocinaron el hidrógeno, el helio y un poquito de litio. ¡Vamos a repetirlo!']],
+  tx:{ teo:'Tras el Big Bang el universo se expandió y se enfrió. En el primer segundo se formaron protones y neutrones; entre el minuto 1 y el 20 se fusionaron en deuterio, helio y algo de litio (nucleosíntesis primordial). Por eso el universo es casi todo hidrógeno (75 %) y helio (25 % de la masa).',
+       dato:'La luz más antigua que vemos, el fondo cósmico de microondas, salió cuando el universo tenía unos 380 000 años. Es parte de la «nieve» de los televisores antiguos.',
+       fic:'Intenté encender un Big Bang en la Forja. ÉTER bajó el reactor al mínimo y me dejó «uno de juguete».' },
   P:[
-   {k:'f',z:1,a:2,t:'El primer núcleo',d:'Protón + neutrón → deuterio, como en el primer minuto del universo.',r:'p+n',T:90},
-   {k:'f',z:2,a:4,t:'Helio primordial',d:'Dos deuterios → helio-4. Una cuarta parte de la masa del universo terminó así.',r:'D+D',T:90},
-   ob('ord',{rule:'Del primer instante a hoy',items:['Big Bang','Protones y neutrones','Núcleos de helio','Átomos neutros','Primeras estrellas','Galaxias','Sistema solar','La Tierra'],t:'La línea del tiempo',d:'Ordena las épocas del universo.',T:90}),
-   e('esp',{mix:['H','He'],opts:['H','He','Li','Na','Fe'],t:'El gas original',d:'Las nubes más viejas del universo solo tienen dos elementos.',T:90}),
-   {k:'f',z:3,a:7,t:'Litio primordial',d:'Helio-4 + deuterio + neutrón: el tercer elemento del universo.',r:'He4+D+n',T:110},
-   {k:'b',t:'Radiación de fondo',d:'Un zumbido de microondas llena la nave.',sc:'Microondas a −270 °C · interferencia',w:'shield2,cond1',h:'nrg1',hp:300,T:60,dps:1.6},
+   {k:'f',z:1,a:2,t:'Primer núcleo',d:'Un protón y un neutrón: el deuterio fue el primer núcleo compuesto del universo.',r:'p+n',T:110},
+   {k:'f',z:2,a:4,t:'Helio primordial',d:'Dos deuterios: así se formó un cuarto de la masa del universo.',r:'D+D',T:110},
+   ob('ord',{rule:'Del primero al último',items:['Big Bang','Protones y neutrones','Núcleos de helio','Átomos neutros (luz libre)','Primeras estrellas','Galaxias','El Sol','La Tierra'],t:'Línea del tiempo',d:'Ordena la historia del universo.',T:90}),
+   {k:'f',z:3,t:'Litio primordial',d:'Helio-4 + deuterio + neutrón: el tercer elemento del Big Bang.',r:'He4+D+n',T:110},
+   e('esp',{mix:['H','He'],opts:['H','He','Li','Ne','Na','Ca'],t:'Nube primordial',d:'Una nube de gas que no ha pasado por ninguna estrella: dos elementos.',T:90}),
+   {k:'m',id:'H2',t:'Las primeras moléculas',d:'Dos hidrógenos: la molécula que enfrió las primeras nubes.',T:60},
+   ob('cls',{rule:'¿De dónde viene?',cats:['Big Bang','Estrellas'],items:[['Hidrógeno',0],['Helio-4',0],['Deuterio',0],['Carbono',1],['Oxígeno',1],['Hierro',1],['Calcio',1]],t:'Origen de los átomos',d:'Clasifica cada núcleo según dónde nació.',T:90}),
+   {k:'b',t:'Radiación de fondo',d:'Un eco de microondas del Big Bang satura los sensores de la nave.',sc:'Microondas a −270 °C',w:'cosmo2,shield1',h:'nrg1',hp:200,T:60,dps:1.6},
    e('orb',{z:2,t:'Helio',d:'Dos electrones en el primer piso: lleno.',T:60}),
-   {k:'r',id:'R_H2O',t:'La primera agua',d:'Cuando hubo oxígeno de las estrellas, apareció el agua: 2 H₂ + O₂.',T:120},
-   ob('cls',{rule:'¿Se formó en el Big Bang o en las estrellas?',cats:['Big Bang','Estrellas'],items:[['Hidrógeno',0],['Helio',0],['Carbono',1],['Oxígeno',1],['Hierro',1],['Deuterio',0],['Oro',1]],t:'¿De dónde viene?',d:'Clasifica cada elemento según dónde nació.',T:90}),
-   {k:'b',boss:1,t:'La singularidad',d:'Un punto infinitamente denso aparece en la forja.',sc:'Densidad infinita · gravedad desbocada',w:'shield2,nrg1',h:'cool1',hp:380,T:90,dps:1.6,ph2:{d:'Se infla de golpe',w:'struct2,cool1',h:'nrg1'}}
+   {k:'b',boss:1,t:'La gran expansión',d:'El espacio dentro de la cámara de pruebas se estira: todo se aleja de todo.',sc:'Expansión acelerada',w:'cosmo2,struct1',h:'fuel1',hp:280,T:90,dps:1.6,ph2:{d:'Se enfría y se apaga',w:'nrg2,luz1',h:'cool1'}}
   ]},
-{ n:52, t:'MÁS ALLÁ DEL URANIO', s:'Los superpesados', gift:[],
-  talk:[['eter','neutral','Los elementos más pesados que el uranio se fabrican chocando núcleos en aceleradores. Algunos duran milisegundos.'],['doc','sorpresa','¿Milisegundos? Entonces tengo que ser rápido.']],
-  tx:{ teo:'Del 93 al 118, todos los elementos se descubrieron en laboratorios chocando núcleos. Cuanto más pesados, menos duran: los protones se repelen y el núcleo se rompe. El oganesón (118), el último de la tabla, solo se ha visto unas pocas veces y dura menos de un milisegundo.',
-       dato:'El seaborgio lleva el nombre de Glenn Seaborg, que estaba vivo cuando se lo pusieron.',
-       fic:'Detecté un átomo de copernicio. Lo saludé y ya no estaba.' },
+{ n:52, t:'POLVO DE ESTRELLAS', s:'Las fábricas de átomos', gift:[],
+  talk:[['doc','feliz','El carbono de mis uñas lo hizo una estrella.'],['eter','neutral','Y el oxígeno que respiras. Las estrellas son hornos que convierten hidrógeno en todo lo demás.']],
+  tx:{ teo:'Las estrellas fusionan hidrógeno en helio y, cuando se les acaba, helio en carbono y oxígeno (proceso triple alfa). Las más grandes siguen con neón, magnesio y silicio. Al morir lanzan esos átomos al espacio, donde forman nuevas estrellas, planetas y seres vivos.',
+       dato:'Casi todos los átomos de tu cuerpo, salvo el hidrógeno, se formaron dentro de estrellas que murieron antes de que naciera el Sol.',
+       fic:'Le dije a ÉTER que soy polvo de estrellas. Me respondió que el polvo de la bodega también, y que lo barriera.' },
   P:[
-   {k:'f',z:104,det:1,t:'Rutherfordio',d:'Uranio-238 + magnesio-24: 104 protones. Vivirá muy poco: basta con detectarlo.',r:'U238+Mg24',T:120},
-   {k:'f',z:106,det:1,t:'Seaborgio',d:'Uranio-238 + silicio-28.',r:'U238+Si28',T:120},
-   ob('ord',{rule:'Del más liviano al más pesado',items:['Uranio','Plutonio','Einstenio','Rutherfordio','Copernicio','Flerovio','Oganesón'],t:'Fila siete',d:'Ordena estos elementos por número atómico.',T:80}),
-   {k:'f',z:110,det:1,t:'Darmstatio',d:'Uranio-238 + argón-36.',r:'U238+Ar36',T:120},
-   {k:'b',t:'Fisión espontánea',d:'Un núcleo superpesado se parte en dos dentro de la forja.',sc:'Fragmentos calientes · neutrones libres',w:'shield3,cool1',h:'rad1',hp:320,T:60,dps:1.6},
-   {k:'f',z:112,det:1,t:'Copernicio',d:'Uranio-238 + calcio-40.',r:'U238+Ca40',T:120},
-   ob('cls',{rule:'¿De dónde sale su nombre?',cats:['Un científico','Un lugar'],items:[['Rutherfordio',0],['Seaborgio',0],['Darmstatio',1],['Copernicio',0],['Nihonio',1],['Moscovio',1],['Oganesón',0],['Teneso',1]],t:'Nombres de la tabla',d:'Clasifica cada nombre.',T:90}),
-   {k:'f',z:118,isl:1,t:'Oganesón',d:'Carbono-12 + calcio-40 + uranio-238 + 6 neutrones: 118 protones y 176 neutrones, en la orilla de la isla.',r:'C12+Ca40+U238+6n',T:140},
-   {k:'b',t:'Desintegración alfa',d:'Los superpesados escupen núcleos de helio por la cubierta.',sc:'Partículas alfa · cadena de desintegración',w:'shield2,struct1',h:'rad1',hp:320,T:60,dps:1.6},
-   {k:'b',boss:1,t:'La fila ocho',d:'Una tabla periódica nueva intenta escribirse sola en el casco.',sc:'Casillas inestables · núcleos que se rompen',w:'shield2,cuant1',h:'rad1',hp:321,T:90,dps:1.6,ph2:{d:'Los núcleos se fisionan en cadena',w:'cool2,shield1',h:'nrg1'}}
+   {k:'f',z:6,a:12,t:'Triple alfa',d:'Tres helios chocan casi a la vez: carbono-12.',r:'He4+He4+He4',T:120},
+   {k:'f',z:8,a:16,t:'Oxígeno de estrella',d:'Carbono-12 + helio-4.',r:'C12+He4',T:120},
+   {k:'m',id:'CO2',t:'Viento de gigante roja',d:'Carbono y oxígeno se escapan juntos de una estrella vieja.',T:90},
+   {k:'f',z:10,a:20,t:'Neón',d:'Oxígeno-16 + helio-4.',r:'O16+He4',T:120},
+   e('esp',{mix:['H','He','Na'],opts:['H','He','Na','Hg','Ne','Ba'],t:'Una estrella como el Sol',d:'Tres elementos en su luz.',T:110}),
+   {k:'f',z:12,a:24,t:'Quema de carbono',d:'Dos carbonos se funden en magnesio-24.',r:'C12+C12',T:120},
+   {k:'m',id:'SiO2',t:'Granos de polvo',d:'Silicio y oxígeno: los granos de arena del espacio.',T:110},
+   ob('ord',{rule:'Capas de una estrella masiva, de afuera hacia adentro',items:['Hidrógeno','Helio','Carbono','Oxígeno','Silicio','Hierro'],t:'La cebolla estelar',d:'Una estrella grande quema cada elemento en una capa.',T:90}),
+   {k:'b',t:'Viento estelar',d:'Una gigante roja cercana sopla carbono y polvo sobre la nave.',sc:'Hollín estelar',w:'cosmo2,seal1',h:'fuel1',hp:260,T:60,dps:1.6},
+   {k:'b',boss:1,t:'La gigante roja',d:'Una estrella vieja se hincha hasta tocar la órbita de la nave.',sc:'Calor de una estrella moribunda',w:'cool2,cosmo1',h:'fuel2',hp:270,T:90,dps:1.6,ph2:{d:'Suelta sus capas',w:'shield2,cosmo1',h:'nrg1'}}
   ]},
-{ n:53, t:'LA ISLA DE ESTABILIDAD', s:'Más allá de la tabla', gift:[],
-  talk:[['eter','neutral','Con unos 184 neutrones, los núcleos superpesados podrían durar mucho más. Es una predicción, nadie lo ha logrado.'],['doc','loco','Yo forjé el Eternio. Puedo forjar sus vecinos.']],
-  tx:{ teo:'Los núcleos tienen «números mágicos» de protones y neutrones que los hacen más firmes, como capas llenas. La teoría predice una isla de estabilidad cerca de 114–126 protones y 184 neutrones. Los elementos 119 y 120 son los próximos que los laboratorios intentan crear; mientras tanto se nombran con raíces latinas: ununennio (1-1-9) y unbinilio (1-2-0).',
-       dato:'«Ununennio» significa literalmente «uno-uno-nueve».',
-       fic:'Le puse nombre provisional a cada elemento. ÉTER me recordó que la IUPAC no acepta «Doctorio».' },
+{ n:53, t:'SUPERNOVA', s:'Más allá del hierro', gift:[],
+  talk:[['eter','enojado','Cuando una estrella masiva llega al hierro, se queda sin combustible y colapsa en menos de un segundo.'],['doc','loco','Y rebota. ¡Y explota! ¡Y en la explosión se forja el oro!']],
+  tx:{ teo:'Fusionar hierro no libera energía, así que una estrella masiva con núcleo de hierro colapsa y explota como supernova. En la explosión, y en los choques de estrellas de neutrones (kilonovas), los núcleos capturan neutrones muy rápido (proceso r) y se forman los elementos más pesados que el hierro: oro, platino, uranio.',
+       dato:'En 2017 se detectó por primera vez el choque de dos estrellas de neutrones con ondas gravitacionales y luz: produjo varias veces la masa de la Tierra en oro.',
+       fic:'Quería guardar un poco de supernova en un frasco. ÉTER me dio un frasco vacío y me dijo que ahí cabía todo lo que iba a sobrevivir.' },
   P:[
-   {k:'f',z:119,isl:1,t:'Ununennio (119)',d:'Nitrógeno-14 + calcio-40 + uranio-238 + 5 neutrones: el primer elemento de la fila ocho.',r:'N14+Ca40+U238+5n',T:150},
-   e('orb',{z:19,t:'El primo del 119',d:'El 119 estaría debajo del francio, en la columna del potasio: un electrón suelto. Llena el potasio.',T:110}),
-   {k:'f',z:120,isl:1,t:'Unbinilio (120)',d:'Neón-20 + argón-36 + uranio-238 + 4 neutrones.',r:'Ne20+Ar36+U238+4n',T:150},
-   {k:'b',t:'Núcleo deformado',d:'El 120 vibra como una gota a punto de partirse.',sc:'Núcleo con forma de balón de rugby',w:'shield2,cuant1',h:'nrg1',hp:278,T:60,dps:1.6},
-   e('orb',{z:20,t:'El primo del 120',d:'El 120 iría debajo del radio, en la columna del calcio. Llena el calcio.',T:110}),
-   {k:'f',z:121,isl:1,t:'Unbiunio (121)',d:'Calcio-40 + flúor-19 + uranio-238 + 2 neutrones: aquí empezaría un bloque nuevo de la tabla.',r:'Ca40+F19+U238+2n',T:150},
-   ob('ord',{rule:'Números mágicos de neutrones, de menor a mayor',items:['2','8','20','28','50','82','126','184'],t:'Capas llenas',d:'Ordena los números mágicos (el 184 es la predicción de la isla).',T:90}),
-   {k:'f',z:122,isl:1,t:'Unbibio (122)',d:'Deuterio + cobre-63 + uranio-238.',r:'D+Cu63+U238',T:150},
-   {k:'b',t:'Vida media en cuenta regresiva',d:'Los relojes de la forja marcan microsegundos.',sc:'Desintegración en cadena',w:'shield3,cool1',h:'rad1',hp:330,T:60,dps:1.6},
-   {k:'b',boss:1,t:'El mar de inestabilidad',d:'Una ola de núcleos rotos rodea la isla.',sc:'Fisión por todas partes',w:'shield2,cool1,cuant1',h:'rad1',hp:310,T:90,dps:1.6,ph2:{d:'La ola se calienta',w:'cool2,shield1',h:'fuel1'}}
+   {k:'f',z:14,a:28,t:'Silicio',d:'Oxígeno-16 + carbono-12.',r:'O16+C12',T:130},
+   {k:'f',z:26,a:56,t:'El muro de hierro',d:'Dos silicios dan níquel-56, que decae hasta hierro-56.',r:'Si28+Si28',T:140},
+   ob('cls',{rule:'¿Libera energía al fusionarse?',cats:['Sí (más ligero que el hierro)','No (hierro o más pesado)'],items:[['Hidrógeno',0],['Helio',0],['Carbono',0],['Silicio',0],['Hierro',1],['Oro',1],['Uranio',1]],t:'El límite del hierro',d:'Clasifica cada núcleo.',T:90}),
+   {k:'f',z:44,t:'Captura de neutrones',d:'Hierro + argón + 10 neutrones: así sube la escalera una supernova.',r:'Fe56+Ar36+10n',T:140},
+   {k:'f',z:79,a:197,t:'Kilonova',d:'Hierro + rutenio + flúor + 20 neutrones: oro.',r:'Fe56+Ru102+F19+20n',T:170},
+   {k:'b',t:'Onda de choque',d:'Llega el frente de una supernova lejana.',sc:'Gas a millones de grados',w:'shield2,cool1',h:'fuel1',hp:250,T:60,dps:1.6},
+   {k:'f',z:92,t:'Uranio de supernova',d:'Plomo-204 + neón-20 + 14 neutrones.',r:'Pb204+Ne20+14n',T:150},
+   e('esp',{mix:['Ca','Fe'],opts:['Ca','Fe','He','Ne','Hg','Li'],t:'Restos de supernova',d:'Dos elementos que la explosión dejó brillando.',T:110}),
+   {k:'b',t:'Lluvia de neutrones',d:'Neutrones libres atraviesan el casco.',sc:'Flujo de neutrones',w:'shield2,rad1',h:'cond1',hp:280,T:60,dps:1.6},
+   {k:'b',boss:1,t:'LA SUPERNOVA',d:'Una estrella explota a pocos años luz. Aguanta la ola de energía.',sc:'Más brillo que una galaxia entera',w:'shield2,cosmo1',h:'nrg2',hp:250,T:90,dps:1.6,ph2:{d:'Deja una estrella de neutrones que gira',w:'cosmo2,struct1',h:'cond1'}}
   ]},
-{ n:54, t:'ELEMENTOS SIN NOMBRE', s:'Hasta el Eternio', gift:[],
-  talk:[['doc','feliz','Del 123 al 126 de un tirón.'],['eter','neutral','Y después, el límite: más allá de unos 137 protones ningún modelo sabe qué pasa.']],
-  tx:{ teo:'Para elementos muy pesados, los electrones internos se mueven casi a la velocidad de la luz y la química cambia: el oro es amarillo y el mercurio líquido por efectos relativistas. Cerca de 137 protones, la ecuación de Dirac para el átomo deja de funcionar en su forma simple. Por eso algunos llaman a ese número el «límite de Feynman».',
-       dato:'Sin la relatividad, el oro sería plateado como casi todos los metales.',
-       fic:'Intenté forjar el 138. La forja escribió en pantalla: «no». Solo «no».' },
+{ n:54, t:'ELEMENTOS NUEVOS', s:'Los últimos de la tabla', gift:[],
+  talk:[['doc','loco','La tabla periódica termina en el 118. Para crear universos necesito llegar más allá.'],['eter','neutral','Cada elemento nuevo se fabricó átomo por átomo en un acelerador. Algunos vivieron menos de un milisegundo.']],
+  tx:{ teo:'Los elementos más allá del uranio se fabrican lanzando núcleos unos contra otros en aceleradores. El oganesón (118), el último de la tabla, se creó en 2002 con unos pocos átomos. Se predice una «isla de estabilidad» donde algunos superpesados vivirían más tiempo.',
+       dato:'Del oganesón se han detectado apenas unos cinco átomos en toda la historia.',
+       fic:'Bauticé un elemento «Docelemento». La IUPAC no contestó mis cartas. ÉTER dice que sí contestó, pero que se las escondió.' },
   P:[
-   {k:'f',z:123,isl:1,t:'Unbitrio (123)',d:'Deuterio + uranio-238 + zinc-64.',r:'D+U238+Zn64',T:160},
-   ob('cls',{rule:'¿Real o predicción?',cats:['Ya se observó','Solo predicción'],items:[['Oganesón (118)',0],['Flerovio (114)',0],['Elemento 119',1],['Elemento 120',1],['Isla de estabilidad',1],['Copernicio (112)',0]],t:'Lo comprobado',d:'Clasifica qué se ha visto en un laboratorio y qué todavía no.',T:90}),
-   {k:'f',z:124,isl:1,t:'Unbicuadio (124)',d:'Litio-7 + cobre-63 + uranio-238.',r:'Li7+Cu63+U238',T:160},
-   {k:'b',t:'Electrones relativistas',d:'Los electrones internos del 124 van casi a la velocidad de la luz.',sc:'Química distorsionada',w:'cuant2,shield1',h:'nrg1',hp:255,T:60,dps:1.6},
-   {k:'f',z:125,isl:1,t:'Unbipentio (125)',d:'Litio-7 + uranio-238 + zinc-64.',r:'Li7+U238+Zn64',T:160},
-   e('esp',{mix:['Hg'],opts:['Hg','Na','Ne','Cu'],t:'El metal relativista',d:'Es líquido por la relatividad, y su luz llena los tubos fluorescentes.',T:80}),
-   {k:'f',z:126,isl:1,t:'Eternio otra vez',d:'Plomo-204 + rutenio-102 + 4 neutrones: vuelve a forjar tu elemento, ahora con sus vecinos.',r:'Pb204+Ru102+4n',T:160},
-   ob('ord',{rule:'De menor a mayor número de protones',items:['Oro (79)','Uranio (92)','Oganesón (118)','Ununennio (119)','Eternio (126)','Límite de Feynman (137)'],t:'El borde de la tabla',d:'Ordena hasta el límite.',T:80}),
-   {k:'b',t:'Límite de Feynman',d:'Algo intenta forjar el 138 en tu forja.',sc:'Ecuaciones rotas · vacío inestable',w:'cuant2,shield1',h:'nrg2',hp:264,T:60,dps:1.6},
-   {k:'b',boss:1,t:'El elemento imposible',d:'Un núcleo con 140 protones aparece y desaparece en la forja.',sc:'Z = 140 · no debería existir',w:'shield2,cuant2',h:'nrg1',hp:400,T:90,dps:1.6,ph2:{d:'Arrastra electrones del vacío',w:'cond2,shield1',h:'nrg1'}}
+   {k:'f',z:114,det:1,t:'Flerovio',d:'Uranio + calcio + helio: basta con detectarlo.',r:'U238+Ca40+He4',T:150},
+   ob('ord',{rule:'Del más antiguo al más reciente descubrimiento',items:['Oro (antigüedad)','Oxígeno (1774)','Uranio (1789)','Helio (1895)','Plutonio (1940)','Oganesón (2002)'],t:'Historia de la tabla',d:'Ordena según cuándo se descubrieron.',T:90}),
+   {k:'f',z:118,det:1,t:'Oganesón',d:'Uranio + calcio + carbono: 92 + 20 + 6 = 118. El último de la tabla.',r:'U238+Ca40+C12',T:170},
+   e('orb',{z:18,t:'Argón',d:'Un gas noble, como el oganesón: todos sus pisos llenos.',T:110}),
+   ob('cls',{rule:'¿Existe en la naturaleza de la Tierra?',cats:['Sí','Solo en laboratorio'],items:[['Hierro',0],['Uranio',0],['Oro',0],['Flerovio',1],['Oganesón',1],['Tecnecio',1]],t:'Natural o artificial',d:'Clasifica cada elemento.',T:90}),
+   {k:'b',t:'Desintegración alfa',d:'Los superpesados se rompen en cadena dentro del detector.',sc:'Partículas alfa',w:'shield2,rad1',h:'fuel1',hp:280,T:60,dps:1.6},
+   {k:'f',z:126,isl:1,t:'El Eternio, otra vez',d:'Plomo-204 + rutenio-102 + 4 neutrones: dentro de la isla.',r:'Pb204+Ru102+4n',T:170},
+   {k:'m',id:'MGB2',t:'Imán para el acelerador',d:'Un superconductor para los imanes que guían los núcleos.',T:130},
+   {k:'b',t:'Haz desviado',d:'El haz del acelerador sale de su tubo.',sc:'Núcleos a 10 % de la velocidad de la luz',w:'cond2,cuant1',h:'struct1',hp:300,T:60,dps:1.6},
+   {k:'b',boss:1,mut:12,t:'El elemento imposible',d:'Un núcleo que no debería existir cambia de identidad cada 12 s.',sc:'Z desconocido',w:'cuant2,rad1',h:'nrg1',hp:240,T:90,dps:1.6,ph2:{d:'Se desintegra en cascada',w:'shield2,cosmo1',h:'nrg1'}}
   ]},
-{ n:55, t:'SOPA PRIMORDIAL', s:'La química antes de la vida', gift:[],
-  talk:[['eter','neutral','En 1953 Miller y Urey pusieron agua, metano, amoníaco e hidrógeno en un frasco con chispas. Salieron aminoácidos.'],['doc','loco','¡Vida desde gases! Solo me falta la chispa.']],
-  tx:{ teo:'La química prebiótica estudia cómo moléculas simples pudieron formar las piezas de la vida sin células. Con energía (rayos, volcanes, luz ultravioleta o impactos), el metano y el amoníaco forman cianuro de hidrógeno; el cianuro forma adenina y aminoácidos, y el formaldehído forma azúcares. Nadie sabe todavía cómo esas piezas se volvieron vida.',
-       dato:'En el meteorito de Murchison, que cayó en 1969, se han encontrado decenas de aminoácidos.',
-       fic:'Puse un rayo en un frasco de gases. ÉTER apagó la alarma de incendios por tercera vez.' },
+{ n:55, t:'QUÍMICA DE TITÁN', s:'Un mundo con lagos de metano', gift:[],
+  talk:[['eter','neutral','Titán, la luna de Saturno: −179 °C, lluvia de metano y ríos de etano.'],['doc','sorpresa','¡Una química sin agua líquida! ¿Podría haber vida rara ahí?']],
+  tx:{ teo:'Titán tiene una atmósfera de nitrógeno más densa que la de la Tierra. La luz del Sol rompe el metano y forma etano, acetileno, cianuro de hidrógeno y moléculas más grandes que caen como un polvo naranja. En sus polos hay lagos de metano y etano líquidos. La misión Dragonfly de la NASA volará allí en la década de 2030.',
+       dato:'La sonda Huygens aterrizó en Titán en 2005: es el aterrizaje más lejano jamás hecho.',
+       fic:'Propuse unas vacaciones en Titán. ÉTER calculó que mi traje aguantaría once segundos. Pedí doce.' },
   P:[
-   {k:'m',id:'HCN',t:'Cianuro de hidrógeno',d:'Un carbono con un triple enlace a un nitrógeno y un hidrógeno. Tóxico: solo se estudia.',T:120},
-   {k:'r',id:'R_HCN',t:'Rayo en la atmósfera',d:'Metano + amoníaco → cianuro de hidrógeno + 3 H₂. Cuesta mucha energía.',T:160},
-   {k:'m',id:'FORM',t:'Formamida',d:'Un carbono con doble enlace a oxígeno, unido a un NH₂ y a un hidrógeno.',T:150},
-   {k:'r',id:'R_FORM',t:'Charco de formamida',d:'Cianuro de hidrógeno + agua → formamida.',T:140},
-   {k:'b',t:'Tormenta eléctrica primitiva',d:'Rayos caen sobre el tanque de gases de la bodega.',sc:'Descargas · gases calientes',w:'seal2,inert1',h:'cond1',hp:320,T:60,dps:1.6},
-   {k:'r',id:'R_ORO',t:'Adenina de Oró',d:'Cinco cianuros de hidrógeno → una adenina, una letra del ADN.',T:170},
-   {k:'m',id:'GLYAL',t:'Azúcar del espacio',d:'Glicolaldehído: dos carbonos, un alcohol y un aldehído.',T:140},
-   {k:'r',id:'R_FORMOSA',t:'Reacción de la formosa',d:'Dos formaldehídos → glicolaldehído, sin enzimas.',T:150},
-   ob('cls',{rule:'¿Pieza de la vida o gas del frasco de Miller?',cats:['Gas del frasco','Pieza de la vida'],items:[['Metano',0],['Amoníaco',0],['Hidrógeno',0],['Agua',0],['Glicina',1],['Adenina',1],['Ribosa',1]],t:'El frasco de Miller',d:'Clasifica lo que entró y lo que salió.',T:90}),
-   {k:'b',boss:1,t:'La sopa que hierve',d:'El caldo primordial de la bodega se descontrola.',sc:'Reacciones al azar · espuma tóxica',w:'prebio2,cool1',h:'acid1',hp:249,T:90,dps:1.6,ph2:{d:'Ahora libera cianuro',w:'antid2,seal1',h:'prebio1'}}
+   {k:'m',id:'CH4',t:'Lluvia de Titán',d:'Metano: allá es lluvia.',T:70},
+   {k:'r',id:'R_TITAN',t:'Ríos de etano',d:'2 CH₄ → C₂H₆ + H₂ con la luz del Sol.',T:150},
+   {k:'m',id:'HCN',t:'Cianuro de Titán',d:'Un carbono, un nitrógeno con triple enlace y un hidrógeno.',T:110},
+   {k:'r',id:'R_BMA',t:'Metano + amoníaco',d:'CH₄ + NH₃ → HCN + 3 H₂.',T:160},
+   {k:'m',id:'HC3N',t:'Cianoacetileno',d:'Tres carbonos y un nitrógeno en línea, con dos triples enlaces.',T:170},
+   {k:'s',n:5,mix:['CH4','C2H6','C2H2','N2','HCN'],t:'Muestra de un lago',d:'Separa lo que la sonda sacó del lago Kraken.',T:170},
+   {k:'b',t:'Niebla naranja',d:'Polvo de Titán tapa las ventanas.',sc:'Partículas orgánicas',w:'solv2,cosmo1',h:'org1',hp:300,T:60,dps:1.6},
+   ob('cls',{rule:'A −179 °C, ¿cómo está?',cats:['Líquido o gas','Sólido (como roca)'],items:[['Metano',0],['Etano',0],['Nitrógeno',0],['Agua',1],['Amoníaco',1],['Dióxido de carbono',1]],t:'Frío extremo',d:'En Titán el hielo de agua es la «roca».',T:90}),
+   {k:'m',id:'C2H2',t:'Acetileno helado',d:'Sin plano ni fórmula.',T:110},
+   {k:'b',boss:1,t:'La tormenta de metano',d:'Una tormenta de Titán atrapa la sonda de la nave.',sc:'Lluvia de metano a −179 °C',w:'fuel2,cosmo1',h:'cool2',hp:340,T:90,dps:1.6,ph2:{d:'Inunda el lago',w:'oxi2,nrg1',h:'cool1'}}
   ]},
-{ n:56, t:'EL PRIMER GEN', s:'El mundo de ARN', gift:[],
-  talk:[['eter','neutral','Antes que el ADN y las proteínas pudo existir un mundo de ARN: una molécula que guarda información y además trabaja.'],['doc','sorpresa','¿Una molécula que es libro y obrero a la vez?']],
-  tx:{ teo:'La hipótesis del mundo de ARN propone que las primeras formas de vida usaban ARN para todo: guardar genes y acelerar reacciones (ribozimas). Hoy el ribosoma, la fábrica de proteínas de todas las células, sigue siendo en el fondo una máquina de ARN.',
-       dato:'El corazón del ribosoma es ARN, no proteína: un fósil vivo del mundo de ARN.',
-       fic:'Escribí mi primer gen. Decía AUG-GGC-UAA. ÉTER: «Una proteína de un aminoácido. Genial, Doc».' },
+{ n:56, t:'LA SOPA PRIMORDIAL', s:'De la química a la vida', gift:[],
+  talk:[['doc','loco','Agua, metano, amoníaco, hidrógeno y un rayo. ¡Como Miller en 1952!'],['eter','neutral','Ese experimento hizo aminoácidos en una semana. La vida tardó un poco más.']],
+  tx:{ teo:'En 1952 Stanley Miller y Harold Urey llenaron un frasco con gases de la Tierra primitiva y le dieron chispas eléctricas: obtuvieron aminoácidos. Después, Joan Oró logró adenina a partir de cianuro de hidrógeno, y la reacción de la formosa produce azúcares como la ribosa. Las piezas de la vida se forman solas.',
+       dato:'En meteoritos como el de Murchison (Australia, 1969) se han hallado más de 70 aminoácidos y las bases del ADN y del ARN.',
+       fic:'Hice mi propia sopa primordial. ÉTER le echó sal. Dice que es por la ciencia.' },
   P:[
-   {k:'m',id:'RIB',t:'Ribosa',d:'El azúcar del ARN: cinco carbonos en un anillo.',T:240},
-   g('rna',{n:12,t:'Copia de ARN',d:'Copia el ADN a ARN: A→U, T→A, G→C, C→G.',T:70}),
-   {k:'m',id:'URA',t:'Uracilo',d:'La letra que el ARN usa en lugar de la timina.',T:220},
-   g('trad',{mrna:'AUGGCUGGAUUCUAA',t:'Mi primera proteína',d:'Traduce cada codón a su aminoácido y termina con FIN.',T:90}),
-   {k:'b',t:'Error de copia',d:'Una ribozima copia mal su propio gen.',sc:'Letras cambiadas · copias defectuosas',w:'gen2,bio1',h:'nrg1',hp:320,T:60,dps:1.6},
-   g('fix',{ref:'ATGCCGTTAGGC',pat:'ATGCCGTAAGGC',t:'Mutación sin sentido',d:'Una letra cambiada convirtió un codón en FIN antes de tiempo. Corrígela.',T:90}),
-   g('pair',{n:16,t:'Doble hebra',d:'Completa la hebra complementaria de ADN.',T:80}),
-   g('trad',{mrna:'AUGUGGAAACACUGA',t:'Proteína del Doc',d:'Otra proteína corta. Termina con FIN.',T:100}),
-   {k:'b',t:'Parásito molecular',d:'Un ARN corto se copia más rápido que tu gen y lo desplaza.',sc:'Copias cortas · competencia',w:'gen2,anti1',h:'bio1',hp:215,T:60,dps:1.6},
-   {k:'b',boss:1,t:'La ribozima rebelde',d:'Una molécula de ARN corta todos los genes de la bodega.',sc:'Corta y pega al azar',w:'gen2,inm1',h:'nrg1',hp:329,T:90,dps:1.6,ph2:{d:'Se copia a sí misma',w:'anti2,gen1',h:'bio1'}}
+   {k:'m',id:'NH3',t:'Ingrediente: amoníaco',d:'Uno de los gases del frasco de Miller.',T:80},
+   {k:'m',id:'CH2O',t:'Formaldehído',d:'Un carbono con doble enlace a un oxígeno.',T:90},
+   {k:'r',id:'R_GLAL',t:'El azúcar más simple',d:'Dos formaldehídos → glicolaldehído.',T:150},
+   {k:'m',id:'GLY',t:'Glicina de Miller',d:'El aminoácido que apareció en el frasco.',T:130},
+   {k:'r',id:'R_ORO',t:'Adenina de Oró',d:'Cinco cianuros de hidrógeno forman una adenina.',T:170},
+   {k:'r',id:'R_FORMA',t:'Formamida',d:'HCN + H₂O → formamida.',T:150},
+   ob('ord',{rule:'Experimento de Miller y Urey, en orden',items:['Hervir agua','Mezclar los gases','Chispas eléctricas','Enfriar y condensar','Recoger el líquido','Encontrar aminoácidos'],t:'El experimento de 1952',d:'Ordena los pasos.',T:90}),
+   {k:'r',id:'R_FORMOSA',t:'Ribosa de formosa',d:'Cinco formaldehídos → ribosa.',T:170},
+   {k:'b',t:'Rayo primordial',d:'Una descarga atraviesa el tanque de la sopa.',sc:'Chispa de 100 000 voltios',w:'seal2,inert1',h:'cond2',hp:300,T:60,dps:1.6},
+   {k:'b',boss:1,t:'La sopa que hierve',d:'La sopa primordial se desborda por toda la bodega.',sc:'Moléculas reaccionando sin control',w:'cool2,cosmo1',h:'org1',hp:210,T:90,dps:1.6,ph2:{d:'Algo empieza a copiarse',w:'gen2,antid1',h:'bio1'}}
   ]},
-{ n:57, t:'LA PRIMERA CÉLULA', s:'Una pared para la vida', gift:[],
-  talk:[['doc','loco','Tengo genes. Ahora necesito una bolsa donde guardarlos.'],['eter','neutral','Las grasas en agua forman burbujas solas. Ahí empezó la célula.']],
-  tx:{ teo:'Las moléculas con una punta que ama el agua y otra que la evita forman membranas en forma de burbuja por sí solas. Una burbuja con genes adentro puede crecer, dividirse y heredar: una protocélula. Todos los seres vivos descienden de un antepasado común, LUCA, que vivió hace más de 3500 millones de años.',
-       dato:'Cada célula de tu cuerpo tiene una membrana de apenas 5 millonésimas de milímetro de grosor.',
-       fic:'Hice una burbuja de jabón con un gen adentro. Se reventó. ÉTER dice que fue mi primer fracaso evolutivo.' },
+{ n:57, t:'EL MUNDO DE ARN', s:'Una molécula que se copia', gift:[],
+  talk:[['eter','neutral','Antes del ADN y las proteínas, el ARN pudo hacer los dos trabajos: guardar información y acelerar reacciones.'],['doc','sorpresa','¡Una molécula que es libro y obrera a la vez!']],
+  tx:{ teo:'La hipótesis del mundo de ARN propone que la vida empezó con moléculas de ARN que se copiaban a sí mismas. Algunas moléculas de ARN, las ribozimas, aceleran reacciones como las enzimas. El ribosoma, la máquina que fabrica proteínas en todas las células, sigue usando ARN en su centro.',
+       dato:'En el laboratorio se han creado ribozimas capaces de copiar cadenas de ARN de más de 200 letras.',
+       fic:'Le enseñé a un ARN a copiarse. Ahora hay cuatro mil en el tanque y todos me miran.' },
   P:[
-   {k:'m',id:'GLYC',t:'Glicerol',d:'La columna de las grasas de la membrana.',T:200},
-   o('cel',{cel:'bact',q:['mem','adn','rib'],t:'La célula mínima',d:'Lo indispensable: una membrana, el ADN y los ribosomas.',T:80}),
-   o('ord',{rule:'De lo más simple a lo más complejo',items:['Moléculas sueltas','Burbuja de grasa','Protocélula con genes','Bacteria','Célula con núcleo','Organismo de muchas células'],t:'Escalones de la vida',d:'Ordena los pasos.',T:90}),
-   {k:'b',t:'Membrana rota',d:'Las burbujas de la bodega se revientan.',sc:'Fuga de contenido celular',w:'seal2,bio1',h:'org1',hp:330,T:60,dps:1.6},
-   o('cls',{rule:'¿Está vivo?',cats:['Vivo','No vivo','En el límite'],items:[['Bacteria',0],['Levadura',0],['Cristal de sal',1],['Virus',2],['Fuego',1],['Árbol',0],['Burbuja con ARN',2]],t:'¿Qué es la vida?',d:'Clasifica cada cosa.',T:100}),
-   o('cel',{cel:'virus',q:['cap','gen'],t:'El que no es célula',d:'Un virus no tiene membrana propia ni ribosomas.',T:70}),
-   {k:'r',id:'R_FERM',t:'La energía más antigua',d:'La fermentación, sin oxígeno, es de las formas más viejas de obtener energía.',T:150},
-   o('cel',{cel:'animal',q:['nuc','mit'],t:'La célula con núcleo',d:'Mucho después llegaron el núcleo y la mitocondria.',T:80}),
-   {k:'b',t:'Cambio de salinidad',d:'El agua de la bodega se vuelve muy salada.',sc:'Las células se arrugan',w:'solv2,bio1',h:'salt1',hp:278,T:60,dps:1.6},
-   {k:'b',boss:1,t:'La burbuja devoradora',d:'Una protocélula gigante se traga a las demás.',sc:'Membrana que crece sin parar',w:'anti2,seal1',h:'bio1',hp:241,T:90,dps:1.6,ph2:{d:'Se divide en dos',w:'inm2,anti1',h:'bio1'}}
+   g('rna',{n:12,t:'Copia de ARN',d:'Transcribe: A→U, T→A, G→C, C→G.',T:70}),
+   {k:'m',id:'RIB',t:'Ribosa',d:'El azúcar del ARN.',T:140},
+   g('pair',{n:14,t:'Hebra complementaria',d:'Cada letra con su pareja.',T:80}),
+   {k:'m',id:'URA',t:'Uracilo',d:'La letra del ARN que reemplaza a la timina.',T:140},
+   g('trad',{mrna:'AUGGGCGCUUCUUAA',t:'Primera proteína',d:'Traduce el mensaje: el ribosoma todavía usa ARN para esto.',T:90}),
+   o('cls',{rule:'¿Qué molécula hace cada trabajo?',cats:['Guarda información','Acelera reacciones','Las dos'],items:[['ADN',0],['Enzima (proteína)',1],['Ribozima (ARN)',2],['Ribosoma',2],['Cromosoma',0],['Amilasa',1]],t:'Libro u obrera',d:'Clasifica cada molécula.',T:90}),
+   {k:'b',t:'Copias con errores',d:'Los ARN se copian tan rápido que acumulan errores.',sc:'Mutaciones a cada copia',w:'gen2,antid1',h:'fuel1',hp:260,T:60,dps:1.6},
+   g('fix',{ref:'ATGGCTTCTGGCTAA',pat:'ATGGCTTGTGGCTAA',t:'Corregir la copia',d:'Una letra cambió al copiarse. Encuéntrala y corrígela.',T:90}),
+   {k:'s',n:6,mix:['ADE','GUA','CYT','URA','RIB','H3PO4'],t:'Piezas del ARN',d:'Separa las seis piezas.',T:180},
+   {k:'b',boss:1,fat:2,t:'El replicador',d:'Un ARN que se copia sin parar y gasta todas las piezas del tanque. Varía lo que lanzas.',sc:'Copias exponenciales',w:'gen2,antid1',h:'fuel1',hp:250,T:90,dps:1.6,ph2:{d:'Ahora se encierra en una burbuja',w:'org2,solv1',h:'seal1'}}
   ]},
-{ n:58, t:'EVOLUCIÓN', s:'Copias imperfectas', gift:[],
-  talk:[['eter','neutral','Una copia imperfecta, mucho tiempo y un ambiente que elige: eso es la evolución.'],['doc','feliz','Cada error de copia es un intento nuevo.']],
-  tx:{ teo:'Los seres vivos se copian con pequeños errores (mutaciones). En cada ambiente, los que tienen variantes útiles dejan más descendientes: es la selección natural. Con millones de años, las diferencias se acumulan y aparecen especies nuevas. Las bacterias que resisten antibióticos son evolución que ocurre ante nuestros ojos.',
-       dato:'Compartes cerca del 60 % de tus genes con un plátano, aunque no te parezcas en nada a él.',
-       fic:'Hice evolucionar un microbio durante mil generaciones en la bodega. Ahora odia a ÉTER.' },
+{ n:58, t:'ESPECIES NUEVAS', s:'La evolución trabaja', gift:[],
+  talk:[['doc','loco','Mis células del tanque 7 ya tienen bisnietas distintas entre sí.'],['eter','neutral','Copias con pequeños errores, más un ambiente que elige: eso es la evolución.']],
+  tx:{ teo:'Cuando una población se copia con pequeñas variaciones y el ambiente favorece a algunas, con el tiempo aparecen especies nuevas (selección natural, Darwin y Wallace, 1858). Todas las especies vivas comparten un antepasado común: LUCA, que vivió hace unos 4000 millones de años.',
+       dato:'Los pinzones de las islas Galápagos cambiaron la forma del pico en pocas generaciones durante una sequía en 1977, y se midió.',
+       fic:'Diseñé una especie de bacteria que brilla, canta y paga impuestos. ÉTER dejó solo la que brilla.' },
   P:[
-   o('ord',{rule:'Del más antiguo al más reciente',items:['Primeras células','Fotosíntesis con oxígeno','Células con núcleo','Animales de muchas células','Plantas en tierra firme','Dinosaurios','Mamíferos grandes','Seres humanos'],t:'El árbol del tiempo',d:'Ordena la historia de la vida.',T:100}),
-   g('fix',{ref:'ATGAAATTTGGG',pat:'ATGAAGTTTGGG',tgt:'ATGAAGTTTGGC',t:'Una mutación útil',d:'Lleva el gen hacia la variante del objetivo.',T:90}),
-   {k:'b',mut:10,t:'Microbio cambiante',d:'Su debilidad cambia cada 10 s.',sc:'Mutaciones rápidas',w:'anti2,inm1',h:'bio1',hp:270,T:60,dps:1.6,ph2:{d:'Cambió otra vez',w:'gen2,anti1',h:'bio1'}},
-   o('cls',{rule:'¿Qué es?',cats:['Mutación','Selección','Herencia'],items:[['Un error al copiar el ADN',0],['Los mejor adaptados dejan más hijos',1],['Los hijos se parecen a los padres',2],['Una letra cambiada en un gen',0],['El ambiente elige',1],['Los genes pasan de una generación a otra',2]],t:'Las tres piezas',d:'Clasifica cada frase.',T:100}),
-   o('epi',{map:['.........','....X....','.........','.#.....#.'],per:2,save:27,sol:'12,22,15,23,2,6',t:'Frenar la mutante',d:'Una variante resistente se expande. Protege casillas para frenarla.',T:90}),
-   {k:'b',t:'Resistencia',d:'La bacteria ya no responde a lo de siempre.',sc:'Variantes resistentes',w:'anti3,inm1',h:'bio1',hp:330,T:60,dps:1.6},
-   g('trad',{mrna:'AUGCCCGAAGUUUAG',t:'La proteína mutante',d:'Traduce la versión nueva del gen.',T:100}),
-   o('ord',{rule:'Cómo nace una especie',items:['Una población','Una barrera la separa','Cada grupo muta distinto','El ambiente elige distinto','Ya no pueden cruzarse','Dos especies'],t:'Especiación',d:'Ordena los pasos.',T:90}),
-   {k:'b',t:'Superplaga',d:'Una especie nueva de pulgón invade el invernadero.',sc:'Insecto adaptado · sin enemigos',w:'eco2,bio1',h:'nrg1',hp:303,T:60,dps:1.6},
-   {k:'b',boss:1,mut:12,fat:2,t:'La especie perfecta',d:'Un organismo de la bodega se adapta a todo lo que le lanzas. Varía.',sc:'Evolución acelerada (ficción)',w:'anti3,inm1',h:'nrg1',hp:300,T:90,dps:1.6,ph2:{d:'Ahora se adapta el doble',w:'inm2,anti2',h:'nrg1'}}
+   o('ord',{rule:'Del más antiguo al más reciente',items:['Primeras células (LUCA)','Bacterias que hacen fotosíntesis','Células con núcleo','Seres de muchas células','Peces','Plantas en tierra firme','Dinosaurios','Seres humanos'],t:'El árbol de la vida',d:'Ordena la aparición de cada grupo.',T:100}),
+   o('cel',{cel:'bact',q:['adn','rib','mem'],t:'La célula mínima',d:'Lo mínimo que tuvo LUCA.',T:80}),
+   g('fix',{ref:'ATGGTGCACCTGACTCCTGAGGAG',pat:'ATGGTGCACCTGACTCCTGTGGAG',t:'Una mutación',d:'Compara y corrige la letra distinta.',T:90}),
+   o('cls',{rule:'¿Selección natural o artificial?',cats:['Natural','Artificial (humana)'],items:[['Pico de los pinzones',0],['Razas de perro',1],['Bacterias resistentes a antibióticos',0],['Maíz de mazorca grande',1],['Polilla oscura en ciudades con hollín',0],['Vacas lecheras',1]],t:'¿Quién elige?',d:'Clasifica cada cambio.',T:90}),
+   g('trad',{mrna:'AUGUUUGGCAAAUAG',t:'Gen nuevo',d:'Traduce la proteína de tu especie.',T:90}),
+   {k:'b',t:'Depredador',d:'Una especie nueva del tanque se come a las demás.',sc:'Cadena alimentaria rota',w:'eco2,inm1',h:'fuel1',hp:190,T:60,dps:1.6},
+   o('epi',{map:['.........','..X......','.........','....#....'],per:1,save:20,sol:'12,3,22,27',t:'Especie invasora',d:'Una especie invasora se extiende por el tanque. Protege el resto del ecosistema.',T:90}),
+   o('cel',{cel:'planta',q:['clo','par','vac'],t:'Una especie verde',d:'Lo que distingue a las células de las plantas.',T:90}),
+   {k:'b',mut:10,t:'Mutante',d:'Su debilidad cambia cada 10 s, como si evolucionara.',sc:'Evolución acelerada',w:'gen2,eco1',h:'antid1',hp:200,T:60,dps:1.6,ph2:{d:'Se adapta',w:'inm2,cosmo1',h:'gen1'}},
+   {k:'b',boss:1,fat:2,t:'LA ESPECIE PERFECTA',d:'Se adapta a todo lo que le lanzas. Varía y no te repitas.',sc:'Adaptación instantánea (ficción)',w:'gen2,inm1',h:'fuel1',hp:120,T:90,dps:1.6,ph2:{d:'Se divide en dos especies',w:'inm2,antid1',h:'gen1'}}
   ]},
-{ n:59, t:'TERRAFORMAR', s:'Un planeta con aire', gift:[],
-  talk:[['doc','loco','Encontré un planeta rojo y seco. Le voy a dar aire, agua y suelo.'],['eter','neutral','Terraformar tomaría siglos en la vida real. Aquí tienes diez problemas.']],
-  tx:{ teo:'Terraformar es transformar un planeta para que sea habitable: calentarlo, darle una atmósfera con oxígeno y agua líquida. Es una idea de ciencia ficción, pero ya hay experimentos reales: el instrumento MOXIE fabricó oxígeno a partir del CO₂ de Marte en 2021, y las plantas y algas son las mejores fábricas de oxígeno que conocemos.',
-       dato:'Casi todo el oxígeno que respiras lo fabricaron algas y plantas durante cientos de millones de años.',
-       fic:'Bauticé el planeta «Doctoria». ÉTER lo registró como «Planeta 7».' },
+{ n:59, t:'MUNDOS', s:'La zona habitable', gift:[],
+  talk:[['eter','neutral','Ya hay más de 5000 planetas confirmados fuera del sistema solar.'],['doc','feliz','Necesito uno con agua líquida para mi universo. Ni muy cerca ni muy lejos de su estrella.']],
+  tx:{ teo:'La zona habitable de una estrella es la región donde un planeta podría tener agua líquida en su superficie. Para estudiar planetas lejanos los astrónomos miran la luz de la estrella que atraviesa su atmósfera: cada molécula deja su huella en el espectro (vapor de agua, metano, dióxido de carbono).',
+       dato:'El telescopio James Webb detectó en 2022 dióxido de carbono en la atmósfera de un planeta a 700 años luz.',
+       fic:'Le puse nombre a un exoplaneta: «Ouroboros B». ÉTER lo registró como «la roca de Doc».' },
   P:[
-   e('esp',{mix:['O','Na'],opts:['O','Na','H','Hg','Ne'],t:'Atmósfera ajena',d:'La luz que atraviesa su aire muestra dos elementos.',T:100}),
-   {k:'r',id:'R_ELEC',t:'Oxígeno de emergencia',d:'Electrólisis del hielo del polo: agua → hidrógeno + oxígeno.',T:140},
-   {k:'r',id:'R_FOTO',t:'Algas en el cráter',d:'Fotosíntesis: 6 CO₂ + 6 H₂O → glucosa + 6 O₂.',T:170},
-   {k:'b',t:'Tormenta de polvo',d:'Polvo rojo cubre los paneles solares.',sc:'Paneles sin luz · frío',w:'nrg2,seal1',h:'cool1',hp:330,T:60,dps:1.6},
-   {k:'r',id:'R_HABER',t:'Fertilizante para el suelo',d:'Nitrógeno + hidrógeno → amoníaco para las primeras plantas.',T:150},
-   ob('cls',{rule:'¿Ayuda o estorba para respirar allí?',cats:['Ayuda','Estorba'],items:[['Oxígeno',0],['Nitrógeno',0],['Agua líquida',0],['Exceso de CO₂',1],['Polvo tóxico',1],['Capa de ozono',0],['Radiación solar sin filtro',1]],t:'Aire respirable',d:'Clasifica cada factor.',T:90}),
-   {k:'r',id:'R_METG',t:'Combustible local',d:'Sabatier: CO₂ + 4 H₂ → metano + agua, combustible para volver a casa.',T:160},
-   {k:'s',n:6,mix:['CO2','N2','O2','H2O','CH4','NH3'],t:'Separar la atmósfera',d:'Seis gases licuados del planeta, mezclados.',T:190},
-   {k:'b',t:'Frío extremo',d:'De noche el planeta baja a −90 °C.',sc:'Agua congelada · equipos rotos',w:'fuel2,nrg1',h:'cool2',hp:330,T:60,dps:1.6},
-   {k:'b',boss:1,t:'El planeta que se resiste',d:'Volcanes, polvo y frío a la vez.',sc:'Atmósfera tóxica · temperatura inestable',w:'eco2,nrg1',h:'cool1',hp:310,T:90,dps:1.6,ph2:{d:'Erupción de azufre',w:'base2,seal1',h:'acid1'}}
+   ob('cls',{rule:'¿Puede tener agua líquida?',cats:['Muy caliente','Zona habitable','Muy frío'],items:[['Mercurio',0],['Venus',0],['Tierra',1],['Marte (antiguo)',1],['Júpiter',2],['Titán',2],['Plutón',2]],t:'Ricitos de oro',d:'Clasifica cada mundo.',T:100}),
+   {k:'m',id:'H2O',t:'La firma del agua',d:'La molécula que buscan los telescopios.',T:60},
+   e('esp',{mix:['Na','H'],opts:['Na','H','He','Hg','Ne','Ca'],t:'Atmósfera lejana',d:'Dos elementos en la luz filtrada por el planeta.',T:110}),
+   {k:'r',id:'R_FOTO',t:'Un planeta verde',d:'La fotosíntesis llena de oxígeno la atmósfera.',T:160},
+   {k:'p',id:'PE',t:'Domo de polietileno',d:'Un invernadero para la primera colonia.',T:150},
+   ob('ord',{rule:'Del más cercano al más lejano del Sol',items:['Mercurio','Venus','Tierra','Marte','Júpiter','Saturno','Urano','Neptuno'],t:'Nuestro sistema',d:'Ordena los planetas.',T:90}),
+   {k:'s',n:6,mix:['H2O','CO2','CH4','N2','O2','NH3'],t:'Muestra de atmósfera',d:'Separa los gases de un mundo nuevo.',T:180},
+   {k:'b',t:'Llamarada estelar',d:'La estrella del sistema lanza una llamarada.',sc:'Rayos X y partículas',w:'shield2,cosmo1',h:'nrg1',hp:250,T:60,dps:1.6},
+   {k:'r',id:'R_METG',t:'Combustible en Marte',d:'Sabatier: CO₂ + 4 H₂ → metano + agua, para volver a casa.',T:160},
+   {k:'b',boss:1,t:'El planeta errante',d:'Un planeta sin estrella cruza el sistema y lo desordena todo.',sc:'Gravedad descontrolada',w:'struct2,cosmo1',h:'fuel1',hp:350,T:90,dps:1.6,ph2:{d:'Arrastra una lluvia de cometas',w:'shield2,cool1',h:'nrg1'}}
   ]},
-{ n:60, t:'EL FALSO VACÍO', s:'El fin de la primera génesis', gift:[],
-  talk:[['eter','enojado','El vacío de nuestro universo podría no ser el más estable. Si una burbuja de vacío «verdadero» aparece, se expandiría a la velocidad de la luz.'],['doc','sorpresa','¿Y qué hago?'],['eter','neutral','Lo que siempre haces: química. Mucha y variada.']],
-  tx:{ teo:'En física, el vacío no es «nada»: tiene campos y energía. Algunos cálculos con la masa del bosón de Higgs sugieren que nuestro vacío podría ser metaestable, como agua sobreenfriada que aún no se congela. Si es así, el cambio tomaría muchísimo más tiempo que la edad actual del universo. Es física teórica, no una amenaza real.',
-       dato:'El bosón de Higgs se descubrió en 2012 en el CERN, casi 50 años después de predecirse.',
-       fic:'Pregunté qué pasaría si el vacío cambiara. ÉTER respondió: «Nada. Ya no habría nadie para notarlo».' },
+{ n:60, t:'LA SEMILLA', s:'Crear un universo de bolsillo', gift:[],
+  talk:[['doc','loco','Hidrógeno, leyes y tiempo: eso necesita un universo. ¡Lo voy a sembrar!'],['eter','enojado','La semilla se defiende. Todo lo que aprendiste en seis temporadas, Doc. Todo.']],
+  tx:{ teo:'Algunas teorías de la cosmología, como la inflación eterna, proponen que podrían existir otros universos con sus propias leyes. Hoy no hay forma de comprobarlo. Lo que sí sabemos es que nuestro universo tiene leyes muy precisas: si la fuerza nuclear fuerte fuera un poco distinta, no habría carbono, ni agua, ni vida.',
+       dato:'Si la fuerza nuclear fuerte fuera un 2 % más intensa, dos protones podrían unirse directamente y las estrellas se gastarían muy rápido.',
+       fic:'Sembré un universo de bolsillo en un frasco. Ahora ÉTER no me deja abrir ningún frasco sin preguntar.' },
   P:[
-   {k:'b',t:'Burbuja de vacío',d:'Una esfera brillante aparece en la bodega.',sc:'Leyes físicas distintas adentro',w:'shield2,cuant1',h:'nrg1',hp:248,T:60,dps:1.6},
-   {k:'f',z:120,isl:1,t:'Ancla nuclear',d:'Forja de nuevo el unbinilio para estabilizar la forja.',r:'Ne20+Ar36+U238+4n',T:150},
-   e('orb',{z:36,t:'Capas cerradas',d:'El kriptón: el átomo más tranquilo de tu tesis.',T:170}),
-   {k:'r',id:'R_ORO',t:'Las letras de la vida',d:'Salva la adenina: cinco cianuros → adenina.',T:160},
-   {k:'b',fat:2,t:'Higgs inestable',d:'La masa de todo cambia por momentos.',sc:'Masas que suben y bajan',w:'cuant2,struct1',h:'nrg1',hp:253,T:60,dps:1.6},
-   g('trad',{mrna:'AUGGAAAACUAA',t:'El gen que no se rinde',d:'Traduce el último gen antes de la tormenta.',T:90}),
-   {k:'s',n:8,mix:['HCN','FORM','GLYAL','ADE','RIB','URA','GLY','GLYC'],t:'Salvar la sopa',d:'Ocho moléculas de la génesis, mezcladas.',T:230},
-   ob('ord',{rule:'De lo más pequeño a lo más grande',items:['Quark','Protón','Núcleo de Eternio','Átomo','Molécula de ADN','Célula','Planeta','Galaxia','Universo observable'],t:'Todo lo que creaste',d:'Ordena las escalas de la creación.',T:100}),
-   {k:'b',mut:10,t:'Constantes que cambian',d:'Las reglas de la química cambian cada 10 s.',sc:'Leyes inestables',w:'cuant2,shield1',h:'nrg1',hp:320,T:60,dps:1.6,ph2:{d:'Cambian otra vez',w:'struct2,cond1',h:'nrg1'}},
-   {k:'b',boss:1,fat:2,mut:12,t:'EL FALSO VACÍO',d:'La burbuja crece hacia la nave. Varía tus moléculas: recuerda lo que lanzas y cambia de debilidad cada 12 s.',sc:'Vacío verdadero (física teórica)',w:'shield2,cuant2,nrg1',h:'cool1',hp:300,T:90,dps:1.6,ph2:{d:'Arrastra la luz hacia adentro',w:'luz2,struct1',h:'nrg1'}}
+   {k:'f',z:2,a:4,t:'Encender la semilla',d:'Primero, el helio: dos deuterios.',r:'D+D',T:110},
+   {k:'r',id:'R_H2O',t:'Primera agua',d:'Hidrógeno + oxígeno: el disolvente de la vida.',T:130},
+   e('orb',{z:6,t:'Las reglas del carbono',d:'Seis electrones: el átomo de la vida.',T:90}),
+   {k:'b',fat:2,t:'Vacío inestable',d:'El vacío de la semilla quiere colapsar. Varía lo que lanzas.',sc:'Energía del vacío',w:'cuant2,cosmo1',h:'nrg1',hp:250,T:60,dps:1.6},
+   {k:'r',id:'R_ORO',t:'Las letras de la vida',d:'Siembra adenina con cinco HCN.',T:170},
+   g('pair',{n:16,t:'El primer genoma',d:'Completa la doble hélice del primer ser de tu universo.',T:90}),
+   {k:'s',n:8,mix:['H2O','CH4','NH3','HCN','CH2O','GLY','ADE','RIB'],t:'Ordenar la sopa',d:'Las ocho moléculas del origen de la vida, mezcladas.',T:230},
+   {k:'f',z:26,a:56,t:'El corazón de hierro',d:'Dos silicios: hierro para los planetas de tu universo.',r:'Si28+Si28',T:150},
+   {k:'b',mut:10,t:'Leyes cambiantes',d:'Las constantes de la semilla cambian cada 10 s.',sc:'Física inestable',w:'cosmo2,cuant1',h:'nrg1',hp:320,T:60,dps:1.6,ph2:{d:'Se estabiliza a medias',w:'struct2,luz1',h:'fuel1'}},
+   {k:'b',boss:1,fat:2,mut:12,t:'LA SEMILLA',d:'El universo de bolsillo se resiste a nacer. Su debilidad cambia cada 12 s y recuerda lo que lanzas: usa todo lo que sabes.',sc:'Un Big Bang en un frasco (ficción)',w:'cosmo2,nrg1,cuant1',h:'cool1',hp:300,T:90,dps:1.6,ph2:{d:'Inflación: se expande sin control',w:'struct2,shield1',h:'nrg1'}}
   ]}
 );
 })();

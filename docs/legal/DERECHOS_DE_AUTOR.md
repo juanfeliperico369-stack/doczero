@@ -17,7 +17,7 @@
 | Lenguajes | JavaScript, HTML y CSS (Android: Capacitor 7) |
 | Fecha de creación | Desde el 3 de noviembre de 2026 (primer commit `c0fb195`) |
 | Primera publicación | **4 de noviembre de 2026**, en `https://juanfeliperico369-stack.github.io/doczero/` (commit `077173d` de la rama `gh-pages`, 02:35 UTC) |
-| Versión que se registra | 3.5.0 (Original y Lab), diciembre de 2026 |
+| Versión que se registra | 3.4.0 (Original y Lab), diciembre de 2026 |
 | País de origen | [PAÍS] |
 | Seudónimo y marca del autor | **One Zero** (estudio) · **Infinite Tree** (sello editor) |
 | Autor (persona natural) | [NOMBRE LEGAL COMPLETO] · [TIPO Y NÚMERO DE DOCUMENTO] · [CIUDAD] |
@@ -34,7 +34,7 @@ Videojuego educativo de química para web y Android. Funciones:
 4. Puzles de separación de mezclas con solucionador.
 5. Batallas en tiempo real contra amenazas con debilidades químicas.
 6. Salas de genética (doble hélice, ARN, codones, mutaciones), de biología celular (células y brotes) y de física atómica (orbitales y espectros).
-7. Historia en 6 temporadas y 600 problemas, con el Modo Familia.
+7. Historia en 5 temporadas y 500 problemas.
 8. Personalización del personaje, logros y tripulación.
 9. Duelo por red local sin servidor (WebRTC + QR).
 10. Funcionamiento sin internet (PWA).
@@ -80,7 +80,7 @@ El derecho de autor **nace con la creación**: el registro no es obligatorio, pe
 
 - **Dónde:** registro en línea en el sitio oficial de la DNDA (`derechodeautor.gov.co`). La DNDA tiene registro en línea desde 2006 (Resolución 303 de 2010).
 - **Qué registrar (tres solicitudes):**
-  1. **Soporte lógico (software):** Doc Element 3.5.0.
+  1. **Soporte lógico (software):** Doc Element 3.4.0.
   2. **Obra literaria:** la historia y la biblia del juego. Puede adjuntarse `BIBLIA.md` en PDF.
   3. **Obra artística:** los personajes y la nave. Se adjuntan capturas o los SVG.
 - **Datos que pide el registro de software** (Decreto 1360 de 1989, arts. 5 y 6):

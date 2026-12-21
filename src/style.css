@@ -603,3 +603,6 @@ body.a-hc .btn.gh{color:#fff;border-color:#a42cff}body.a-hc .m{color:#d9e6ff}
 body.a-calm *,body.a-calm *:before,body.a-calm *:after{animation:none!important;transition:none!important}
 .at .s.s2{font-size:19px;margin-top:5px;letter-spacing:-.02em}
 @media (max-height:520px){.at .s.s2{font-size:16px;margin-top:6px}}
+/* diario: huecos sin descubrir (v3.5) */
+.card.off{opacity:.55;border-style:dashed;cursor:default;filter:grayscale(.6)}
+.card.off .f{letter-spacing:.08em}

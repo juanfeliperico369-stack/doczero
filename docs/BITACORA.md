@@ -1,5 +1,15 @@
 # Bitácora de Doc Element
 
+## v3.5.0 — Temporada 6 «Génesis», modo infantil, Contrarreloj Lab y seguridad automática (2026-12-20)
+1. **Temporada 6 «Génesis»** (niveles 51–60, `src/season6.js`): Big Bang, polvo de estrellas, supernova, elementos nuevos (oganesón), Titán, sopa primordial, mundo de ARN, especies nuevas, mundos habitables y el jefe «La Semilla». Reutiliza todas las salas. +5 compuestos (HCN, formamida, cianoacetileno, glicolaldehído, gliceraldehído), +6 reacciones reales (Oró, formosa, BMA…), etiqueta `cosmo` ✷, tripulante «Cosmólogo Quispe», logro ⑥ y rango «Sembrador de Universos» (640★).
+2. **Modo infantil** (`src/kids.js`, Ajustes → 🧸): la temporada 2 sin drogas, alcohol, tabaco ni adicción; mismos retos y estrellas. Se restaura al apagarlo. Lo prueba el bot.
+3. **Edición Lab:** modo ⏱ Contrarreloj (5 moléculas al azar contra tu récord) 🧭 Expedición (5 problemas resueltos al azar, 3 vidas y racha; gancho `DE.lab.onResult` en `win`/`lose`) y 🏅 medallas de eficiencia (sin pistas, sin deshacer, veloz).
+8. **Frascos → 📖 Diario** (las dos ediciones): reemplaza la pestaña «Organismos», que mostraba un aviso viejo de la temporada 4. Cada temporada con sus sustancias; los huecos muestran la fórmula al abrir su nivel y hay una sección de secretos.
+7. Fase C: skills `doc-element-desarrollo` y `metodo-del-autor`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md` y `docs/SKILLS.md`. Fase D: `docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`.
+4. **Seguridad:** `node tools/seguridad.mjs` (secretos, CSP, librerías fijadas por huella, Android) y CI `.github/workflows/pruebas.yml` (auditoría + bot en las dos ediciones), Dependabot para acciones y CODEOWNERS.
+5. Pruebas: bot Original y Lab → `RESULTADO: OK, 0 errores` (600/600 problemas). Auditoría → 0 problemas.
+6. Pendiente: ver `docs/RELEVO.md` §5.
+
 ## v3.4.0 — Seguridad, dos ediciones, documentación completa y publicación (2026-12-16)
 1. **Seguridad:**
    - Las partidas (guardadas o importadas) se validan campo por campo; un archivo manipulado ya no puede inyectar HTML.
@@ -207,15 +217,10 @@
 9. Corregido gracias al bot: 3 recetas nucleares con Z mal sumado, 5 batallas imposibles (drenaje rebalanceado), función no exportada, título desbordado en 360 px y benceno etiquetado como "alqueno" (ahora "aromático").
 10. Falta: anuncios y donaciones reales (URL), videos, empaquetado Capacitor/PWA, reacciones A + B → C, temporadas 2–10 y pruebas con jugadores reales para ajustar la dificultad.
 
-## v3.5.0 · 21-dic-2026 · Génesis y Modo Familia (Claude)
-
+## 21-dic-2026 · Estabilización (Claude, rama `claude/relaxed-rubin-u82d5q`)
 | Pedido | Estado |
 |---|---|
-| Temporada 6 «Génesis» (niveles 51–60, 100 problemas: Big Bang, superpesados, isla de estabilidad, elementos 119–125, química prebiótica, mundo de ARN, primera célula, evolución, terraformar, falso vacío) | Completado (`src/season6.js`, validado por `selfTest`) |
-| Tripulación: Cosmóloga Duarte · logro ⑥ · rango «Arquitecto de Mundos» (660★) | Completado |
-| Modo Familia (`src/familia.js`, ajuste 👪 en las dos ediciones; sin alcohol, tabaco ni drogas en los textos) | Completado |
-| Integrar las ramas de otras IA (antigravity, eon, portfolio) | Completado |
-| Prueba de navegador `bot.mjs` en las dos ediciones | Pendiente (solo cuando el autor la pida o antes de publicar) |
-| APK de prueba de las dos ediciones (`DocElement[-Lab]-v3.5.0-debug.apk`) | Completado · los firmados para la tienda necesitan las llaves del autor |
-| Biblia, guía, relevo, coordinación, legal, estrategia, seguridad y skill `doc-element-desarrollo` al día | Completado |
-| Publicar en `gh-pages` | Pendiente (después de la prueba completa) |
+| Reconciliar con `main`: dos sesiones hicieron una v3.5.0 en paralelo. Manda `main`; la temporada 6 y el Modo Familia de esta rama se descartaron (duplicaban `season6.js` y `kids.js`) | ✅ Completado |
+| Conservar lo que faltaba en `main`: `tools/selftest.cjs` (valida los 600 problemas en segundos, `--infantil`) y los documentos de Antigravity, Eón y portafolio | ✅ Completado |
+| `node tools/seguridad.mjs` 0 problemas · `bot.mjs 1` Original y Lab: OK, 0 errores | ✅ Completado |
+| Unir esta rama a `main` | ⏳ No completado (falta el PR) |

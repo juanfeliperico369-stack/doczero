@@ -8,7 +8,7 @@ const ctx = { console }; ctx.window = ctx; ctx.globalThis = ctx; vm.createContex
 vm.runInContext(src + ';globalThis.__D={LEVELS,COMPOUNDS,POLYMERS,REACTIONS,TAGS,STORY,DIFF,CFG,ELEMENTS:DE.ELEMENTS};', ctx);
 const { LEVELS, COMPOUNDS, POLYMERS, REACTIONS, TAGS, STORY, CFG } = ctx.__D;
 const KIND = { m: 'Síntesis', p: 'Polímero', f: 'Forja', b: 'Batalla', r: 'Reacción', s: 'Destilación', g: 'Genética', o: 'Cultivo/Clasificar', e: 'Observatorio' };
-const SEASONS = ['Núcleo', 'Fármacos', 'Genes', 'Organismos', 'Tesis', 'Génesis'];
+const SEASONS = ['Núcleo', 'Fármacos', 'Genes', 'Organismos', 'Tesis'];
 const tg = t => String(t || '').split(',').filter(Boolean).map(x => { const k = x.replace(/\d+$/, ''), n = x.replace(/^\D+/, ''); return TAGS[k] ? TAGS[k][1] + ' ' + TAGS[k][0] + (n ? ' ' + n : '') : x; }).join(' · ');
 let md = `# Anexo de contenido de Doc Element (v${CFG.VERSION})\n\n> Generado automáticamente por \`node tools/biblia.mjs\` desde los datos del juego. No editar a mano.\n\n`;
 md += `**Totales:** ${LEVELS.length} niveles · ${LEVELS.reduce((a, l) => a + l.P.length, 0)} problemas · ${COMPOUNDS.length} compuestos · ${POLYMERS.length} polímeros · ${REACTIONS.length} reacciones · ${Object.keys(TAGS).length} propiedades (etiquetas).\n\n`;

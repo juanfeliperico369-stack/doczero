@@ -1,0 +1,7 @@
+# Mantiene al día (y revisa) las acciones de GitHub que usa la CI. El juego no tiene dependencias de npm.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

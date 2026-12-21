@@ -244,13 +244,15 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - **Descargas:** los APK, los HTML, los zip web y los PDF van a `gh-pages/descargas/`; `python3 tools/descargas.py` crea la página con sus huellas. Los AAB son para Google Play y los guarda el autor. Esta sesión no podía crear GitHub Releases ni subir etiquetas: si una sesión futura puede, conviene añadirlos.
 - **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 
+## 7l. v3.5: Temporada 6, modo infantil, Contrarreloj y seguridad
+- `src/season6.js` va dentro de una función (las temporadas 3–5 declaran `g`, `o`, `e`, `ob` como constantes globales: no repetirlas fuera de una función). Añade `STORY.s6i/s6e`, `TAGS.cosmo`, niveles 51–60.
+- Integración en ui.js: `SEASON()`, `s6i` al entrar al nivel 51, episodios, `ending` 6, logro `t6`, `CREW` (Quispe, Puente). Rango 640★ en `rankOf`.
+- `src/kids.js`: `DE.kids.apply(on)` cambia textos (niveles 12, 13, 15, 20, `STORY.s2i/ending`, descripciones) y guarda copia para restaurar. `S.set.kids`. Si cambias textos de la temporada 2, revisa el filtro del selfTest.
+- Lab: `DE.lab.sprint()` usa `startChallenge('sprint', semilla, {onEnd})`; récord en `localStorage['docelement.lab.sprint']`.
+- Seguridad: `node tools/seguridad.mjs`; las huellas de las librerías están en `docs/legal/huellas-vendor.json` (si actualizas una librería, revísala y actualiza la huella).
+- Brotes nuevos: `node tools/epi-solver.cjs` (ya lee hasta la temporada 6).
+
 ## 8. Cómo agregar contenido
 - **Compuesto:** fila en `COMPOUNDS`: `[id, fórmula, nombre, SMILES (alternativas separadas por espacio), 'etiq3,etiq1', descripción, 'M' si es monómero]`. El bot verifica que el SMILES dé la fórmula y que la clave no se repita.
 - **Problema:** objeto en `LEVELS[n].P`. El bot verifica que tenga solución con lo que el jugador puede tener en ese momento: elementos regalados, forjados antes y compuestos posibles.
 - Después de cambiar algo: `node tools/bot.mjs 100` debe terminar en `RESULTADO: OK, 0 errores`.
-
-## 7l. Temporada 6 «Génesis» y Modo Familia (v3.5)
-- `src/season6.js` (se carga después de season5.js, dentro de una IIFE): niveles 51–60, etiqueta `prebio` (☼), compuestos `HCN`, `FORM`, `GLYAL` y reacciones `R_HCN`, `R_FORM`, `R_ORO`, `R_FORMOSA`. Reutiliza todas las salas: forja (119–125 en la isla, 104–112 con `det:1`), genética, cultivo y observatorio.
-- ui.js: `SEASON` llega a 6, historia `s6i`/`s6e`, logro `t6`, tripulante 6 en `CREW`. engine.js: rango «Arquitecto de Mundos» a 660★.
-- Las batallas se afinaron con el validador (`selfTest`): bajar `hp` un 8 % por paso hasta que gane la simulación voraz.
-- `src/familia.js`: `DE.fam.sync(on)` intercambia textos (y la síntesis 12‑5 de nicotina por GABA) y los deshace; `hud()` la llama con `S.set.fam`. `DE.fam.check()` entra en `selfTest`. Para agregar un cambio: una fila `[nombre, () => [objeto, campo], texto]` en `CH`.

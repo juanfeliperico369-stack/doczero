@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 3.5.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 3.4.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -54,8 +54,7 @@ El planeta natal del jugador murió hace millones de años. La **Ouroboros**, un
 | 3 · **Genes** | 21–30 | ADN, ARN, código genético, mutaciones, edición genética (concepto) | «Quiero mejorar el cuerpo» | La Quimera |
 | 4 · **Organismos** | 31–40 | Células, energía, bacterias, virus, hongos, plantas, defensas, ecosistemas | «Quiero crear vida» | El Primogénito |
 | 5 · **Tesis** | 41–50 | Orbitales, tabla periódica, luz, estrellas, energía, electricidad, materiales, catálisis, cuántica | «Quiero dominar la realidad» | El Demonio de Maxwell |
-| 6 · **Génesis** (arco Fase Dios) | 51–60 | Big Bang, superpesados, isla de estabilidad, elementos 119–125, química prebiótica, mundo de ARN, primera célula, evolución, terraformar, falso vacío | «Quiero ser el creador» | Cosmóloga Duarte |
-| 7–10 · **Fase Dios** (planeada) | 61–100 | Especies, elementos y universos nuevos; en el nivel 100 se crea un universo | — | — |
+| 6 · **Fase Dios** (planeada) | 51–100 | Especies, elementos y universos nuevos; en el nivel 100 se crea un universo | «Quiero ser el creador» | — |
 
 Cada temporada abre y cierra con diapositivas de historia (`STORY.s2i`, `STORY.s2e`, etc.). Cada nivel tiene un diálogo breve (`talk`) y una transmisión con teoría, un dato real y una entrada de diario de ficción (`tx`).
 
@@ -162,7 +161,7 @@ Escuela de ÉTER (tutorial de 14 pasos para principiantes), reto diario (5 molé
 
 ### 6.1 Estrellas
 
-Cada problema da de 1 a 3 ★ según el tiempo usado y los errores. El máximo es 1800 ★ en 600 problemas. Rangos: Despierto, Aprendiz, Alquimista, Doc Element, Farmacólogo, Maestro de la Mente, Ente de la Creación (540★) y Arquitecto de Mundos (660★).
+Cada problema da de 1 a 3 ★ según el tiempo usado y los errores. El máximo es 1500 ★ en 500 problemas.
 
 ### 6.2 Rangos
 
@@ -266,7 +265,7 @@ Música procedural (Web Audio) que cambia con el estado: menú, laboratorio, bat
 - **Web:** PWA en GitHub Pages: `/doczero/` es la Original y `/doczero/lab/` la Lab, cada una con su service worker y su caché.
 - **Android:** Capacitor 7 (`tools/apk.sh [original|lab] [debug|release]`). Ids: `com.infinitetree.docelement` y `com.infinitetree.docelement.lab`. Se firman con llaves privadas fuera del repositorio.
 - **Calidad:** `node tools/bot.mjs 100 [--edition lab]`:
-  - valida los datos y los 600 problemas (y el Modo Familia);
+  - valida los datos y los 500 problemas;
   - hace clics reales en teléfono y PC;
   - corre partidas al azar y un duelo LAN entre dos navegadores;
   - debe terminar en `RESULTADO: OK, 0 errores`.
@@ -283,7 +282,7 @@ Música procedural (Web Audio) que cambia con el estado: menú, laboratorio, bat
 | Partida | `docelement.v1` | `docelement.lab.v1`; la primera vez copia la partida de la Original |
 | Extras | — | Ayuda adaptativa, letra grande, alto contraste, sin animaciones, repaso rápido, copias automáticas y modo aula |
 
-Ambas comparten el 100 % del contenido: historia, 600 problemas, Modo Familia, personajes, salas y logros.
+Ambas comparten el 100 % del contenido: historia, 500 problemas, personajes, salas y logros.
 
 ## 12. Hoja de ruta
 
@@ -292,7 +291,7 @@ Detalle en [`docs/estrategia/ESTRATEGIA_Y_LANZAMIENTO.md`](estrategia/ESTRATEGIA
 1. **Validación con jugadores reales:** probar con 5 niños y 2 docentes y ajustar con el informe CSV.
 2. **Publicación en tiendas:** Google Play (programa para familias) y la web como PWA para iPhone.
 3. **Versión en inglés y modo para daltónicos.**
-4. **Fase Dios (61–100):** especies, elementos y universos nuevos (la temporada 6, Génesis, ya está hecha).
+4. **Temporada 6, Fase Dios (51–100):** especies, elementos y universos nuevos.
 5. **Licencias para colegios** (Edición Aula/Lab) y material docente alineado con los estándares de ciencias.
 
 ## 13. Glosario
