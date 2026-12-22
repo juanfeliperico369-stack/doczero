@@ -10,7 +10,7 @@ Solo se toman **mecánicas e ideas**. Ningún nombre, arte, música, nivel ni c�
 | Plague Inc. | Sistemas que se propagan y mutan | Ya aplicado en brotes y amenazas que mutan; falta un modo libre de ecosistema | 🔄 |
 | Duolingo | Hábito diario, rachas y repasos cortos | Reto diario y racha (Original) y repaso espaciado (Lab) | ✅ |
 | Kerbal Space Program / Universe Sandbox | Sandbox científico fiel, aprender rompiendo | Sandbox de la Fase Dios: crear una estrella o un planeta con los elementos forjados (temporadas 7+) | ⏳ |
-| Foldit / Eterna | Ciencia real como juego y comunidad | Editor de niveles con código para compartir (como el reto del duelo), útil para docentes | ⏳ |
+| Foldit / Eterna | Ciencia real como juego y comunidad | Editor de niveles con código para compartir (como el reto del duelo), útil para docentes | ✅ v3.5 (Lab: 🎓 Editor de retos con código) |
 | Mario Maker / Dreams | El jugador crea contenido | Igual que arriba: editor de niveles | ⏳ |
 | Peggle / juegos «jugosos» | Sonido, partículas y números grandes en cada acierto | Más «jugo» en batalla: cifras de daño grandes y cámara que tiembla en el crítico (respetar «sin animaciones» de Lab) | ⏳ |
 

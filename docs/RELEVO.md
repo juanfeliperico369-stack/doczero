@@ -16,7 +16,7 @@
 | A | Temporada 6 «Génesis» (51–60), modo infantil, Contrarreloj Lab, auditoría y CI de seguridad | ✅ Completado (v3.5.0, rama `claude/affectionate-newton-sn6uq8`) |
 | B | Estabilizar: unir a `main` ✅; revisar el texto de la temporada 6 con el autor | 🔄 En proceso |
 | C | Skills `doc-element-desarrollo` y `metodo-del-autor`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`, `docs/SKILLS.md`; `metodo-del-autor` copiada a los otros 10 repositorios (rama `claude/affectionate-newton-sn6uq8`) | ✅ Completado |
-| D | Investigación de juegos parecidos (`docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`) ✅ Expedición ✅ y medallas de eficiencia ✅ en Lab; 📖 Diario con huecos ✅ (las dos ediciones); editor de niveles ⏳ | 🔄 En proceso |
+| D | Investigación de juegos parecidos (`docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`) ✅ Expedición ✅ y medallas de eficiencia ✅ en Lab; 📖 Diario con huecos ✅ (las dos ediciones); 🎓 Editor de retos ✅ (Lab) | ✅ Completado |
 | E | Temporada 7 (61–70) y versión en inglés | ⏳ No completado |
 | F | Activar en GitHub: reglas de ramas, alertas de Dependabot y reporte privado (el proxy de la sesión de IA lo bloquea; lo hace el dueño, pasos en `SECURITY.md`) | ⏳ No completado |
 | G | Cierre: prueba completa, APK firmados con las llaves del autor, web en `gh-pages`, descargas, biblia/legal/estrategia en PDF | ⏳ No completado |
