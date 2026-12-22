@@ -6,7 +6,9 @@ def row(p, label):
     f = os.path.join(G, p); h = hashlib.sha256(open(f, 'rb').read()).hexdigest(); kb = os.path.getsize(f) // 1024
     return f'<tr><td><a href="{html.escape(p)}" download>{html.escape(label)}</a></td><td>{kb:,} KB</td><td><code>{h}</code></td></tr>'.replace(',', '.')
 def have(items): return [(p, l) for p, l in items if os.path.exists(os.path.join(G, p))]
-grupos = [('Doc Element 3.4.0 · edición Original (recomendada)', [('DocElement-v3.4.0.apk', 'Android (APK firmado)'), ('DocElement-v3.4.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.4.0-web.zip', 'App web instalable (zip)')]),
+grupos = [('Doc Element 3.5.0 · edición Original (nueva: temporada 6, modo infantil)', [('DocElement-v3.5.0-prueba.apk', 'Android (APK con firma de prueba: desinstala la 3.4 antes, exportando tu partida)'), ('DocElement-v3.5.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.5.0-web.zip', 'App web instalable (zip)')]),
+          ('Doc Element Lab 3.5.0 · edición Lab', [('DocElement-Lab-v3.5.0-prueba.apk', 'Android (APK con firma de prueba)'), ('DocElement-Lab-v3.5.0.html', 'Juego en un solo archivo HTML'), ('DocElement-Lab-v3.5.0-web.zip', 'App web instalable (zip)')]),
+          ('Doc Element 3.4.0 · edición Original (APK firmado)', [('DocElement-v3.4.0.apk', 'Android (APK firmado)'), ('DocElement-v3.4.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.4.0-web.zip', 'App web instalable (zip)')]),
           ('Doc Element Lab 3.4.0 · edición Lab', [('DocElement-Lab-v3.4.0.apk', 'Android (APK firmado)'), ('DocElement-Lab-v3.4.0.html', 'Juego en un solo archivo HTML'), ('DocElement-Lab-v3.4.0-web.zip', 'App web instalable (zip)')]),
           ('Doc Element 3.3.0 · versión anterior', [('DocElement-v3.3.0.apk', 'Android (APK firmado)'), ('DocElement-v3.3.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.3.0-web.zip', 'App web instalable (zip)')]),
           ('Documentos del proyecto (PDF)', [('documentos/' + f, f.replace('-', ' ').replace('.pdf', '')) for f in sorted(os.listdir(os.path.join(G, 'documentos')))] if os.path.isdir(os.path.join(G, 'documentos')) else [])]

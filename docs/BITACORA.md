@@ -223,4 +223,6 @@
 | Reconciliar con `main`: dos sesiones hicieron una v3.5.0 en paralelo. Manda `main`; la temporada 6 y el Modo Familia de esta rama se descartaron (duplicaban `season6.js` y `kids.js`) | ✅ Completado |
 | Conservar lo que faltaba en `main`: `tools/selftest.cjs` (valida los 600 problemas en segundos, `--infantil`) y los documentos de Antigravity, Eón y portafolio | ✅ Completado |
 | `node tools/seguridad.mjs` 0 problemas · `bot.mjs 1` Original y Lab: OK, 0 errores | ✅ Completado |
+| Publicar la 3.5.0 en GitHub Pages (Original, Lab y `/descargas/` con APK de prueba); `verify-pages.mjs`: OK | ✅ Completado |
 | Unir esta rama a `main` | ⏳ No completado (falta el PR) |
+| APK y AAB firmados con las llaves del autor | ⏳ No completado |
