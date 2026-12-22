@@ -6,6 +6,7 @@
 3. **Edición Lab:** modo ⏱ Contrarreloj (5 moléculas al azar contra tu récord) 🧭 Expedición (5 problemas resueltos al azar, 3 vidas y racha; gancho `DE.lab.onResult` en `win`/`lose`) y 🏅 medallas de eficiencia (sin pistas, sin deshacer, veloz).
 8. **Frascos → 📖 Diario** (las dos ediciones): reemplaza la pestaña «Organismos», que mostraba un aviso viejo de la temporada 4. Cada temporada con sus sustancias; los huecos muestran la fórmula al abrir su nivel y hay una sección de secretos.
 9. **Lab · 🎓 Editor de retos:** el profe elige hasta 10 moléculas y comparte el código `RETO-DOC|1|título|ids` (validado; el título se limpia); el alumno lo pega y juega con el motor del reto diario.
+10. **Publicado:** web 3.5.0 en gh-pages (Original y Lab) y APK 3.5.0 con firma de prueba en `descargas/` (la firma del autor queda pendiente: sus llaves no están en el repositorio).
 7. Fase C: skills `doc-element-desarrollo` y `metodo-del-autor`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md` y `docs/SKILLS.md`. Fase D: `docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`.
 4. **Seguridad:** `node tools/seguridad.mjs` (secretos, CSP, librerías fijadas por huella, Android) y CI `.github/workflows/pruebas.yml` (auditoría + bot en las dos ediciones), Dependabot para acciones y CODEOWNERS.
 5. Pruebas: bot Original y Lab → `RESULTADO: OK, 0 errores` (600/600 problemas). Auditoría → 0 problemas.

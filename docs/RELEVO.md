@@ -19,7 +19,7 @@
 | D | Investigación de juegos parecidos (`docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`) ✅ Expedición ✅ y medallas de eficiencia ✅ en Lab; 📖 Diario con huecos ✅ (las dos ediciones); 🎓 Editor de retos ✅ (Lab) | ✅ Completado |
 | E | Temporada 7 (61–70) y versión en inglés | ⏳ No completado |
 | F | Activar en GitHub: reglas de ramas, alertas de Dependabot y reporte privado (el proxy de la sesión de IA lo bloquea; lo hace el dueño, pasos en `SECURITY.md`) | ⏳ No completado |
-| G | Cierre: prueba completa, APK firmados con las llaves del autor, web en `gh-pages`, descargas, biblia/legal/estrategia en PDF | ⏳ No completado |
+| G | Web 3.5.0 publicada (Original y Lab) ✅; APK 3.5.0 con firma de prueba en descargas ✅; firmar con las llaves del autor (`tools/apk.sh … release`), PDF de documentos y prueba completa ⏳ | 🔄 En proceso |
 
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
@@ -31,7 +31,7 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 | Juego | 6 temporadas, 60 niveles, 600 problemas, 13 salas, 8 personajes, 20 logros y modo infantil |
 | Ediciones | **Original**: la del autor. **Lab**: mejoras propuestas. El código es el mismo y una bandera `CFG.ED` decide la edición |
 | Pruebas | `node tools/bot.mjs` y `--edition lab`: 600/600 problemas, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
-| Web | Publicada la 3.4.0 en `https://juanfeliperico369-stack.github.io/doczero/` y `…/lab/`. La 3.5.0 se publica en la fase G |
+| Web | 3.5.0 publicada en `https://juanfeliperico369-stack.github.io/doczero/` y `…/lab/`; descargas en `…/descargas/` |
 | Android | APK y AAB firmados para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Los APK se descargan en `…/doczero/descargas/`; los AAB los guarda el autor. **El APK no se ha probado en un teléfono físico** |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
