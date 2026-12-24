@@ -1,9 +1,9 @@
 /* ============================================================
-   DOC ELEMENT · MODO INFANTIL (v3.5)
-   Ajuste «Modo infantil» (S.set.kids): cambia SOLO textos de la temporada 2 para quitar las referencias
+   DOC ELEMENT · MODO EDUCATIVO (desde la 4.1; antes «infantil»)
+   Ajuste «Modo educativo» (S.set.kids): cambia SOLO textos de la temporada 2 para quitar las referencias
    a drogas recreativas, alcohol, tabaco, resaca, sobredosis y adicción. Las moléculas, las mecánicas, las
    estrellas y la dificultad no cambian, así que las partidas y el bot siguen igual.
-   Pensado para el programa «Diseñado para familias» de Google Play y para el aula con niños pequeños.
+   El juego es para mayores de 13 años; este modo sirve para la clase o para jugar en familia.
    DE.kids.apply(on) guarda una copia de cada texto antes de cambiarlo y la restaura al apagarlo.
    ============================================================ */
 'use strict';
@@ -62,7 +62,7 @@ DE.kids = (function () {
   function apply(on) {
     if (on && !bk) {
       bk = [];
-      const set = (o, k, v) => { if (!o || v === undefined) return; bk.push([o, k, o[k]]); o[k] = v; };
+      const set = (o, k, v) => { if (!o || v === undefined) return; bk.push([o, k, o[k]]); o[k] = DE.i18n.t(v); };
       for (const n in LV) {
         const L = LEVELS[n - 1], o = LV[n]; if (!L) continue;
         ['t', 's', 'talk', 'tx'].forEach(k => set(L, k, o[k]));

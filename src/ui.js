@@ -28,30 +28,10 @@ function load() {
 let saveT = 0;
 function save(now) { if (QUIET) return; clearTimeout(saveT); const f = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }; if (now) f(); else saveT = setTimeout(f, 300); }
 
-/* ---------- sonido sintetizado ---------- */
-let AC = null;
-const SFX = { tap: [[660], .05, 'square', .03], bond: [[880], .08, 'triangle', .05], ok: [[523, 659, 784], .1, 'triangle', .06], bad: [[220, 160], .16, 'sawtooth', .04], boom: [[110, 60], .3, 'sawtooth', .08], hit: [[440, 880], .07, 'square', .04], crit: [[880, 1320, 1760], .06, 'square', .05], heal: [[300, 200], .12, 'sine', .05], fuse: [[200, 400, 800], .13, 'sine', .07], pour: [[520, 620], .06, 'sine', .05], win: [[523, 659, 784, 1046], .13, 'triangle', .07], lose: [[392, 330, 262], .18, 'triangle', .06] };
-function sfx(k) {
-  if (!S.set.snd || TEST || QUIET) return;
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const P = SFX[k]; if (!P) return; let t = AC.currentTime;
-    if (k === 'boom' || k === 'fuse') { const n = AC.sampleRate * .45 | 0, bf = AC.createBuffer(1, n, AC.sampleRate), d = bf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, k === 'boom' ? 2 : 4); const sn = AC.createBufferSource(), fl = AC.createBiquadFilter(), gn = AC.createGain(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(k === 'boom' ? 1400 : 3000, t); fl.frequency.exponentialRampToValueAtTime(120, t + .4); gn.gain.value = k === 'boom' ? .28 : .1; sn.buffer = bf; sn.connect(fl).connect(gn).connect(AC.destination); sn.start(t); }
-    P[0].forEach(f => { const o = AC.createOscillator(), g = AC.createGain(); o.type = P[2]; o.frequency.value = f; g.gain.setValueAtTime(P[3], t); g.gain.exponentialRampToValueAtTime(.0001, t + P[1]); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + P[1] + .02); t += P[1] * .8; });
-  } catch (e) { }
-}
-/* ---------- música procedimental (sin archivos): cambia con el modo de juego ---------- */
-const MUS = { ctx: null, g: null, lp: null, mode: 'menu', timer: 0, step: 0, next: 0,
-  M: { lab: { bpm: 84, root: 57, sc: [0, 3, 5, 7, 10], pad: [0, 7, 12] }, battle: { bpm: 132, root: 52, sc: [0, 1, 5, 7, 8], pad: [0, 7], bass: 1 }, sort: { bpm: 96, root: 60, sc: [0, 2, 4, 7, 9], pad: [0, 4, 7] }, menu: { bpm: 70, root: 55, sc: [0, 3, 7, 10, 14], pad: [0, 7, 15] } },
-  start() { if (MUS.ctx || !S.set.mus || TEST || QUIET) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); MUS.ctx = AC; MUS.g = AC.createGain(); MUS.g.gain.value = .045; MUS.g.connect(AC.destination); MUS.lp = AC.createBiquadFilter(); MUS.lp.type = 'lowpass'; MUS.lp.frequency.value = 800; MUS.lp.connect(MUS.g); MUS.next = AC.currentTime + .1; MUS.timer = setInterval(MUS.sched, 100); } catch (e) { } },
-  stop() { clearInterval(MUS.timer); MUS.timer = 0; try { MUS.g && MUS.g.disconnect(); } catch (e) { } MUS.ctx = MUS.g = MUS.lp = null; },
-  note(f, t, d, type, vol, dest) { const o = MUS.ctx.createOscillator(), g = MUS.ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.08, d / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(dest || MUS.g); o.start(t); o.stop(t + d + .05); },
-  sched() { const c = MUS.ctx; if (!c) return; const m = MUS.M[MUS.mode] || MUS.M.lab, sp = 60 / m.bpm / 2, hz = n => 440 * Math.pow(2, (n - 69) / 12);
-    while (MUS.next < c.currentTime + .35) { const t = MUS.next, s = MUS.step++;
-      if (s % 16 === 0) m.pad.forEach(p => MUS.note(hz(m.root - 12 + p), t, sp * 15, 'sawtooth', .22, MUS.lp));
-      const r = Math.sin(s * 12.9898 + m.root) * 43758.5453, pick = Math.floor((r - Math.floor(r)) * m.sc.length);
-      if (s % 2 === 0 || m.bass) MUS.note(hz(m.root + 12 + m.sc[pick] + (s % 32 > 15 ? 12 : 0)), t, sp * 1.6, 'triangle', .3);
-      if (m.bass && s % 4 === 0) MUS.note(hz(m.root - 24), t, sp * 1.8, 'sine', .9);
-      MUS.next += sp; } }
-};
+/* ---------- sonido y música: src/audio.js ---------- */
+DE.audio.init(() => S.set, () => !TEST && !QUIET);
+const sfx = k => { if (!QUIET) { DE.audio.sfx(k); DE.tinta.pow(k); } };
+const scene = () => { if ($('#story')) return SLIDES === STORY.s10e ? 'final' : 'relato'; if ($('#cover')) return 'portada'; if (BT) return LEVELS[BT.L - 1].P[BT.i].boss ? 'jefe' : 'batalla'; if (DE.world.inv()) return 'batalla'; if (DE.retos.flying()) return 'vuelo'; if (SO) return 'destileria'; return TAB === 'lab' || document.querySelector('.fullov:not([hidden])') ? 'taller' : 'nave' + Math.ceil(S.cur / 10); };
 function vib(ms) { if (S.set.vib && !TEST && !QUIET && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
 
 /* ---------- toast / efectos / modal ---------- */
@@ -123,9 +103,9 @@ function undo() { const s = Lab.hist.pop(); if (!s) return toast('Nada que desha
 function redraw() { Lab.dirty = true; }
 function syncGhost() { const g = Lab.ghost; if (!g) return; g.atoms.forEach(s => s.f = null); Lab.atoms.forEach(a => { if (a.slot != null && g.atoms[a.slot]) g.atoms[a.slot].f = a.id; }); }
 let CW = 300, CHh = 300, DPR = 1, ctx = null;
-function resize() {
+function resize() { const pg = $('#story .pgc'); if (pg && SLIDES) DE.tinta.page(pg, SI, SLIDES[SI][0]);
   const cv = $('#cv'); if (!cv) return; const r = cv.parentElement.getBoundingClientRect();
-  if (r.width < 2) return; DPR = Math.min(2, window.devicePixelRatio || 1); CW = r.width; CHh = r.height;
+  if (r.width < 2) return; DPR = DE.set.dpr(); CW = r.width; CHh = r.height;
   cv.width = Math.round(CW * DPR); cv.height = Math.round(CHh * DPR); ctx = cv.getContext('2d'); redraw();
 }
 const w2s = (x, y) => [(x - Lab.view.x) * Lab.view.z + CW / 2, (y - Lab.view.y) * Lab.view.z + CHh / 2];
@@ -346,7 +326,7 @@ function drawFx(now, z) {
   Lab.fx = Lab.fx.filter(p => now - p.t0 < p.life);
   Lab.fx.forEach(p => { const k = (now - p.t0) / p.life, d = now - p.t0, [sx, sy] = w2s(p.x + p.vx * d, p.y + p.vy * d + 60 * d * d); ctx.globalAlpha = 1 - k; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(sx, sy, p.r * z, 0, 7); ctx.fill(); });
   Lab.labels = Lab.labels.filter(l => now - l.t0 < 1.3);
-  Lab.labels.forEach(l => { const k = (now - l.t0) / 1.3, [sx, sy] = w2s(l.x, l.y - 50 * k); ctx.globalAlpha = k < .7 ? 1 : 1 - (k - .7) / .3; ctx.fillStyle = l.c; ctx.font = (20 * Math.max(.8, z)) + 'px Titulos,Arial Narrow,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = l.c; ctx.shadowBlur = 10; ctx.fillText(l.text, sx, sy); ctx.shadowBlur = 0; });
+  Lab.labels.forEach(l => { const k = (now - l.t0) / 1.3, [sx, sy] = w2s(l.x, l.y - 50 * k); ctx.globalAlpha = k < .7 ? 1 : 1 - (k - .7) / .3; ctx.fillStyle = l.c; ctx.font = (20 * Math.max(.8, z)) + 'px Titulos,Arial Narrow,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = l.c; ctx.shadowBlur = 10; ctx.fillText(DE.i18n.t(l.text), sx, sy); ctx.shadowBlur = 0; });
   ctx.globalAlpha = 1;
   if (Lab.fx.length || Lab.vanish.length || Lab.labels.length) Lab.animT = now + .1;
 }
@@ -617,7 +597,7 @@ function kit(L, i) {
 function startProblem(L, i) {
   closeModal(); const p = LEVELS[L - 1].P[i]; if (!p) return;
   if (!D.problemOpen(S, L, i)) return toast('Resuelve primero el problema anterior', 'bad');
-  BOOST = QUIET ? null : DE.lab.boost(L, i);
+  BOOST = QUIET || !S.set.adap ? null : DE.lab.boost(L, i);
   if (CH) chalEnd(true);
   { const n = +SEASON(L)[0], sk = 's' + n + 'i'; if (n > 1 && L % 10 === 1 && !S.seen[sk]) { S.seen[sk] = 1; save(); if (!QUIET && STORY[sk]) { slides(STORY[sk], () => { levelTalk(L); startProblem(L, i); }); return; } } }
   if (L > S.unl) kit(L, i);
@@ -926,7 +906,7 @@ const ACH = [
   ['inventor', '✷', 'Inventor', 'Crea 5 híbridos que no existían.', () => S.st.hyb >= 5, () => [S.st.hyb, 5]],
   ['coleccion', '⚱', 'Coleccionista', 'Reúne 50 sustancias en la Bodega.', () => Object.keys(S.fr).length >= 50, () => [Object.keys(S.fr).length, 50]],
   ['perfecto', '★', 'Perfeccionista', 'Consigue 3 estrellas en 100 problemas.', () => Object.values(S.prog).filter(v => v === 3).length >= 100, () => [Object.values(S.prog).filter(v => v === 3).length, 100]],
-  ['escuela', '🍼', 'Primeros pasos', 'Termina la Escuela de ÉTER.', () => S.seen.school === 1],
+  ['escuela', '⚗', 'Primeros pasos', 'Termina la Escuela de ÉTER.', () => S.seen.school === 1],
   ['estilo', '🪞', 'Con estilo', 'Cambia el aspecto de tu personaje.', () => JSON.stringify(DE.CH.clean(S.look)) !== JSON.stringify(DE.CH.LOOK0)],
   ['explorador', '🧭', 'Explorador', 'Entra a 10 salas distintas de la nave.', () => (S.seen.rooms || '').split(',').filter(Boolean).length >= 10, () => [(S.seen.rooms || '').split(',').filter(Boolean).length, 10]],
   ['racha', '🔥', 'Constante', 'Juega el reto diario 3 días seguidos.', () => (S.daily.streak || 0) >= 3, () => [S.daily.streak || 0, 3]],
@@ -963,9 +943,9 @@ const VOZ = {
   ok: () => 'speechSynthesis' in window && !TEST && !QUIET,
   say(text, who, force) {
     if (!(force || S.set.voz) || !VOZ.ok()) return;
-    try { const ss = speechSynthesis; ss.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, '').replace(/[⚗⚛☢⇄☣✺❀⚭⚱▸▶◂★⚡]/g, ''));
-      const vs = ss.getVoices().filter(v => /^es/i.test(v.lang)); u.lang = 'es-ES'; if (vs.length) u.voice = vs.find(v => /es-(MX|US|419|CO|AR)/i.test(v.lang)) || vs[0];
-      u.rate = .96; u.pitch = who === 'eter' ? .72 : who === 'doc' ? 1.18 : 1; ss.speak(u); } catch (e) { }
+    try { const ss = speechSynthesis; ss.cancel(); const u = new SpeechSynthesisUtterance(DE.i18n.t(String(text)).replace(/<[^>]+>/g, '').replace(/[⚗⚛☢⇄☣✺❀⚭⚱▸▶◂★⚡]/g, ''));
+      const vs = ss.getVoices().filter(v => v.lang.toLowerCase().startsWith(DE.i18n.lang.slice(0, 2))); u.lang = DE.i18n.speech; if (vs.length) u.voice = vs.find(v => /es-(MX|US|419|CO|AR)/i.test(v.lang)) || vs[0];
+      u.rate = .96; u.volume = (S.set.vv == null ? 8 : S.set.vv) / 10; u.pitch = who === 'eter' ? .72 : who === 'doc' ? 1.18 : 1; ss.speak(u); } catch (e) { }
   }
 };
 const ROOM_OF = { m: 'lab', p: 'lab', r: 'react', f: 'forge', s: 'destil', g: 'gen', o: 'cult', b: 'puente', e: 'obs', v: 'puente', n: 'puente' };
@@ -1002,7 +982,7 @@ function openRoom(id) {
 function cryoSheet() {
   const eps = [['intro', 'El despertar', 1], ['ending', 'Final de la temporada 1', S.end >= 1]]; for (let n = 2; n <= SNAME.length; n++) eps.push(['s' + n + 'i', 'Temporada ' + n + ' · ' + SNAME[n - 1], S.seen['s' + n + 'i']], ['s' + n + 'e', 'Final de la temporada ' + n, S.end >= n]);
   for (let q = eps.length - 1; q >= 0; q--) if (!eps[q][2] || !STORY[eps[q][0]]) eps.splice(q, 1);
-  modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Ouroboros · cubierta B</div><h2 class="mega">❄ Criogenia</h2><p>${esc(ROOM_INFO.cryo)}</p><div class="row"><button class="btn pri" data-act="school">🍼 Química para bebés (1 min)</button><button class="btn" data-act="custom">🪞 Espejo: tu personaje</button></div>${S.seen.s10i ? '<p class="m">Las siete cápsulas están vacías. Siempre lo estuvieron.</p>' : ''}</div></div>
+  modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Ouroboros · cubierta B</div><h2 class="mega">❄ Criogenia</h2><p>${esc(ROOM_INFO.cryo)}</p><div class="row"><button class="btn pri" data-act="school">⚗ Química desde cero (1 min)</button><button class="btn" data-act="custom">🪞 Espejo: tu personaje</button></div>${S.seen.s10i ? '<p class="m">Las siete cápsulas están vacías. Siempre lo estuvieron.</p>' : ''}</div></div>
     <div class="sec-t">Recuerdos · la historia hasta ahora</div><div class="row">${eps.map(e => `<button class="btn sm" data-act="story" data-arg="${e[0]}">▶ ${esc(e[1])}</button>`).join('')}</div>`);
 }
 function antenaSheet() {
@@ -1072,9 +1052,9 @@ function txLevel(L) {
    ============================================================ */
 function cover() { // la portada es la nave de verdad: detrás se ve el mundo del juego, alejado
   const c = document.createElement('div'); c.className = 'cover home'; c.id = 'cover'; const has = S.intro || Object.keys(S.prog).length, web = DE.eco.CANAL === 'web'; setTab('nave');
-  c.innerHTML = `<div class="hm-t"><span class="hm-s">${esc(CFG.STUDIO)} presenta</span><h1><span>Doc</span> Element</h1><p>Despiertas solo, a años luz de casa.<br>La nave te enseña a crearlo todo.</p>
+  c.innerHTML = `<div class="hm-d">${DE.CH.full("feliz", 3, S.look)}</div><div class="hm-t"><span class="hm-s">${esc(CFG.STUDIO)} presenta</span><h1><span>Doc</span> Element</h1><p>Despiertas solo, a años luz de casa.<br>La nave te enseña a crearlo todo.</p>
   <div class="hm-b">${has ? '<button class="btn pri big" data-act="cont">Continuar ▸</button>' : '<button class="btn pri big" data-act="newgame">Despertar ▸</button>'}${has ? '<button class="btn gh" data-act="newgame">Nueva partida</button>' : ''}${web ? '<button class="btn gh" data-act="links">⇩ Descargas y tiendas</button>' : ''}</div></div>
-  <div class="hm-f"><span>100 niveles · 1000 retos · 126 elementos</span><span>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)} · v${CFG.VERSION}</span></div>`;
+  <div class="hm-f"><span><b class="a13">13+</b> 100 niveles · 1000 retos · 126 elementos</span><span>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)} · v${CFG.VERSION}</span></div>`;
   document.body.appendChild(c); document.body.classList.add('oncover');
 }
 let SLIDES = null, SI = 0, AFTER = null;
@@ -1082,7 +1062,8 @@ function slides(list, after) { SLIDES = list; SI = 0; AFTER = after; const o = $
 function slide() { // [quien, ánimo, título, texto] · decisión: ['dec', clave, título, pregunta, [[eje, opción, respuesta], …]]
   const el = $('#story'); if (!el) return; const q = SLIDES[SI], dec = q[0] === 'dec', cr = /^c\d$/.test(q[0]) && CREW[+q[0][1]], last = SI === SLIDES.length - 1;
   const art = dec ? `<div class="full">${D.CH.full('neutral', rankN())}</div>` : cr ? `<div class="full">${D.CH.full(q[1], 0, cr.look)}</div>` : q[0] === 'doc' ? `<div class="full">${D.CH.full(q[1], rankN())}</div>` : `<div class="por huge">${D.CH.eter(q[1])}</div>`;
-  el.innerHTML = `<div class="tl-b">${SLIDES.map((_, i) => `<i class="${i <= SI ? 'on' : ''}"></i>`).join('')}</div><div class="sgrid">${art}<div class="stext"><div class="pag">${dec ? 'Tú decides' : cr ? esc(cr.n) : q[0] === 'doc' ? esc(S.name || 'Doc') : 'ÉTER · la nave'}</div><h2 class="mega">${esc(tx(q[2]))}</h2><p class="tl-p">${esc(tx(q[3]))}</p>${dec ? `<div class="qzo" id="decO">${q[4].map((o, i) => `<button class="btn" data-act="sdec" data-arg="${i}">${esc(o[1])}</button>`).join('')}</div>` : `<div class="row"><button class="btn pri" data-act="snext">${last ? 'Continuar ▸' : 'Siguiente ▸'}</button><button class="btn gh" data-act="sskip">Saltar</button></div>`}</div></div>`;
+  el.innerHTML = `<canvas class="pgc" aria-hidden="true"></canvas><div class="tl-b">${SLIDES.map((_, i) => `<i class="${i <= SI ? 'on' : ''}"></i>`).join('')}</div><div class="sgrid">${art}<div class="stext"><div class="pag">${dec ? 'Tú decides' : cr ? esc(cr.n) : q[0] === 'doc' ? esc(S.name || 'Doc') : 'ÉTER · la nave'}</div><h2 class="mega">${esc(tx(q[2]))}</h2><p class="tl-p">${esc(tx(q[3]))}</p>${dec ? `<div class="qzo" id="decO">${q[4].map((o, i) => `<button class="btn" data-act="sdec" data-arg="${i}">${esc(o[1])}</button>`).join('')}</div>` : `<div class="row"><button class="btn pri" data-act="snext">${last ? 'Continuar ▸' : 'Siguiente ▸'}</button><button class="btn gh" data-act="sskip">Saltar</button></div>`}</div></div>`;
+  const pg = DE.tinta.page(el.firstChild, SI, q[0]); el.className = 'cover tale pg' + pg + (q[0] === 'eter' ? ' ett' : '');
   VOZ.say(tx(q[3]), q[0]);
 }
 function decide(i) { const q = SLIDES && SLIDES[SI]; if (!q || q[0] !== 'dec') return; const o = q[4][+i]; if (!o) return; const nw = !S.dec[q[1]]; S.dec[q[1]] = o[0]; if (nw) { S.en = D.clamp(S.en + 25, 0, MAXE); S.co += 5; } save(); sfx('bond'); const b = $('#decO'); if (b) b.outerHTML = `<p class="tl-p gold">${esc(o[2])}</p><div class="row"><button class="btn pri" data-act="snext">Continuar ▸</button></div>`; }
@@ -1096,17 +1077,14 @@ function enterGame() {
   if (!S.intro) { S.intro = 1; save(); slides(STORY.intro, () => custom(() => { const go = () => firstSteps(); if (DE.school && !S.seen.school) DE.school.start(go); else go(); })); }
   else { levelTalk(S.cur); if (!TQ.length) say('win'); }
 }
-function menu() { modal(`<div class="pag">Ouroboros</div><h2 class="mega">Menú</h2><div class="mgrid">${[['mapa', '🗺', 'Mapa de la nave'], ['misiones', '☣', 'Niveles'], ['tabla', '▦', 'Tabla periódica'], ['recetas', '⚒', 'Recetario'], ['shop', '🎁', 'Tienda y ropero'], ['logros', '🏅', 'Logros'], ['custom', '🪞', 'Tu personaje'], ['espejo', '☾', 'El Espejo'], ['guide', '📖', 'Guía'], ['school', '🍼', 'Química para bebés'], ['labQuiz', '🧠', 'Repaso rápido'], ['daily', '🔥', 'Reto diario'], ['duel', '⚔', 'Duelo cercano'], ['labAbout', '🎓', 'Para docentes'], ['settings', '⚙', 'Ajustes'], ['links', '☕', DE.eco.CANAL === 'web' ? 'Apoyar y descargar' : 'Apoyar'], ['credits', '✦', 'Créditos'], ['tocover', '⌂', 'Portada']].map(([a, i, t]) => `<button data-act="${a}"><i>${i}</i><span>${t}</span></button>`).join('')}</div><p class="m sm">${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · fusiones ${S.st.fuse} · victorias ${S.st.win}</p>`); }
+function menu() { modal(`<div class="pag">Ouroboros</div><h2 class="mega">Menú</h2><div class="mgrid">${[['mapa', '🗺', 'Mapa de la nave'], ['misiones', '☣', 'Niveles'], ['tabla', '▦', 'Tabla periódica'], ['recetas', '⚒', 'Recetario'], ['shop', '🎁', 'Tienda y ropero'], ['logros', '🏅', 'Logros'], ['custom', '🪞', 'Tu personaje'], ['espejo', '☾', 'El Espejo'], ['guide', '📖', 'Guía'], ['school', '⚗', 'Química desde cero'], ['labQuiz', '🧠', 'Repaso rápido'], ['daily', '🔥', 'Reto diario'], ['duel', '⚔', 'Duelo cercano'], ['labAbout', '🎓', 'Para docentes'], ['settings', '⚙', 'Ajustes'], ['links', '☕', DE.eco.CANAL === 'web' ? 'Apoyar y descargar' : 'Apoyar'], ['credits', '✦', 'Créditos'], ['tocover', '⌂', 'Portada']].map(([a, i, t]) => `<button data-act="${a}"><i>${i}</i><span>${t}</span></button>`).join('')}</div><p class="m sm">${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · fusiones ${S.st.fuse} · victorias ${S.st.win}</p>`); }
 function guide() { modal(`<div class="pag">Manual de ÉTER</div><h2 class="mega">Guía</h2><div class="gcols">` + GUIDE.map(([t, x]) => `<div><div class="sec-t">${esc(t)}</div><p>${esc(x)}</p></div>`).join('') + '</div>'); }
 function credits() {
   modal(`<div class="pag">Doc Element · v${CFG.VERSION} · 10 temporadas: ${SNAME.join(', ')}</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
   <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Vega, Ibarra, Nakamura, Adeyemi, Ríos, Quispe y Duarte.</p></div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos, los elementos 119 a 126, las especies y la historia son ficción.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>Todo se consigue jugando. Comprarlo o donar solo ayuda al equipo.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
 }
-function settings() {
-  const tg = (k, t) => `<button class="btn ${S.set[k] ? 'pri' : 'gh'}" data-act="set" data-arg="${k}">${t}: ${S.set[k] ? 'Sí' : 'No'}</button>`;
-  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}${tg('kids', '🧸 Modo infantil')}${tg('big', '🔠 Letra grande')}${tg('hc', '◐ Alto contraste')}${tg('calm', '☾ Sin animaciones')}${tg('aula', '🎓 Modo aula')}</div><p class="m sm">Modo aula: abre todos los niveles y elementos en el equipo del profe, para enseñar.</p><p class="m sm">Modo infantil: la temporada 2 habla de medicinas y del cuerpo sin mencionar drogas, alcohol ni tabaco, y El Espejo queda cerrado. Mismos retos.</p><p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button><button class="btn gh" data-act="diag">🤖 Diagnóstico</button><button class="btn gh" data-act="labBak">💾 Copias</button></div>`);
-  $('#impF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = DE.eco.migrate(o); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); if (DE.kids) DE.kids.apply(!!S.set.kids); save(true); closeModal(); hud(); renderTray(); setTab(TAB); DE.eco.apply(); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); });
-}
+const settings = t => DE.set.sheet(t);
+function importSave(f) { if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = DE.eco.migrate(o); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); if (DE.kids) DE.kids.apply(!!S.set.kids); save(true); closeModal(); hud(); renderTray(); setTab(TAB); DE.eco.apply(); DE.set.apply(); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); }
 function download(text, fname, mime) { try { const b = new Blob([text], { type: mime || 'text/plain' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('Archivo: ' + esc(fname), 'ok'); return true; } catch (e) { toast('No se pudo guardar el archivo', 'bad'); return false; } }
 function exportSave() { download(JSON.stringify(S), 'doc-element-partida-' + dateKey() + '.json', 'application/json'); }
 async function shareOut(text, fname) { // Compartir del sistema (Bluetooth, Quick Share, AirDrop, WhatsApp…) → portapapeles → archivo
@@ -1157,14 +1135,14 @@ const ACT = {
   pick: (id, el) => pick(id, el), fight: a => { const [L, i] = two(a); startBattle(L, i); }, throw: k => throwCard(+k), flee: () => flee(),
   abandon: () => { if (MIS) failMission('Abandonaste la misión.'); }, tomap: () => { closeModal(); setTab('bt'); }, toship: () => { closeModal(); setTab('nave'); },
   det: id => detail(id), filt: f => { FF = f; renderFr(); }, txl: L => txLevel(+L), talk: () => nextLine(),
-  menu: () => menu(), guide: () => guide(), credits: () => credits(), settings: () => settings(), diag: () => diag(), fs: () => fullscreen(), vok: () => document.body.classList.add('vok'),
-  set: k => { if (k === 'aula' && !S.set.aula && !DE.lab.aula(true)) return; S.set[k] = S.set[k] ? 0 : 1; save(); settings(); DE.lab.apply(); if (k === 'aula') { hud(); renderTray(); } if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'kids' && DE.kids) { DE.kids.apply(!!S.set.kids); hud(); } if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
+  menu: () => menu(), guide: () => guide(), credits: () => credits(), diag: () => diag(), fs: () => fullscreen(), vok: () => document.body.classList.add('vok'),
+  set: k => { if (k === 'aula' && !S.set.aula && !DE.lab.aula(true)) return; S.set[k] = S.set[k] ? 0 : 1; save(); settings(); if (k === 'aula') { hud(); renderTray(); } if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'kids' && DE.kids) { DE.kids.apply(!!S.set.kids); hud(); }; DE.set.apply(); },
   daily: () => { if (!D.levelDone(S, 1)) return toast('Completa el nivel 1 primero'); closeModal(); const d = new Date(); startChallenge('daily', d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); },
   chskip: () => chalSkip(), chquit: () => chalEnd(true), cards: () => printCards(), report: () => download(reportCSV(), 'informe-doc-element-' + dateKey() + '.csv', 'text/csv'), dshare: t => shareOut(t),
-  export: () => exportSave(), reset: () => { if (confirm('¿Borrar toda tu partida? No se puede deshacer.')) { S = D.newState(); save(true); location.reload(); } },
+  export: () => exportSave(), reset: () => { if (confirm(DE.i18n.t('¿Borrar toda tu partida? No se puede deshacer.'))) { S = D.newState(); save(true); location.reload(); } },
   donate: () => DE.eco.links(), channel: () => { if (CFG.CHANNEL_URL) DE.ACTX.out(CFG.CHANNEL_URL); else toast('Los videos llegan pronto a la página oficial'); },
   tocover: () => { closeModal(); cover(); }, cont: () => enterGame(), 
-  newgame: () => { if ((S.intro || Object.keys(S.prog).length) && !confirm('¿Empezar de cero? Se borrará tu partida actual.')) return; { const keep = [S.own, S.eq, S.full, S.set]; S = D.newState(); S.seen = {}; S.v4 = 1; [S.own, S.eq, S.full, S.set] = keep; } save(true); clearLab(true); Forge.log = []; DE.eco.apply(); enterGame(); },
+  newgame: () => { if ((S.intro || Object.keys(S.prog).length) && !confirm(DE.i18n.t('¿Empezar de cero? Se borrará tu partida actual.'))) return; { const keep = [S.own, S.eq, S.full, S.set]; S = D.newState(); S.seen = {}; S.v4 = 1; [S.own, S.eq, S.full, S.set] = keep; } save(true); clearLab(true); Forge.log = []; DE.eco.apply(); enterGame(); },
   snext: () => { if (SI < SLIDES.length - 1) { SI++; slide(); } else endSlides(); }, sskip: () => skipSlides(),
   ending: n => { closeModal(); n = +n || 1; S.end = Math.max(S.end || 0, n); save(); hud(); slides(n === 1 ? STORY.ending : STORY['s' + n + 'e'], () => { setTab('nave'); if (n >= 10) return credits(); const nx = nextOpen(); modal(`<div class="pag">Fin de la temporada ${n}</div><h2 class="mega">${esc(SNAME[n])}</h2><p>${CREW[n - 1] ? 'Alguien más despertó: <b class="w">' + esc(CREW[n - 1].n) + '</b> te espera a bordo.' : ''} La historia sigue en la temporada ${n + 1}.</p><div class="row">${nx ? `<button class="btn pri" data-act="travel" data-arg="${nx}">Seguir ▸</button>` : ''}<button class="btn gh" data-act="close">Pasear por la nave</button></div>`); }); }
 };
@@ -1196,20 +1174,22 @@ function tick(dt) {
   DE.retos.tick(dt);
   regen += dt; if (regen >= 2) { regen = 0; if (S.en < 100) { S.en++; hud(); } }
 }
-let anaT = 0;
+let anaT = 0, sceT = 0; let tinT = 0;
 function frame(t) {
-  const dt = Math.min(.1, (t - (last || t)) / 1000); last = t;
+  if (S.set.f30 && t - last < 30) return requestAnimationFrame(frame);
+  DE.set.meter((t - (last || t)) / 1000); const dt = Math.min(.1, (t - (last || t)) / 1000); last = t;
   if (!TEST) tick(dt);
   if (DE.school) DE.school.frame(t);
   if (TAB === 'nave') DE.world.frame(dt); DE.retos.frame();
-  if (MUS.ctx) { const mm = BT || DE.world.inv() ? 'battle' : SO ? 'sort' : document.getElementById('cover') || document.getElementById('story') ? 'menu' : 'lab'; if (mm !== MUS.mode) MUS.mode = mm; }
+  if (DE.audio.on && (sceT -= dt) < 0) { sceT = .25; DE.audio.go(scene()); }
+  if ((tinT -= dt) < 0) { tinT = .5; DE.tinta.apply(); }
   if (TAB === 'lab' && Lab.mode === 'mol' && (Lab.dirty || Lab.ghost || Lab.sel != null || t / 1000 < Lab.animT || BT)) { const d = Lab.dirty; Lab.dirty = false; draw(); if (d || (anaT += dt) > .5) { anaT = 0; analysis(); if (MIS && MIS.p.k === 'm' && d) renderSide(); } }
   requestAnimationFrame(frame);
 }
 
 /* ---------- arranque ---------- */
 function boot() {
-  load(); giftLevel(1); if (DE.kids) DE.kids.apply(!!S.set.kids); setTimeout(() => DE.lab.apply(), 0);
+  load(); giftLevel(1); if (DE.kids) DE.kids.apply(!!S.set.kids); setTimeout(() => DE.set.apply(), 0);
   document.body.innerHTML = `<div id="app">
   <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b></div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
   <main id="stage">
@@ -1227,17 +1207,17 @@ function boot() {
   bindCanvas(); window.addEventListener('resize', resize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
   DE.nave.mount(); DE.eco.apply(); hud(); setTab('nave'); renderTray(); showLine(['eter', 'neutral', 'Muévete arrastrando el dedo o con las flechas. La flecha amarilla te lleva a tu misión.']); cover(); requestAnimationFrame(frame);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { save(true); if (MUS.ctx) MUS.stop(); } });
-  document.addEventListener('pointerdown', () => MUS.start());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { save(true); DE.audio.sleep(); } else DE.audio.start(); });
+  document.addEventListener('pointerdown', () => DE.audio.start()); document.addEventListener('keydown', () => DE.audio.start());
   if (window.Capacitor) document.body.classList.add('native', 'vok');
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !TEST) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').catch(() => { }); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || document.querySelector('.upd')) return; const u = document.createElement('button'); u.className = 'upd'; u.textContent = '✦ Nueva versión de Doc Element lista · toca para actualizar'; u.onclick = () => { save(true); location.reload(); }; document.body.appendChild(u); }); }
 }
 function freeGhost(id) { if (MIS || BT) return; clearLab(true); const bp = bpOf(id, true); Lab.view = { x: 0, y: 0, z: 1 }; Lab.ghost = { free: id, atoms: bp.atoms.map(a => ({ ...a, f: null })), bonds: bp.bonds, withH: true }; const g = Lab.ghost; redraw(); requestAnimationFrame(() => { resize(); if (Lab.ghost === g) fit(g.atoms); }); }
 const layOf = id => { const b = bpOf(id, true); return { a: b.atoms.map(a => [a.el, a.x, a.y]), b: b.bonds.map(x => [x.a, x.b, x.o]) }; };
-DE.k = { freeGhost, layOf, renderForge, line: showLine, nextInfo, roomLocks, roomOfP, KIND, icOf, SEASON, SNAME, axis, crewAwake, CREW, rankN, travel, openRoom, bpOf, drawMini, colOf, known: id => id[0] === '@' ? S.el[id.slice(1)] === 1 : !!S.fr[id], setTravel: v => { TRAVEL = v; }, talking: () => TQ.length > 0, setFilt: f => { FF = f; }, voz: (t, w) => VOZ.say(t, w), win, lose, dOf, S: () => S, save, toast, modal, closeModal, sfx, vib, say, talk, renderSide, startChallenge, shareOut, download, hud, Lab, Forge, React: React_, fxBurst, setTab, setMode, clearLab, startProblem, quiet: () => QUIET, MIS: () => MIS, BT: () => BT, SO: () => SO, TAB: () => TAB,
+DE.k = { importSave, resize: () => { resize(); DE.world.size(); }, freeGhost, layOf, renderForge, line: showLine, nextInfo, roomLocks, roomOfP, KIND, icOf, SEASON, SNAME, axis, crewAwake, CREW, rankN, travel, openRoom, bpOf, drawMini, colOf, known: id => id[0] === '@' ? S.el[id.slice(1)] === 1 : !!S.fr[id], setTravel: v => { TRAVEL = v; }, talking: () => TQ.length > 0, setFilt: f => { FF = f; }, voz: (t, w) => VOZ.say(t, w), win, lose, dOf, S: () => S, save, toast, modal, closeModal, sfx, vib, say, talk, renderSide, startChallenge, shareOut, download, hud, Lab, Forge, React: React_, fxBurst, setTab, setMode, clearLab, startProblem, quiet: () => QUIET, MIS: () => MIS, BT: () => BT, SO: () => SO, TAB: () => TAB,
   atomRect: id => { const a = A(id), cv = $('#cv'); if (!a || !cv) return null; const c = cv.getBoundingClientRect(), [x, y] = w2s(a.x, a.y), r = (rad(a) || 30) * Lab.view.z + 6; return { left: c.left + x - r, top: c.top + y - r, width: 2 * r, height: 2 * r }; },
   bondRect: b => { const p = A(b.a), q = A(b.b), cv = $('#cv'); if (!p || !q || !cv) return null; const c = cv.getBoundingClientRect(), [x, y] = w2s((p.x + q.x) / 2, (p.y + q.y) / 2); return { left: c.left + x - 16, top: c.top + y - 16, width: 32, height: 32 }; } };
-DE.ui = { achSheet, checkAch, ACH, CREW, crewAwake, VOZ, custom, lookSet, openRoom, renderHub, roomLocks, TAB: () => TAB, startChallenge, CH: () => CH, chalSkip, chalEnd, chalList, labEls, cardsHTML, reportCSV, shareOut, MUS, Lab, Forge, React: React_, spawn, spawnMono, tapAtom, tapBond, dropAtom, synth, autoH, clearLab, buildSmiles, addNuc, fuse, rxAdd, rxCoef, react, startProblem, startBattle, throwCard, openProblem, setTab, setMode, closeModal, renderMap, renderFr, renderSide, detail, txLevel, menu, guide, credits, settings, endBattle, sortTap, SO: () => SO,
+DE.ui = { achSheet, checkAch, ACH, CREW, crewAwake, VOZ, custom, lookSet, openRoom, renderHub, roomLocks, TAB: () => TAB, startChallenge, CH: () => CH, chalSkip, chalEnd, chalList, labEls, cardsHTML, reportCSV, shareOut, Lab, Forge, React: React_, spawn, spawnMono, tapAtom, tapBond, dropAtom, synth, autoH, clearLab, buildSmiles, addNuc, fuse, rxAdd, rxCoef, react, startProblem, startBattle, throwCard, openProblem, setTab, setMode, closeModal, renderMap, renderFr, renderSide, detail, txLevel, menu, guide, credits, settings, endBattle, sortTap, SO: () => SO,
   guideStep, tick, delSel, undo, flee, failMission, useHint, render: () => { draw(); analysis(); }, quiet: v => { QUIET = !!v; }, slides, decide, kit, nextOpen, refresh: () => { hud(); renderTray(); if (TAB === 'nave') renderHub(); else setTab(TAB); }, state: () => S, setState: s => { S = D.sanitize(s); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); hud(); renderTray(); renderSide(); }, MIS: () => MIS, BT: () => BT, squit: () => ACT.squit(), enterGame, identify, toGraph, KEY, TEST, talk, say };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

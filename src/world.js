@@ -7,7 +7,7 @@
    ============================================================ */
 'use strict';
 (function () {
-const F = DE.fig, { INK, mix, box, circ, ell, poly, line, txt, glow, P, FOE, COLS } = F;
+const F = DE.fig, Z = DE.tinta, { INK, mix, box, circ, ell, poly, line, txt, glow, P, FOE, COLS } = F;
 const TAU = Math.PI * 2, WALL = 62, clamp = DE.clamp, W = 3300, H = 1500;
 /* ---------- plano ---------- r = [x, y, ancho, alto] del piso; st = estación (donde se usa el cuarto) */
 const ROOMS = {
@@ -82,7 +82,7 @@ const SKY = (() => { const r = DE.mulberry(11), a = []; for (let i = 0; i < 230;
 function sky(x) {
   const g = x.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#0a0d26'); g.addColorStop(.55, '#10143a'); g.addColorStop(1, '#0b1030'); x.fillStyle = g; x.fillRect(0, 0, VW, VH);
   const px = -cam.x * cam.z * .05, py = -cam.y * cam.z * .05; glow(x, VW * .8 + px, VH * .9 + py, VH * .9, '#3a2f8f', .5); glow(x, VW * .3 + px, VH * .18 + py, VH * .7, '#0f5f86', .4);
-  const R = VH * .3, X = VW * .92 + px * 1.6, Y = VH * .3 + py * 1.4; circ(x, X, Y, R, '#ef8a5a', 0); x.save(); x.beginPath(); x.arc(X, Y, R, 0, TAU); x.clip(); [[-.5, '#f6ab74'], [-.1, '#d9703f'], [.35, '#f3a066']].forEach(([k, q]) => { x.fillStyle = q; x.fillRect(X - R, Y + R * k, 2 * R, R * .2); }); circ(x, X + R * .5, Y + R * .3, R * 1.15, null, R * .62, 'rgba(14,12,46,.55)'); x.restore(); ell(x, X, Y, R * 1.65, R * .3, null, R * .07, 'rgba(255,226,190,.55)', -.25);
+  const R = VH * .3, X = VW * .92 + px * 1.6, Y = VH * .3 + py * 1.4; circ(x, X, Y, R, '#ef8a5a', 0); x.save(); x.beginPath(); x.arc(X, Y, R, 0, TAU); x.clip(); [[-.5, '#f6ab74'], [-.1, '#d9703f'], [.35, '#f3a066']].forEach(([k, q]) => { x.fillStyle = q; x.fillRect(X - R, Y + R * k, 2 * R, R * .2); }); x.save(); x.translate(X, Y); x.fillStyle = Z.tone(x, 'punto', 'rgba(18,18,31,.5)', .5); x.beginPath(); x.arc(R * .35, R * .2, R, 0, TAU); x.fill(); x.restore(); circ(x, X + R * .5, Y + R * .3, R * 1.15, null, R * .62, 'rgba(14,12,46,.55)'); x.restore(); ell(x, X, Y, R * 1.65, R * .3, null, R * .07, 'rgba(255,226,190,.55)', -.25);
   SKY.forEach(s => { const X1 = ((s[0] * VW * 1.2 - T * 14 * s[3] - cam.x * cam.z * s[3] * .3) % (VW + 20) + VW + 20) % (VW + 20) - 10, Y1 = ((s[1] * VH - cam.y * cam.z * s[3] * .3) % VH + VH) % VH; x.globalAlpha = s[4] > .85 ? .5 + .5 * Math.sin(T * 3 + s[0] * 40) : .75; x.fillStyle = s[4] > .7 ? '#a8e6ff' : s[4] < .12 ? '#ffc9a0' : '#fff'; x.fillRect(X1, Y1, s[2], s[2]); }); x.globalAlpha = 1;
 }
 /* ---------- nave fija (en caché por cuadros) ---------- */
@@ -107,13 +107,14 @@ function drawStatic(x, X, Y, Wd, Hd) {
     const s = id === 'camarote' ? 22 : id ? 52 : 60; x.strokeStyle = mix(f, -.14); x.lineWidth = 2;
     if (id === 'camarote') for (let j = 0, i = r[1]; i < r[1] + r[3]; i += s, j++) { x.beginPath(); x.moveTo(r[0], i); x.lineTo(r[0] + r[2], i); x.stroke(); for (let k = r[0] + (j % 3) * 40; k < r[0] + r[2]; k += 120) { x.beginPath(); x.moveTo(k, i); x.lineTo(k, i + s); x.stroke(); } }
     else { for (let i = 0; i * s < r[2]; i++) for (let j = 0; j * s < r[3]; j++) if ((i * 7 + j * 11 + i * j) % 5 === 0) { x.fillStyle = mix(f, (i + j) % 2 ? .06 : -.05); x.fillRect(r[0] + i * s, r[1] + j * s, s, s); } x.beginPath(); for (let i = r[0] + s; i < r[0] + r[2]; i += s) { x.moveTo(i, r[1]); x.lineTo(i, r[1] + r[3]); } for (let i = r[1] + s; i < r[1] + r[3]; i += s) { x.moveTo(r[0], i); x.lineTo(r[0] + r[2], i); } x.stroke(); }
-    x.fillStyle = 'rgba(10,10,30,.2)'; if (id) x.fillRect(r[0], r[1], r[2], 12); x.fillStyle = 'rgba(10,10,30,.1)'; if (id) x.fillRect(r[0], r[1], 9, r[3]);
+    x.globalAlpha = .34; x.fillStyle = Z.tone(x, 'raya', INK, .36); if (id) { x.beginPath(); x.moveTo(r[0], r[1]); x.lineTo(r[0] + r[2], r[1]); x.lineTo(r[0] + r[2], r[1] + 13); x.lineTo(r[0] + 40, r[1] + 26); x.lineTo(r[0] + 15, r[1] + r[3]); x.lineTo(r[0], r[1] + r[3]); x.fill(); }
+    x.globalAlpha = .1; x.fillStyle = Z.tone(x, Z.PRINT[Z.season() - 1][3], INK, .5); x.beginPath(); x.moveTo(r[0] + r[2], r[1] + r[3] * .25); x.lineTo(r[0] + r[2], r[1] + r[3]); x.lineTo(r[0] + r[2] * .2, r[1] + r[3]); x.fill(); x.globalAlpha = 1;
     if (n === 0 || r === COR) { for (let i = COR[0] + 20; i < COR[0] + COR[2]; i += 88) { x.fillStyle = '#ffd23f'; x.fillRect(i, 746, 46, 7); } } x.restore();
-    if (id) floorArt(x, id, r);
+    if (id) floorArt(x, id, r); if (id) Z.frame(x, [[r[0] - 2, r[1] - WALL - 2], [r[0] + r[2] + 2, r[1] - WALL - 2], [r[0] + r[2] + 2, r[1] + r[3] + 2], [r[0] - 2, r[1] + r[3] + 2]], 8, INK, n);
   });
 }
 function wallArt(x, id, r) {
-  const a = ROOMS[id].a, y = r[1] - WALL, nm = DE.ship.ROOM[id].n.toUpperCase(); x.font = '25px Titulos,"Arial Narrow",sans-serif'; const w = x.measureText(nm).width + 26, q = ROOMS[id].door && r[1] > 900 ? r[0] + (ROOMS[id].door - r[0] > r[2] / 2 ? 18 : r[2] - w - 18) : r[0] + r[2] / 2 - w / 2;
+  const a = ROOMS[id].a, y = r[1] - WALL, nm = DE.i18n.t(DE.ship.ROOM[id].n).toUpperCase(); x.font = '25px Titulos,"Arial Narrow",sans-serif'; const w = x.measureText(nm).width + 26, q = ROOMS[id].door && r[1] > 900 ? r[0] + (ROOMS[id].door - r[0] > r[2] / 2 ? 18 : r[2] - w - 18) : r[0] + r[2] / 2 - w / 2;
   box(x, q, y + 14, w, 32, 6, INK, 0); box(x, q + 3, y + 17, w - 6, 26, 4, a, 0); txt(x, nm, q + w / 2, y + 31, 23, INK);
   const win = (X, W1) => { box(x, X, y + 11, W1, 36, 9, '#0d1438', 3.5); for (let i = 0; i < 7; i++) { x.fillStyle = '#fff'; x.fillRect(X + 8 + (i * 29) % (W1 - 16), y + 17 + (i * 11) % 24, 2.2, 2.2); } line(x, [[X + 9, y + 18], [X + 16, y + 18]], '#8fe3ff', 3); };
   if (id === 'obs') { win(r[0] + 14, 66); win(r[0] + 226, 66); } if (id === 'puente') { win(r[0] + 20, 110); win(r[0] + 340, 110); } if (id === 'camarote') win(r[0] + 14, 56); if (id === 'antena') win(r[0] + 14, 60);
@@ -138,7 +139,7 @@ function chunk(i, j) {
   if (chunks.size > 60) { let o = null, ot = 1e9; chunks.forEach((v, n) => { if (v.t < ot) { ot = v.t; o = n; } }); chunks.delete(o); } return q;
 }
 let budget = 3;
-function sprite(q, id) { const k = q.t + JSON.stringify(q.p); let s = sprites.get(k); if (s && (s.s === KS || KT > 0)) return s; const w = q.m.w + 60, h = q.m.d + q.m.h + 110, cn = canvas(w * KS, h * KS), x = cn.getContext('2d'); x.scale(KS, KS); x.translate(30, h - 14); q.m.s(x, q.p); s = { cn, s: KS, w, h }; sprites.set(k, s); return s; }
+function sprite(q, id) { const k = q.t + JSON.stringify(q.p); let s = sprites.get(k); if (s && (s.s === KS || KT > 0)) return s; const w = q.m.w + 60, h = q.m.d + q.m.h + 110, cn = canvas(w * KS, h * KS), x = cn.getContext('2d'); x.scale(KS, KS); x.translate(30, h - 14); q.m.s(x, q.p); x.setTransform(1, 0, 0, 1, 0, 0); x.scale(KS, KS); Z.shade(x, w, h); s = { cn, s: KS, w, h }; sprites.set(k, s); return s; }
 /* ---------- invasión: neutraliza cada familia con su opuesto ---------- */
 const AMMO = [['base', 'Base', 'OH⁻', '#6f8dff'], ['acido', 'Ácido', 'H⁺', '#9be83a'], ['red', 'Reductor', 'e⁻', '#e08bff'], ['oxi', 'Oxidante', '⊕', '#ff8a3c']];
 function defend(o) { INV = { n: o.n || 8, types: o.types || ['acido', 'base'], boss: o.boss || 0, born: 0, dead: 0, foes: [], shots: [], hp: 5, inm: 1.5, wait: 1.2, am: 0, cd: 0, cb: o.cb, D: null, dt: 0, t: 0, speed: o.speed || 88 }; me.path = null; me.then = null; acts.invUI && acts.invUI(INV); }
@@ -156,7 +157,7 @@ function stepInv(dt) {
   v.foes.forEach(f => { f.hit -= dt; const k = near(f.x, f.y), D = v.D; let tx = me.x, ty = me.y; if (k >= 0 && D && D[k] > 1) { let b = k; const i = k % GW; for (const n of [k - 1, k + 1, k - GW, k + GW]) if (n >= 0 && n < D.length && D[n] >= 0 && Math.abs(n % GW - i) < 2 && D[n] < D[b]) b = n; tx = cx(b); ty = cy(b); } const d = Math.hypot(tx - f.x, ty - f.y) || 1; f.dx = (me.x - f.x) / 200; f.dy = (me.y - f.y) / 200; f.dx = clamp(f.dx, -1, 1); f.dy = clamp(f.dy, -1, 1); let mx = (tx - f.x) / d, my = (ty - f.y) / d; v.foes.forEach(g => { if (g !== f) { const q = Math.hypot(f.x - g.x, f.y - g.y); if (q < 36 && q > 0) { mx += (f.x - g.x) / q * .7; my += (f.y - g.y) / q * .7; } } }); const sp = f.sp * (f.mad ? 1.35 : 1) * dt, nx = f.x + mx * sp, ny = f.y + my * sp; if (inFloor(nx, f.y)) f.x = nx; if (inFloor(f.x, ny)) f.y = ny;
     if (Math.hypot(f.x - me.x, f.y - me.y) < (f.boss ? 42 : 27) && v.inm <= 0) { v.hp--; v.inm = 1.3; SHAKE = .4; DE.k.sfx('boom'); DE.k.vib(60); burst(me.x, me.y - 30, '#ff5d6e', 16); acts.invUI && acts.invUI(v); } });
   v.shots.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; if (!inFloor(s.x, s.y + 22)) { s.t = 0; burst(s.x, s.y, s.c, 5); } v.foes.forEach(f => { if (s.t <= 0 || f.hp <= 0 || Math.hypot(f.x - s.x, f.y - 20 - s.y) > (f.boss ? 44 : 25)) return; s.t = 0; const q = FOE[f.k];
-      if (q.by === s.k) { f.hp--; f.hit = .2; burst(f.x, f.y - 20, q.c, 12); DE.k.sfx('hit'); if (f.hp <= 0) { v.dead++; burst(f.x, f.y - 20, '#fff', 22); TX.push({ x: f.x, y: f.y - 50, t: 1.5, s: q.msg, c: '#fff' }); DE.k.sfx('ok'); acts.invUI && acts.invUI(v); } else if (f.boss && f.hp % 3 === 0) { f.k = v.types[(v.types.indexOf(f.k) + 1) % v.types.length]; TX.push({ x: f.x, y: f.y - 90, t: 1.4, s: '¡Cambió a ' + FOE[f.k].n + '!', c: FOE[f.k].c }); } }
+      if (q.by === s.k) { f.hp--; f.hit = .2; burst(f.x, f.y - 20, q.c, 12); DE.k.sfx('hit'); if (f.hp <= 0) { v.dead++; burst(f.x, f.y - 20, '#fff', 22); TX.push({ x: f.x, y: f.y - 58, t: .55, s: Z.word(v.dead % 3), c: '#fff', pow: q.c }, { x: f.x, y: f.y - 104, t: 1.5, s: q.msg, c: '#fff' }); DE.k.sfx('ok'); acts.invUI && acts.invUI(v); } else if (f.boss && f.hp % 3 === 0) { f.k = v.types[(v.types.indexOf(f.k) + 1) % v.types.length]; TX.push({ x: f.x, y: f.y - 90, t: 1.4, s: '¡Cambió a ' + FOE[f.k].n + '!', c: FOE[f.k].c }); } }
       else { f.mad = 1; TX.push({ x: f.x, y: f.y - 50, t: 1, s: 'No reacciona', c: '#ffb0b8' }); DE.k.sfx('bad'); } }); });
   v.shots = v.shots.filter(s => s.t > 0); v.foes = v.foes.filter(f => f.hp > 0);
   if (v.hp <= 0) return endInv(false); if (v.dead >= total) endInv(true);
@@ -210,7 +211,7 @@ function step(dt) {
 /* ---------- dibujo ---------- */
 function door(x, d) { const L = LOCK[d.id], o = d.o, y = d.y; x.save(); x.beginPath(); x.rect(d.x - 48, y - 66, 96, 74); x.clip(); [-1, 1].forEach(s => { const X = d.x + (s < 0 ? -48 : 0) + s * o * 46; box(x, X, y - 60, 48, 64, 4, L ? '#56607e' : '#dfe6f4', 3.5); box(x, X + (s < 0 ? 33 : 5), y - 40, 10, 24, 3, L ? '#ff5d6e' : ROOMS[d.id].a, 2.5); }); x.restore(); box(x, d.x - 54, y - 74, 108, 14, 5, mix(CW, -.35), 3.5); circ(x, d.x, y - 67, 4.5, L ? '#ff5d6e' : '#5ef2a2', 2); if (L) { box(x, d.x - 17, y - 42, 34, 28, 6, '#ffc23a', 3.5); x.beginPath(); x.arc(d.x, y - 43, 10, Math.PI, 0); x.lineWidth = 5; x.strokeStyle = INK; x.stroke(); circ(x, d.x, y - 29, 4, INK, 0); } }
 function draw() {
-  const x = c; x.setTransform(DPR, 0, 0, DPR, 0, 0); sky(x); const sh = SHAKE > 0 ? SHAKE * 14 : 0; x.translate(VW / 2 + (Math.random() - .5) * sh, VH / 2 + (Math.random() - .5) * sh); x.scale(cam.z, cam.z); x.translate(-cam.x, -cam.y);
+  const x = c; Z.live(T); x.setTransform(DPR, 0, 0, DPR, 0, 0); sky(x); const sh = SHAKE > 0 && DE.k.S().set.shk ? SHAKE * 14 : 0; x.translate(VW / 2 + (Math.random() - .5) * sh, VH / 2 + (Math.random() - .5) * sh); x.scale(cam.z, cam.z); x.translate(-cam.x, -cam.y);
   const X0 = cam.x - VW / 2 / cam.z, Y0 = cam.y - VH / 2 / cam.z, X1 = X0 + VW / cam.z, Y1 = Y0 + VH / cam.z, on = (a, b, m) => a > X0 - m && a < X1 + m && b > Y0 - m && b < Y1 + m * 1.6;
   if (X0 < 120) [650, 830].forEach((y, i) => { const f = 1 + Math.sin(T * 30 + i) * .12; glow(x, 30, y, 150, '#47b6ff', .5); poly(x, [[72, y - 52], [-120 * f, y], [72, y + 52]], '#3d8bff', 0); poly(x, [[72, y - 34], [-60 * f, y], [72, y + 34]], '#8fe3ff', 0); poly(x, [[72, y - 16], [-10 * f, y], [72, y + 16]], '#fff', 0); });
   budget = 3; for (let j = Math.max(0, Math.floor(Y0 / CH)); j <= Math.min(3, Math.floor(Y1 / CH)); j++) for (let i = Math.max(0, Math.floor(X0 / CH)); i <= Math.min(7, Math.floor(X1 / CH)); i++) { const q = chunk(i, j); x.drawImage(q.cn, i * CH - 1, j * CH - 1, CH + 2, CH + 2); }
@@ -218,18 +219,18 @@ function draw() {
   const n = VM.next && !LOCK[VM.next] && ROOMS[VM.next]; if (n && !INV) { const [a, b] = n.st, q = (T * .9) % 1; ell(x, a, b, 40 + q * 26, 20 + q * 13, null, 5 * (1 - q) + .5, '#ffd23f'); }
   if (me.path && me.path.length > 2) { x.save(); x.globalAlpha = .75; x.setLineDash([3, 15]); x.lineDashOffset = -T * 40; line(x, [[me.x, me.y], ...me.path], '#ffd23f', 6); x.restore(); }
   ORBS.forEach(o => { if (T < o.w || !on(o.x, o.y, 40)) return; const y = o.y - 14 + Math.sin(T * 3 + o.x) * 4; ell(x, o.x, o.y, 9, 4, 'rgba(8,8,20,.3)', 0); ell(x, o.x, y, 15, 5, null, 2, '#fff', T % TAU); circ(x, o.x, y, 7, o.c, 2.5); circ(x, o.x - 2, y - 2, 2, '#fff', 0); });
-  const L = []; PROPS.forEach(q => { if (!on(q.x + q.m.w / 2, q.y - 40, 190)) return; L.push([q.y, () => { const s = sprite(q); x.drawImage(s.cn, q.x - 30, q.y - s.h + 14, s.w, s.h); if (q.m.a) { x.save(); x.translate(q.x, q.y); q.m.a(x, q.t === 'eter' ? { mood: VM.eter } : q.p.brid ? { alert: VM.threat || INV } : q.p, T); x.restore(); } }]); });
+  const L = []; PROPS.forEach(q => { if (!on(q.x + q.m.w / 2, q.y - 40, 190)) return; L.push([q.y, () => { const s = sprite(q); x.save(); x.translate(q.x, q.y); Z.wob(x, q.x); x.drawImage(s.cn, -30, 14 - s.h, s.w, s.h); x.restore(); if (q.m.a) { x.save(); x.translate(q.x, q.y); Z.wob(x, q.x); q.m.a(x, q.t === 'eter' ? { mood: VM.eter } : q.p.brid ? { alert: VM.threat || INV } : q.p, T); x.restore(); } }]); });
   DOORS.forEach(d => { if (on(d.x, d.y, 90)) L.push([d.y + 2, () => door(x, d)]); });
   CREW().forEach(q => { if (on(q.x, q.y, 90)) L.push([q.y, () => { x.save(); x.translate(q.x, q.y); F.person(x, DE.CH.clean(q.look), Math.cos(T * .35 + q.i * 2) > 0 ? 'r' : 'l', T * 6, 0, { t: T, k: q.i, alpha: q.ghost ? .45 + .15 * Math.sin(T * 3 + q.i) : 1, nof: 1 }); if (NEAR && NEAR.crew === q.i) txt(x, q.n, 0, -96, 19, '#fff'); x.restore(); }]); });
   if (eq().pet && F.PET[eq().pet]) L.push([pet.y, () => { x.save(); x.translate(pet.x, pet.y); ell(x, 0, 0, 13, 5, 'rgba(8,8,20,.3)', 0); x.scale(pet.dir, 1); F.PET[eq().pet](x, T, pet.m); x.restore(); }]);
-  L.push([me.y, () => { if (INV && INV.inm > 0 && Math.sin(T * 40) > .2) return; x.save(); x.translate(me.x, me.y); x.scale(1.06, 1.06); F.person(x, look(), me.dir, me.ph, me.mov, { t: T, k: 7, alpha: VM.fade ? .55 + .2 * Math.sin(T * 2) : 1 }); x.restore(); }]);
+  L.push([me.y, () => { if (INV && INV.inm > 0 && Math.sin(T * 40) > .2) return; x.save(); x.translate(me.x, me.y); x.scale(1.06, 1.06); F.person(x, look(), me.dir, me.ph, me.mov, { t: T, k: 7, coat: 1, alpha: VM.fade ? .55 + .2 * Math.sin(T * 2) : 1 }); x.restore(); }]);
   if (INV) INV.foes.forEach(f => L.push([f.y, () => { x.save(); x.translate(f.x, f.y); F.foe(x, f.k, T + f.r, f); x.restore(); }]));
   L.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
   IDS.forEach(id => { if (!LOCK[id]) return; const r = ROOMS[id].r; x.fillStyle = 'rgba(9,10,32,.72)'; x.fillRect(r[0], r[1] - WALL, r[2], r[3] + WALL); box(x, r[0] + r[2] / 2 - 90, r[1] + 92, 180, 74, 12, 'rgba(18,18,31,.92)', 3, '#ffc23a'); txt(x, DE.ship.ROOM[id].n, r[0] + r[2] / 2, r[1] + 116, 26, '#fff'); txt(x, LOCK[id], r[0] + r[2] / 2, r[1] + 145, 17, '#ffc23a'); });
   if (INV) INV.shots.forEach(s => { circ(x, s.x, s.y, 9, s.c, 3); circ(x, s.x - 2, s.y - 3, 3, '#fff', 0); });
   FXS.forEach(f => { x.globalAlpha = Math.min(1, f.t * 3); circ(x, f.x, f.y, f.r * Math.min(1, f.t * 2.5), f.c, 0); }); x.globalAlpha = 1;
   if (n && !INV) { const [a, b] = n.st, y = b - 118 + Math.sin(T * 4) * 7; if (Math.hypot(me.x - a, me.y - b) > 60) { poly(x, [[a - 17, y - 14], [a + 17, y - 14], [a, y + 11]], '#ffd23f', 4); box(x, a - 13, y - 48, 26, 28, 7, '#ffd23f', 4); txt(x, '!', a, y - 33, 24, INK); } }
-  TX.forEach(f => { x.globalAlpha = Math.min(1, f.t * 2); x.font = '22px Titulos,sans-serif'; x.textAlign = 'center'; x.lineWidth = 6; x.strokeStyle = INK; x.strokeText(f.s, f.x, f.y); x.fillStyle = f.c; x.fillText(f.s, f.x, f.y); }); x.globalAlpha = 1;
+  TX.forEach(f => { x.globalAlpha = Math.min(1, f.t * 2); if (f.pow) { Z.star(x, f.x, f.y, 46, f.pow, F.beat() + 1, 5); } x.font = '22px Titulos,sans-serif'; x.textAlign = 'center'; x.lineWidth = 6; x.strokeStyle = INK; const s = DE.i18n.t(f.s); x.strokeText(s, f.x, f.y); x.fillStyle = f.c; x.fillText(s, f.x, f.y); }); x.globalAlpha = 1;
   x.setTransform(DPR, 0, 0, DPR, 0, 0);
   // flecha hacia la misión si está fuera de la pantalla
   const arrow = (wx, wy, col) => { const a = (wx - cam.x) * cam.z + VW / 2, b = (wy - 30 - cam.y) * cam.z + VH / 2; if (a > 30 && a < VW - 30 && b > 40 && b < VH - 40) return; const g = Math.atan2(b - VH / 2, a - VW / 2), R = Math.min(VW / 2 - 60, 230), Q = Math.min(VH / 2 - 60, 170); x.save(); x.translate(VW / 2 + Math.cos(g) * R, VH / 2 + Math.sin(g) * Q); x.rotate(g); poly(x, [[-9, -13], [15, 0], [-9, 13], [-4, 0]], col, 3.5); x.restore(); };
@@ -244,7 +245,7 @@ function drawMini(cn, big) {
   if (INV) INV.foes.forEach(f => circ(x, f.x, f.y, 34, '#ff3d55', 0)); circ(x, me.x, me.y, 7 / s, INK, 0); circ(x, me.x, me.y, 4.6 / s, '#ff3d7a', 0);
 }
 let mt = 0; const running = () => !!cv && document.body.classList.contains('hub') && !document.getElementById('cover') && !document.getElementById('story') && document.getElementById('ov').hidden && !document.querySelector('.fullov:not([hidden])');
-function size() { if (!cv) return; const r = cv.parentNode.getBoundingClientRect(); if (!r.width) return; const w = Math.round(r.width), h = Math.round(r.height), d = Math.min(2, window.devicePixelRatio || 1); if (w === VW && h === VH && d === DPR && cv.width === Math.round(w * d)) return; const k = Math.max(0, zs().findIndex(z => Math.abs(z - cam.tz) < .06 * z)); VW = w; VH = h; DPR = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; cam.tz = zs()[first ? 1 : k]; if (first) { cam.z = cam.tz; first = 0; } KT = 0; }
+function size() { if (!cv) return; const r = cv.parentNode.getBoundingClientRect(); if (!r.width) return; const w = Math.round(r.width), h = Math.round(r.height), d = DE.set.dpr(); if (w === VW && h === VH && d === DPR && cv.width === Math.round(w * d)) return; const k = Math.max(0, zs().findIndex(z => Math.abs(z - cam.tz) < .06 * z)); VW = w; VH = h; DPR = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; cam.tz = zs()[first ? 1 : k]; if (first) { cam.z = cam.tz; first = 0; } KT = 0; }
 let first = 1;
 DE.world = {
   ROOMS, AMMO, HULLS, TRAIL, IDS,

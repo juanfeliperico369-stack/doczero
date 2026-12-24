@@ -59,7 +59,7 @@ const runView = async v => { const LOG = [], log = (...a) => LOG.push(a.join(' '
       await click('[data-act=lookDone]');
       if (shots) { await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${v.name}-escuela.png` }); }
       const sch = await playSchool();
-      ui.push('escuela para bebés: ' + (sch && await page.evaluate(() => { const S = DE.k.S(); return S.seen.school === 1 && !!S.fr.H2O && !!S.fr.O2; })));
+      ui.push('química desde cero: ' + (sch && await page.evaluate(() => { const S = DE.k.S(); return S.seen.school === 1 && !!S.fr.H2O && !!S.fr.O2; })));
       if (shots) { await page.waitForTimeout(500); await page.screenshot({ path: `${shots}/${v.name}-primeros-pasos.png` }); }
       await click('#hubGo [data-act=travel]'); await page.waitForFunction(() => !!DE.ui.MIS(), null, { timeout: 15000 }); ui.push('Doc camina a su misión: true');
       // 1-1 guiado: plano punteado, la pieza correcta brilla
@@ -147,7 +147,7 @@ const runView = async v => { const LOG = [], log = (...a) => LOG.push(a.join(' '
       if (shots) { await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${v.name}-nave.png` }); }
       await ev(() => { DE.ui.setTab('lab'); });
       await click('[data-act=mode][data-arg=mol]');
-      for (const a of ['guide', 'credits', 'settings', 'diag']) { await click('#hud [data-act=menu]'); if (a === 'diag') await click('.sheet [data-act=settings]'); await click(`.sheet [data-act=${a}]`); await page.waitForTimeout(a === 'diag' ? 1500 : 30); await ev(() => DE.ui.closeModal()); }
+      for (const a of ['guide', 'credits', 'settings', 'diag']) { await click('#hud [data-act=menu]'); if (a === 'diag') { await click('.sheet [data-act=settings]'); for (const q of ['son', 'jue', 'pan', 'idi', 'edu', 'par']) await click(`.sheet [data-act=settings][data-arg=${q}]`); } await click(`.sheet [data-act=${a}]`); await page.waitForTimeout(a === 'diag' ? 1500 : 30); await ev(() => DE.ui.closeModal()); }
       if (shots) { await ev(() => DE.ui.setTab('bt')); await page.waitForTimeout(80); await page.screenshot({ path: `${shots}/${v.name}-mapa.png` }); await ev(() => DE.ui.setTab('lab')); }
     }
   } catch (e) { errs.push('UI [' + lastSel + ']: ' + e.message.split('\n')[0]); }

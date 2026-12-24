@@ -16,9 +16,10 @@ const subU = n => String(n).split('').map(d => SUBD[+d] || d).join('');
 const parseTags = s => { const o = {}; (s || '').split(',').filter(Boolean).forEach(t => { const m = t.match(/^([a-z]+)(\d)$/); if (m) o[m[1]] = +m[2]; }); return o; };
 
 /* ---------- tabla periódica ---------- */
+if (DE.i18n) DE.i18n.data(LEVELS, STORY, DIALOG, TAGS, GUIDE, COMPOUNDS, POLYMERS, REACTIONS);
 const ELEMENTS = [null];
 const SYM = {};
-ELEM_RAW.split('|').forEach((r, i) => { const [s, n, m] = r.split(' '); ELEMENTS.push({ z: i + 1, sym: s, name: n, mass: +m }); SYM[s] = i + 1; });
+ELEM_RAW.split('|').forEach((r, i) => { const [s, n, m] = r.split(' '); ELEMENTS.push({ z: i + 1, sym: s, name: DE.i18n ? DE.i18n.t(n) : n, mass: +m }); SYM[s] = i + 1; });
 const SYS_R = ['nil', 'un', 'bi', 'tri', 'cuad', 'pent', 'hex', 'sept', 'oct', 'enn'], SYS_S = 'nubtqphsoe';
 function sysName(z) {
   const d = String(z).split('').map(Number);
@@ -366,7 +367,7 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0, adap: 1, izq: 0, shk: 1, tin: 1, f30: 0, cal: 0, vm: 7, vs: 7, vv: 8 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
 /* Valida una partida (de localStorage o importada de un archivo) campo por campo.
    Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
@@ -405,7 +406,8 @@ function sanitize(S) {
     if (!key(k) || !(haveDB ? DB.comp[k] || DB.poly[k] || d.hyb[k] : true)) continue;
     const o = { c: int(obj(e).c, 1, 1e7, 1), t: num(obj(e).t, 0, 9e15, 0) }, l = lay(obj(e).lay); if (l) o.lay = l; d.fr[k] = o;
   }
-  for (const k in d.set) d.set[k] = obj(S.set)[k] === undefined ? d.set[k] : (obj(S.set)[k] ? 1 : 0);
+  const SN = { cal: 3, vm: 10, vs: 10, vv: 10 };
+  for (const k in d.set) d.set[k] = obj(S.set)[k] === undefined ? d.set[k] : SN[k] ? int(obj(S.set)[k], 0, SN[k], d.set[k]) : (obj(S.set)[k] ? 1 : 0);
   for (const [k, v] of Object.entries(obj(S.ach))) if (/^[a-z0-9]{1,24}$/.test(k)) d.ach[k] = num(v, 0, 9e15, 0);
   for (const [k, v] of Object.entries(obj(S.seen))) {
     if (k === 'rooms') d.seen.rooms = String(v).split(',').filter(x => /^[a-z]{2,12}$/.test(x)).slice(0, 40).join(',');

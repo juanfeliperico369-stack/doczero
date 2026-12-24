@@ -8,13 +8,15 @@
 const INK = '#12121f', PI = Math.PI, TAU = PI * 2;
 const mix = (h, k) => { const n = parseInt(h.slice(1), 16), t = k < 0 ? 0 : 255, a = Math.abs(k); return '#' + [16, 8, 0].map(s => Math.round(((n >> s) & 255) + (t - ((n >> s) & 255)) * a).toString(16).padStart(2, '0')).join(''); };
 const rr = (c, x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
-const fs = (c, f, lw, s) => { if (f) { c.fillStyle = f; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = s || INK; c.stroke(); } };
+/* plumilla: la línea engorda en una diagonal y adelgaza en la otra; con «Tinta viva» cambia un poco cinco veces por segundo */
+let BEAT = 0, NK = .4, NI = [1, 0]; const nib = b => { BEAT = b; NK = .4 + (b ? Math.sin(b * 2.3) * .1 : 0); const d = 1 - NK * NK; NI = [1 / d, -NK / d]; }; nib(0);
+const fs = (c, f, lw, s) => { if (f) { c.fillStyle = f; c.fill(); } if (lw) { c.lineWidth = lw * 1.06; c.strokeStyle = s || INK; if (lw > 1.6) { c.transform(1, NK, NK, 1, 0, 0); c.stroke(); c.transform(NI[0], NI[1], NI[1], NI[0], 0, 0); } else c.stroke(); } };
 const box = (c, x, y, w, h, r, f, lw = 3, s) => { rr(c, x, y, w, h, r); fs(c, f, lw, s); };
 const circ = (c, x, y, r, f, lw = 3, s) => { c.beginPath(); c.arc(x, y, r, 0, TAU); fs(c, f, lw, s); };
 const ell = (c, x, y, a, b, f, lw = 3, s, rot = 0) => { c.beginPath(); c.ellipse(x, y, a, b, rot, 0, TAU); fs(c, f, lw, s); };
 const poly = (c, p, f, lw = 3, s, open) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); if (!open) c.closePath(); fs(c, f, lw, s); };
 const line = (c, p, s, lw) => { c.lineCap = c.lineJoin = 'round'; poly(c, p, null, lw, s, 1); };
-const txt = (c, s, x, y, z, f, al = 'center') => { c.font = z + 'px Titulos,"Arial Narrow",sans-serif'; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = f; c.fillText(s, x, y); };
+const txt = (c, s, x, y, z, f, al = 'center') => { c.font = z + 'px Titulos,"Arial Narrow",sans-serif'; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = f; c.fillText(DE.i18n.t(s), x, y); };
 const glow = (c, x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha *= a; c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); };
 /* mueble básico: cara de arriba + frente; (x, y) = esquina inferior izquierda de la base, w ancho, d fondo, h alto */
 function crate(c, x, y, w, d, h, col, r = 5) {
@@ -87,22 +89,30 @@ function hair(c, st, col, up) {
   else if (st === 'cresta') { poly(c, [[-5, -64], [-8, -90], [0, -84], [7, -92], [6, -64]], col, 3); }
 }
 function person(c, L, dir, ph, mov, o) {
-  o = o || {}; const O = DE.CH.OPT, skin = O.skin.c[L.skin], hc = O.hc.c[L.hc], suit = O.suit.w[L.suit], sl = mix(suit, .22), t = o.t || 0, fl = O.fl.c[L.fl];
+  o = o || {}; const O = DE.CH.OPT, skin = O.skin.c[L.skin], hc = O.hc.c[L.hc], suit = O.suit.w[L.suit], sl = mix(suit, .22), t = o.t || 0, fl = O.fl.c[L.fl], WH = '#f4f7ff';
   const s = mov ? Math.sin(ph) : 0, bob = mov ? -Math.abs(Math.cos(ph)) * 3 : Math.sin(t * 2.2 + (o.k || 0)) * .9, side = dir === 'l' || dir === 'r', up = dir === 'u';
   c.save(); if (o.alpha != null) c.globalAlpha = o.alpha; ell(c, 0, 0, 20, 8, 'rgba(8,8,20,.35)', 0);
   if (dir === 'l') c.scale(-1, 1);
-  const leg = (x, dy, dx) => box(c, x - 6 + dx, -17 + dy, 12, 17, 5, mix(suit, -.25), 3);
+  const leg = (x, dy, dx) => box(c, x - 6 + dx, -25 + dy, 12, 25, 5, mix(suit, -.25), 3);
   if (side) { leg(-3, -Math.max(0, s) * 4, s * 8); leg(4, -Math.max(0, -s) * 4, -s * 8); } else { leg(-8, -Math.max(0, s) * 6, 0); leg(8, -Math.max(0, -s) * 6, 0); }
-  c.translate(0, bob);
-  const arm = (x, r) => { c.save(); c.translate(x, -35); c.rotate(r); box(c, -5, -3, 10, 20, 5, sl, 3); circ(c, 0, 17, 4.6, skin, 2.5); c.restore(); };
+  c.translate(0, bob - 8); // proporciones de adulto: piernas largas y cabeza más pequeña que el cuerpo
+  const arm = (x, r) => { c.save(); c.translate(x, -35); c.rotate(r); box(c, -5, -3, 10, 23, 5, o.coat ? WH : sl, 3); circ(c, 0, 20, 4.6, skin, 2.5); c.restore(); };
   if (side) arm(-2, s * .8 + .1); else if (up) { arm(-16, .22 + s * .25); arm(16, -.22 + s * .25); }
   if (side) box(c, -21, -41, 13, 24, 5, mix(suit, -.4), 3);
-  if (L.hair === 'largo' && !up) box(c, -20, -66, 40, 38, 13, hc, 3);
+  const hd = f => { c.save(); c.translate(0, -39); c.scale(.84, .84); c.translate(0, 38); f(); c.restore(); };
+  if (L.hair === 'largo' && !up) hd(() => box(c, -20, -66, 40, 38, 13, hc, 3));
   box(c, side ? -13 : -15, -41, side ? 26 : 30, 29, 10, suit, 3); rr(c, side ? -8 : -10, -38, 8, 20, 4); fs(c, sl);
   if (up) { box(c, -11, -40, 22, 24, 6, mix(suit, -.4), 3); box(c, -6, -35, 12, 5, 2, '#5ef2a2', 2); } else if (!side) { c.beginPath(); c.arc(0, -29, 5, .5, TAU - .2); c.lineWidth = 2.5; c.strokeStyle = '#5ef2c2'; c.stroke(); }
   rr(c, side ? -13 : -15, -21, side ? 26 : 30, 5, 2); fs(c, INK);
+  if (o.coat) { // bata de laboratorio, abierta
+    if (up) { box(c, -17, -42, 34, 44, 8, WH, 3); line(c, [[0, -20], [0, 0]], '#b9c4dd', 2.5); line(c, [[-9, -24], [9, -24]], '#b9c4dd', 2.5); }
+    else if (side) { box(c, -15, -42, 19, 44, 7, WH, 3); line(c, [[-8, -16], [-1, -16]], '#b9c4dd', 2.5); }
+    else { poly(c, [[-6, -42], [-16, -39], [-18, 1], [-6, 2], [-5, -24]], WH, 3); poly(c, [[6, -42], [16, -39], [18, 1], [6, 2], [5, -24]], WH, 3); line(c, [[9, -13], [14, -13]], '#b9c4dd', 2.5); line(c, [[-14, -13], [-9, -13]], '#b9c4dd', 2.5); }
+  }
+  if (!up) { c.save(); c.globalAlpha = .5; const q = side ? 0 : 3; [0, 1, 2, 3].forEach(i => line(c, [[q + 11, -36 + i * 5], [q + 5 + i, -31 + i * 5]], INK, 1.5)); c.restore(); }
   if (L.acc === 'bufanda') { box(c, -15, -43, 30, 9, 4, '#ffc23a', 3); if (!up) box(c, 3, -37, 8, 17, 3, '#ffc23a', 3); }
   // cabeza
+  hd(() => {
   box(c, -18, -72, 36, 34, 15, skin, 3);
   if (!up) { const fx = side ? 6 : 0, blink = Math.sin(t * 1.7 + (o.k || 0) * 3) > .985;
     const eye = x => blink ? line(c, [[x - 3, -53], [x + 3, -53]], INK, 2.5) : (ell(c, x, -53, 3.4, 5, INK, 0), circ(c, x + 1, -55, 1.4, '#fff', 0));
@@ -111,10 +121,12 @@ function person(c, L, dir, ph, mov, o) {
     else if (L.eyes === 'gafas') { circ(c, fx - 7 + (side ? 5 : 0), -53, 7, 'rgba(255,255,255,.18)', 2.5); circ(c, fx + 7, -53, 7, 'rgba(255,255,255,.18)', 2.5); }
     else if (L.eyes === 'antiparras') { rr(c, -15 + fx, -60, 30, 14, 6); fs(c, 'rgba(94,242,162,.42)', 3); }
     else if (L.eyes === 'estrella') { [-7, 7].forEach(x => { const q = []; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - PI / 2, r = i % 2 ? 4 : 8.5; q.push([fx + x + r * Math.cos(a), -53 + r * Math.sin(a)]); } poly(c, q, '#ffc23a', 2.5); }); }
-    if (!side) { circ(c, -12, -46, 2.6, 'rgba(255,110,120,.45)', 0); circ(c, 12, -46, 2.6, 'rgba(255,110,120,.45)', 0); }
-    c.beginPath(); c.arc(fx + 1, -46, 3.4, .25, PI - .25); c.lineWidth = 2.2; c.strokeStyle = INK; c.stroke(); }
+    const bw = mix(L.hair === 'calvo' ? skin : hc, -.35); (side ? [5, 14] : [-7, 7]).forEach((x, i) => line(c, [[x - 4, -61 + (i ? 0 : .8)], [x + 4, -61 + (i ? .8 : 0)]], bw, 3));
+    line(c, side ? [[11, -50], [13, -47], [10, -46]] : [[0, -50], [1.5, -46], [-1, -46]], mix(skin, -.35), 2);
+    line(c, [[fx - 3, -42.6], [fx + 1, -41.8], [fx + 5, -43]], INK, 2.2); }
   if (L.acc !== 'casco' && L.acc !== 'gorro' || up && L.hair === 'largo') hair(c, L.hair, hc, up);
   hat(c, L.acc, up, t);
+  });
   if (side) { arm(3, -s * .8 - .1); if (!o.nof) { c.save(); c.translate(3 + Math.sin(s * .8) * 17, -18); bottle(c, 6, 8, .85, fl); c.restore(); } }
   else if (!up) { arm(-16, .22 + s * .3); arm(16, -.22 + s * .3); if (!o.nof) bottle(c, 21, -10, .9, fl); if (L.acc === 'insignia') circ(c, 8, -33, 4, '#ffc23a', 2); if (L.acc === 'medalla') { line(c, [[-5, -40], [0, -28], [5, -40]], '#ff5d6e', 3); circ(c, 0, -25, 5, '#ffc23a', 2.5); } }
   c.restore();
@@ -142,5 +154,5 @@ function foe(c, k, t, o) {
   [-6, 6].forEach(x => { circ(c, x, -20, 5, '#fff', 2); circ(c, x + (o.dx || 0) * 2, -20 + (o.dy || 0) * 2, 2.3, INK, 0); }); line(c, [[-11, -28], [-3, -25]], INK, 3); line(c, [[11, -28], [3, -25]], INK, 3);
   c.restore(); box(c, -17, -62 * (o.boss ? 1.55 : 1), 34, 17, 7, INK, 0); txt(c, f.s, 0, -53 * (o.boss ? 1.62 : 1), 14, f.c);
 }
-DE.fig = { INK, mix, rr, fs, box, circ, ell, poly, line, txt, glow, bottle, P, person, PET, FOE, foe, COLS };
+DE.fig = { nib, beat: () => BEAT, INK, mix, rr, fs, box, circ, ell, poly, line, txt, glow, bottle, P, person, PET, FOE, foe, COLS };
 })();

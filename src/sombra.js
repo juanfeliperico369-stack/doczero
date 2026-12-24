@@ -3,7 +3,7 @@
    Pedido del autor: nada está prohibido; al crearlo, la historia muestra lo que esa sustancia le hizo a la gente.
    LÍMITE DE CONTENIDO (no cambiar): aquí solo hay estructuras de enciclopedia armadas como rompecabezas de átomos.
    Nunca rutas, precursores, cantidades ni condiciones reales; por eso ninguna tiene reacción en REACTIONS.
-   No se agregan agentes nerviosos ni otras armas químicas modernas, explosivos ni patógenos. En modo infantil no aparece.
+   No se agregan agentes nerviosos ni otras armas químicas modernas, explosivos ni patógenos. En el modo educativo no aparece.
    ============================================================ */
 'use strict';
 window.DE = window.DE || {};
@@ -45,7 +45,7 @@ function scene(id) {
   ], () => { if (n() === ids.length) k().toast('Completaste El Espejo: ' + ids.length + ' de ' + ids.length, 'ok'); k().hud(); if (S.dec['esp_' + id] === 'com' && S.fr[id]) { S.fr[id].c = 1; } });
 }
 function sheet() {
-  if (k().S().set.kids) return k().toast('El Espejo está cerrado en modo infantil', 'bad');
+  if (k().S().set.kids) return k().toast('El Espejo está cerrado en el modo educativo', 'bad');
   k().modal(`<div class="pag">Bodega · detrás del último estante</div><h2 class="mega">☾ El Espejo</h2><p>En esta nave se puede crear todo, también lo que hizo daño. Ármalo átomo por átomo en el Laboratorio, sin misión activa, y el espejo te cuenta su historia.</p><p class="m sm">${n()} de ${ids.length} reflejos vistos. Aquí solo hay estructuras de enciclopedia: ninguna receta sirve fuera del juego. Si algo de esto te toca de cerca, habla con alguien de confianza o con un profesional de salud: contarlo ayuda.</p>
   <div class="grid">${ids.map(id => { const c = DE.DB.comp[id], s = seen(id); return `<button class="card ${s ? 'mol' : 'off'}" data-act="${s ? 'espVer' : 'recC'}" data-arg="${id}"><span class="k">${s ? '☾ visto' : 'sin crear'}</span><span class="f">${DE.fHTML(c.f)}</span><span class="nm">${DE.esc(c.name)}</span></button>`; }).join('')}</div>`);
 }

@@ -102,7 +102,7 @@ function apply() { const b = document.body.classList; [...b].filter(x => /^th-/.
 function paint() {
   document.querySelectorAll('canvas[data-it]').forEach(cv => { const it = ITEM[cv.dataset.it], c = cv.getContext('2d'), F = DE.fig; c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 96, 84); c.save();
     if (it.cat === 'pet') { c.translate(46, it.v === 'dron' ? 92 : 66); c.scale(1.35, 1.35); F.PET[it.v](c, 1.2, 0); }
-    else if (LOOKC.includes(it.cat)) { c.translate(46, 80); c.scale(.86, .86); F.person(c, DE.CH.clean(Object.assign({}, S().look, { [it.cat]: /^\d+$/.test(it.v) ? +it.v : it.v })), 'd', 0, 0, { t: .3 }); }
+    else if (LOOKC.includes(it.cat)) { c.translate(46, 80); c.scale(.86, .86); F.person(c, DE.CH.clean(Object.assign({}, S().look, { [it.cat]: /^\d+$/.test(it.v) ? +it.v : it.v })), 'd', 0, 0, { t: .3, coat: 1 }); }
     else if (it.cat === 'trail') { const q = DE.world.TRAIL[it.v]; for (let i = 0; i < 16; i++) F.circ(c, 14 + i * 4.6, 56 - Math.sin(i * .5) * 18 - (i * 7) % 11, 2 + i * .32, q[i % q.length], 0); }
     else if (it.cat === 'hull') { const h = DE.world.HULLS[it.v]; c.translate(6, 14); c.beginPath(); c.moveTo(4, 8); c.lineTo(58, 4); c.quadraticCurveTo(84, 14, 86, 28); c.quadraticCurveTo(84, 42, 58, 52); c.lineTo(4, 48); c.closePath(); F.fs(c, h[0], 3); F.box(c, 10, 40, 48, 5, 2, h[1], 0); F.box(c, 6, 20, 5, 16, 2, h[2], 2); F.circ(c, 66, 28, 8, '#8fe3ff', 3); }
     else { const q = { atardecer: ['#3a1d4a', '#ff9a56', '#ffd86b'], bosque: ['#14352b', '#5ec27a', '#f0e08a'], papel: ['#f3ead6', '#c2503f', '#2f4a7a'], neon: ['#05010b', '#a42cff', '#39c8ff'] }[it.v]; F.box(c, 10, 12, 76, 54, 8, q[0], 3); F.box(c, 18, 22, 40, 9, 4, q[2], 2); F.box(c, 18, 38, 26, 14, 5, q[1], 2); F.box(c, 50, 38, 28, 14, 5, F.mix(q[0], .15), 2); } c.restore(); });
@@ -118,9 +118,9 @@ function sheet(cat) {
   const b = $('#ov .sheet'); if (b) b.classList.add('shop'); paint();
 }
 /* ---------- anuncios: uno por nivel completado ---------- */
-const adsOn = () => CFG.ADS && CANAL !== 'premium' && !S().full && !Q.has('test');
+const adsOn = () => CFG.ADS && !S().set.kids && CANAL !== 'premium' && !S().full && !Q.has('test');
 async function admob() { const c = window.Capacitor, p = c && c.Plugins && c.Plugins.AdMob; if (!p || !CFG.ADMOB) return false;
-  try { await p.initialize({ tagForChildDirectedTreatment: true, tagForUnderAgeOfConsent: true, maxAdContentRating: 'General' }); await p.prepareInterstitial({ adId: CFG.ADMOB, npa: true }); await p.showInterstitial(); return true; } catch (e) { return false; } }
+  try { await p.initialize({ tagForChildDirectedTreatment: false, tagForUnderAgeOfConsent: true, maxAdContentRating: 'General' }); await p.prepareInterstitial({ adId: CFG.ADMOB, npa: true }); await p.showInterstitial(); return true; } catch (e) { return false; } }
 const HOUSE = [['¿Te gusta la Ouroboros?', 'La hace un equipo muy pequeño. Contarle a alguien del juego también es apoyar.'], ['Doc Element, sin anuncios', 'La versión completa cuesta 2,99 USD una sola vez y es para siempre.'], ['Haz una pausa', 'Mira algo que esté a más de seis metros durante 20 segundos. Tus ojos lo agradecen.'], ['Toma agua', 'Dos de hidrógeno, uno de oxígeno. Ya sabes hacerla; ahora bébela.']];
 function inter(L, cb) {
   if (!adsOn() || S().seen['ad' + L]) return cb(); S().seen['ad' + L] = 1; K().save();

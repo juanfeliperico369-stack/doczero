@@ -59,14 +59,14 @@ function backups() {
 }
 function restore(j) {
   let list = []; try { list = JSON.parse(localStorage.getItem(BAK) || '[]'); } catch (e) { } const x = list[+j]; if (!x) return;
-  if (!confirm('¿Volver a esta copia? Perderás lo que hiciste después.')) return;
+  if (!confirm(DE.i18n.t('¿Volver a esta copia? Perderás lo que hiciste después.'))) return;
   snapshot(true); try { DE.ui.setState(JSON.parse(x.d)); K().save(true); K().closeModal(); K().toast('Copia restaurada', 'ok'); } catch (e) { K().toast('Copia dañada', 'bad'); }
 }
 /* 5. modo aula */
 function aula(on) {
   const k = K(), S = k.S();
   if (on) {
-    if (!confirm('Modo aula abre TODOS los niveles, elementos y núcleos en este dispositivo para enseñar. Úsalo en el equipo del profe. ¿Activar?')) return false;
+    if (!confirm(DE.i18n.t('Modo aula abre TODOS los niveles, elementos y núcleos en este dispositivo para enseñar. Úsalo en el equipo del profe. ¿Activar?'))) return false;
     S.unl = LEVELS.length; Object.keys(DE.SYM).forEach(s => { if (DE.valence(s).length && DE.SYM[s] <= 92) S.el[s] = 1; }); LEVELS.forEach(l => (l.gift || []).forEach(s => S.el[s] = 1));
     LEVELS.forEach(l => l.P.forEach(p => { if (p.k === 'f') p.r.split('+').filter(x => !/^\d+n$/.test(x)).forEach(x => { if (DE.NUC.parse(x)) S.nuc[x] = 1; }); }));
   }

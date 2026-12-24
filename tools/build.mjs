@@ -5,18 +5,27 @@
 //   node tools/build.mjs --canal pc         → dist/web-pc/      (descargas gratis de la página oficial para Windows, Mac y Linux)
 // Seguridad: cada página lleva una Content-Security-Policy con la huella SHA-256 de cada <script>:
 // el navegador solo ejecuta los scripts del juego y bloquea cualquier código inyectado.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+// Con esbuild instalado (npm i esbuild, o DEV_MODULES=carpeta) el código sale minificado: pesa menos, abre antes y no lleva comentarios.
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { deflateRawSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 const U = p => new URL('../' + p, import.meta.url);
 const r = p => readFileSync(U(p));
 const CANAL = process.argv.includes('--canal') ? process.argv[process.argv.indexOf('--canal') + 1] : 'web';
 if (!['web', 'tienda', 'premium', 'pc'].includes(CANAL)) throw new Error('Canal desconocido: ' + CANAL);
+let esb = null; try { esb = createRequire(process.env.DEV_MODULES ? process.env.DEV_MODULES + '/x.js' : import.meta.url)('esbuild'); } catch (e) { } if (process.argv.includes('--legible')) esb = null;
+const mini = (s, loader) => esb ? esb.transformSync(s, { loader, minify: true, charset: 'utf8', legalComments: 'none', target: 'es2020' }).code : s;
 const data = r('src/data.js').toString().replace("CANAL: 'web'", "CANAL: '" + (CANAL === 'pc' ? 'web' : CANAL) + "'");
 const VERSION = data.match(/VERSION: '([^']+)'/)[1], URL0 = data.match(/URL: '([^']+)'/)[1];
 const NAME = 'Doc Element';
-const css = (r('src/style.css').toString() + r('src/arcade.css').toString()).replace('__TITULOS__', r('src/fonts/titulos.woff').toString('base64')).replace('__CUERPO__', r('src/fonts/cuerpo.woff2').toString('base64'));
-const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'season6.js', 'season7.js', 'season8.js', 'season9.js', 'season10.js', 'sombra.js', 'engine.js', 'recetas.js', 'chars.js', 'ship.js', 'figuras.js', 'world.js', 'nave.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'retos.js', 'eco.js', 'school.js', 'kids.js', 'lab.js', 'test.js'];
-const bodies = files.map(f => '\n' + (f === 'data.js' ? data : r('src/' + f).toString()) + '\n');
+const css = mini((r('src/style.css').toString() + r('src/arcade.css').toString() + r('src/tinta.css').toString()).replace('__TITULOS__', r('src/fonts/titulos.woff').toString('base64')).replace('__CUERPO__', r('src/fonts/cuerpo.woff2').toString('base64')), 'css');
+const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'i18n.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'season6.js', 'season7.js', 'season8.js', 'season9.js', 'season10.js', 'sombra.js', 'engine.js', 'audio.js', 'recetas.js', 'chars.js', 'ship.js', 'figuras.js', 'tinta.js', 'world.js', 'nave.js', 'ajustes.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'retos.js', 'eco.js', 'school.js', 'kids.js', 'lab.js', 'test.js'];
+/* idiomas: es.txt son las claves; cada idioma va comprimido, alineado línea por línea con ellas (src/i18n.js los abre) */
+const keys = r('src/idiomas/es.txt').toString().split('\n'), z = s => deflateRawSync(Buffer.from(s), { level: 9 }).toString('base64');
+const langs = readdirSync(U('src/idiomas')).filter(f => f.endsWith('.json')).map(f => { const d = JSON.parse(r('src/idiomas/' + f)); return [f.slice(0, -5), z(keys.map(k => d[k] || '').join('\n'))]; });
+const packs = langs.length ? 'window.DE_IDIOMAS=' + JSON.stringify(Object.fromEntries([['es', z(keys.join('\n'))], ...langs])) + ';' : 'window.DE_IDIOMAS={};';
+const bodies = [packs, ...files.map(f => f === 'data.js' ? mini(data, 'js') : f.startsWith('vendor/') ? r('src/' + f).toString() : mini(r('src/' + f).toString(), 'js'))].map(s => '\n' + s + '\n');
 const hash = s => "'sha256-" + createHash('sha256').update(s, 'utf8').digest('base64') + "'";
 const js = bodies.map(b => `<script>${b}</script>`).join('\n');
 const CSP = ["default-src 'none'", 'script-src ' + bodies.map(hash).join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:",
@@ -93,4 +102,4 @@ if (CANAL === 'web') { mkdirSync(U(OUT + '/lab'), { recursive: true });
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('doc-element-lab-v')).map(x => caches.delete(x)))).then(() => self.registration.unregister()).then(() => self.clients.matchAll({ type: 'window' })).then(c => c.forEach(w => w.navigate(new URL('../', self.registration.scope).href)))));
 `); writeFileSync(U(OUT + '/lab/index.html'), '<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>Doc Element</title><p>La edición Lab ahora es parte del juego. <a href="../">Entrar</a></p></html>'); }
-console.log(NAME + ' · canal ' + CANAL + ' · ' + (page(false).length / 1024).toFixed(0) + ' KB · ' + OUT + ' v' + VERSION + ' · CSP con ' + bodies.length + ' huellas');
+console.log(NAME + ' · canal ' + CANAL + ' · ' + (page(false).length / 1024).toFixed(0) + ' KB · ' + OUT + ' v' + VERSION + ' · CSP con ' + bodies.length + ' huellas · ' + (esb ? 'minificado' : 'legible') + ' · idiomas: es ' + langs.map(l => l[0]).join(' '));
