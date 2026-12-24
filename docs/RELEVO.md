@@ -1,6 +1,6 @@
-# Reporte de relevo · Doc Element 3.5.0
+# Reporte de relevo · Doc Element 4.0.0
 
-**Para la persona o la IA que continúe el proyecto** · 20 de diciembre de 2026 (antes: 16‑dic, v3.4.0)
+**Para la persona o la IA que continúe el proyecto** · 24 de diciembre de 2026 (antes: 20‑dic, v3.5.0)
 
 ## 0. Cómo trabajamos (pedido del autor, 20‑dic, manda sobre todo)
 - Cuatro IA en relevo trabajan como una sola. No se auditan entre sí: lo nuevo se añade de inmediato y el autor avisa los fallos.
@@ -10,17 +10,21 @@
 - Registro breve: qué se pidió, qué se hizo y su estado (✅ Completado · 🔄 En proceso · ⏳ No completado).
 - La prueba completa y la publicación (HTML, APK, links, documentos) se hacen al final, cuando el proyecto esté casi terminado.
 
-## 0b. Plan por fases (flexible: se reordena cuando llegan ideas o fallos)
+## 0b. Plan por fases
+
 | Fase | Qué | Estado |
 |---|---|---|
-| A | Temporada 6 «Génesis» (51–60), modo infantil, Contrarreloj Lab, auditoría y CI de seguridad | ✅ Completado (v3.5.0, rama `claude/affectionate-newton-sn6uq8`) |
-| B | Estabilizar: unir a `main` ✅; revisar el texto de la temporada 6 con el autor | 🔄 En proceso |
-| C | Skills `doc-element-desarrollo` y `metodo-del-autor`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`, `docs/SKILLS.md`; `metodo-del-autor` copiada a los otros 10 repositorios (rama `claude/affectionate-newton-sn6uq8`) | ✅ Completado |
-| D | Investigación de juegos parecidos (`docs/estrategia/INVESTIGACION-JUEGOS-SIMILARES.md`) ✅ Expedición ✅ y medallas de eficiencia ✅ en Lab; 📖 Diario con huecos ✅ (las dos ediciones); 🎓 Editor de retos ✅ (Lab) | ✅ Completado |
-| E | Temporada 7 (61–70) y versión en inglés | ⏳ No completado |
-| F | Activar en GitHub: reglas de ramas, alertas de Dependabot y reporte privado (el proxy de la sesión de IA lo bloquea; lo hace el dueño, pasos en `SECURITY.md`) | ⏳ No completado |
-| G | Web 3.5.0 publicada (Original y Lab) ✅; APK 3.5.0 con firma de prueba en descargas ✅; firmar con las llaves del autor (`tools/apk.sh … release`), PDF de documentos y prueba completa ⏳ | 🔄 En proceso |
-
+| 1 | Nave que se camina: cámara, minimapa, 14 cuartos, tripulación, invasiones | ✅ Completado |
+| 2 | Tabla completa, recetario y forja con la misma receta | ✅ Completado |
+| 3 | Interfaz nueva, 5 temas, 38 objetos de tienda, nivel y monedas | ✅ Completado |
+| 4 | Temporadas 7 a 10 (61–100), decisiones, especies y tres epílogos | ✅ Completado |
+| 5 | El Espejo: todo se puede crear (`src/sombra.js`) | ✅ Completado |
+| 6 | Una sola edición (Lab integrada) y cuatro canales (`--canal`) | ✅ Completado |
+| 7 | Web, APK de prueba y programas de Windows, Mac y Linux | ✅ Completado (ver la bitácora para lo no probado) |
+| 8 | Anuncios y compras reales: el código está; faltan los identificadores y el complemento nativo | 🔄 En proceso |
+| 9 | Prueba con personas y en teléfonos, Mac y Windows reales | ⏳ No completado |
+| 10 | Firma del autor, cuentas de tiendas, iOS | ⏳ No completado (solo el autor) |
+| 11 | Versión en inglés | ⏳ No completado |
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
 
@@ -28,11 +32,12 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 
 | Tema | Estado |
 |---|---|
-| Juego | 6 temporadas, 60 niveles, 600 problemas, 13 salas, 8 personajes, 20 logros y modo infantil |
-| Ediciones | **Original**: la del autor. **Lab**: mejoras propuestas. El código es el mismo y una bandera `CFG.ED` decide la edición |
-| Pruebas | `node tools/bot.mjs` y `--edition lab`: 600/600 problemas, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
-| Web | 3.5.0 publicada en `https://juanfeliperico369-stack.github.io/doczero/` y `…/lab/`; descargas en `…/descargas/` |
-| Android | APK y AAB firmados para la v3.3.0, la Original 3.4.0 y la Lab 3.4.0. Los APK se descargan en `…/doczero/descargas/`; los AAB los guarda el autor. **El APK no se ha probado en un teléfono físico** |
+| Juego | 10 temporadas, 100 niveles, 1000 problemas, 160 compuestos, 14 cuartos, 7 tripulantes |
+| Ediciones | Una sola. Canales `web`, `pc`, `tienda` y `premium` (Biblia §11) |
+| Pruebas | `node tools/bot.mjs 6`: 1000/1000, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
+| Web | `https://juanfeliperico369-stack.github.io/doczero/`; descargas en `…/descargas/`; `…/lab/` redirige |
+| Android | APK 4.0.0 con firma de prueba. **No se ha probado en un teléfono físico** |
+| PC | Zip de Windows, Mac y Linux (`tools/pc.mjs`). Linux abre y carga; **Windows y Mac no se han probado en un equipo real**. Sin firma comercial |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
 | Estrategia | `docs/estrategia/`: investigación, simulación y plan de lanzamiento |
@@ -40,16 +45,17 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 ## 2. Dónde está cada cosa
 
 ```
-src/            código del juego: un archivo por módulo (ver GUIA_IA.md §4)
-src/lab.js      todo lo exclusivo de la edición Lab (solo se activa con CFG.ED === 'lab')
-tools/build.mjs compila: node tools/build.mjs [--edition lab]
-tools/apk.sh    Android: bash tools/apk.sh [original|lab] [debug|release]
-tools/bot.mjs   pruebas: node tools/bot.mjs 100 [--edition lab]
-tools/biblia.mjs     regenera docs/biblia/CONTENIDO.md desde los datos
-tools/simulacion.mjs regenera la simulación de mercado
-tools/evidencias.mjs regenera docs/legal/EVIDENCIAS.md (commits y huellas de los archivos publicados)
-assets/         íconos (los lab-* salen de tools/assets-lab.py)
-docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordinación
+src/            código: un archivo por módulo (GUIA_IA.md §4)
+tools/build.mjs      node tools/build.mjs [--canal web|tienda|premium|pc]
+tools/apk.sh         bash tools/apk.sh [tienda|web|premium] [debug|release]
+tools/pc.mjs         node tools/pc.mjs [pc|premium] [win|mac|macintel|linux]
+tools/bot.mjs        node tools/bot.mjs 6
+tools/seguridad.mjs  auditoría
+tools/biblia.mjs     regenera docs/biblia/CONTENIDO.md
+tools/assets.mjs     íconos y tarjeta para compartir, con el dibujo del juego
+tools/descargas.py   página de descargas de gh-pages
+tools/evidencias.mjs regenera docs/legal/EVIDENCIAS.md
+docs/                biblia, guía, bitácora, legal, estrategia y coordinación
 ```
 
 ## 3. Llaves de firma (IMPORTANTE)
@@ -58,14 +64,14 @@ docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordin
 - **No están en el repositorio** y nunca deben estarlo. Las tiene el autor; se le entregaron en privado junto con sus contraseñas.
 - Para compilar una versión de lanzamiento:
   ```
-  DOC_KEYSTORE=/ruta/docelement-original.jks DOC_KEY_ALIAS=docelement DOC_KEY_PASS='…' bash tools/apk.sh original release
+  DOC_KEYSTORE=/ruta/docelement-original.jks DOC_KEY_ALIAS=docelement DOC_KEY_PASS='…' bash tools/apk.sh tienda release
   ```
 - Huellas SHA-256 de los certificados, para comprobar que una app es auténtica:
 
   | Edición | Huella SHA-256 del certificado |
   |---|---|
   | Original | `A3:D8:3A:FA:FE:BC:D9:60:8A:88:14:79:21:7C:B0:84:C9:60:E3:A9:95:BD:D2:25:50:DC:36:AF:AE:60:B1:AA` |
-  | Lab | `D3:9B:AE:B4:A9:CD:62:7D:18:EE:46:F7:92:F5:00:46:EF:AC:F7:98:BE:12:50:9E:5F:88:3C:B5:E7:EE:2F:91` |
+  | Lab (retirada en la 4.0) | `D3:9B:AE:B4:A9:CD:62:7D:18:EE:46:F7:92:F5:00:46:EF:AC:F7:98:BE:12:50:9E:5F:88:3C:B5:E7:EE:2F:91` |
 
 - Si se pierde una llave, las actualizaciones de esa edición ya no se pueden instalar encima. En Google Play se recomienda activar **Play App Signing**, que permite reemplazar la llave de subida.
 - Los APK de versiones anteriores a la 3.3.0 firmada (v1.2 a v3.3 con «firma de prueba») tienen otra firma. Para pasar a esta versión hay que **exportar la partida, desinstalar e instalar**, y después importar la partida.
@@ -73,27 +79,22 @@ docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordin
 ## 4. Cómo publicar una versión nueva (lista de pasos)
 
 1. Sube `VERSION` en `src/data.js`.
-2. `node tools/bot.mjs 100` y `node tools/bot.mjs 100 --edition lab` → `RESULTADO: OK, 0 errores`.
-3. `node tools/biblia.mjs` y, si cambió algo del negocio, `node tools/simulacion.mjs`.
-4. Compila los APK de lanzamiento de las dos ediciones (§3).
-5. Publica la web en `gh-pages`: `dist/web/` en la raíz y `dist/web-lab/` en `lab/`. Mira la §7c de la GUIA_IA.
-6. `node tools/verify-pages.mjs` (Original) y `node tools/verify-pages.mjs https://juanfeliperico369-stack.github.io/doczero/lab/` (Lab).
-7. Copia los APK, los HTML, los zip web y los PDF a `gh-pages/descargas/`, corre `python3 tools/descargas.py <ghp>/descargas` y regenera `EVIDENCIAS.md` (esta sesión no podía crear GitHub Releases ni subir etiquetas).
+2. `node tools/bot.mjs 6` y `node tools/seguridad.mjs`.
+3. `node tools/biblia.mjs`.
+4. APK de lanzamiento (§3) y PC: `RCODESIGN=/ruta/rcodesign node tools/pc.mjs`. Sin `rcodesign` la app no abre en Mac con chip Apple.
+5. Publica `dist/web/` en la raíz de `gh-pages`, sin borrar `/descargas/`.
+6. `node tools/verify-pages.mjs`.
+7. Copia el APK y el HTML a `gh-pages/descargas/` y corre `python3 tools/descargas.py <ghp>/descargas`. Los programas de PC pasan de 100 MB: van en GitHub Releases o partidos, no en git.
 8. Añade una entrada en `docs/BITACORA.md`.
 
-## 5. Pendientes (en orden; ver también §0b)
+## 5. Pendientes que solo puede hacer el autor
 
-0. Temporada 6 y modo infantil: ✅ hechos en la v3.5.0.
-
-1. **Prueba con jugadores reales**: 5 niños y 2 docentes, con el informe CSV de Ajustes.
-2. **Probar los APK en teléfonos Android físicos**: rotación, cámara del duelo, botón atrás y rendimiento en gama baja.
-3. **Publicar en Google Play**: la cuenta la crea el autor (USD 25); el AAB ya está firmado.
-4. ~~Modo infantil~~ ✅ v3.5.0. Falta declararlo en la ficha de Google Play (programa de familias).
-5. **Versión en inglés.**
-6. **Fase Dios**: la temporada 6 (51–60) está ✅; faltan 61–100.
-7. Registrar la **marca** en la SIC y los **derechos de autor** en la DNDA: lo hace el autor con `docs/legal/`.
-8. Activar en GitHub la protección de ramas `main` y `gh-pages`, las alertas de Dependabot y el reporte privado de vulnerabilidades (pasos en `SECURITY.md`). La sesión de IA no pudo hacerlo porque no tiene permiso para cambiar la configuración del repositorio.
-9. Anuncios y donaciones reales: `CFG.DONATE_URL` y `CFG.ADS` siguen apagados por decisión del autor.
+1. Firmar el APK/AAB con su llave (§3).
+2. Cuentas de tiendas y sus identificadores. En `src/data.js`: `ADMOB`, `IAP: true`, `STORES` y `DONATE_URL`. Hasta entonces la tienda dice «Muy pronto» y no cobra.
+3. Complementos nativos al compilar para tiendas: `@capacitor-community/admob` y `@capgo/native-purchases`. **No están instalados ni probados.** Ids de producto: `docelement.full` y `docelement.<categoría>.<valor>`.
+4. Probar en un Android, un Windows y un Mac reales, y con 5 niños y 2 docentes.
+5. Marca en la SIC y derechos de autor en la DNDA (`docs/legal/`).
+6. Protección de ramas y alertas en GitHub (`SECURITY.md`).
 
 ## 6. Coordinación con otras IA
 
@@ -105,7 +106,7 @@ docs/           biblia, guía, bitácora, legal, estrategia, licencias y coordin
 ## 7. Reglas que no se pueden romper
 
 1. Un solo HTML que funcione sin internet y sin librerías de red.
-2. `RESULTADO: OK, 0 errores` en el bot, para las dos ediciones.
+2. `RESULTADO: OK, 0 errores` en el bot.
 3. Las partidas de versiones anteriores deben seguir cargando: `sanitize` en `engine.js` conserva todos los campos válidos.
 4. Las reglas de seguridad de contenido de la Biblia §9.
 5. Los créditos: **One Zero por Infinite Tree**.

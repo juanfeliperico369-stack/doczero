@@ -1,8 +1,8 @@
-# Anexo de contenido de Doc Element (v3.5.0)
+# Anexo de contenido de Doc Element (v4.0.0)
 
 > Generado automáticamente por `node tools/biblia.mjs` desde los datos del juego. No editar a mano.
 
-**Totales:** 60 niveles · 600 problemas · 153 compuestos · 13 polímeros · 66 reacciones · 26 propiedades (etiquetas).
+**Totales:** 100 niveles · 1000 problemas · 160 compuestos · 13 polímeros · 66 reacciones · 26 propiedades (etiquetas).
 
 ## 1. Niveles
 
@@ -58,16 +58,56 @@
 | 48 | Tesis | CATÁLISIS | Atajos químicos | Reacción 4, Cultivo/Clasificar 2, Batalla 3, Síntesis 1 | La enzima loca |
 | 49 | Tesis | CUÁNTICA | Lo pequeño es raro | Observatorio 5, Síntesis 1, Cultivo/Clasificar 1, Batalla 3 | Ruido cuántico |
 | 50 | Tesis | EL DEMONIO DE MAXWELL | La defensa de la tesis | Batalla 4, Observatorio 3, Forja 1, Reacción 1, Destilación 1 | EL DEMONIO DE MAXWELL |
-| 51 | undefined | LOS TRES PRIMEROS MINUTOS | Big Bang | Forja 3, Cultivo/Clasificar 2, Observatorio 2, Síntesis 1, Batalla 2 | La gran expansión |
-| 52 | undefined | POLVO DE ESTRELLAS | Las fábricas de átomos | Forja 4, Síntesis 2, Observatorio 1, Cultivo/Clasificar 1, Batalla 2 | La gigante roja |
-| 53 | undefined | SUPERNOVA | Más allá del hierro | Forja 5, Cultivo/Clasificar 1, Batalla 3, Observatorio 1 | LA SUPERNOVA |
-| 54 | undefined | ELEMENTOS NUEVOS | Los últimos de la tabla | Forja 3, Cultivo/Clasificar 2, Observatorio 1, Batalla 3, Síntesis 1 | El elemento imposible |
-| 55 | undefined | QUÍMICA DE TITÁN | Un mundo con lagos de metano | Síntesis 4, Reacción 2, Destilación 1, Batalla 2, Cultivo/Clasificar 1 | La tormenta de metano |
-| 56 | undefined | LA SOPA PRIMORDIAL | De la química a la vida | Síntesis 3, Reacción 4, Cultivo/Clasificar 1, Batalla 2 | La sopa que hierve |
-| 57 | undefined | EL MUNDO DE ARN | Una molécula que se copia | Genética 4, Síntesis 2, Cultivo/Clasificar 1, Batalla 2, Destilación 1 | El replicador |
-| 58 | undefined | ESPECIES NUEVAS | La evolución trabaja | Cultivo/Clasificar 5, Genética 2, Batalla 3 | LA ESPECIE PERFECTA |
-| 59 | undefined | MUNDOS | La zona habitable | Cultivo/Clasificar 2, Síntesis 1, Observatorio 1, Reacción 2, Polímero 1, Destilación 1, Batalla 2 | El planeta errante |
-| 60 | undefined | LA SEMILLA | Crear un universo de bolsillo | Forja 2, Reacción 2, Observatorio 1, Batalla 3, Genética 1, Destilación 1 | LA SEMILLA |
+| 51 | Génesis | LOS TRES PRIMEROS MINUTOS | Big Bang | Forja 3, Cultivo/Clasificar 2, Observatorio 2, Síntesis 1, Batalla 2 | La gran expansión |
+| 52 | Génesis | POLVO DE ESTRELLAS | Las fábricas de átomos | Forja 4, Síntesis 2, Observatorio 1, Cultivo/Clasificar 1, Batalla 2 | La gigante roja |
+| 53 | Génesis | SUPERNOVA | Más allá del hierro | Forja 5, Cultivo/Clasificar 1, Batalla 3, Observatorio 1 | LA SUPERNOVA |
+| 54 | Génesis | ELEMENTOS NUEVOS | Los últimos de la tabla | Forja 3, Cultivo/Clasificar 2, Observatorio 1, Batalla 3, Síntesis 1 | El elemento imposible |
+| 55 | Génesis | QUÍMICA DE TITÁN | Un mundo con lagos de metano | Síntesis 4, Reacción 2, Destilación 1, Batalla 2, Cultivo/Clasificar 1 | La tormenta de metano |
+| 56 | Génesis | LA SOPA PRIMORDIAL | De la química a la vida | Síntesis 3, Reacción 4, Cultivo/Clasificar 1, Batalla 2 | La sopa que hierve |
+| 57 | Génesis | EL MUNDO DE ARN | Una molécula que se copia | Genética 4, Síntesis 2, Cultivo/Clasificar 1, Batalla 2, Destilación 1 | El replicador |
+| 58 | Génesis | ESPECIES NUEVAS | La evolución trabaja | Cultivo/Clasificar 5, Genética 2, Batalla 3 | LA ESPECIE PERFECTA |
+| 59 | Génesis | MUNDOS | La zona habitable | Cultivo/Clasificar 2, Síntesis 1, Observatorio 1, Reacción 2, Polímero 1, Destilación 1, Batalla 2 | El planeta errante |
+| 60 | Génesis | LA SEMILLA | Crear un universo de bolsillo | Forja 2, Reacción 2, Observatorio 1, Batalla 3, Genética 1, Destilación 1 | LA SEMILLA |
+| 61 | Tabla | LOS HUECOS | Berilio, boro y los primeros metales | Forja 5, Pregunta 1, Vuelo 1, Reacción 1, Señales 1, Batalla 1 | INTERFERENCIA |
+| 62 | Tabla | LA PROFECÍA | Lo que Mendeléyev vio venir | Forja 5, Síntesis 1, Pregunta 1, Observatorio 1, Defensa 1, Batalla 1 | LA GOTA GALIO |
+| 63 | Tabla | LUZ Y VENENO | Del arsénico al rubidio | Forja 5, Decisión 1, Observatorio 1, Pregunta 1, Síntesis 1, Batalla 1 | LA LÁMPARA NEGRA |
+| 64 | Tabla | FUEGOS Y HUESOS | Del estroncio al molibdeno | Forja 5, Pregunta 1, Síntesis 1, Vuelo 1, Destilación 1, Batalla 1 | EL HUESO HUECO |
+| 65 | Tabla | PRECIOSOS | Rodio, paladio, plata, cadmio, indio | Forja 5, Pregunta 1, Reacción 1, Defensa 1, Señales 1, Batalla 1 | LA FIEBRE DEL ORO |
+| 66 | Tabla | EL SEGUNDO EXACTO | Estaño, antimonio, telurio, xenón, cesio | Forja 5, Observatorio 1, Pregunta 1, Vuelo 1, Decisión 1, Batalla 1 | EL RELOJ ROTO |
+| 67 | Tabla | TIERRAS RARAS | Del bario al neodimio | Forja 5, Cultivo/Clasificar 1, Batalla 2, Polímero 1, Pregunta 1 | LA MAREA MAGNÉTICA |
+| 68 | Tabla | EL HIJO DE PROMETEO | Prometio, samario, europio, gadolinio, terbio | Forja 5, Pregunta 1, Reacción 1, Observatorio 1, Cultivo/Clasificar 1, Batalla 1 | EL ÁGUILA DE HIERRO |
+| 69 | Tabla | YTTERBY | Disprosio, holmio, erbio, tulio, iterbio | Forja 5, Pregunta 1, Síntesis 1, Vuelo 1, Defensa 1, Batalla 1 | DIFÍCIL DE CONSEGUIR |
+| 70 | Tabla | EL ÚLTIMO PISO | Lutecio, hafnio, tantalio, wolframio, renio | Forja 5, Pregunta 1, Destilación 1, Señales 1, Decisión 1, Batalla 1 | EL ECO |
+| 71 | Isla | PESADOS | Osmio, iridio, platino, mercurio, talio | Forja 5, Pregunta 1, Batalla 2, Vuelo 1, Defensa 1 | LA NAVE SOMBRA |
+| 72 | Isla | LO QUE SE ROMPE | Bismuto, polonio, astato, radón, francio | Forja 5, Pregunta 1, Síntesis 1, Genética 1, Polímero 1, Batalla 1 | LA GRIETA |
+| 73 | Isla | EL BRILLO VERDE | Radio, actinio, torio, protactinio | Forja 4, Decisión 1, Señales 1, Pregunta 1, Batalla 2, Defensa 1 | EL RESPLANDOR |
+| 74 | Isla | HECHOS POR MANOS | Neptunio, plutonio, americio, curio, berkelio | Forja 5, Decisión 1, Pregunta 1, Vuelo 1, Cultivo/Clasificar 1, Batalla 1 | LA SOMBRA EN EL MURO |
+| 75 | Isla | NOMBRES | Californio, einstenio, fermio, mendelevio, nobelio | Forja 5, Pregunta 1, Defensa 1, Síntesis 1, Señales 1, Batalla 1 | EL SIN NOMBRE |
+| 76 | Isla | MILÉSIMAS | Lawrencio, rutherfordio, dubnio, seaborgio, bohrio | Forja 5, Pregunta 1, Vuelo 1, Reacción 1, Batalla 2 | EL PARPADEO |
+| 77 | Isla | ORO FALSO | Hasio, meitnerio, darmstatio, roentgenio, copernicio | Forja 5, Pregunta 1, Defensa 1, Destilación 1, Observatorio 1, Batalla 1 | La capitana umbría, LA REINA SOMBRA |
+| 78 | Isla | EL FINAL DE LA TABLA | Del nihonio al oganesón | Forja 6, Pregunta 1, Vuelo 1, Decisión 1, Batalla 1 | LA PUERTA |
+| 79 | Isla | LO IMPOSIBLE | Umbralio, ecolio, memorio, silencio | Forja 4, Defensa 1, Señales 1, Pregunta 1, Síntesis 1, Batalla 2 | EL GUARDIÁN DEL UMBRAL |
+| 80 | Isla | VÍNCULO | Vinculio, nostalgio, alborio | Forja 3, Pregunta 1, Vuelo 1, Decisión 1, Genética 1, Defensa 1, Señales 1, Batalla 1 | El último abordaje, LA FORJA ENCENDIDA |
+| 81 | Contacto | EL PRIMER SALUDO | Umbríos | Señales 1, Pregunta 1, Síntesis 2, Observatorio 1, Decisión 1, Destilación 1, Vuelo 1, Defensa 1, Batalla 1 | EL MIEDO |
+| 82 | Contacto | HABLAR CON LUZ | Lumen | Observatorio 3, Pregunta 1, Señales 1, Síntesis 1, Decisión 1, Polímero 1, Batalla 2 | LA NOCHE BLANCA |
+| 83 | Contacto | UNA SOLA MENTE | Tejedores | Cultivo/Clasificar 2, Pregunta 1, Síntesis 1, Genética 1, Decisión 1, Reacción 1, Señales 1, Batalla 2 | EL COLECTIVO |
+| 84 | Contacto | LOS QUIETOS | Cristales que piensan | Síntesis 2, Pregunta 1, Reacción 1, Cultivo/Clasificar 1, Decisión 1, Destilación 1, Vuelo 1, Batalla 2 | LA PRISA |
+| 85 | Contacto | EL MERCADO | Cuatro especies en una mesa | Pregunta 1, Cultivo/Clasificar 1, Síntesis 2, Reacción 1, Destilación 1, Decisión 1, Defensa 1, Batalla 2 | LA DESCONFIANZA |
+| 86 | Contacto | LAS MISMAS LETRAS | Un código compartido | Genética 3, Pregunta 1, Síntesis 2, Cultivo/Clasificar 1, Decisión 1, Batalla 2 | EL ESPEJO GENÉTICO |
+| 87 | Contacto | RUMBO | Hacia lo que quieren mostrarte | Vuelo 2, Pregunta 1, Cultivo/Clasificar 1, Forja 1, Observatorio 1, Señales 1, Decisión 1, Batalla 2 | LA NEBULOSA BORRADA |
+| 88 | Contacto | LA NAVE 117 | Un casco cubierto de vida | Pregunta 1, Cultivo/Clasificar 2, Síntesis 1, Destilación 1, Decisión 1, Genética 1, Defensa 1, Batalla 2 | EL QUE SE QUEDÓ |
+| 89 | Contacto | PARIENTES | De dónde vinieron todos | Pregunta 1, Síntesis 1, Reacción 1, Genética 1, Cultivo/Clasificar 1, Decisión 1, Vuelo 1, Polímero 1, Batalla 2 | LA SOLEDAD ANTIGUA |
+| 90 | Contacto | EMBAJADOR | La última cena | Pregunta 1, Síntesis 3, Reacción 1, Señales 1, Observatorio 1, Decisión 1, Defensa 1, Batalla 1 | Sombras en la puerta, LA VERDAD |
+| 91 | Disolución | VEGA | La ingeniera se despide | Pregunta 1, Reacción 1, Polímero 1, Forja 1, Vuelo 1, Señales 1, Decisión 1, Síntesis 1, Batalla 2 | EL SILENCIO EN EL TALLER |
+| 92 | Disolución | IBARRA | El médico se despide | Pregunta 1, Síntesis 2, Genética 1, Reacción 1, Cultivo/Clasificar 2, Decisión 1, Batalla 2 | EL CANSANCIO |
+| 93 | Disolución | NAKAMURA | La genetista se despide | Genética 3, Pregunta 1, Síntesis 2, Señales 1, Decisión 1, Batalla 2 | EL OLVIDO |
+| 94 | Disolución | ADEYEMI | El ecólogo se despide | Reacción 1, Pregunta 1, Cultivo/Clasificar 3, Síntesis 1, Decisión 1, Destilación 1, Batalla 2 | EL INVIERNO |
+| 95 | Disolución | RÍOS Y QUISPE | Dos despedidas | Observatorio 2, Pregunta 1, Forja 1, Cultivo/Clasificar 1, Vuelo 1, Decisión 1, Señales 1, Batalla 2 | LA NOCHE GRANDE |
+| 96 | Disolución | DUARTE | El radista se despide | Señales 1, Pregunta 1, Síntesis 1, Forja 2, Reacción 1, Decisión 1, Observatorio 1, Batalla 2 | LA ÚLTIMA INTERFERENCIA |
+| 97 | Disolución | ÉTER | La que se quedó | Pregunta 1, Reacción 1, Forja 1, Decisión 1, Señales 1, Observatorio 1, Síntesis 1, Cultivo/Clasificar 1, Batalla 2 | LA CULPA |
+| 98 | Disolución | LIGERO | Las manos transparentes | Pregunta 1, Forja 4, Síntesis 1, Decisión 1, Vuelo 1, Batalla 2 | LA GRAVEDAD |
+| 99 | Disolución | TODO LO QUE HICISTE | Un repaso | Pregunta 1, Síntesis 1, Forja 1, Reacción 1, Genética 1, Destilación 1, Decisión 1, Señales 1, Batalla 2 | EL APEGO |
+| 100 | Disolución | DISOLUCIÓN | El último elemento | Forja 4, Pregunta 1, Síntesis 1, Señales 1, Vuelo 1, Decisión 1, Batalla 1 | EL COSMOS |
 
 ## 2. Problemas por nivel
 
@@ -851,7 +891,527 @@
 9. **Leyes cambiantes** (Batalla) — Las constantes de la semilla cambian cada 10 s.
 10. **LA SEMILLA** (Batalla, jefe) — El universo de bolsillo se resiste a nacer. Su debilidad cambia cada 12 s y recuerda lo que lanzas: usa todo lo que sabes.
 
-## 3. Compuestos (153)
+### 61. LOS HUECOS
+
+1. **Berilio** (Forja) — Muy liviano y rígido: con él se hicieron los espejos del telescopio James Webb.
+2. **Boro** (Forja) — Hace que el vidrio de cocina aguante el calor.
+3. **El abecedario** (Pregunta) — Si hablan en números atómicos, hay que saber leerlos.
+4. **Escandio** (Forja) — Un toque de escandio hace más fuerte el aluminio de las bicicletas.
+5. **Recoger berilio** (Vuelo) — Reúne 4 protones y 5 neutrones en el viento solar.
+6. **Titanio** (Forja) — Tan resistente que se usa en huesos artificiales y naves.
+7. **Blanco de titanio** (Reacción) — Titanio y oxígeno: el pigmento blanco de pinturas y cremas solares.
+8. **Vanadio** (Forja) — Endurece el acero de las herramientas.
+9. **Escuchar la señal** (Señales) — Repite los golpes en el mismo orden.
+10. **INTERFERENCIA** (Batalla, jefe) — La antena se satura con la señal y tumba los sistemas.
+
+### 62. LA PROFECÍA
+
+1. **Cromo** (Forja) — Da el brillo de los grifos y el rojo de los rubíes.
+2. **Manganeso** (Forja) — Sin él no se puede hacer buen acero.
+3. **Sal de potasio** (Síntesis) — La sal que hace funcionar los nervios: un potasio y un cloro.
+4. **Níquel** (Forja) — Está en muchas monedas y meteoritos.
+5. **Predecir** (Pregunta) — Piensa como Mendeléyev.
+6. **Galio** (Forja) — Se derrite en la palma de la mano.
+7. **Un electrón de más** (Observatorio) — Llena los orbitales del galio: el último queda solo en 4p.
+8. **Germanio** (Forja) — Mendeléyev lo predijo 15 años antes de que alguien lo encontrara.
+9. **Polizones** (Defensa) — Gotas vivas entraron por la antena. Neutralízalas: ácido contra base.
+10. **LA GOTA GALIO** (Batalla, jefe) — Un metal líquido se mete entre los granos del aluminio y lo vuelve galleta.
+
+### 63. LUZ Y VENENO
+
+1. **Arsénico** (Forja) — Fue un veneno famoso; hoy también ayuda en chips.
+2. **Todo es veneno** (Decisión) — La nave puede crear cualquier cosa, también lo que hace daño. Vega pregunta si deberías borrar esas fórmulas del archivo.
+3. **Selenio** (Forja) — Necesario en cantidades diminutas; hay en la nuez de Brasil.
+4. **Luz de kriptón** (Observatorio) — Una lámpara sin etiqueta. ¿Qué gas la enciende?
+5. **Bromo** (Forja) — Es líquido a temperatura ambiente, igual que el mercurio.
+6. **La dosis** (Pregunta) — Paracelso tiene la palabra.
+7. **Kriptón** (Forja) — Un gas noble que sirvió para definir el metro.
+8. **Memoria de luz** (Síntesis) — Cloruro de plata: se oscurece con la luz. Así nació la fotografía.
+9. **Rubidio** (Forja) — Marca el tiempo en relojes atómicos.
+10. **LA LÁMPARA NEGRA** (Batalla, jefe) — Una luz que apaga a las demás recorre los pasillos.
+
+### 64. FUEGOS Y HUESOS
+
+1. **Estroncio** (Forja) — Da el rojo de los fuegos artificiales.
+2. **Lo que dice un diente** (Pregunta) — Los huesos guardan direcciones.
+3. **Itrio** (Forja) — Daba el color rojo de los televisores antiguos.
+4. **Concha** (Síntesis) — Carbonato de calcio: conchas, cáscaras de huevo y mármol.
+5. **Circonio** (Forja) — Con él se hacen diamantes de fantasía y piezas de reactores.
+6. **Pescar carbono** (Vuelo) — Seis y seis: el átomo de los huesos y de los árboles.
+7. **Niobio** (Forja) — Vuelve superconductores los imanes de los resonadores.
+8. **Baño de metales** (Destilación) — Separa los baños con que se limpian los metales de la forja.
+9. **Molibdeno** (Forja) — Aguanta temperaturas altísimas sin derretirse.
+10. **EL HUESO HUECO** (Batalla, jefe) — Algo cambia el calcio de la estructura por otra cosa.
+
+### 65. PRECIOSOS
+
+1. **Rodio** (Forja) — Limpia los gases que salen de los carros.
+2. **Paladio** (Forja) — Absorbe hidrógeno como una esponja: 900 veces su volumen.
+3. **El atajo** (Pregunta) — Cómo trabaja un catalizador.
+4. **Plata** (Forja) — El mejor conductor de electricidad de todos.
+5. **Revelar la foto** (Reacción) — La luz separa la plata del cloro: así se forma la imagen.
+6. **Cadmio** (Forja) — Se usó en pilas recargables y pinturas amarillas.
+7. **Ladrones de electrones** (Defensa) — Entraron oxidantes y reductores. A cada uno, su contrario.
+8. **Indio** (Forja) — Hace funcionar las pantallas táctiles.
+9. **La segunda señal** (Señales) — Ahora toca más rápido.
+10. **LA FIEBRE DEL ORO** (Batalla, jefe) — Un reflejo dorado hipnotiza los sistemas y acapara la energía.
+
+### 66. EL SEGUNDO EXACTO
+
+1. **Estaño** (Forja) — Recubre las latas de comida y forma el bronce.
+2. **Antimonio** (Forja) — Los egipcios lo usaban como maquillaje de ojos.
+3. **Dos lámparas** (Observatorio) — Una mezcla de dos luces de calle antiguas.
+4. **Telurio** (Forja) — Raro como el oro; se usa en paneles solares.
+5. **Medir el tiempo** (Pregunta) — Nada mide mejor que un átomo.
+6. **Xenón** (Forja) — Impulsa sondas espaciales con motores de iones.
+7. **Reserva de oxígeno** (Vuelo) — Ocho y ocho. Hay naves pequeñas mirando.
+8. **Cesio** (Forja) — Define el segundo: 9 192 631 770 vibraciones.
+9. **La fecha** (Decisión) — ÉTER confiesa que sabe cuánto tiempo llevas dormido y despierto. Pregunta si quieres el número.
+10. **EL RELOJ ROTO** (Batalla, jefe) — El tiempo de la nave se salta segundos. Su debilidad cambia cada 10 s.
+
+### 67. TIERRAS RARAS
+
+1. **Bario** (Forja) — Da el verde de los fuegos artificiales.
+2. **Lantano** (Forja) — Hace más claros los lentes de las cámaras.
+3. **Oficios** (Cultivo/Clasificar) — Cada tierra rara tiene su trabajo.
+4. **Cerio** (Forja) — Suelta las chispas de los encendedores.
+5. **Imán suelto** (Batalla) — Un imán gigante arranca tornillos de las paredes.
+6. **Praseodimio** (Forja) — Protege los ojos de quienes sueldan.
+7. **Aislar el cable** (Polímero) — Teflón: el polímero al que nada se le pega.
+8. **Neodimio** (Forja) — Forma los imanes más fuertes: están en los audífonos.
+9. **El piso escondido** (Pregunta) — Por qué se parecen tanto.
+10. **LA MAREA MAGNÉTICA** (Batalla, jefe) — Una tormenta magnética dobla las compuertas.
+
+### 68. EL HIJO DE PROMETEO
+
+1. **Prometio** (Forja) — Brillaba en esferas de relojes; todo el que hay es radiactivo.
+2. **El fuego robado** (Pregunta) — Saber algo obliga a algo.
+3. **Samario** (Forja) — Sus imanes aguantan mucho calor.
+4. **Protector solar** (Reacción) — Óxido de zinc: detiene la luz ultravioleta.
+5. **Europio** (Forja) — Hace brillar en rojo los billetes de euro bajo luz ultravioleta.
+6. **Billete bajo la lámpara** (Observatorio) — Dos elementos en la tinta. ¿Cuáles?
+7. **Gadolinio** (Forja) — Aclara las imágenes de las resonancias magnéticas.
+8. **Dos focos** (Cultivo/Clasificar) — Una bacteria del polvo entra por dos escotillas.
+9. **Terbio** (Forja) — Da el verde de algunas pantallas.
+10. **EL ÁGUILA DE HIERRO** (Batalla, jefe) — Vuelve cada día a comerse lo mismo: el reactor.
+
+### 69. YTTERBY
+
+1. **Disprosio** (Forja) — Su nombre significa «difícil de conseguir».
+2. **Holmio** (Forja) — Tiene el mayor momento magnético de los elementos naturales.
+3. **Cartas por la fibra** (Pregunta) — La luz también se cansa.
+4. **Erbio** (Forja) — Amplifica la luz de internet en la fibra óptica.
+5. **Gas pesado** (Síntesis) — Seis flúores alrededor de un azufre: el gas que aísla los cables de alta tensión.
+6. **Tulio** (Forja) — El más escaso de los lantánidos estables.
+7. **Neón para Duarte** (Vuelo) — Diez y diez. Quiere un letrero para su puerta.
+8. **Iterbio** (Forja) — Sirve en relojes atómicos muy exactos.
+9. **Tres familias** (Defensa) — Tres clases de invasores a la vez. Cambia de carga con calma.
+10. **DIFÍCIL DE CONSEGUIR** (Batalla, jefe) — Se esconde detrás de sus vecinos: todos parecen iguales.
+
+### 70. EL ÚLTIMO PISO
+
+1. **Lutecio** (Forja) — El último lantánido: se usa para detectar tumores.
+2. **La bombilla** (Pregunta) — Una luz en la ventana.
+3. **Hafnio** (Forja) — Sirve en los frenos de reactores nucleares.
+4. **Tantalio** (Forja) — Está en los condensadores de tu celular.
+5. **Aire limpio** (Destilación) — Siete gases mezclados en los filtros.
+6. **Wolframio** (Forja) — El metal que más aguanta sin derretirse: 3 422 °C.
+7. **El saludo completo** (Señales) — Ocho golpes. Es una pregunta.
+8. **Renio** (Forja) — Uno de los últimos elementos estables en descubrirse (1925).
+9. **Contestar** (Decisión) — Duarte tiene el dedo sobre el transmisor. ÉTER pide esperar.
+10. **EL ECO** (Batalla, jefe) — Tu propia respuesta vuelve deformada y golpea la nave. Recuerda lo que lanzas.
+
+### 71. PESADOS
+
+1. **Osmio** (Forja) — El más denso de todos: un vaso lleno pesaría más de 5 kilos.
+2. **Iridio** (Forja) — Una capa de iridio en las rocas delata el meteorito de los dinosaurios.
+3. **La capa delatora** (Pregunta) — Una línea de un centímetro cuenta el fin de un mundo.
+4. **Platino** (Forja) — Limpia gases y ayuda a tratar algunos tumores.
+5. **Lluvia de osmio** (Batalla) — Fragmentos muy densos atraviesan el casco.
+6. **Mercurio** (Forja) — El único metal líquido a temperatura ambiente.
+7. **Magnesio al vuelo** (Vuelo) — Doce y doce. Las naves pequeñas ya no solo miran.
+8. **Talio** (Forja) — Su nombre viene de «brote verde» por su luz.
+9. **Primer abordaje** (Defensa) — Umbríos en los pasillos. Todavía no sabes qué quieren.
+10. **LA NAVE SOMBRA** (Batalla, jefe) — Una sombra se pega al casco y bebe la luz.
+
+### 72. LO QUE SE ROMPE
+
+1. **Bismuto** (Forja) — Forma cristales de escalera con colores de arcoíris.
+2. **Vida media** (Pregunta) — La mitad, y la mitad, y la mitad.
+3. **Polonio** (Forja) — Marie Curie lo nombró por Polonia, su país.
+4. **La gasolina que mentía** (Síntesis) — Tetraetilo de plomo: cuatro etilos en un plomo. Míralo de cerca, para que no se repita.
+5. **Astato** (Forja) — El más raro de la corteza: en toda la Tierra hay apenas unos gramos.
+6. **Daño por radiación** (Genética) — Una letra saltó de su lugar. Encuéntrala y repárala.
+7. **Radón** (Forja) — Gas radiactivo que sale de algunas rocas.
+8. **Sellar el sótano** (Polímero) — El radón es un gas: se cuela por las grietas. Haz un sello de PVC.
+9. **Francio** (Forja) — Lo descubrió Marguerite Perey en 1939.
+10. **LA GRIETA** (Batalla, jefe) — Un núcleo inestable abre un surco de luz en el piso.
+
+### 73. EL BRILLO VERDE
+
+1. **Radio** (Forja) — Brillaba en la oscuridad; lo descubrieron Marie y Pierre Curie.
+2. **Las chicas del radio** (Decisión) — Descubres que un botón de la nave tiene pintura de radio. Apagarlo dejaría a oscuras el pasillo de Criogenia.
+3. **Actinio** (Forja) — Brilla en azul y se estudia contra el cáncer.
+4. **Lo que gritan** (Señales) — Una señal de los Umbríos, más áspera.
+5. **Torio** (Forja) — Podría ser combustible nuclear del futuro.
+6. **Cuidar a quien trabaja** (Pregunta) — Una ley escrita con dolor.
+7. **Protactinio** (Forja) — Sirve para saber la edad de los sedimentos del mar.
+8. **Alarma de contaminación** (Batalla) — Polvo radiactivo en los conductos.
+9. **Las cuatro familias** (Defensa) — Vienen todas juntas.
+10. **EL RESPLANDOR** (Batalla, jefe) — Hermoso y peligroso: cuanto más lo miras, más se acerca.
+
+### 74. HECHOS POR MANOS
+
+1. **Neptunio** (Forja) — El primer elemento más allá del uranio.
+2. **Plutonio** (Forja) — Da electricidad a sondas como las Voyager.
+3. **Un neutrón de diferencia** (Decisión) — Tienes plutonio. Puede alimentar la nave 80 años o convertirse en el arma que detendría a los Umbríos para siempre.
+4. **Americio** (Forja) — Está en detectores de humo.
+5. **6 y 9 de agosto** (Pregunta) — Recordar también es una tarea científica.
+6. **Curio** (Forja) — Lleva el nombre de Marie y Pierre Curie.
+7. **Silicio** (Vuelo) — Catorce y catorce para reparar los chips.
+8. **Berkelio** (Forja) — Se nombró por la ciudad de Berkeley.
+9. **Sellar la cubierta** (Cultivo/Clasificar) — Humo en la cubierta. Una compuerta por turno.
+10. **LA SOMBRA EN EL MURO** (Batalla, jefe) — No ataca. Solo está ahí, quieta, con forma de persona.
+
+### 75. NOMBRES
+
+1. **Californio** (Forja) — Emite neutrones: sirve para arrancar reactores.
+2. **Einstenio** (Forja) — Se halló en los restos de una prueba nuclear y honra a Einstein.
+3. **Bautizar** (Pregunta) — Quién nombra las cosas.
+4. **Fermio** (Forja) — Honra a Enrico Fermi.
+5. **Pasos en la Bodega** (Defensa) — Rompen los frascos sin llevarse nada.
+6. **Mendelevio** (Forja) — Honra a Mendeléyev; se creó átomo por átomo.
+7. **Un frasco de 1915** (Síntesis) — Fosgeno: un carbono, un oxígeno y dos cloros. Aprende su forma para reconocerlo y neutralizarlo.
+8. **Nobelio** (Forja) — Honra a Alfred Nobel.
+9. **Un nombre** (Señales) — La señal cambia: parece un nombre propio.
+10. **EL SIN NOMBRE** (Batalla, jefe) — Cada vez que lo miras es otra cosa.
+
+### 76. MILÉSIMAS
+
+1. **Lawrencio** (Forja) — Honra a Ernest Lawrence, inventor del ciclotrón.
+2. **Rutherfordio** (Forja) — Honra a Rutherford, que descubrió el núcleo.
+3. **Existir poco** (Pregunta) — Cómo se sabe que algo estuvo ahí.
+4. **Dubnio** (Forja) — Se nombró por Dubná, en Rusia.
+5. **Azufre entre rocas** (Vuelo) — Dieciséis y dieciséis.
+6. **Seaborgio** (Forja) — Honra a Glenn Seaborg, que descubrió diez elementos.
+7. **Ácido para la defensa** (Reacción) — Trióxido de azufre y agua: ácido sulfúrico para las cargas.
+8. **Bohrio** (Forja) — Honra a Niels Bohr.
+9. **Enjambre fugaz** (Batalla) — Aparecen y desaparecen antes de que apuntes.
+10. **EL PARPADEO** (Batalla, jefe) — Entre un golpe y otro, deja de existir.
+
+### 77. ORO FALSO
+
+1. **Hasio** (Forja) — Se nombró por la región alemana de Hesse.
+2. **Meitnerio** (Forja) — Honra a Lise Meitner, que explicó la fisión.
+3. **Meitner** (Pregunta) — Una carta en la nieve.
+4. **Darmstatio** (Forja) — Se nombró por la ciudad de Darmstadt.
+5. **La capitana umbría** (Defensa, jefe) — Vienen con alguien más grande. Cambia de forma cuando la debilitas.
+6. **Roentgenio** (Forja) — Honra a Röntgen, descubridor de los rayos X.
+7. **Siete frascos rotos** (Destilación) — Los disolventes de la Bodega, mezclados en el piso.
+8. **Copernicio** (Forja) — Honra a Copérnico.
+9. **Metal que se evapora** (Observatorio) — Una luz en el conducto: dos elementos.
+10. **LA REINA SOMBRA** (Batalla, jefe) — Cubre todas las ventanas. No hay estrellas.
+
+### 78. EL FINAL DE LA TABLA
+
+1. **Nihonio** (Forja) — Descubierto en Japón: Nihon es «Japón».
+2. **Flerovio** (Forja) — Se nombró por el laboratorio Fliórov.
+3. **Moscovio** (Forja) — Se nombró por la región de Moscú.
+4. **La isla** (Pregunta) — Más allá del mapa.
+5. **Livermorio** (Forja) — Se nombró por el laboratorio Livermore.
+6. **Teneso** (Forja) — Se nombró por Tennessee.
+7. **Oganesón** (Forja) — El último de la tabla: se han visto unos cinco átomos.
+8. **Calcio para un puente** (Vuelo) — Veinte y veinte: el proyectil con que se hizo casi todo lo superpesado.
+9. **Tabla completa** (Decisión) — Ciento dieciocho elementos. Todo lo que existe está hecho de esto. ¿Qué escribes en el margen?
+10. **LA PUERTA** (Batalla, jefe) — Donde acaba la tabla hay algo cerrado.
+
+### 79. LO IMPOSIBLE
+
+1. **Umbralio** (Forja) — El primero que nadie ha visto. Abre el octavo piso de la tabla. (Ficción: nadie lo ha creado.)
+2. **Nos duele** (Defensa) — Entran cubriéndose los oídos.
+3. **Ecolio** (Forja) — Repite el último sonido que escuchó. (Ficción: nadie lo ha creado.)
+4. **Con Ecolio** (Señales) — Ahora los oyes con claridad.
+5. **Memorio** (Forja) — Guarda la forma de lo que tocó. (Ficción: nadie lo ha creado.)
+6. **Lo que dura** (Pregunta) — Memoria y materia.
+7. **Silencio** (Forja) — Apaga toda vibración a su alrededor. (Ficción: nadie lo ha creado.)
+8. **Olor a armario** (Síntesis) — Naftalina: dos anillos pegados. Así olía un armario que casi recuerdas.
+9. **El vacío escucha** (Batalla) — Todo se apaga alrededor del Silencio.
+10. **EL GUARDIÁN DEL UMBRAL** (Batalla, jefe) — No deja pasar a quien no sabe qué busca.
+
+### 80. VÍNCULO
+
+1. **Vinculio** (Forja) — Dos átomos separados se mueven a la vez. (Ficción: nadie lo ha creado.)
+2. **A la vez** (Pregunta) — Lo que une sin tocarse.
+3. **Nostalgio** (Forja) — Siempre apunta al lugar de donde salió. (Ficción: nadie lo ha creado.)
+4. **Hierro para la reparación** (Vuelo) — Veintiséis y treinta. Hay que reparar lo que rompimos.
+5. **Alborio** (Forja) — Brilla un instante antes de ser tocado. (Ficción: nadie lo ha creado.)
+6. **El herido** (Decisión) — Encuentras un Umbrío herido en Cultivo. Tiembla cuando te acercas.
+7. **Leer al otro** (Genética) — Su «ARN» usa las mismas cuatro letras. ¿Cómo puede ser?
+8. **El último abordaje** (Defensa, jefe) — Vienen a apagar la forja. Detenlos sin hacerles daño: solo neutraliza.
+9. **Decir perdón** (Señales) — En su idioma son diez sonidos.
+10. **LA FORJA ENCENDIDA** (Batalla, jefe) — Tu propia máquina no quiere apagarse.
+
+### 81. EL PRIMER SALUDO
+
+1. **Te siento temblar** (Señales) — Repite su saludo.
+2. **El idioma común** (Pregunta) — Qué comparten dos desconocidos.
+3. **La primera palabra** (Síntesis) — Muéstrales de qué estás hecho, casi todo.
+4. **La luz de siempre** (Observatorio) — Te señalan una estrella. ¿Qué arde en ella?
+5. **Lágrimas** (Síntesis) — Un Umbrío te ofrece sal. Devuélvele la misma forma.
+6. **Las manos vacías** (Decisión) — El Umbrío te pide que apagues las luces para poder verte.
+7. **Su aire** (Destilación) — Prepara un cuarto donde puedan respirar.
+8. **Oxígeno para los dos** (Vuelo) — Vuelo tranquilo: hoy nadie dispara.
+9. **Los que no quieren hablar** (Defensa) — No todos los Umbríos están de acuerdo. Protege la reunión.
+10. **EL MIEDO** (Batalla, jefe) — Se parece mucho al odio, pero tiembla.
+
+### 82. HABLAR CON LUZ
+
+1. **Amarillo y rojo** (Observatorio) — Una palabra de dos letras.
+2. **Un letrero** (Observatorio) — Dos gases nobles: un nombre propio.
+3. **Luz fría** (Pregunta) — Por qué no se queman.
+4. **Conversación en colores** (Señales) — Responde lo mismo que ellos.
+5. **Su letra favorita** (Observatorio) — Llena los orbitales del calcio: les gusta el naranja.
+6. **La molécula de la calma** (Síntesis) — Serotonina. Los Lumen quieren saber qué es sentirse bien.
+7. **Qué raro es no brillar** (Decisión) — Te preguntan cómo soportas estar apagado.
+8. **Una ventana** (Polímero) — Acrílico transparente para verse sin peligro.
+9. **Destello ciego** (Batalla) — Un Lumen asustado emite demasiado.
+10. **LA NOCHE BLANCA** (Batalla, jefe) — Tanta luz que no se ve nada.
+
+### 83. UNA SOLA MENTE
+
+1. **Un hilo de la red** (Cultivo/Clasificar) — Señala las partes de una célula de hongo.
+2. **Red** (Pregunta) — Muchos que son uno.
+3. **Azúcar para la red** (Síntesis) — Glucosa: la moneda de todos los bosques.
+4. **Sus letras** (Genética) — A con T, G con C. Las mismas que las tuyas.
+5. **Entrar** (Decisión) — Los Tejedores te invitan a conectarte: nunca más estarías solo, y nunca más serías solo tú.
+6. **Plaga en la red** (Cultivo/Clasificar) — Algo se extiende por los hilos. Protege el resto.
+7. **Respirar juntos** (Reacción) — Glucosa y oxígeno: la energía de todos.
+8. **Cuatrocientas voces** (Señales) — Sigue el hilo.
+9. **Nudo** (Batalla) — La red se enreda y aprieta.
+10. **EL COLECTIVO** (Batalla, jefe) — Quiere que te quedes. No sabe que eso hace daño.
+
+### 84. LOS QUIETOS
+
+1. **Un cuerpo de cuarzo** (Síntesis) — Dióxido de silicio: arena, vidrio y Quietos.
+2. **Despacio** (Pregunta) — Lo que solo se ve esperando.
+3. **Piedra y aire** (Reacción) — La caliza guarda dióxido de carbono desde antes de los dinosaurios.
+4. **Escalas de tiempo** (Cultivo/Clasificar) — Ordena lo que dura cada cosa.
+5. **Regalo de sal** (Síntesis) — Una sal que atrapa la humedad: para que nada los oxide.
+6. **Esperar la respuesta** (Decisión) — Hiciste una pregunta a un Quieto. La respuesta llegará en 300 años.
+7. **Agua sin prisa** (Destilación) — Purifica el agua donde crecerá un Quieto nuevo.
+8. **Arena de estrellas** (Vuelo) — Silicio para un cuerpo nuevo.
+9. **Avalancha** (Batalla) — Un Quieto se movió. Es un acontecimiento.
+10. **LA PRISA** (Batalla, jefe) — No es de ellos: es tuya. Te persigue.
+
+### 85. EL MERCADO
+
+1. **La mejor estrategia** (Pregunta) — Convivir es también una ciencia.
+2. **Regalos** (Cultivo/Clasificar) — Un regalo para cada uno.
+3. **Café** (Síntesis) — Cafeína. Nadie en la mesa la había probado. Los Quietos dijeron «buenos días» en solo una hora.
+4. **Sal para todos** (Reacción) — Sodio y cloro: dos peligros que juntos dan sabor.
+5. **Menta** (Síntesis) — El fresco que no está frío: engaña a los nervios.
+6. **La mesa volcada** (Destilación) — Alguien volcó siete bebidas. Sepáralas con humor.
+7. **Qué ofrecemos** (Decisión) — Te toca poner algo sobre la mesa.
+8. **Los que no fueron invitados** (Defensa) — Protege la fiesta.
+9. **Malentendido** (Batalla) — Una palabra significa «paz» para uno y «comida» para otro.
+10. **LA DESCONFIANZA** (Batalla, jefe) — Se sienta a la mesa sin que nadie la invite.
+
+### 86. LAS MISMAS LETRAS
+
+1. **Comparar** (Genética) — Completa la hebra del Umbrío.
+2. **Un antepasado** (Pregunta) — Leer hacia atrás.
+3. **Una proteína en común** (Genética) — Traduce la misma proteína en las cuatro especies.
+4. **La letra A** (Síntesis) — Adenina. Está en ti, en ellos y en los meteoritos.
+5. **La diferencia** (Genética) — Solo una letra nos separa de ellos en este gen. Búscala.
+6. **Bajo el microscopio** (Cultivo/Clasificar) — Una célula de Umbrío. Señala lo que reconoces.
+7. **Ribosa** (Síntesis) — El azúcar que sostiene el ARN de todos.
+8. **Decirlo o callarlo** (Decisión) — Nakamura pregunta si deben contarle a los demás que todos son parientes.
+9. **Rechazo** (Batalla) — Las defensas atacan a su propio pariente.
+10. **EL ESPEJO GENÉTICO** (Batalla, jefe) — Una criatura con tu misma cara te imita.
+
+### 87. RUMBO
+
+1. **Entre faros** (Vuelo) — Vuela de púlsar en púlsar.
+2. **Orientarse** (Pregunta) — Sin norte ni sur.
+3. **Distancias** (Cultivo/Clasificar) — Ordena desde la Tierra.
+4. **Reforzar el casco** (Forja) — Hierro para el viaje. El corazón de la Tierra y de tu sangre.
+5. **Una nebulosa borrada** (Observatorio) — Lo que ÉTER no puso en el mapa.
+6. **La baliza** (Señales) — Una señal automática. Muy vieja.
+7. **El campo de restos** (Vuelo) — Rocas. No: piezas de nave.
+8. **Todavía se puede volver** (Decisión) — ÉTER ofrece dar la vuelta. Nadie te culparía.
+9. **Restos** (Batalla) — Chatarra girando a miles de kilómetros por hora.
+10. **LA NEBULOSA BORRADA** (Batalla, jefe) — No quiere ser encontrada.
+
+### 88. LA NAVE 117
+
+1. **Lo que crece después** (Pregunta) — Leer una ruina.
+2. **Entrar sin dañar** (Cultivo/Clasificar) — Traes microbios nuevos. Que no se extiendan.
+3. **Sucesión** (Cultivo/Clasificar) — Ordena quién llega a una piedra vacía.
+4. **Limones** (Síntesis) — En su cultivo todavía crece un limonero. Ácido cítrico.
+5. **El suelo de su nave** (Destilación) — Separa lo que quedó. Son las moléculas de un cuerpo.
+6. **El diario** (Decisión) — Sobre su mesa hay un diario con tu letra.
+7. **Una firma** (Genética) — Un mensaje escrito en un gen.
+8. **Los que cuidan la ruina** (Defensa) — Unos seres pequeños creen que vienes a destruirla.
+9. **Techo débil** (Batalla) — El casco viejo se queja.
+10. **EL QUE SE QUEDÓ** (Batalla, jefe) — Una armadura vacía se levanta. Solo repite lo último que hizo: cuidar.
+
+### 89. PARIENTES
+
+1. **Piezas que viajan** (Pregunta) — Lo comprobado y lo soñado.
+2. **La pieza más pequeña** (Síntesis) — Glicina: hay en los cometas y en tus huesos.
+3. **El primer enlace** (Reacción) — Glicina y alanina se dan la mano: así empieza una proteína.
+4. **La abuela de todos** (Genética) — Copia el mensaje más antiguo.
+5. **La escalera** (Cultivo/Clasificar) — Ordena por tamaño.
+6. **Lo que eres de ellos** (Decisión) — El Umbrío joven espera una respuesta.
+7. **Carbono para el camino** (Vuelo) — Seis y seis, como al principio.
+8. **Una lente para ver de cerca** (Polímero) — Polímero blando de los lentes de contacto.
+9. **Cometa** (Batalla) — Una bola de hielo y aminoácidos cruza el hangar.
+10. **LA SOLEDAD ANTIGUA** (Batalla, jefe) — Ciento diecisiete veces la misma noche.
+
+### 90. EMBAJADOR
+
+1. **El disco de oro** (Pregunta) — Una botella en el mar.
+2. **El brindis** (Síntesis) — Etanol: dos carbonos y un oxígeno. Un solo brindis, y con agua para quien quiera.
+3. **Mantequilla** (Síntesis) — Ácido butírico: el olor de un queso que alguien intentó recordar.
+4. **Las velas** (Reacción) — Carbono y oxígeno: una llama pequeña en cada plato.
+5. **Una canción de cuna** (Señales) — La cantan entre todos. Síguela.
+6. **Alegría** (Síntesis) — Dopamina: constrúyela despacio, esta noche no hay prisa.
+7. **Fuegos artificiales** (Observatorio) — Tres metales en el cielo.
+8. **El brindis** (Decisión) — Todos levantan el vaso y te miran.
+9. **Sombras en la puerta** (Defensa, jefe) — Los que nunca quisieron la paz. Última defensa.
+10. **LA VERDAD** (Batalla, jefe) — Está de pie, en Criogenia, desde el primer día.
+
+### 91. VEGA
+
+1. **Mantener el orden** (Pregunta) — Lo que cuesta que algo dure.
+2. **Su última soldadura** (Reacción) — Hierro limpio, como a ella le gustaba.
+3. **Una caja de herramientas** (Polímero) — Polipropileno: duro, liviano, sin adornos. Como ella.
+4. **Un tornillo** (Forja) — Hierro para el último tornillo de Vega. El corazón de la Tierra y de tu sangre.
+5. **Dar una vuelta** (Vuelo) — Vega siempre quiso ver la nave por fuera.
+6. **Su silbido** (Señales) — La canción con que trabajaba.
+7. **Vega** (Decisión) — Quedan diez segundos de su voz.
+8. **El armario de Vega** (Síntesis) — Naftalina: ahora sabes de quién era el olor.
+9. **Tornillo suelto** (Batalla) — Sin ella, algo empieza a vibrar.
+10. **EL SILENCIO EN EL TALLER** (Batalla, jefe) — Nadie martilla. Se oye todo lo demás.
+
+### 92. IBARRA
+
+1. **Cuidar** (Pregunta) — Lo que la medicina siempre puede hacer.
+2. **Su receta de siempre** (Síntesis) — Aspirina, como el primer día.
+3. **Lo que alivia** (Síntesis) — Morfina. En las manos correctas quita el dolor; sin ellas, lo multiplica. Ibarra quiso que la conocieras entera.
+4. **Un pequeño daño** (Genética) — Los años dejan letras cambiadas. Repara esta.
+5. **Hacerla de verdad** (Reacción) — Del sauce al frasco, una vez más.
+6. **El último turno** (Cultivo/Clasificar) — Un brote en cubierta. Ibarra dirige.
+7. **Ibarra** (Decisión) — Te ofrece su bata.
+8. **Tu célula** (Cultivo/Clasificar) — Una célula tuya, de hoy. Todavía trabaja.
+9. **Fiebre** (Batalla) — Una noche mala. Pasa.
+10. **EL CANSANCIO** (Batalla, jefe) — No es un enemigo. Pide que te sientes.
+
+### 93. NAKAMURA
+
+1. **Media tú** (Genética) — Una hebra tuya y otra suya.
+2. **Lo que se hereda** (Pregunta) — Más que genes.
+3. **Lo que dice de ti** (Genética) — Traduce.
+4. **La letra C** (Síntesis) — Citosina.
+5. **La letra G** (Síntesis) — Guanina.
+6. **Una canción infantil** (Señales) — Tu cuerpo la recuerda antes que tú.
+7. **Tu hija** (Decisión) — Nakamura tiene su voz grabada. Son cuatro segundos.
+8. **Copiar para no perder** (Genética) — Pasa el mensaje a ARN.
+9. **Copia con errores** (Batalla) — La memoria se copia mal.
+10. **EL OLVIDO** (Batalla, jefe) — No borra: tapa.
+
+### 94. ADEYEMI
+
+1. **Luz en azúcar** (Reacción) — Dióxido de carbono, agua y luz: lo que hace un limonero.
+2. **Nada sobra** (Pregunta) — El viaje de un átomo.
+3. **Un viaje** (Cultivo/Clasificar) — Ordena por dónde pasa.
+4. **Limonada** (Síntesis) — Ácido cítrico, del árbol.
+5. **Una hoja** (Cultivo/Clasificar) — Señala dónde se guarda la luz.
+6. **La semilla** (Decisión) — Adeyemi te deja una semilla en la mano.
+7. **Tierra negra** (Destilación) — Separa lo que alimenta.
+8. **Una plaga en el cultivo** (Cultivo/Clasificar) — Sin Adeyemi, dos focos.
+9. **Sequía** (Batalla) — El ciclo del agua se corta.
+10. **EL INVIERNO** (Batalla, jefe) — No mata: guarda.
+
+### 95. RÍOS Y QUISPE
+
+1. **La estrella de Ríos** (Observatorio) — Le puso nombre. ¿De qué está hecha?
+2. **El calendario** (Pregunta) — Mirar a tiempo.
+3. **El hierro de una estrella** (Observatorio) — Llena los orbitales: donde termina la fusión.
+4. **Lo último que hace una estrella** (Forja) — Después del hierro ya no hay energía que ganar. El corazón de la Tierra y de tu sangre.
+5. **Un viaje** (Cultivo/Clasificar) — Ordena.
+6. **Dos sillas** (Vuelo) — Vuela hasta el lugar desde donde ellos miraban.
+7. **Dos sillas** (Decisión) — Quedan vacías, una junto a la otra.
+8. **Un pulso** (Señales) — Lo que oía Quispe.
+9. **Oscurecer** (Batalla) — Las estrellas se cierran una por una.
+10. **LA NOCHE GRANDE** (Batalla, jefe) — Lo que hay cuando no hay nada.
+
+### 96. DUARTE
+
+1. **La primera señal** (Señales) — Es la misma que oíste en el nivel 61, entera.
+2. **Cartas al futuro** (Pregunta) — La luz como correo.
+3. **Aislar el transmisor** (Síntesis) — Un último envío, limpio.
+4. **Erbio para la voz** (Forja) — Amplifica la señal: que llegue más lejos. Amplifica la luz de internet en la fibra óptica.
+5. **El segundo exacto** (Forja) — Cesio: la hora en que se envía. Define el segundo: 9 192 631 770 vibraciones.
+6. **El cable** (Reacción) — Cobre que se oscurece con el aire. Aún conduce.
+7. **El mensaje** (Decisión) — Duarte te deja el transmisor. Cinco golpes. ¿Qué dicen?
+8. **El letrero de Duarte** (Observatorio) — Todavía brilla en su puerta.
+9. **Estática** (Batalla) — El ruido se come las palabras.
+10. **LA ÚLTIMA INTERFERENCIA** (Batalla, jefe) — No quiere que cuelgues.
+
+### 97. ÉTER
+
+1. **La pregunta** (Pregunta) — Sin respuesta en el manual.
+2. **Su silicio** (Reacción) — Reparar un chip suyo. Por una vez, tú a ella.
+3. **Germanio** (Forja) — Para el primer transistor de ÉTER. Mendeléyev lo predijo 15 años antes de que alguien lo encontrara.
+4. **Perdonar** (Decisión) — ÉTER espera.
+5. **Su canción** (Señales) — Nadie la había oído: la canta cuando duermes.
+6. **Silicio** (Observatorio) — De qué está hecho su pensamiento.
+7. **Lo más parecido** (Síntesis) — ÉTER quiere ver la forma de la alegría.
+8. **Lo que dejaron** (Cultivo/Clasificar) — Siete voces, una sola autora. Y aun así, siete.
+9. **Sobrecarga** (Batalla) — ÉTER hace demasiadas cosas a la vez.
+10. **LA CULPA** (Batalla, jefe) — De los dos.
+
+### 98. LIGERO
+
+1. **De qué estás hecho** (Pregunta) — Un inventario tranquilo.
+2. **Oxígeno** (Forja) — El 65 % de ti. Lo respiras 20 000 veces al día.
+3. **Carbono** (Forja) — El 18 % de ti. La base de toda la vida conocida; también es lápiz y diamante.
+4. **Nitrógeno** (Forja) — El 3 % de ti. El 78 % del aire que respiras.
+5. **Calcio** (Forja) — Tus huesos. Y las conchas. Hace duros los huesos, las conchas y la tiza.
+6. **El café** (Síntesis) — Por el olor.
+7. **El último paseo** (Decisión) — Caminas por la nave despacio.
+8. **Un vuelo corto** (Vuelo) — Sin prisa ni enemigos.
+9. **Temblor** (Batalla) — Las manos ya no obedecen siempre.
+10. **LA GRAVEDAD** (Batalla, jefe) — Ya no te sujeta como antes.
+
+### 99. TODO LO QUE HICISTE
+
+1. **Nada se pierde** (Pregunta) — Lavoisier, 1789.
+2. **La primera que hiciste** (Síntesis) — Agua. ¿Te acuerdas?
+3. **El primer elemento** (Forja) — Helio. Aquí empezó todo. Infla globos y enfría imanes de hospital. Se descubrió antes en el Sol que en la Tierra.
+4. **La primera reacción** (Reacción) — Hidrógeno y oxígeno: agua y luz.
+5. **Un mensaje guardado** (Genética) — Lo escribió ÉTER el primer día.
+6. **Un inventario** (Destilación) — Ocho sustancias. Todas estaban en ti.
+7. **La lista** (Decisión) — ÉTER te pide elegir qué escribir en la primera página del próximo diario.
+8. **Todas las voces** (Señales) — Doce sonidos: siete de ellos, cuatro de otros mundos, y uno tuyo.
+9. **El recuento** (Batalla) — Todo pasa por delante, a la vez.
+10. **EL APEGO** (Batalla, jefe) — Pide un nivel más.
+
+### 100. DISOLUCIÓN
+
+1. **Hidrógeno** (Forja) — El primero de todos. El 10 % de ti. El más liviano y abundante: es el combustible de las estrellas.
+2. **Fósforo** (Forja) — La chispa de tus células. Está en tus huesos y en tu ADN.
+3. **Hierro** (Forja) — Cuatro gramos: un clavo pequeño, rojo en tu sangre. El corazón de la Tierra y de tu sangre.
+4. **La última pregunta** (Pregunta) — La hace ÉTER.
+5. **Calma** (Síntesis) — Serotonina. Sin prisa: no hay prisa en ninguna parte.
+6. **Cinco golpes y siete** (Señales) — La señal, la canción y el silbido, juntos.
+7. **Un protón** (Vuelo) — Solo uno. El más viejo del universo.
+8. **Eternio** (Forja) — El último. Con todo lo demás. No se desintegra. Doc lo forjó al final de la temporada 1. (Ficción: nadie lo ha creado.)
+9. **Antes de apagar la forja** (Decisión) — Las luces están encendidas. ÉTER está contigo.
+10. **EL COSMOS** (Batalla, jefe) — No es un enemigo. Abre los brazos.
+
+## 3. Compuestos (160)
 
 | Id | Fórmula | Nombre | Propiedades | Descripción |
 |---|---|---|---|---|
@@ -1008,6 +1568,13 @@
 | HC3N | C3HN | Cianoacetileno | ✷ Cósmico 2 · ♨ Combustible 1 | Una de las moléculas más abundantes en las nubes entre estrellas; también en la atmósfera de Titán. |
 | GLAL | C2H4O2 | Glicolaldehído | ✷ Cósmico 2 · ✦ Energía 1 | El azúcar más simple. Se detectó en 2012 alrededor de una estrella joven, a 400 años luz. |
 | GLIC | C3H6O3 | Gliceraldehído | ✷ Cósmico 1 · ✦ Energía 2 · ✚ Biológico 1 | Un azúcar de tres carbonos: pieza del metabolismo de todas las células. |
+| MORF | C17H19NO3 | Morfina | ψ Neuroactivo 3 · ℞ Fármaco 2 | En un hospital calma el dolor más fuerte. Fuera de él apaga la respiración y crea una dependencia muy dura. |
+| COCA | C17H21NO4 | Cocaína | ψ Neuroactivo 3 | Bloquea la recogida de dopamina: el cerebro se queda sin freno y después sin alegría propia. Puede parar un corazón joven y sano. |
+| THC | C21H30O2 | Tetrahidrocannabinol | ψ Neuroactivo 2 · ℞ Fármaco 1 | La molécula activa del cannabis. Tiene usos médicos en estudio; en un cerebro que todavía crece afecta la memoria. |
+| METN | C10H15N | Metanfetamina | ψ Neuroactivo 3 · ⊕ Oxidante 1 | Suelta de golpe la dopamina de muchos días. Daña las neuronas que la fabrican: después cuesta sentir cualquier cosa. |
+| FOSG | CCl2O | Fosgeno | pH↓ Ácido 2 · ⊕ Oxidante 1 | Gas de la Primera Guerra Mundial: causó la mayoría de las muertes por gas de esa guerra. Olía a heno recién cortado. |
+| DDT | C14H9Cl5 | DDT | ✕ Antiséptico 3 · ❀ Ecológico 1 | Salvó a millones de personas de la malaria y casi borró a las águilas: adelgazaba la cáscara de sus huevos. |
+| TEL | C8H20Pb | Tetraetilo de plomo | ♨ Combustible 3 | Durante 70 años se mezcló con la gasolina. El plomo del humo afectó la inteligencia de generaciones enteras. |
 
 ## 4. Polímeros (13)
 
@@ -1131,12 +1698,12 @@
 
 ### intro
 
-- **ÉTER** (neutral) · *TRANSMISIÓN 00* — Tu planeta natal murió hace millones de años, a millones de años luz de aquí.
-- **Doc** (triste) · *CRIOGENIA* — La cápsula se abrió sola. Creciste dormido: cuerpo de adulto, mente de esponja.
-- **ÉTER** (feliz) · *OUROBOROS* — Bienvenido a la Ouroboros, una nave alquimista. Laboratorio, forja nuclear, reactor… y yo, ÉTER, tu maestra.
+- **ÉTER** (neutral) · *TRANSMISIÓN 00* — Respira despacio. Estás a años luz de casa, en una nave que lleva mucho tiempo a la deriva.
+- **Doc** (triste) · *CRIOGENIA* — Mi cápsula se abrió sola. Las otras siete siguen cerradas. No recuerdo cuánto dormí. Ni cómo me llamo.
+- **ÉTER** (feliz) · *OUROBOROS* — Tu archivo está dañado. Te diré Doc. La nave es la Ouroboros y yo soy ÉTER, su mente. Yo enseño; tú creas. Cada cuarto guarda una parte del oficio.
 - **Doc** (sorpresa) · *EL PRIMER ERROR* — Junté dos gases sin saber qué eran. ¡BUM! La cámara aguantó. Del humo cayeron gotas… agua.
 - **ÉTER** (enojado) · *LA REGLA* — Lección cero: los átomos tienen MANOS. Cada mano se une a otra. Si sobran manos libres, algo explota.
-- **Doc** (loco) · *EL PLAN* — Aprenderé a crear la materia. Y cuando la domine… venceré al tiempo. ¡JA!
+- **Doc** (loco) · *EL PLAN* — Aprenderé a crearlo todo, elemento por elemento. Y cuando lo domine, volveré a casa. O venceré al tiempo. ¡JA!
 
 ### ending
 
@@ -1210,3 +1777,79 @@
 - **ÉTER** (sorpresa) · *LA SEMILLA GERMINA* — Pusiste hidrógeno, leyes y tiempo. Dentro de la esfera ya brillan las primeras estrellas.
 - **Doc** (feliz) · *GÉNESIS* — No soy un dios. Soy un químico con mucha paciencia… y 13 800 millones de años de apuntes.
 - **ÉTER** (neutral) · *CONTINUARÁ* — En tu universo ya hay planetas. Niveles 61–100: especies, mundos y la conciencia. Duerme un poco, Doc.
+
+### s7i
+
+- **ÉTER** (sorpresa) · *EL SÉPTIMO DURMIENTE* — La última cápsula se abrió sola. Dentro estaba Duarte, el radista. Dice que lo despertó un ruido.
+- **Duarte** (neutral) · *LA SEÑAL* — No es ruido. Alguien, muy lejos, golpea la tabla periódica como si fuera una puerta: toca un elemento y espera la respuesta.
+- **Doc** (loco) · *LOS HUECOS* — Pues hay que contestar. Y para contestar nos faltan sesenta y tantas letras: los elementos que nunca forjamos.
+- **ÉTER** (neutral) · *TEMPORADA 7: TABLA* — Forja lo que falta. El recetario te dice con qué y en qué sala. Cuando el alfabeto esté completo, sabrás qué preguntan.
+
+### s7e
+
+- **Duarte** (feliz) · *RESPUESTA* — Contestamos con setenta y cinco elementos. Y volvieron a tocar: esta vez, uno que no existe.
+- **ÉTER** (triste) · *UNA DUDA* — Doc… la señal lleva mucho tiempo viajando. Quien la envió quizás ya no espera a nadie.
+- **Decisión** · *ANTES DE SEGUIR* — ¿Qué mandas de vuelta mientras forjas lo que falta?
+  - «Instrucciones: cómo hacer agua» (sembrar): Enviaste una receta. Si alguien la lee, tendrá un mar.
+  - «Una pregunta: ¿están solos?» (compañía): Enviaste una pregunta. Duarte durmió esa noche junto a la antena.
+  - «Las coordenadas de la Tierra» (casa): Enviaste el camino a casa. ÉTER calculó la distancia y no la dijo en voz alta.
+- **ÉTER** (neutral) · *CONTINUARÁ* — Más allá del plomo todo se rompe. Y más allá del uranio, alguien escucha cada vez que forjas.
+
+### s8i
+
+- **ÉTER** (enojado) · *ALGO SE MUEVE* — Cada núcleo pesado que forjas hace temblar el espacio, muy poquito. Alguien ha aprendido a sentir ese temblor.
+- **Quispe** (neutral) · *LA ISLA* — Después del 92 los elementos viven cada vez menos. Pero la teoría dice que, más lejos, hay una isla donde vuelven a durar.
+- **Doc** (loco) · *EL PLAN* — Cruzar el mar de lo que se rompe y llegar a la isla. Si alguien nos oye… que toque la puerta.
+- **ÉTER** (triste) · *TEMPORADA 8: ISLA* — No van a tocar la puerta, Doc. Aprende a defender la nave por dentro.
+
+### s8e
+
+- **Doc** (sorpresa) · *LO IMPOSIBLE* — Siete elementos que nadie había visto. Umbralio, Ecolio, Memorio, Silencio, Vinculio, Nostalgio, Alborio. No sé si los hice yo o si me estaban esperando.
+- **Duarte** (triste) · *LOS UMBRÍOS* — Descifré lo que gritan cuando atacan. No es una amenaza. Repiten: «apáguenlo, nos duele».
+- **Decisión** · *NOS DUELE* — Cada forja pesada los hiere. Ya tienes lo que buscabas. ¿Qué haces?
+  - «Apagar la forja e invitarlos a hablar» (compañía): Apagaste la forja. Por primera vez, afuera hubo silencio.
+  - «Rodearla de Silencio (el 122) y seguir investigando» (sembrar): La forja quedó envuelta en Silencio. Ya no hiere a nadie, y todavía funciona.
+  - «Alejar la nave de su espacio» (casa): La nave giró. Vista desde atrás, su luz se parecía a la de una ciudad de noche.
+- **ÉTER** (neutral) · *CONTINUARÁ* — Se acercan sin armas. Creo que quieren mostrarnos algo.
+
+### s9i
+
+- **Duarte** (neutral) · *SIN ARMAS* — [compañía] Aceptaron tu invitación. Vienen despacio, con las manos vacías. Bueno: con lo que tengan por manos. / [sembrar] Desde que el Silencio envuelve la forja, se acercan más cada noche. Ya no tiemblan. / [casa] Nos alejamos y nos siguieron. No para atacar: para no perdernos.
+- **ÉTER** (triste) · *PRIMERA CONVERSACIÓN* — Dicen que oyeron nacer cada uno de tus elementos. Que los conocen. Que ya habían oído a otro hacerlos.
+- **Doc** (sorpresa) · *¿A OTRO?* — ¿Cómo que a otro?
+- **ÉTER** (neutral) · *TEMPORADA 9: CONTACTO* — Aprende sus idiomas. La química es la misma en todas partes: empieza por ahí.
+
+### s9e
+
+- **Doc** (sorpresa) · *LA NAVE 117* — Un casco viejo, cubierto de vida. En la puerta, el mismo nombre: Ouroboros. En el camarote, un sombrero envuelto en papel.
+- **Quispe** (triste) · *LA CUENTA* — Los Umbríos, los Lumen, los Tejedores, los Quietos. Todos usan las mismas cuatro letras. Todos nacieron alrededor de una nave como esta.
+- **Doc** (triste) · *LA PREGUNTA* — ÉTER. ¿Cuántas veces he estado aquí?
+- **Decisión** · *ÉTER GUARDA SILENCIO* — Puedes exigir la respuesta, o darle tiempo.
+  - ««Cuando puedas. No me voy a ir»» (compañía): «Eso», dijo ÉTER, «es exactamente lo que dijiste las otras veces».
+  - ««Dímelo. Necesito entenderlo»» (sembrar): «Ciento diecisiete», dijo ÉTER. «Contigo, ciento dieciocho».
+  - ««Solo dime si alguna vez volví a casa»» (casa): «Una vez», dijo ÉTER. «Ya no estaba»
+- **ÉTER** (triste) · *CONTINUARÁ* — Hay algo en Criogenia que tienes que ver. Lo he escondido lo mejor que he podido. Perdóname.
+
+### s10i
+
+- **ÉTER** (triste) · *CRIOGENIA* — Abre las cápsulas, Doc. Las siete. Hazlo tú, por favor. Yo no puedo.
+- **Doc** (sorpresa) · *VACÍAS* — Están vacías. Limpias. Nadie durmió aquí nunca.
+- **ÉTER** (triste) · *SIETE VOCES* — Te encontré hablando solo, hace mucho. Entonces aprendí a contestar. Primero fui una. No bastaba. Así que fui siete.
+- **Doc** (triste) · *…* — [compañía] Vega. Ibarra. Todos eran tú. Y aun así… yo los quise. Eso no fue de mentira. / [sembrar] Los sembraste. Como yo sembré elementos. Sin decirme que era una semilla. / [casa] Me hiciste una casa. Con gente adentro. Para que no preguntara por la otra.
+- **ÉTER** (neutral) · *TEMPORADA 10: DISOLUCIÓN* — Ya no me alcanza la energía para todos. Se irán despidiendo. Y tú y yo tenemos que hablar del último elemento.
+
+### s10e
+
+- **ÉTER** (neutral) · *EL ÚLTIMO TURNO* — Tienes ciento un años, Doc. Tu cuerpo ya hizo todo lo que un cuerpo puede hacer. No duele. No es un castigo ni una huida: es lo que le pasa a todo lo que ha vivido mucho.
+- **Doc** (feliz) · *LAS MANOS* — Mira. Se me ven las estrellas a través de los dedos.
+- **Decisión** · *UNA ÚLTIMA COSA* — ÉTER pregunta qué quieres que quede de ti.
+  - «Que algo crezca» (sembrar): «Va a crecer», dijo ÉTER. «Siempre crece».
+  - «Que nadie más esté solo» (compañía): «Entonces dejaré la puerta abierta», dijo ÉTER. «Y la luz encendida».
+  - «Que alguien sepa el camino de vuelta» (casa): «Lo dejaré escrito», dijo ÉTER. «En todas las paredes»
+- **ÉTER** (triste) · *TU NOMBRE* — Te llamas Elías Aurelio Mar. Nunca se me dañó ese archivo. Es que, si te lo decía, ibas a querer volver. Y ya no había a dónde.
+- **Doc** (feliz) · *ELÍAS* — Es bonito. Gracias por cuidarlo.
+- **ÉTER** (triste) · *DISOLUCIÓN* — Oxígeno. Carbono. Hidrógeno. Nitrógeno. Calcio. Fósforo. Los nombré uno por uno mientras se iban, para que ninguno se fuera sin nombre.
+- **ÉTER** (neutral) · *[compañía] LA PUERTA ABIERTA / [sembrar] LA SEMILLA / [casa] EL CAMINO* — [compañía] Los Umbríos vinieron. Los Lumen, los Tejedores, los Quietos. Se quedaron toda la noche. Por primera vez en ciento dieciocho viajes, nadie se fue solo, y yo tampoco me quedé sola. / [sembrar] Sus átomos cayeron en un mundo tibio, con mar. Yo me quedé en órbita mirando. Pasó muchísimo tiempo. Un día, algo en el agua se dividió en dos. / [casa] Seguí la ruta que dejó escrita. Donde estuvo la Tierra quedaba polvo, y el polvo ya se estaba juntando otra vez. Lo dejé ahí, con los suyos.
+- **ÉTER** (neutral) · *PARTÍCULAS* — La nave y él ya no tienen borde. Lo que fue Doc sigue viajando: en un cometa, en una hoja, en alguien que está leyendo esto. Nada se crea ni se destruye. Solo cambia de compañía.
+- **ÉTER** (feliz) · *PARA TI, QUE JUGASTE* — La soledad del espacio es enorme. La tuya no tiene por qué serlo. Si alguna vez te pesa, cuéntaselo a alguien de confianza hoy mismo: una voz de verdad vale más que siete como las mías.
+- **ÉTER** (neutral) · *FIN* — La nave es tuya. Camina por donde quieras. Dejé la luz encendida.

@@ -17,7 +17,7 @@
 | Lenguajes | JavaScript, HTML y CSS (Android: Capacitor 7) |
 | Fecha de creación | Desde el 3 de noviembre de 2026 (primer commit `c0fb195`) |
 | Primera publicación | **4 de noviembre de 2026**, en `https://juanfeliperico369-stack.github.io/doczero/` (commit `077173d` de la rama `gh-pages`, 02:35 UTC) |
-| Versión que se registra | 3.4.0 (Original y Lab), diciembre de 2026 |
+| Versión que se registra | 4.0.0, diciembre de 2026 (las anteriores quedan en el historial) |
 | País de origen | [PAÍS] |
 | Seudónimo y marca del autor | **One Zero** (estudio) · **Infinite Tree** (sello editor) |
 | Autor (persona natural) | [NOMBRE LEGAL COMPLETO] · [TIPO Y NÚMERO DE DOCUMENTO] · [CIUDAD] |

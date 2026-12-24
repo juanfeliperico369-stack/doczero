@@ -180,7 +180,7 @@ LEVELS.push(
    {k:'m',id:'LAC',t:'Ácido láctico',d:'Lo que tus músculos fabrican cuando les falta oxígeno.',T:220},
    {k:'b',t:'Fatiga láctica',d:'Tus piernas arden después de correr.',sc:'Ácido láctico · pH bajo en el músculo',w:'base2,bio1,solv1',h:'acid2',hp:310,T:60,dps:1.6},
    g('pair',{n:24,t:'Maratón de bases',d:'La hebra más larga hasta ahora.',T:110}),
-   {k:'b',boss:1,t:'Corazón al límite',d:'El entrenamiento extremo pone tu corazón en zona roja.',sc:'200 latidos por minuto',w:'med2,oxi2,salt1',h:'nrg2',hx:'CAF',hp:340,T:90,dps:1.6,ph2:{d:'Arritmia',w:'neuro2,med1',h:'nrg2'}}
+   {k:'b',boss:1,t:'Corazón al límite',d:'El entrenamiento extremo pone tu corazón en zona roja.',sc:'200 latidos por minuto',w:'med2,oxi2,salt1',h:'nrg2',hx:'CAF',hp:290,T:90,dps:1.6,ph2:{d:'Arritmia',w:'neuro2,med1',h:'nrg2'}}
   ]},
 { n:29, t:'TELÓMEROS', s:'El reloj de la vida', gift:[],
   talk:[['doc','loco','El Eternio no me hizo eterno. ¿Y si alargo mis telómeros?'],['eter','triste','Las células que no envejecen tienen un nombre poco amable: tumor. El tiempo también protege.']],

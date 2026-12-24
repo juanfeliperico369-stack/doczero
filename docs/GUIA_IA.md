@@ -3,6 +3,14 @@
 > Lee esto primero. Resume TODO lo decidido para que cualquier IA continúe sin perder contexto.
 > Créditos obligatorios: **One Zero por Infinite Tree**.
 
+> **Desde la 4.0 manda este bloque** sobre lo que choque más abajo:
+> - Una sola edición. Canales: `node tools/build.mjs --canal web|tienda|premium|pc` (`CFG.CANAL`, `DE.eco`).
+> - La nave se camina: `world.js` (motor y cámara), `figuras.js` (dibujo), `nave.js` (HUD, mapa, tabla, recetas), `arcade.css` (piel). `ship.js` solo guarda los datos de los cuartos.
+> - `eco.js` (nivel, monedas, tienda, anuncios, compras), `retos.js` (preguntas, señales, decisiones, vuelo), `recetas.js` (forja única), `sombra.js` (El Espejo; lee su límite antes de tocarlo), `season7–10.js` (usan las ayudas `PX` de `season7.js`).
+> - Historia con decisiones: diapositiva `['dec', clave, título, texto, [[eje, opción, respuesta]…]]`; un texto puede ser `{com, sem, cas}` según el eje.
+> - `?test=1` detiene el reloj del juego y usa el canal `tienda`; con `&canal=web` se cambia.
+> - Partida: `docelement.v1`; campos nuevos `xp, co, own, eq, dec, full, v4`, validados en `sanitize`.
+
 ## 1. Visión
 - Juego web educativo, arcade, 2D y texto, **offline**, de química real: crear elementos (forja nuclear), moléculas, polímeros y luego fármacos, organismos y universos.
 - No es otro BitLife: el núcleo son **bloques conectables** (átomos/monómeros) que forman ideas reales; cada combinación cuenta otra historia.
@@ -222,7 +230,7 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - Para clics de prueba sobre personajes animados de la nave, usar `force: true` (se mueven).
 
 ## 7k. Seguridad, dos ediciones y publicación (v3.4)
-- **Ediciones:** `CFG.ED` vale `'original'` o `'lab'`. Lo cambia `tools/build.mjs --edition lab`, que además:
+- **Canales:** reemplazan a las ediciones desde la 4.0 (`--canal`). Lo que sigue es historia de la 3.4:
   - cambia nombre, íconos `assets/lab-*` y manifiesto;
   - usa su propia caché de service worker (`doc-element-lab-v…`);
   - publica en `/doczero/lab/`.
@@ -240,7 +248,7 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
   - La firma de lanzamiento se lee de `DOC_KEYSTORE`, `DOC_KEY_ALIAS` y `DOC_KEY_PASS`.
   - Las llaves **nunca** van al repositorio: `.gitignore` las bloquea y el autor guarda las copias.
   - Usa el Gradle instalado si existe; si no, el wrapper.
-- **Publicación en gh-pages:** `dist/web/` va en la raíz y `dist/web-lab/` en `lab/`. Hay que conservar `.nojekyll` y `404.html`.
+- **Publicación en gh-pages:** `dist/web/` va en la raíz (incluye `lab/`, que redirige). Hay que conservar `.nojekyll` y `404.html`.
 - **Descargas:** los APK, los HTML, los zip web y los PDF van a `gh-pages/descargas/`; `python3 tools/descargas.py` crea la página con sus huellas. Los AAB son para Google Play y los guarda el autor. Esta sesión no podía crear GitHub Releases ni subir etiquetas: si una sesión futura puede, conviene añadirlos.
 - **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 

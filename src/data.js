@@ -4,14 +4,16 @@
    ============================================================ */
 'use strict';
 const CFG = {
-  VERSION: '3.5.0',
+  VERSION: '4.0.0',
   URL: 'https://juanfeliperico369-stack.github.io/doczero/',
-  ED: 'original',           // edición: 'original' (la del autor) o 'lab' (la compila tools/build.mjs --edition lab)
-  EDITION: 'free',          // 'free' = con anuncios · 'pro' = sin anuncios (3 USD en tiendas)
+  CANAL: 'web',             // 'web' (página oficial: todo abierto) · 'tienda' (Play/App Store: gratis por niveles, con versión completa) · 'premium' (Steam, Epic, Microsoft, Amazon: pagado, sin anuncios). Lo cambia tools/build.mjs --canal
+  ADS: true,                // un anuncio por nivel completado (nunca al perder); sin ADMOB se muestra un aviso propio del equipo
+  ADMOB: '',                // identificador del bloque intersticial (lo pone el autor)
+  IAP: false,               // compras dentro de la tienda: se activan con las cuentas del autor
+  STORES: {},               // { play, ios, steam, epic, ms, amazon }: enlaces cuando existan
   DONATE_URL: '',           // Página Oficial → donaciones (vacío = "próximamente")
   CHANNEL_URL: '',          // canal multiplataforma con los videos de cada nivel
   SAVE_KEY: 'docelement.v1',
-  ADS: false,               // anuncios apagados mientras se pule el juego (se parchan al final)
   MAX_ENERGY: 999,
   STUDIO: 'One Zero', PUBLISHER: 'Infinite Tree'
 };
@@ -191,12 +193,12 @@ const DIFF = [
 /* ---------- Historia (quién habla, título, texto) ---------- */
 const STORY = {
   intro: [
-    ['eter','neutral','TRANSMISIÓN 00','Tu planeta natal murió hace millones de años, a millones de años luz de aquí.'],
-    ['doc','triste','CRIOGENIA','La cápsula se abrió sola. Creciste dormido: cuerpo de adulto, mente de esponja.'],
-    ['eter','feliz','OUROBOROS','Bienvenido a la Ouroboros, una nave alquimista. Laboratorio, forja nuclear, reactor… y yo, ÉTER, tu maestra.'],
+    ['eter','neutral','TRANSMISIÓN 00','Respira despacio. Estás a años luz de casa, en una nave que lleva mucho tiempo a la deriva.'],
+    ['doc','triste','CRIOGENIA','Mi cápsula se abrió sola. Las otras siete siguen cerradas. No recuerdo cuánto dormí. Ni cómo me llamo.'],
+    ['eter','feliz','OUROBOROS','Tu archivo está dañado. Te diré Doc. La nave es la Ouroboros y yo soy ÉTER, su mente. Yo enseño; tú creas. Cada cuarto guarda una parte del oficio.'],
     ['doc','sorpresa','EL PRIMER ERROR','Junté dos gases sin saber qué eran. ¡BUM! La cámara aguantó. Del humo cayeron gotas… agua.'],
     ['eter','enojado','LA REGLA','Lección cero: los átomos tienen MANOS. Cada mano se une a otra. Si sobran manos libres, algo explota.'],
-    ['doc','loco','EL PLAN','Aprenderé a crear la materia. Y cuando la domine… venceré al tiempo. ¡JA!']
+    ['doc','loco','EL PLAN','Aprenderé a crearlo todo, elemento por elemento. Y cuando lo domine, volveré a casa. O venceré al tiempo. ¡JA!']
   ],
   ending: [
     ['eter','sorpresa','ELEMENTO 126','La forja se apaga. En la cámara flota un núcleo que no debería existir… y no se desintegra.'],

@@ -108,6 +108,15 @@ function selfTest() {
         if (p.mode === 'orb') { if (!(Number.isInteger(p.z) && p.z >= 1 && p.z <= 36) || p.z === 24 || p.z === 29) E.push(tag + 'orbital fuera de rango (1–36, sin Cr ni Cu)'); }
         else if (p.mode === 'esp') { const SP = DE.obs.SPEC; if (!p.mix || !p.mix.length || !p.opts || p.mix.some(x => !p.opts.includes(x)) || p.opts.some(x => !SP[x]) || new Set(p.opts).size !== p.opts.length) E.push(tag + 'espectro mal definido'); }
         else E.push(tag + 'modo de observatorio desconocido');
+      } else if (p.k === 'd') {
+        if (p.mode === 'quiz') { if (!p.q || !p.q.length || p.q.some(x => x.length < 4 || !(x[2] >= 0 && x[2] < x[1].length) || x[1].length < 3 || new Set(x[1]).size !== x[1].length)) E.push(tag + 'pregunta mal definida'); }
+        else if (p.mode === 'sim') { if (!(p.n >= 3 && p.n <= 9)) E.push(tag + 'señal fuera de rango'); }
+        else if (p.mode === 'dil') { if (!p.key || !p.o || p.o.length < 2 || p.o.some(x => !['com', 'sem', 'cas'].includes(x[0]) || !x[1] || !x[2])) E.push(tag + 'decisión mal definida'); }
+        else E.push(tag + 'modo de reto desconocido');
+      } else if (p.k === 'v') {
+        if (!D.elem(p.z)) E.push(tag + 'vuelo sin elemento'); else { let w = 0; for (let q = 1; q <= 6; q++) if (DE.retos.simFly(p, q * 97)) w++; if (w < 2) E.push(tag + 'vuelo casi imposible: el piloto gana ' + w + ' de 6'); }
+      } else if (p.k === 'n') {
+        if (!(p.n > 0) || !p.types || p.types.some(x => !['acido', 'base', 'oxi', 'red'].includes(x))) E.push(tag + 'defensa mal definida');
       } else E.push(tag + 'tipo desconocido ' + p.k);
     });
   });
@@ -172,7 +181,9 @@ function solver() {
       L.P.forEach((p, i) => {
         const S = U.state(), k = D.pk(L.n, i), tag = L.n + '-' + (i + 1) + ' ';
         try {
-          if (p.k === 'b') {
+          if (p.k === 'd' || p.k === 'v' || p.k === 'n') {
+            U.startProblem(L.n, i); if (!DE.retos.active()) throw new Error('no abrió el reto'); DE.retos.solve(); if (DE.retos.active()) throw new Error('el reto no terminó');
+          } else if (p.k === 'b') {
             prep(U, S, p); U.startProblem(L.n, i); const cards = D.allCards(S);
             const score = c => Math.max(BAT.eff(c, BAT.phaseOf(p, 1)), p.ph2 ? BAT.eff(c, BAT.phaseOf(p, 2)) : 0) * c.pow;
             U.startBattle(L.n, i, cards.sort((a, b) => score(b) - score(a)).slice(0, 4).map(c => c.id));
@@ -241,6 +252,8 @@ function monkey(n, seed) {
     gene: () => { if (!DE.genes.active()) { const q = openP('g'); if (q) U.startProblem(q[0], q[1]); } else { const g = DE.genes.state(); if (r() < .5) DE.genes.solve(); else if (g.p.mode === 'fix') DE.genes.sel(Math.floor(r() * g.pat.length)); else if (g.p.mode === 'trad') DE.genes.aa(pickA(Object.keys(GENE.AA))); else DE.genes.tap(pickA(['A', 'T', 'G', 'C', 'U'])); } },
     obs: () => { if (!DE.obs.active()) { const q = openP('e'); if (q) U.startProblem(q[0], q[1]); } else { const g = DE.obs.state(); if (r() < .4) DE.obs.solve(); else if (g.p.mode === 'orb') { const s = pickA(g.subs); DE.obs.box(s + ':' + Math.floor(r() * g.box[s].length)); } else if (r() < .7) DE.obs.pick(pickA(g.p.opts)); else DE.obs.check(); } },
     org: () => { if (!DE.org.active()) { const q = openP('o'); if (q) U.startProblem(q[0], q[1]); } else { const g = DE.org.state(), m = g.p.mode; if (r() < .4) DE.org.solve(); else if (m === 'cel') DE.org.part(pickA(Object.keys(ORG.PART))); else if (m === 'ord') DE.org.pick(Math.floor(r() * g.p.items.length)); else if (m === 'cls') DE.org.cat(Math.floor(r() * 3)); else DE.org.cell(Math.floor(r() * (g.g.c.length + 2))); } },
+    reto: () => { if (!DE.retos.active()) { const q = openP('d') || openP('v') || openP('n'); if (q) U.startProblem(q[0], q[1]); } else { const g = DE.retos.state(), m = g.p && g.p.mode; if (r() < .4) DE.retos.solve(); else if (m === 'quiz') DE.retos.ans(Math.floor(r() * 4)); else if (m === 'sim') DE.retos.sig(Math.floor(r() * 4)); else if (m === 'dil') DE.retos.dil(Math.floor(r() * 3)); else U.tick(r()); } },
+    nave: () => pickA([() => DE.nave.mapSheet(), () => DE.nave.tabla(), () => DE.nave.recetas(), () => DE.nave.recSheet(1 + Math.floor(r() * 126)), () => DE.nave.recC(pickA([...Object.keys(DB.comp), ...Object.keys(DB.poly)])), () => DE.eco.sheet(pickA(Object.keys(DE.eco.CAT))), () => DE.nave.bridge(), () => DE.nave.eterSheet(), () => DE.sombra.sheet(), () => DE.world.go(pickA(DE.world.IDS), r() < .5), () => { for (let q = 0; q < 30; q++) DE.world.step(.05); }, () => { if (!DE.world.inv() && !U.BT() && !U.MIS() && !DE.retos.active()) DE.nave.drill(); else if (DE.world.inv() && !DE.retos.active()) { DE.world.ammo(Math.floor(r() * 4)); DE.world.shoot(); } }])(),
     sort: () => { if (!U.SO()) { const q = openP('s'); if (q) U.startProblem(q[0], q[1]); } else U.sortTap(Math.floor(r() * (U.SO().st.length + 1))); },
     hint: () => U.useHint(),
     tab: () => U.setTab(pickA(['nave', 'lab', 'fr', 'bt', 'tx'])), room: () => { if (!U.BT()) U.openRoom(pickA(DE.ship.ROOMS).id); }, mode: () => U.setMode(pickA(['mol', 'forge', 'react'])),
@@ -283,6 +296,8 @@ function monkey(n, seed) {
       if (DE.genes.active()) DE.genes.quit();
       if (DE.org.active()) DE.org.quit();
       if (DE.obs.active()) DE.obs.quit();
+      if (DE.retos.active()) DE.retos.solve();
+      if (DE.world.inv()) DE.world.endInv(false);
     }
   } catch (e) { errors.push('abortado: ' + e.message); }
   finally { U.quiet(false); U.setState(JSON.parse(keep)); U.clearLab(true); U.closeModal(); }

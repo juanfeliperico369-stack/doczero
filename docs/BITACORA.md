@@ -1,5 +1,17 @@
 # Bitácora de Doc Element
 
+## v4.0.0 — El juego completo: la nave se camina (2026-12-24)
+Pedido del autor: rehacer el juego, terminar todas las temporadas y dejarlo listo para lanzar.
+1. **Mundo:** vista desde arriba, cámara ajustable, 14 cuartos que se abren al avanzar, minimapa, tripulantes e invasiones.
+2. **Tabla completa y recetario:** al tocar un elemento sale su receta y el camino para hacerlo.
+3. **Temporadas 7 a 10** (niveles 61–100): 1000 problemas en total, cuatro especies, siete elementos imposibles, decisiones y tres epílogos.
+4. **Retos nuevos:** preguntas, señales, decisiones, vuelo y defensa a bordo.
+5. **El Espejo:** todo se puede crear, también lo oscuro, con una escena de reflexión. Sin instrucciones reales.
+6. **Interfaz e íconos nuevos,** 5 temas, 38 objetos con causa en la historia, nivel y monedas.
+7. **Una edición y cuatro canales.** La Lab quedó integrada y su partida se importa.
+8. **PC:** programas de Windows, Mac y Linux con `tools/pc.mjs`.
+9. **Pruebas:** bot 1000/1000 y 0 errores en teléfono, PC y vertical; auditoría 0 problemas; 60 cuadros por segundo en la nave (navegador de escritorio). Linux abre. **Sin probar en equipo real:** Android, Windows y Mac. Anuncios y compras: solo el código, falta conectarlos.
+
 ## v3.5.0 — Temporada 6 «Génesis», modo infantil, Contrarreloj Lab y seguridad automática (2026-12-20)
 1. **Temporada 6 «Génesis»** (niveles 51–60, `src/season6.js`): Big Bang, polvo de estrellas, supernova, elementos nuevos (oganesón), Titán, sopa primordial, mundo de ARN, especies nuevas, mundos habitables y el jefe «La Semilla». Reutiliza todas las salas. +5 compuestos (HCN, formamida, cianoacetileno, glicolaldehído, gliceraldehído), +6 reacciones reales (Oró, formosa, BMA…), etiqueta `cosmo` ✷, tripulante «Cosmólogo Quispe», logro ⑥ y rango «Sembrador de Universos» (640★).
 2. **Modo infantil** (`src/kids.js`, Ajustes → 🧸): la temporada 2 sin drogas, alcohol, tabaco ni adicción; mismos retos y estrellas. Se restaura al apagarlo. Lo prueba el bot.

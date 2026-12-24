@@ -1,5 +1,5 @@
 // Auditoría de seguridad automática de Doc Element (v3.5). Sin dependencias.
-//   node tools/seguridad.mjs            → revisa el repositorio y lo compilado en dist/ (compila antes las dos ediciones)
+//   node tools/seguridad.mjs            → revisa el repositorio y lo compilado en dist/ (compila antes los dos canales)
 //   node tools/seguridad.mjs --sin-build → no compila (útil en CI después de build.mjs)
 // Termina con código 1 si encuentra un problema. Lo corre la CI en cada push (.github/workflows/pruebas.yml).
 import { readFileSync, existsSync } from 'node:fs';
@@ -13,7 +13,7 @@ const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' });
 
 if (!process.argv.includes('--sin-build')) {
   execFileSync('node', ['tools/build.mjs'], { cwd: ROOT, stdio: 'ignore' });
-  execFileSync('node', ['tools/build.mjs', '--edition', 'lab'], { cwd: ROOT, stdio: 'ignore' });
+  execFileSync('node', ['tools/build.mjs', '--canal', 'tienda'], { cwd: ROOT, stdio: 'ignore' });
 }
 
 /* 1. Ningún archivo secreto en el repositorio */
@@ -65,7 +65,7 @@ if (otherVendor.length) E.push('Librerías nuevas sin revisar: ' + otherVendor.j
 else OK.push('Librerías de terceros fijadas por huella (qrcode-generator MIT, jsQR Apache-2.0)');
 
 /* 5. Lo compilado: CSP estricta y cada <script> con su huella */
-for (const [ed, p] of [['Original', 'dist/web/index.html'], ['Lab', 'dist/web-lab/index.html']]) {
+for (const [ed, p] of [['Web', 'dist/web/index.html'], ['Tienda', 'dist/web-tienda/index.html']]) {
   if (!existsSync(ROOT + p)) { E.push('Falta ' + p + ': compila primero'); continue; }
   const h = rd(p);
   const csp = (h.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1];

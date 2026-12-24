@@ -366,7 +366,7 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
 /* Valida una partida (de localStorage o importada de un archivo) campo por campo.
    Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
@@ -380,7 +380,11 @@ function sanitize(S) {
   const key = (k, n) => typeof k === 'string' && k.length <= (n || 40) && /^[A-Za-z0-9_:+.\-]+$/.test(k);
   const haveDB = DB && DB.comp && Object.keys(DB.comp).length > 0, U126 = elem(126).sym;
   d.intro = S.intro ? 1 : 0; d.eternio = S.eternio ? 1 : 0;
-  d.unl = clamp(S.unl | 0, 1, LEVELS.length); d.cur = clamp(S.cur | 0, 1, d.unl);
+  d.unl = clamp(S.unl | 0, 1, LEVELS.length); d.cur = clamp(S.cur | 0, 1, LEVELS.length);
+  d.xp = int(S.xp, 0, 1e7, 0); d.co = int(S.co, 0, 1e6, 0); d.full = S.full ? 1 : 0; d.v4 = S.v4 ? 1 : 0;
+  for (const [k, v] of Object.entries(obj(S.own))) if (/^[a-z]{1,10}:[A-Za-z0-9_]{1,16}$/.test(k) && v) d.own[k] = 1;
+  for (const [k, v] of Object.entries(obj(S.eq))) if (/^[a-z]{1,10}$/.test(k) && /^[a-z0-9]{0,16}$/i.test(v)) d.eq[k] = String(v);
+  for (const [k, v] of Object.entries(obj(S.dec))) if (/^[A-Za-z0-9_]{1,20}$/.test(k) && ['com', 'sem', 'cas'].includes(v)) d.dec[k] = v;
   d.en = num(S.en, 0, CFG.MAX_ENERGY, d.en); d.sc = num(S.sc, 0, 1e9, 0); d.end = int(S.end, 0, 20, 0);
   for (const [k, v] of Object.entries(obj(S.prog))) { const m = /^(\d{1,3})-(\d)$/.exec(k), n = v | 0; if (m && +m[1] >= 1 && +m[1] <= LEVELS.length && n >= 1 && n <= 3) d.prog[k] = n; }
   for (const [k, v] of Object.entries(obj(S.el))) if ((SYM[k] || k === U126) && (v === 1 || v === 'det')) d.el[k] = v;
@@ -420,7 +424,8 @@ function levelDone(S, L) { for (let i = 0; i < 10; i++) if (!S.prog[pk(L, i)]) r
 function problemOpen(S, L, i) { return L <= S.unl && (i === 0 || !!S.prog[pk(L, i - 1)]); }
 function starsOf(S, L) { let s = 0; for (let i = 0; i < 10; i++) s += S.prog[pk(L, i)] || 0; return s; }
 function totalStars(S) { let s = 0; for (const k in S.prog) s += S.prog[k]; return s; }
-function rankOf(S) { const s = totalStars(S); return s >= 640 ? 'Sembrador de Universos' : s >= 540 ? 'Ente de la Creación' : s >= 420 ? 'Maestro de la Mente' : s >= 330 ? 'Farmacólogo' : s >= 240 ? 'Doc Element' : s >= 140 ? 'Alquimista' : s >= 50 ? 'Aprendiz' : 'Despierto'; }
+const RANKS = [[0, 'Despierto'], [50, 'Aprendiz'], [140, 'Alquimista'], [240, 'Doc Element'], [330, 'Farmacólogo'], [420, 'Maestro de la Mente'], [540, 'Ente de la Creación'], [640, 'Sembrador de Universos'], [1000, 'Guardián de la Tabla'], [1500, 'Navegante de la Isla'], [2000, 'Voz de las Estrellas'], [2600, 'Polvo Consciente']];
+function rankOf(S) { const s = totalStars(S); let r = RANKS[0][1]; RANKS.forEach(q => { if (s >= q[0]) r = q[1]; }); return r; }
 function labElements(S) {
   if (S.set.sandbox) return ELEMENTS.slice(1).filter(e => e.z <= 30 || ['Ru', 'Ag', 'Au', 'Pb', 'U', 'Br', 'I', 'Sn', 'Pt'].includes(e.sym)).map(e => e.sym);
   return Object.keys(S.el).filter(s => S.el[s] === 1 && SYM[s]).sort((a, b) => SYM[a] - SYM[b]);

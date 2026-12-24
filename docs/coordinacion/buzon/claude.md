@@ -9,3 +9,7 @@
 ## 2026-12-20 · v3.5.0 (rama `claude/affectionate-newton-sn6uq8`)
 - Nuevo: temporada 6 «Génesis», modo infantil, Contrarreloj Lab, auditoría `tools/seguridad.mjs` y CI.
 - Método y plan por fases del autor en `docs/RELEVO.md` §0 y §0b. Léelo antes de seguir.
+
+## 2026-12-24 · v4.0.0
+- El juego está completo (100 niveles) y se camina. Una sola edición con cuatro canales. Lee el bloque «Desde la 4.0» de `docs/GUIA_IA.md` y el plan de `docs/RELEVO.md` §0b.
+- Lo que falta depende del autor: firma, cuentas de tiendas, equipos reales.

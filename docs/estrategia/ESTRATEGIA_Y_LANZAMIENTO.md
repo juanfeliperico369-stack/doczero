@@ -6,6 +6,37 @@
 
 ---
 
+## 0. Lo que manda desde la 4.0 (decisión del autor, 24‑dic‑2026)
+
+**Modelo.** Gratis con todo ganable jugando; pagar solo adelanta o quita anuncios.
+
+| Canal | Modelo | Ingreso |
+|---|---|---|
+| Google Play e iOS | Gratis, por etapas | Un anuncio por nivel (hasta 100 por jugador), objetos sueltos de 0,49 a 1,49 USD, versión completa 2,99 USD |
+| Steam, Epic, Microsoft Store, Amazon | Pago único 2,99 USD | Venta; sin anuncios |
+| Página oficial | Gratis, todo abierto, descargas de PC | Donación y anuncios; envía a las tiendas |
+
+**Lanzamiento escalonado** (cada paso empieza cuando el anterior está estable):
+
+| Paso | Qué | Listo cuando |
+|---|---|---|
+| 1 | Página oficial con la 4.0 | Publicada |
+| 2 | Prueba con 5 niños, 2 docentes y teléfonos reales | 10 problemas con más abandono corregidos |
+| 3 | Google Play: prueba cerrada y luego abierta, sin anuncios al principio | AAB firmado, cuestionario de edad y ficha de familias aprobados |
+| 4 | Anuncios y compras en Play | Identificadores del autor en `CFG.ADMOB` y `CFG.IAP`; una compra de prueba correcta |
+| 5 | Steam (página «Próximamente» al menos un mes antes, para juntar listas de deseos) e itch.io | Empaque `premium` probado en Windows y Linux |
+| 6 | Microsoft Store y Epic | Requisitos de cada portal confirmados |
+| 7 | iOS y Amazon | Mac o servicio de compilación y cuenta de Apple |
+| 8 | Inglés | Textos traducidos; multiplica el público en Steam |
+
+**Cuentas claras.** Con 1.000 jugadores en Play, supuestos y no pronóstico: 2 % compra la versión completa → 20 × 2,99 × 0,85 ≈ **51 USD**; anuncios infantiles a 1–3 USD por mil vistas y 15 niveles por jugador → 15.000 vistas ≈ **15 a 45 USD**. Los anuncios solos no sostienen el juego: la venta en Steam, los colegios y las convocatorias pesan más (§6).
+
+**Comisiones y tarifas** (verificar en cada portal antes de pagar; pueden cambiar): Google Play 25 USD una vez y 15 % hasta el primer millón anual; Apple 99 USD al año y 15 % en el programa de pequeñas empresas; Steam 100 USD por juego y 30 %; Epic 12 %; Microsoft Store 12 % en juegos. Amazon: sin confirmar.
+
+**Edad.** El Espejo y la temporada 2 mencionan drogas, alcohol y tabaco. Hay que declararlo en el cuestionario IARC: lo probable es 12+ o Teen, no «para todos». El modo infantil los oculta, pero la clasificación se hace sobre el juego completo. Si se quiere entrar a la sección de niños, hay que publicar una versión con el modo infantil fijo.
+
+> Lo que sigue es la investigación anterior (3.4). Los datos de mercado siguen sirviendo; en modelo, precios y calendario manda este §0.
+
 ## 1. Resumen
 
 - **El mercado crece rápido.**

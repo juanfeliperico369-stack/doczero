@@ -21,9 +21,9 @@ const SPEC = {
   H: [410.2, 434.0, 486.1, 656.3], He: [447.1, 471.3, 492.2, 501.6, 587.6, 667.8, 706.5], Li: [460.3, 610.4, 670.8], Na: [589.0, 589.6],
   K: [404.4, 766.5, 769.9], Ca: [393.4, 396.8, 422.7], Cu: [510.6, 515.3, 521.8], Ba: [455.4, 493.4, 553.5], Sr: [407.8, 421.6, 460.7],
   Ne: [585.2, 588.2, 594.5, 603.0, 609.6, 614.3, 621.7, 626.6, 633.4, 640.2, 650.7, 659.9, 692.9, 703.2], Hg: [404.7, 435.8, 546.1, 577.0, 579.1],
-  Fe: [404.6, 432.6, 438.4, 440.5, 495.8, 527.0, 532.8], Mg: [516.7, 517.3, 518.4], O: [557.7, 630.0, 636.4]
+  Kr: [427.4, 432.0, 446.4, 450.2, 557.0, 587.1, 645.6, 760.2], Fe: [404.6, 432.6, 438.4, 440.5, 495.8, 527.0, 532.8], Mg: [516.7, 517.3, 518.4], O: [557.7, 630.0, 636.4]
 };
-const SPN = { H: 'Hidrógeno', He: 'Helio', Li: 'Litio', Na: 'Sodio', K: 'Potasio', Ca: 'Calcio', Cu: 'Cobre', Ba: 'Bario', Sr: 'Estroncio', Ne: 'Neón', Hg: 'Mercurio', Fe: 'Hierro', Mg: 'Magnesio', O: 'Oxígeno' };
+const SPN = { Kr: 'Kriptón', H: 'Hidrógeno', He: 'Helio', Li: 'Litio', Na: 'Sodio', K: 'Potasio', Ca: 'Calcio', Cu: 'Cobre', Ba: 'Bario', Sr: 'Estroncio', Ne: 'Neón', Hg: 'Mercurio', Fe: 'Hierro', Mg: 'Magnesio', O: 'Oxígeno' };
 function wl(nm) { // longitud de onda → color aproximado
   let r = 0, g = 0, b = 0;
   if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;

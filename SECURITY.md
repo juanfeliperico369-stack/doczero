@@ -4,7 +4,7 @@
 
 | Versión | Soporte |
 |---|---|
-| 3.5.x (original y Lab) | ✅ Recibe arreglos de seguridad |
+| 4.0.x | ✅ Recibe arreglos de seguridad |
 | 3.4.x y anteriores | ❌ Actualiza a la 3.5 |
 
 ## Cómo reportar una vulnerabilidad
@@ -31,7 +31,7 @@ No abras un *issue* público. Usa **Security → Report a vulnerability** en est
 - Único permiso sensible: **cámara**, opcional, solo para escanear el código QR del duelo LAN.
 - Cada edición tiene su propio identificador y su propia firma:
   - Original: `com.infinitetree.docelement`.
-  - Lab: `com.infinitetree.docelement.lab`.
+  - Lab (retirada en la 4.0): `com.infinitetree.docelement.lab`.
 
 **En el repositorio**
 - Las llaves de firma y sus contraseñas **nunca** se suben. `.gitignore` bloquea `*.jks`, `*.keystore`, `*.p12`, `*.pem`, `*.key`, `.env` y `keystore.properties`. La compilación de lanzamiento las lee de variables de entorno (`tools/apk.sh`).

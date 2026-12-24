@@ -3,20 +3,20 @@
 # Requiere: Node 20+, JDK 21, Android SDK (platforms;android-35 y build-tools;35.0.0) en ANDROID_HOME.
 #
 # Uso:
-#   bash tools/apk.sh [original|lab] [debug|release]
-#   · original → com.infinitetree.docelement      · lab → com.infinitetree.docelement.lab (otra firma, se instalan juntas)
+#   bash tools/apk.sh [tienda|web|premium] [debug|release]
+#   · tienda (por defecto): gratis por niveles, con versión completa · web: todo abierto (descarga gratis de la página oficial) · premium: pagada, sin anuncios
 #   · release necesita la llave de firma FUERA del repositorio, por variables de entorno:
 #       DOC_KEYSTORE=/ruta/llave.jks  DOC_KEY_ALIAS=docelement  DOC_KEY_PASS='…'
 #     (nunca subas la llave ni la contraseña a GitHub: .gitignore ya bloquea *.jks, *.keystore y keystore.properties)
-# Salida: dist/DocElement[-Lab]-v<versión>[-debug].apk y, en release, también el .aab
+# Salida: dist/DocElement[-web|-premium]-v<versión>[-debug].apk y, en release, también el .aab
 set -euo pipefail
-ED="${1:-original}"; MODE="${2:-debug}"
+ED="${1:-tienda}"; MODE="${2:-debug}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"; export ANDROID_SDK_ROOT="$ANDROID_HOME"
 VERSION="$(grep -o "VERSION: '[^']*'" "$ROOT/src/data.js" | cut -d"'" -f2)"
-if [ "$ED" = "lab" ]; then APPID=com.infinitetree.docelement.lab; NAME="Doc Element Lab"; WEB="$ROOT/dist/web-lab"; OUT="DocElement-Lab-v$VERSION"; node "$ROOT/tools/build.mjs" --edition lab
-else APPID=com.infinitetree.docelement; NAME="Doc Element"; WEB="$ROOT/dist/web"; OUT="DocElement-v$VERSION"; node "$ROOT/tools/build.mjs"; fi
-W="${APK_WORK:-$ROOT/dist/apk-work-$ED}"
+APPID=com.infinitetree.docelement; NAME="Doc Element"; WEB="$ROOT/dist/web"; [ "$ED" = web ] || WEB="$ROOT/dist/web-$ED"
+OUT="DocElement-v$VERSION"; [ "$ED" = tienda ] || OUT="DocElement-$ED-v$VERSION"; node "$ROOT/tools/build.mjs" --canal "$ED"
+W="${APK_WORK:-$ROOT/dist/apk-work-original}"
 if [ ! -d "$W/node_modules/@capacitor/android" ]; then
   rm -rf "$W"; mkdir -p "$W"; cd "$W"; npm init -y >/dev/null
   npm i --silent --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/share@7

@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 3.4.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 4.0.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -23,9 +23,9 @@ Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CO
 | **Química real** | Valencias, fórmulas, reacciones balanceadas, energías nucleares, código genético y espectros reales (aproximados donde haga falta) | Nada de «magia»: si un compuesto no existe, se llama *híbrido* y se marca como ficción |
 | **Aprender haciendo** | Primero se juega, después se explica | Escuela para bebés, planos guía, cada error explica la regla rota |
 | **De niño a experto** | Dificultad progresiva por temporada | Guiado → Aprendiz → Medio → Difícil → Experto (tabla `DIFF`) |
-| **Offline y gratis** | Un solo HTML; funciona sin internet y en teléfonos modestos | PWA, APK y un archivo HTML que se abre con doble clic |
-| **Seguro para menores** | Sin datos personales, sin anuncios por ahora, sin rutas de síntesis peligrosas | Ver §9 |
-| **Estética de revista neón** | La revista EMSAY y el juego INDUSTRY ART del autor, llevados a negro total, bordes morados y letra azul | Títulos gigantes condensados, cajas con borde grueso, sello «Lab advisory» |
+| **Offline, y gratis si quieres** | Un solo HTML que funciona sin internet y en teléfonos modestos. Terminando el juego se consigue todo sin pagar | Página oficial y tiendas (§11) |
+| **Seguro para menores** | Sin datos personales; anuncios solo para niños y sin personalizar; sin rutas de síntesis; modo infantil | Ver §9 |
+| **Una nave que se camina** | Mundo 2D vectorial visto desde arriba, dibujado por código. Trazo grueso, colores vivos y espacio detrás | Se entra a cada cuarto caminando; nada de menús largos |
 
 ### 1.2 Público
 
@@ -43,20 +43,32 @@ Puzle de construcción, combinación al estilo de Little Alchemy, cartas y batal
 
 ### 2.1 Premisa
 
-El planeta natal del jugador murió hace millones de años. La **Ouroboros**, una nave alquimista, viaja con su tripulación dormida en cápsulas de criogenia. El jugador despierta primero: creció dormido, con cuerpo de adulto y mente de esponja. La IA de la nave, **ÉTER**, le enseña ciencia para mantener viva la nave. Con cada temporada, el jugador, **Doc**, se vuelve más ambicioso: primero un científico, después un loco, y al final una *entidad de la creación*.
+Un humano despierta a años luz de casa en una nave a la deriva, sin recordar su nombre. La nave, la **Ouroboros**, tiene una voz: **ÉTER**. Ella es la maestra hechicera y el jugador, su joven alquimista, al que llama Doc. Para sobrevivir hay que aprender de qué está hecho todo y volver a crearlo: primero los elementos, después lo imposible.
+
+La historia trata de la soledad, la compañía y lo que dejamos. Los secretos (no contarlos en fichas ni tráileres):
+
+- Las siete cápsulas de la tripulación siempre estuvieron vacías. ÉTER sostuvo siete voces para que Doc no estuviera solo.
+- Doc se llama Elías Aurelio Mar y es muy viejo. Al final su tiempo se cumple y se vuelve uno con la nave y el cosmos, en partículas.
+- El final es un paso natural, **nunca** una decisión de morir. El cierre le recuerda al jugador que hablar con alguien de confianza ayuda.
+
+**Las decisiones** suman a uno de tres ejes: **sembrar**, **compañía** o **casa** (`S.dec`, `axis()` en `ui.js`). El eje cambia diálogos y el epílogo.
 
 ### 2.2 Arco por temporadas
 
-| Temporada | Niveles | Tema | Ambición de Doc | Jefe final |
-|---|---|---|---|---|
-| 1 · **Núcleo** | 1–10 | Átomos, moléculas, forja de elementos, polímeros, isla de estabilidad | «Quiero entender de qué está hecho todo» | La Entropía |
-| 2 · **Fármacos** | 11–20 | Medicinas, neurotransmisores, antídotos, antibióticos, drogas (solo como amenaza) | «Quiero curar la mente» | La Nebulina (droga ficticia) |
-| 3 · **Genes** | 21–30 | ADN, ARN, código genético, mutaciones, edición genética (concepto) | «Quiero mejorar el cuerpo» | La Quimera |
-| 4 · **Organismos** | 31–40 | Células, energía, bacterias, virus, hongos, plantas, defensas, ecosistemas | «Quiero crear vida» | El Primogénito |
-| 5 · **Tesis** | 41–50 | Orbitales, tabla periódica, luz, estrellas, energía, electricidad, materiales, catálisis, cuántica | «Quiero dominar la realidad» | El Demonio de Maxwell |
-| 6 · **Fase Dios** (planeada) | 51–100 | Especies, elementos y universos nuevos; en el nivel 100 se crea un universo | «Quiero ser el creador» | — |
+| Temporada | Niveles | Tema | Jefe o cierre |
+|---|---|---|---|
+| 1 · **Núcleo** | 1–10 | Átomos, moléculas, forja, polímeros, isla de estabilidad | La Entropía |
+| 2 · **Fármacos** | 11–20 | Medicinas, neurotransmisores, antídotos, antibióticos | La Nebulina (droga ficticia) |
+| 3 · **Genes** | 21–30 | ADN, ARN, código genético, mutaciones | La Quimera |
+| 4 · **Organismos** | 31–40 | Células, bacterias, virus, hongos, plantas, ecosistemas | El Primogénito |
+| 5 · **Tesis** | 41–50 | Orbitales, luz, estrellas, electricidad, cuántica | El Demonio de Maxwell |
+| 6 · **Génesis** | 51–60 | Big Bang, supernovas, origen de la vida | La Semilla |
+| 7 · **Tabla** | 61–70 | Forjar los elementos que faltan, del berilio al renio | La tabla se llena |
+| 8 · **Isla** | 71–80 | Los pesados y los siete elementos imposibles (ficción) | El Vinculio |
+| 9 · **Contacto** | 81–90 | Cuatro especies: umbríos, lumen, tejedores y quietos | Embajador de la Tierra |
+| 10 · **Disolución** | 91–100 | La tripulación se despide y se sabe la verdad | Tres epílogos |
 
-Cada temporada abre y cierra con diapositivas de historia (`STORY.s2i`, `STORY.s2e`, etc.). Cada nivel tiene un diálogo breve (`talk`) y una transmisión con teoría, un dato real y una entrada de diario de ficción (`tx`).
+Cada temporada abre y cierra con diapositivas (`STORY.sNi`, `STORY.sNe`). Cada nivel tiene un diálogo breve (`talk`) y una lección con teoría, un dato real y una entrada de diario de ficción (`tx`).
 
 ### 2.3 Tono
 
@@ -75,6 +87,8 @@ Ciencia rigurosa con humor seco. ÉTER es sarcástico, pero nunca cruel. Doc es 
 | **Bióloga Nakamura** | Despierta al terminar la temporada 3 | Pelo largo y traje verde | Consejos de ADN y ARN |
 | **Doctor Adeyemi** | Despierta al terminar la temporada 4 | Rapado, gafas y bufanda | Consejos de microbios y brotes |
 | **Astrónoma Ríos** | Despierta al terminar la temporada 5 | Rizos, visor y órbitas | Consejos de luz y orbitales |
+| **Cosmólogo Quispe** | Despierta al terminar la temporada 6 | Pelo corto y visor | Consejos de cosmología |
+| **Radista Duarte** | Despierta al terminar la temporada 7 | Audífonos y traje nebulosa | Señales y contacto |
 
 Todos son diseños **originales**, dibujados en SVG por código (`src/chars.js`). Regla: nunca imitar a personajes de otras obras.
 
@@ -82,25 +96,13 @@ Todos son diseños **originales**, dibujados en SVG por código (`src/chars.js`)
 
 ## 4. El mundo: la nave Ouroboros
 
-La nave dibujada en corte **es el menú** del juego (`src/ship.js`). Cada sala es un botón:
+Desde la 4.0 la nave **se camina** (`src/world.js`, dibujo en `src/figuras.js`). Vista panorámica desde arriba, cámara que sigue a Doc y se ajusta con 🔍 (o la rueda y el pellizco); alrededor se ven el casco, el espacio y las estrellas. Con 🔍 lejos se ve la nave entera.
 
-| Sala | Cubierta | Para qué sirve | Se abre en |
-|---|---|---|---|
-| Forja | A | Unir núcleos y crear elementos (acelerador de partículas) | Nivel 1 |
-| Reactor | A | Balancear y ejecutar reacciones | Nivel 1 |
-| Laboratorio | A | Construir moléculas átomo por átomo | Nivel 1 |
-| Genética | A | Doble hélice, ARN, codones y mutaciones | Nivel 21 |
-| Puente | A | Mapa de misiones y amenazas | Nivel 1 |
-| Bodega | B | Colección de frascos (elementos, compuestos, polímeros e híbridos) | Nivel 1 |
-| Destilería | B | Separar líquidos (puzle de ordenar) | Primer nivel con destilación |
-| ÉTER | B | Menú, guía, ajustes y créditos | Nivel 1 |
-| Criogenia | B | Escuela para bebés, historia, espejo y tripulación | Nivel 1 |
-| Cultivo | B | Células, clasificar, ordenar y contener brotes | Nivel 31 |
-| Transmisiones | B | Guiones de video por nivel | Nivel 1 |
-| Observatorio | Techo | Orbitales y espectros | Nivel 41 |
-| Antena | Techo | Reto diario y duelos | Nivel 1 |
-
-La sala de la siguiente misión brilla con una baliza **!** y Doc espera dentro. Los tripulantes despiertos aparecen en sus salas.
+- **Moverse:** palanca en pantalla o tocar el suelo; en PC, flechas o WASD. ✦ o Espacio usa lo que hay cerca.
+- **14 cuartos,** que se abren al avanzar: Forja, Reactor, Laboratorio, Genética, Puente, Bodega, Destilería, ÉTER, Criogenia, Cultivo, Transmisiones, Observatorio, Antena y Camarote.
+- **Tripulantes** despiertos en sus cuartos; se conversa con ellos.
+- **En pantalla:** nivel, monedas, energía, minimapa (al tocarlo, el mapa completo), los botones Tabla, Recetas, Tienda, Zoom y Menú, y la tarjeta de la misión siguiente.
+- **Invasiones:** algunas especies atacan. Se defiende la nave desde dentro con cuatro reactivos: base contra ácido, ácido contra base, oxidante contra reductor y al revés.
 
 ---
 
@@ -151,9 +153,27 @@ Señalar las partes de una célula (bacteria, célula animal, célula vegetal, v
 - **Orbitales:** se colocan electrones siguiendo las reglas de Aufbau, Hund y Pauli. Al terminar, los electrones sin pareja se conectan con las «manos» del laboratorio.
 - **Espectros:** se identifican elementos por sus líneas de emisión.
 
-### 5.9 Modos adicionales
+### 5.9 Tabla y recetario (4.0)
 
-Escuela de ÉTER (tutorial de 14 pasos para principiantes), reto diario (5 moléculas con la misma semilla para todos), duelo LAN (WebRTC sin servidor, por código QR), duelo asíncrono por «Bluetooth» (un código que se comparte), cartas imprimibles e informe CSV para docentes.
+La **tabla completa** muestra los 118 elementos, el Eternio y los siete imposibles. Al tocar uno sale su **receta**: ingredientes, cuarto donde se hace y el botón para ir. La forja usa esa misma receta (`src/recetas.js`). El recetario lista también moléculas, polímeros y reacciones.
+
+### 5.10 Retos del Puente (4.0)
+
+| Reto | Qué se hace |
+|---|---|
+| Pregunta | Lógica y ciencia |
+| Señales | Repetir la secuencia de luz y sonido |
+| Decisión | Sin respuesta correcta; cambia la historia |
+| Vuelo | Pilotar la nave y recoger protones y neutrones para armar un núcleo |
+| Defensa | Sacar a los invasores de los cuartos |
+
+### 5.11 El Espejo (4.0)
+
+En la Ouroboros **todo se puede crear, también lo oscuro** (`src/sombra.js`, pedido del autor). Al crear una sustancia que ha hecho daño, la historia muestra lo que le hizo a la gente, deja una pregunta y cuenta qué lo repara. No premia ni castiga. El límite está en §9.
+
+### 5.12 Modos adicionales
+
+Escuela de ÉTER, reto diario, contrarreloj, expedición, simulacro de defensa, repaso, retos del profe con código, duelo LAN por QR, duelo por código, cartas imprimibles, voz e informe CSV para docentes.
 
 ---
 
@@ -161,7 +181,7 @@ Escuela de ÉTER (tutorial de 14 pasos para principiantes), reto diario (5 molé
 
 ### 6.1 Estrellas
 
-Cada problema da de 1 a 3 ★ según el tiempo usado y los errores. El máximo es 1500 ★ en 500 problemas.
+Cada problema da de 1 a 3 ★ según el tiempo usado y los errores. El máximo es 3000 ★ en 1000 problemas.
 
 ### 6.2 Rangos
 
@@ -174,6 +194,10 @@ Cada problema da de 1 a 3 ★ según el tiempo usado y los errores. El máximo e
 | Farmacólogo | 330 |
 | Maestro de la Mente | 420 |
 | Ente de la Creación | 540 |
+
+Desde la 4.0 hay más rangos hasta 2600 ★ (`RANKS` en `engine.js`).
+
+Además hay **nivel de jugador** (experiencia) y **monedas** 🪙, que se ganan al resolver y mejorar problemas (`src/eco.js`).
 
 El aspecto de Doc cambia con el rango.
 
@@ -196,7 +220,7 @@ Por nivel, en la tabla `DIFF`:
 
 ### 6.5 Logros
 
-19 medallas en total, entre ellas por moléculas, fusiones, híbridos, colección, 3 estrellas, escuela, estilo, explorador, racha diaria, orbitales, Eternio, cada temporada y el rango máximo.
+Medallas, entre ellas por moléculas, fusiones, híbridos, colección, 3 estrellas, escuela, estilo, explorador, racha diaria, orbitales, Eternio, cada temporada y el rango máximo.
 
 ### 6.6 Tripulación
 
@@ -204,30 +228,18 @@ Al terminar cada temporada despierta un tripulante.
 
 ### 6.7 Personalización
 
-En el espejo se cambian nombre, piel (6), peinado (7), color de pelo (9), ojos (4), traje (7), accesorio (7) y matraz (4). Algunas piezas se ganan con estrellas o con logros, como el casco de forja, las órbitas y el traje dorado.
+En el Espejo del camarote se cambian nombre, piel, peinado, pelo, ojos, traje, accesorio y matraz. La **Tienda** suma mascotas, estelas, pinturas de la nave y temas de interfaz. **Cada objeto tiene una causa en la historia y un nivel en que se regala**: al terminar el nivel 100 se tiene todo sin pagar. Las monedas (o el dinero, en tiendas) solo lo adelantan.
 
 ---
 
-## 7. Dirección de arte
+## 7. Dirección de arte (4.0)
 
-- **Paleta:**
-
-  | Color | Código |
-  |---|---|
-  | Negro | `#000` |
-  | Morado | `#a42cff` |
-  | Morado oscuro | `#4d1785` |
-  | Azul tinta | `#39c8ff` |
-  | Magenta | `#ff2fb3` |
-  | Ámbar | `#ffc23a` |
-  | Verde | `#2dffb3` |
-  | Blanco frío | `#e9f6ff` |
-
-- **Tipografía:** «Titulos» (TeX Gyre Heros Condensed Bold) para titulares gigantes en mayúsculas; Inter para el texto; monoespaciada para datos.
-- **Recursos de revista:** banda superior, números en contorno, cajas con borde grueso y mayúsculas espaciadas, marco de película, pies «PAG» y sello «Lab advisory · Verídico · Contenido seguro».
-- **Interfaz diegética:** la interfaz vive dentro de la nave. Laboratorio con mesa e instrumentos montados, estante de frascos, sintetizador CREAR y forja como acelerador de partículas.
-- **Horizontal primero:** en teléfono vertical, el juego pide girar el dispositivo, con la opción de seguir en vertical.
-- **Animación con moderación:** respeta «reducir movimiento» del sistema; la edición Lab tiene además un modo sin animaciones.
+- **Lenguaje:** 2D vectorial dibujado por código, trazo oscuro grueso, formas redondas, color plano con una sola sombra y un brillo. Nada de arte ajeno: géneros y juegos conocidos son inspiración, nunca copia.
+- **Interfaz** (`src/arcade.css`): paneles azul noche, botones con canto y respuesta al tocarlos, amarillo para avanzar. Cinco temas: Nave, Atardecer, Bosque, Cuaderno y Neón.
+- **Cada cuarto tiene su color** y sus muebles; se reconoce sin leer el letrero.
+- **Tipografía:** «Titulos» (TeX Gyre Heros Condensed Bold) e Inter.
+- **Horizontal primero;** en vertical el juego propone girar y se puede seguir.
+- **Accesibilidad:** letra grande, alto contraste, sin animaciones y control izquierdo o derecho.
 
 ## 8. Audio
 
@@ -236,63 +248,32 @@ Música procedural (Web Audio) que cambia con el estado: menú, laboratorio, bat
 ## 9. Reglas de contenido y seguridad (obligatorias)
 
 1. **Medicinas y drogas legales:** se pueden construir, con información real de efectos, dosis segura en general y riesgos. Siempre con la nota «educativo, no consejo médico».
-2. **Drogas ilegales:** **nunca** se pueden construir. Aparecen solo como amenazas, con información general del daño que causan y de la ayuda disponible. Se usan nombres ficticios cuando conviene (la Nebulina).
-3. **Prohibido** incluir rutas de síntesis, cantidades, purificación o instrucciones de laboratorio para sustancias controladas o peligrosas.
+2. **Sustancias oscuras (El Espejo, decisión del autor del 24‑dic):** se pueden crear como rompecabezas de átomos, con su escena de reflexión, el daño real y dónde está la salida. En modo infantil no aparecen.
+3. **Prohibido, sin excepción:** rutas de síntesis, precursores, cantidades, condiciones o purificación de sustancias controladas o peligrosas. Las sustancias de El Espejo nunca tienen reacción en `REACTIONS`. No se agregan agentes nerviosos ni otras armas químicas modernas, ni explosivos.
 4. **Patógenos y edición genética:** solo como concepto. Nada de cultivo, obtención ni «mejora de función».
 5. **La ficción se marca** como ficción.
-6. **Privacidad:** no se recogen datos personales y no hay analíticas. Los anuncios están apagados (`CFG.ADS=false`). Si algún día se activan, deben usar SDK certificados para familias de Google Play y nunca anuncios personalizados a menores.
+6. **Privacidad y anuncios:** no se recogen datos y no hay analíticas; la partida es de cada jugador y vive en su equipo. Un anuncio por nivel completado, como máximo, con SDK para familias y sin personalizar. Un control de adulto protege las compras y los enlaces que salen del juego.
+8. **El final:** la disolución es natural. Nunca se presenta como salida a la tristeza, y el mensaje de hablar con alguien de confianza no se quita.
 7. **Créditos obligatorios:** «One Zero por Infinite Tree».
 
 ## 10. Arquitectura técnica (resumen)
 
-- **Un solo HTML offline**, generado desde `src/` por `tools/build.mjs`, sin librerías de red.
-- **Ediciones:** `node tools/build.mjs` (Original) y `node tools/build.mjs --edition lab` (Lab).
-- **Módulos:**
+Detalle en [`GUIA_IA.md`](GUIA_IA.md) §4. Un solo HTML sin internet, generado desde `src/` por `tools/build.mjs`; CSP con huella de cada script. Web como PWA en GitHub Pages, Android con Capacitor 7 (`tools/apk.sh`) y PC con Electron (`tools/pc.mjs`). Pruebas: `node tools/bot.mjs` y `node tools/seguridad.mjs`.
 
-  | Archivo | Contenido |
-  |---|---|
-  | `data.js` y `season2..5.js` | Contenido |
-  | `engine.js` | Química, nuclear, batalla, estado y validación de partidas |
-  | `chars.js` | Personajes |
-  | `ship.js` | La nave |
-  | `ui.js` | Interfaz |
-  | `genes.js`, `cultivo.js` y `obs.js` | Salas especiales |
-  | `online.js` | Duelos |
-  | `school.js` | Escuela y consejos |
-  | `lab.js` | Edición Lab |
-  | `test.js` | Validador y bot |
+## 11. Una sola edición, cuatro canales
 
-- **Web:** PWA en GitHub Pages: `/doczero/` es la Original y `/doczero/lab/` la Lab, cada una con su service worker y su caché.
-- **Android:** Capacitor 7 (`tools/apk.sh [original|lab] [debug|release]`). Ids: `com.infinitetree.docelement` y `com.infinitetree.docelement.lab`. Se firman con llaves privadas fuera del repositorio.
-- **Calidad:** `node tools/bot.mjs 100 [--edition lab]`:
-  - valida los datos y los 500 problemas;
-  - hace clics reales en teléfono y PC;
-  - corre partidas al azar y un duelo LAN entre dos navegadores;
-  - debe terminar en `RESULTADO: OK, 0 errores`.
-- **Seguridad:** ver [`SECURITY.md`](../SECURITY.md).
+La edición Lab se integró en el juego en la 4.0. `/doczero/lab/` redirige y la partida de la Lab se importa si iba más adelantada.
 
-## 11. Las dos ediciones
-
-| | **Original** | **Lab** |
-|---|---|---|
-| Qué es | El juego tal como lo dirigió el autor | El mismo juego con mejoras propuestas por la IA |
-| Identificador Android | `com.infinitetree.docelement` | `com.infinitetree.docelement.lab` |
-| Firma | Llave «docelement-original» | Llave «docelement-lab» |
-| Web | `/doczero/` | `/doczero/lab/` |
-| Partida | `docelement.v1` | `docelement.lab.v1`; la primera vez copia la partida de la Original |
-| Extras | — | Ayuda adaptativa, letra grande, alto contraste, sin animaciones, repaso rápido, copias automáticas y modo aula |
-
-Ambas comparten el 100 % del contenido: historia, 500 problemas, personajes, salas y logros.
+| Canal | Dónde | Precio | Qué trae |
+|---|---|---|---|
+| `web` | Página oficial | Gratis | Todo abierto, un anuncio por nivel, donación, descargas y enlaces a tiendas |
+| `pc` | Descarga gratis para Windows, Mac y Linux | Gratis | Igual que la web |
+| `tienda` | Google Play e iOS | Gratis | Se abre por etapas, un anuncio por nivel, objetos sueltos y **versión completa por 2,99 USD** |
+| `premium` | Steam, Epic, Microsoft Store y Amazon | 2,99 USD | Sin anuncios y todo abierto |
 
 ## 12. Hoja de ruta
 
-Detalle en [`docs/estrategia/ESTRATEGIA_Y_LANZAMIENTO.md`](estrategia/ESTRATEGIA_Y_LANZAMIENTO.md).
-
-1. **Validación con jugadores reales:** probar con 5 niños y 2 docentes y ajustar con el informe CSV.
-2. **Publicación en tiendas:** Google Play (programa para familias) y la web como PWA para iPhone.
-3. **Versión en inglés y modo para daltónicos.**
-4. **Temporada 6, Fase Dios (51–100):** especies, elementos y universos nuevos.
-5. **Licencias para colegios** (Edición Aula/Lab) y material docente alineado con los estándares de ciencias.
+El contenido está completo (100 niveles). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`ESTRATEGIA_Y_LANZAMIENTO.md`](estrategia/ESTRATEGIA_Y_LANZAMIENTO.md) §0.
 
 ## 13. Glosario
 
@@ -306,4 +287,5 @@ Detalle en [`docs/estrategia/ESTRATEGIA_Y_LANZAMIENTO.md`](estrategia/ESTRATEGIA
 | **Temporada** | Bloque de 10 niveles y 100 problemas con su historia |
 | **ÉTER** | La IA de la nave |
 | **Ouroboros** | La nave y su emblema |
-| **Edición Lab** | La segunda edición, con mejoras propuestas |
+| **Canal** | Versión compilada para una tienda o para la web (§11) |
+| **El Espejo** | Escenas de reflexión al crear sustancias oscuras |

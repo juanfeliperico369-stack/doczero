@@ -1,20 +1,19 @@
-// Bot de pruebas de Doc Element (Playwright). Uso: node tools/bot.mjs [partidas] [--shots carpeta] [--edition lab]
+// Bot de pruebas de Doc Element (Playwright). Uso: node tools/bot.mjs [partidas] [--shots carpeta]
 // Además de errores de página y de consola, cuenta como error cualquier bloqueo de la política de seguridad (CSP).
-// 1) compila  2) prueba la UI con clics reales en móvil y PC  3) valida datos  4) resuelve los 100 problemas  5) N partidas aleatorias
+// 1) compila  2) prueba la UI con clics reales en móvil y PC  3) valida datos  4) resuelve los 1000 retos  5) N partidas aleatorias
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
-const LABED = process.argv.includes('--edition') && process.argv[process.argv.indexOf('--edition') + 1] === 'lab';
-execFileSync('node', [root + 'tools/build.mjs', ...(LABED ? ['--edition', 'lab'] : [])], { stdio: 'inherit' });
+execFileSync('node', [root + 'tools/build.mjs'], { stdio: 'inherit' });
 const N = +process.argv[2] || 100, shotsAt = process.argv.indexOf('--shots'), shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
-const url = 'file://' + root + (LABED ? 'dist/DocElementLab.html' : 'index.html') + '?test=1';
+const url = 'file://' + root + 'index.html' + '?test=1';
 const browser = await chromium.launch();
 const views = [{ name: 'movil-h', viewport: { width: 740, height: 360 }, hasTouch: true, isMobile: true }, { name: 'pc', viewport: { width: 1366, height: 768 } }, { name: 'movil-v', viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, quick: true }];
 let fails = 0;
-for (const v of views) {
+const runView = async v => { const LOG = [], log = (...a) => LOG.push(a.join(' '));
   const ctx = await browser.newContext({ viewport: v.viewport, hasTouch: !!v.hasTouch, isMobile: !!v.isMobile, deviceScaleFactor: 1 });
   const page = await ctx.newPage(), errs = [];
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
@@ -38,13 +37,13 @@ for (const v of views) {
     }
     return false;
   };
-  const ev = f => page.evaluate(f);
+  const ev = (f, a) => page.evaluate(f, a);
   const ui = [];
   try {
     if (v.quick) {
       ui.push('aviso girar: ' + (await page.locator('#rotate').isVisible()));
       await click('#rotate [data-act=vok]'); ui.push('seguir en vertical: ' + !(await page.locator('#rotate').isVisible()));
-      await click('[data-act=newgame]'); await click('[data-act=sskip]'); await click('[data-act=lookDone]'); await click('#cm [data-act=cmSkip]'); await click('#tray [data-arg=H]'); await click('#tray [data-arg=H]'); await click('#bSyn');
+      await click('[data-act=newgame]'); await click('[data-act=sskip]'); await click('[data-act=lookDone]'); await click('#cm [data-act=cmSkip]'); await click('#hubGo [data-act=travel]'); await page.waitForFunction(() => !!DE.ui.MIS(), null, { timeout: 15000 }); await click('#tray [data-arg=H]'); await click('#tray [data-arg=H]'); await click('#bSyn');
       ui.push('1-1 en vertical: ' + (await ev(() => DE.ui.state().prog['1-0'] || 0)) + '★');
       if (shots) await page.screenshot({ path: `${shots}/${v.name}.png` });
     } else {
@@ -61,6 +60,8 @@ for (const v of views) {
       if (shots) { await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${v.name}-escuela.png` }); }
       const sch = await playSchool();
       ui.push('escuela para bebés: ' + (sch && await page.evaluate(() => { const S = DE.k.S(); return S.seen.school === 1 && !!S.fr.H2O && !!S.fr.O2; })));
+      if (shots) { await page.waitForTimeout(500); await page.screenshot({ path: `${shots}/${v.name}-primeros-pasos.png` }); }
+      await click('#hubGo [data-act=travel]'); await page.waitForFunction(() => !!DE.ui.MIS(), null, { timeout: 15000 }); ui.push('Doc camina a su misión: true');
       // 1-1 guiado: plano punteado, la pieza correcta brilla
       ui.push('pista H: ' + (await page.locator('#tray [data-arg=H].hint').count()));
       await click('#tray [data-arg=H]');
@@ -128,38 +129,47 @@ for (const v of views) {
       ui.push('orbitales por clics: ' + (await ev(() => DE.k.S().prog['41-1'] || 0)) + '★');
       await ev(() => DE.ui.closeModal());
       // logros y tripulación
-      await click('[data-act=menu]'); await click('.sheet [data-act=logros]'); ui.push('logros: ' + (await ev(() => document.querySelectorAll('.sheet .ach').length === DE.ui.ACH.length && !!DE.k.S().ach.enlace)));
+      await click('#hud [data-act=menu]'); await click('.sheet [data-act=logros]'); ui.push('logros: ' + (await ev(() => document.querySelectorAll('.sheet .ach').length === DE.ui.ACH.length && !!DE.k.S().ach.enlace)));
       await ev(() => DE.ui.closeModal());
       ui.push('consejos de sala vistos: ' + tips);
-      // la nave: cada sala dibujada es un botón; las puertas de la cabecera cambian de sala
-      for (const rm of ['bodega', 'puente', 'tx', 'lab']) { await click('#hud [data-act=nave]'); await click(`#ship [data-act=room][data-arg=${rm}]`); if (await ev(() => !document.getElementById('ov').hidden)) await click('.sheet [data-act=roomin]'); }
-      ui.push('salas de la nave: ' + (await ev(() => DE.ui.TAB() === 'lab' && !!document.querySelector('#hRoom .door'))));
-      await click('#hud [data-act=nave]'); if (shots) await page.screenshot({ path: `${shots}/${v.name}-nave.png` });
-      await click('#ship [data-act=room][data-arg=forge]'); if (await ev(() => !document.getElementById('ov').hidden)) await click('.sheet [data-act=roomin]'); await click('#forgePane .nuc >> nth=0'); await click('#forgePane .nuc >> nth=1'); await click('[data-act=fuse]');
+      // la nave: caminar de verdad (teclado y piloto automático), mapa, tabla, receta y tienda
+      await ev(() => DE.ui.setTab('nave')); if (await page.locator('[data-act=tipNav]').isVisible()) await click('[data-act=tipNav]');
+      const p0 = await ev(() => [DE.world.me.x, DE.world.me.y]); await page.locator('#wcv').focus(); await page.keyboard.down('ArrowDown'); await page.waitForTimeout(500); await page.keyboard.up('ArrowDown'); await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(500); await page.keyboard.up('ArrowLeft');
+      ui.push('caminar: ' + (await ev(q => Math.hypot(DE.world.me.x - q[0], DE.world.me.y - q[1]) > 25, p0)));
+      await ev(() => DE.world.tele('lab')); await click('#hubMap'); await click('.sheet [data-act=irA][data-arg=forge]');
+      let came = false; for (let q = 0; q < 120 && !came; q++) { await page.waitForTimeout(100); came = await ev(() => DE.ui.TAB() !== 'nave' || !document.getElementById('ov').hidden); }
+      ui.push('piloto automático a la Forja: ' + came); if (await ev(() => !document.getElementById('ov').hidden)) await click('.sheet [data-act=roomin]');
+      await click('#forgePane .nuc >> nth=0'); await click('#forgePane .nuc >> nth=1'); await click('[data-act=fuse]');
       ui.push('forja p+n: ' + (await ev(() => !!DE.ui.state().nuc.D)));
+      await click('#hud [data-act=nave]'); await click('#hubR [data-act=tabla]'); await click('.pt[data-arg="2"]'); ui.push('receta del helio: ' + (await ev(() => document.querySelectorAll('.craft .ing').length >= 3)));
+      await click('.sheet [data-act=recGo]'); let rdy = false; for (let q = 0; q < 120 && !rdy; q++) { await page.waitForTimeout(100); rdy = await ev(() => DE.ui.TAB() === 'lab' && !!DE.ui.Forge.slots[0]); } ui.push('receta lista en la Forja: ' + rdy);
+      await ev(() => { DE.k.S().co = 5000; DE.ui.setTab('nave'); }); await click('#hubTop [data-act=shop]'); await click('.sheet [data-act=buyCo] >> nth=0'); ui.push('tienda con monedas: ' + (await ev(() => Object.keys(DE.k.S().own).length > 0))); await ev(() => DE.ui.closeModal());
+      if (shots) { await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${v.name}-nave.png` }); }
+      await ev(() => { DE.ui.setTab('lab'); });
       await click('[data-act=mode][data-arg=mol]');
-      for (const a of ['guide', 'credits', 'settings', 'diag']) { await click('[data-act=menu]'); await click(`.sheet [data-act=${a}]`); await page.waitForTimeout(a === 'diag' ? 1500 : 30); await ev(() => DE.ui.closeModal()); }
+      for (const a of ['guide', 'credits', 'settings', 'diag']) { await click('#hud [data-act=menu]'); if (a === 'diag') await click('.sheet [data-act=settings]'); await click(`.sheet [data-act=${a}]`); await page.waitForTimeout(a === 'diag' ? 1500 : 30); await ev(() => DE.ui.closeModal()); }
       if (shots) { await ev(() => DE.ui.setTab('bt')); await page.waitForTimeout(80); await page.screenshot({ path: `${shots}/${v.name}-mapa.png` }); await ev(() => DE.ui.setTab('lab')); }
     }
   } catch (e) { errs.push('UI [' + lastSel + ']: ' + e.message.split('\n')[0]); }
-  if (v.quick) { console.log(`\n== ${v.name} ${v.viewport.width}x${v.viewport.height} ==\nUI: ${ui.join(' · ')}\nConsola/página: ${errs.length}`); errs.forEach(e => console.log('  ✕', e)); fails += errs.length + ui.filter(x => /false|: 0★/.test(x)).length; await ctx.close(); continue; }
+  if (v.quick) { log(`\n== ${v.name} ${v.viewport.width}x${v.viewport.height} ==\nUI: ${ui.join(' · ')}\nConsola/página: ${errs.length}`); errs.forEach(e => log('  ✕', e)); fails += errs.length + ui.filter(x => /false|: 0★/.test(x)).length; await ctx.close(); return LOG; }
   const res = await page.evaluate(n => { const a = DE.test.selfTest(), s = DE.test.solver(), m = DE.test.monkey(n, n * 7 + 1); return { a, s, m }; }, N);
   const bad = res.a.errors.length + res.s.failed.length + res.m.errors.length + errs.length + ui.filter(x => /false|: 0★/.test(x)).length;
   fails += bad;
-  console.log(`\n== ${v.name} ${v.viewport.width}x${v.viewport.height} ==`);
-  console.log('UI:', ui.join(' · '));
-  console.log('Datos:', res.a.stats, '| errores', res.a.errors.length, '| avisos', res.a.warnings.length);
-  res.a.errors.forEach(e => console.log('  ✕', e)); res.a.warnings.slice(0, 8).forEach(w => console.log('  ⚠', w));
-  console.log(`Solver: ${res.s.solved}/${res.s.total} resueltos · ${res.s.stars}★ · Eternio ${res.s.eternio} · guía ${res.s.guided} · lanzamientos ${res.s.launches} · reto diario ${res.s.daily} · recargas ${res.s.farm}`); res.s.failed.forEach(e => console.log('  ✕', e));
-  console.log(`Monkey: ${res.m.games} partidas · ${res.m.actions} acciones · ${res.m.errors.length} errores`); res.m.errors.slice(0, 15).forEach(e => console.log('  ✕', e));
-  console.log('Consola/página:', errs.length); errs.slice(0, 10).forEach(e => console.log('  ✕', e));
-  await ctx.close();
-}
+  log(`\n== ${v.name} ${v.viewport.width}x${v.viewport.height} ==`);
+  log('UI:', ui.join(' · '));
+  log('Datos:', res.a.stats, '| errores', res.a.errors.length, '| avisos', res.a.warnings.length);
+  res.a.errors.forEach(e => log('  ✕', e)); res.a.warnings.slice(0, 8).forEach(w => log('  ⚠', w));
+  log(`Solver: ${res.s.solved}/${res.s.total} resueltos · ${res.s.stars}★ · Eternio ${res.s.eternio} · guía ${res.s.guided} · lanzamientos ${res.s.launches} · reto diario ${res.s.daily} · recargas ${res.s.farm}`); res.s.failed.forEach(e => log('  ✕', e));
+  log(`Monkey: ${res.m.games} partidas · ${res.m.actions} acciones · ${res.m.errors.length} errores`); res.m.errors.slice(0, 15).forEach(e => log('  ✕', e));
+  log('Consola/página:', errs.length); errs.slice(0, 10).forEach(e => log('  ✕', e));
+  await ctx.close(); return LOG;
+};
+const duel = (async () => {
 // ---------- duelo LAN real entre dos páginas (WebRTC sin servidor) + QR + Bluetooth ----------
 {
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 640 } }), errs = [], out = [];
   const A = await ctx.newPage(), B = await ctx.newPage();
-  for (const p of [A, B]) { p.on('pageerror', e => errs.push('pageerror: ' + e.message)); await p.goto(url); await p.waitForSelector('#cover'); await p.click('[data-act=newgame]'); await p.click('[data-act=sskip]'); await p.evaluate(() => DE.ui.closeModal()); }
+  for (const p of [A, B]) { p.on('pageerror', e => errs.push('pageerror: ' + e.message)); await p.goto(url); await p.waitForSelector('#cover'); if (await p.$('[data-act=cont]')) await p.click('[data-act=cont]'); else { await p.click('[data-act=newgame]'); await p.click('[data-act=sskip]'); } await p.evaluate(() => DE.ui.closeModal()); }
   try {
     await B.evaluate(() => { DE.k.S().name = 'Rival'; });
     const offer = await A.evaluate(() => DE.net.host());
@@ -184,6 +194,8 @@ for (const v of views) {
   console.log('\n== duelo LAN / QR / Bluetooth ==\n' + out.join(' · ') + '\nConsola/página: ' + errs.length); errs.forEach(e => console.log('  ✕', e));
   fails += errs.length + out.filter(x => /false|null|undefined/.test(x)).length; await ctx.close();
 }
+})();
+const logs = await Promise.all([...views.map(runView), duel]); logs.flat().filter(Boolean).forEach(l => console.log(l));
 await browser.close();
 console.log(fails ? `\nRESULTADO: ${fails} problemas` : '\nRESULTADO: OK, 0 errores');
 process.exit(fails ? 1 : 0);

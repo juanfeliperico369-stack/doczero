@@ -1,6 +1,6 @@
 # Doc Element
 
-**Juego educativo arcade de química real, gratis y sin internet.** Despiertas de la criogenia en la nave alquimista **Ouroboros** y aprendes química construyendo de verdad:
+**Juego educativo arcade de química real, gratis y sin internet.** Despiertas a años luz de casa en la nave alquimista **Ouroboros**. Camina por sus cuartos y aprende química construyendo de verdad:
 
 - forjas elementos uniendo núcleos;
 - armas moléculas átomo por átomo;
@@ -12,35 +12,22 @@ Lo que construyes es tu arma contra los problemas de la nave.
 
 **One Zero por Infinite Tree.** · *Crea elementos. Resuelve el universo.*
 
-| | Original (la del autor) | Lab (mejoras propuestas) |
-|---|---|---|
-| Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ | https://juanfeliperico369-stack.github.io/doczero/lab/ |
-| Android, HTML y web (descargas) | https://juanfeliperico369-stack.github.io/doczero/descargas/ | (misma página) |
-| HTML autónomo | `index.html` | `DocElement-Lab-v3.4.0.html` (descargas) |
-| Identificador | `com.infinitetree.docelement` | `com.infinitetree.docelement.lab` |
-
-**Contenido:**
-
-| Temporada | Niveles |
+| | Enlace |
 |---|---|
-| Núcleo | 1–10 |
-| Fármacos | 11–20 |
-| Genes | 21–30 |
-| Organismos | 31–40 |
-| Tesis | 41–50 |
-| Génesis | 51–60 |
+| Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ |
+| Android, Windows, Mac, Linux y HTML | https://juanfeliperico369-stack.github.io/doczero/descargas/ |
 
-En total son 600 problemas, 153 compuestos, 66 reacciones, 13 salas y 8 personajes. Además: modo infantil, escuela para principiantes, reto diario, duelo LAN por QR, personaje personalizable, logros, tripulación y voz.
+**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 14 cuartos y 7 tripulantes, en diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: modo infantil, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
 
 ## Para desarrolladores
 
 ```bash
-node tools/build.mjs                    # edición Original → index.html y dist/web/
-node tools/build.mjs --edition lab      # edición Lab → dist/DocElementLab.html y dist/web-lab/
+node tools/build.mjs [--canal web|tienda|premium|pc]   # web → index.html y dist/web/
 node tools/seguridad.mjs                # auditoría de seguridad (también en la CI)
-node tools/bot.mjs 100 [--edition lab]  # pruebas: UI real en móvil y PC, 600 problemas, partidas al azar, duelo LAN
+node tools/bot.mjs 6                    # pruebas: UI real en móvil y PC, 1000 problemas, partidas al azar, duelo LAN
 node tools/verify-pages.mjs [url]       # verifica el sitio publicado: carga, offline, service worker, instalable
-bash tools/apk.sh [original|lab] [debug|release]   # Android (release lee la llave de variables de entorno)
+bash tools/apk.sh [tienda|web|premium] [debug|release]  # Android (release lee la llave de variables de entorno)
+node tools/pc.mjs [pc|premium]          # Windows, Mac y Linux
 ```
 
 ## Documentación

@@ -27,10 +27,6 @@ jobs:
     needs: seguridad
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        edicion: [original, lab]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -42,5 +38,5 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund "playwright@^1.50"
           npx playwright install --with-deps chromium
-      - name: Bot de pruebas (600 problemas, partidas al azar, UI, duelo LAN)
-        run: node tools/bot.mjs 20 ${{ matrix.edicion == 'lab' && '--edition lab' || '' }}
+      - name: Bot de pruebas (1000 retos, partidas al azar, UI, duelo LAN)
+        run: node tools/bot.mjs 20

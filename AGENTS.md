@@ -6,7 +6,7 @@
    - `.claude/skills/metodo-del-autor`: cómo trabajar en todos los proyectos del autor.
    - Instalación por IA: `docs/SKILLS.md`.
 3. **Comandos:**
-   - `node tools/build.mjs [--edition lab]`;
+   - `node tools/build.mjs [--canal web|tienda|premium|pc]`;
    - `node tools/seguridad.mjs` (0 problemas);
-   - `node tools/bot.mjs 1 [--edition lab]` (OK, 0 errores). Las pruebas largas, solo si el autor las pide.
+   - `node tools/bot.mjs 1` (OK, 0 errores). Las pruebas largas, solo si el autor las pide.
 4. **Al terminar:** una entrada breve en `docs/BITACORA.md`, los estados en `docs/RELEVO.md` §0b y `docs/coordinacion/`.

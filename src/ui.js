@@ -7,10 +7,10 @@
 const D = DE, { DB, NUC, BAT, REACT, SORT, esc, fHTML } = D;
 const Q = new URLSearchParams(location.search);
 const TEST = Q.has('test'), FAST = TEST || Q.has('fast');
-const LAB = CFG.ED === 'lab', KEY = TEST ? 'docelement.test' + (LAB ? '.lab' : '') : LAB ? 'docelement.lab.v1' : CFG.SAVE_KEY, MAXE = CFG.MAX_ENERGY;
+const KEY = TEST ? 'docelement.test' : CFG.SAVE_KEY, OLDLAB = 'docelement.lab.v1', MAXE = CFG.MAX_ENERGY;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let S = D.newState(), QUIET = false;
-let BOOST = null; // ayuda adaptativa (solo edición Lab): cambios de dificultad para el problema en curso
+let BOOST = null; // ayuda adaptativa: cambios de dificultad para el problema en curso
 const dOf = L => { const d = DIFF[(L || S.cur) - 1] || DIFF[0]; return BOOST && BOOST.L === (L || S.cur) ? Object.assign({}, d, BOOST.d) : d; };
 const curL = () => MIS ? MIS.L : S.cur;
 const COMMON = DE.COMMON = ['H', 'Li', 'C', 'N', 'O', 'F', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ca', 'Fe', 'Cu'];
@@ -20,7 +20,11 @@ const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart
 const PT0 = {};
 
 /* ---------- guardado ---------- */
-function load() { try { const raw = localStorage.getItem(KEY) || (LAB && !TEST ? localStorage.getItem(CFG.SAVE_KEY) : null); S = D.sanitize(raw ? JSON.parse(raw) : null); } catch (e) { S = D.newState(); } S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); }
+function load() {
+  const rd = k => { try { const r = localStorage.getItem(k); return r ? D.sanitize(JSON.parse(r)) : null; } catch (e) { return null; } };
+  S = rd(KEY) || D.newState();
+  if (!TEST && !S.v4) { const l = rd(OLDLAB); if (l && Object.keys(l.prog).length > Object.keys(S.prog).length) S = l; } // v4: una sola edición; se queda la partida más avanzada
+  if (S.set.aula) S.set.aula = 0; DE.eco.migrate(S); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); }
 let saveT = 0;
 function save(now) { if (QUIET) return; clearTimeout(saveT); const f = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }; if (now) f(); else saveT = setTimeout(f, 300); }
 
@@ -61,16 +65,16 @@ let modalClose = true;
 function modal(html, close = true) { const ov = $('#ov'); modalClose = close; ov.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + (close ? '<button class="x" data-act="close" aria-label="Cerrar">✕</button>' : '') + html + '</div>'; ov.hidden = false; return ov.firstChild; }
 function closeModal() { const ov = $('#ov'); ov.hidden = true; ov.innerHTML = ''; }
 
-/* ---------- anuncios: APAGADOS (CFG.ADS=false). Adaptador listo para parchar al final ---------- */
-const ADS = { on: () => CFG.ADS && CFG.EDITION !== 'pro', inter(cb) { cb(); } };
-
 /* ---------- personajes y comunicaciones ---------- */
 const rankN = () => { const s = D.totalStars(S); return s >= 420 ? 4 : s >= 240 ? 3 : s >= 140 ? 2 : s >= 30 ? 1 : 0; };
-const SEASON = L => L > 50 ? ['6', 'Génesis'] : L > 40 ? ['5', 'Tesis'] : L > 30 ? ['4', 'Organismos'] : L > 20 ? ['3', 'Genes'] : L > 10 ? ['2', 'Fármacos'] : ['1', 'Núcleo'];
+const SNAME = ['Núcleo', 'Fármacos', 'Genes', 'Organismos', 'Tesis', 'Génesis', 'Tabla', 'Isla', 'Contacto', 'Disolución'], SEASON = L => { const n = Math.ceil(D.clamp(L, 1, LEVELS.length) / 10); return [String(n), SNAME[n - 1]]; };
+/* decisiones: el eje que más se repite (sembrar, compañía, casa) cambia textos y el epílogo */
+const axis = () => { const c = { com: 0, sem: 0, cas: 0 }; Object.values(S.dec || {}).forEach(v => { if (c[v] != null) c[v]++; }); return ['com', 'sem', 'cas'].sort((a, b) => c[b] - c[a])[0]; };
+const tx = v => v && typeof v === 'object' ? v[axis()] || v.com : v;
 let TQ = [], TCB = null;
-let LASTL = null;
+let LASTL = null, QT = 0;
 function showLine(l) {
-  const [who, mood, text] = l, el = $('#comms'); if (!el) return; LASTL = l;
+  const el = $('#comms'); if (!el) return; { const m = /^c(\d)$/.exec(l[0]), c = m && CREW[+m[1]]; if (c) l = ['crew', l[1], tx(l[2]), c.look, c.n]; } const [who, mood] = l, text = tx(l[2]); LASTL = l; clearTimeout(QT); el.classList.remove('quiet'); if (!TQ.length && !TCB) QT = setTimeout(() => el.classList.add('quiet'), 9000);
   $('#cPor').innerHTML = who === 'doc' ? D.CH.doc(mood, rankN()) : who === 'crew' ? D.CH.doc(mood, 0, l[3]) : D.CH.eter(mood);
   $('#cWho').textContent = who === 'doc' ? (S.name || 'Doc') : who === 'crew' ? l[4] : 'ÉTER'; VOZ.say(text, who);
   $('#cTxt').textContent = text; el.className = 'who-' + who;
@@ -86,14 +90,14 @@ function hud() {
   $('#hLv').innerHTML = 'Nivel <b>' + S.cur + '</b>';
   $('#hEn').innerHTML = '⚡<b>' + Math.round(S.en) + '</b>';
   $('#hSc').innerHTML = '★<b>' + D.totalStars(S) + '</b>';
-  $('#hRk').textContent = D.rankOf(S); checkAch();
+  $('#hRk').textContent = D.rankOf(S); if (DE.nave) DE.nave.hud(); checkAch();
 }
 let TAB = 'nave', NEWFR = false;
 function setTab(t) {
   if (!['nave', 'lab', 'fr', 'bt', 'tx'].includes(t)) t = 'nave';
   TAB = t; document.body.classList.toggle('hub', t === 'nave'); document.body.classList.toggle('noside', t === 'fr' || t === 'tx');
-  const com = $('#comms'), hc = $('#hubCom'); if (com && hc) { if (t === 'nave') { if (com.parentNode !== hc) hc.appendChild(com); } else if (com.parentNode !== $('#side')) $('#side').prepend(com); }
-  if (t === 'nave') renderHub();
+  const com = $('#comms'), hc = $('#hubCom'); if (com && hc) { if (t === 'nave') { if (com.parentNode !== hc) hc.appendChild(com); com.classList.toggle('quiet', !TQ.length && !TCB); } else if (com.parentNode !== $('#side')) $('#side').prepend(com); }
+  if (t === 'nave') { renderHub(); if (DE.world) DE.world.size(); }
   $$('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + t));
   if (t === 'fr') { renderFr(); NEWFR = false; }
   if (t === 'bt') renderMap();
@@ -286,7 +290,7 @@ function synth() {
     Lab.atoms = Lab.atoms.filter(a => !gone.has(a.id)); Lab.bonds = Lab.bonds.filter(b => !gone.has(b.a) && !gone.has(b.b)); Lab.sel = null; Lab.hist = []; syncGhost();
     made.forEach(r => toast((r.first ? '¡NUEVO! ' : '') + (r.kind === 'hyb' ? '⚠ HÍBRIDO · ' : r.kind === 'el' ? 'Elemento puro · ' : '') + nameOf(r.id).html, r.first ? 'ok' : ''));
     if (made.some(r => r.kind === 'hyb' && r.first)) say('hybrid'); else if (!S.st.firstSay) { S.st.firstSay = 1; talk(DIALOG.first); }
-    sfx('ok'); vib(20); if (BT) launch(made); else missionCheck(made); save(); renderTray();
+    sfx('ok'); vib(20); { const fr = made.find(r => r.first && DE.sombra.M[r.id]), al = !MIS && !BT; if (BT) launch(made); else missionCheck(made); if (al && Lab.ghost && made.some(r => r.id === Lab.ghost.free)) Lab.ghost = null; if (fr && al) DE.sombra.on(fr.id); } save(); renderTray();
   }
   if (fails.length) { fails.forEach(f => toast(esc(f.msg), 'bad')); if (!made.length) { sfx('bad'); shake($('#cvWrap')); S.en = Math.max(0, S.en - 2); Lab.flash = 1; say('unstable'); } }
   redraw(); hud(); return made;
@@ -601,17 +605,22 @@ function sortTap(k) {
    ============================================================ */
 let MIS = null;
 function giftLevel(L) { (LEVELS[L - 1].gift || []).forEach(s => { if (S.el[s] !== 1) S.el[s] = 1; }); }
+function nextAfter(L, i) { if (L > S.unl || (DE.eco.full() && L !== S.unl)) for (let l = L; l <= LEVELS.length; l++) for (let q = l === L ? i + 1 : 0; q < 10; q++) if (!S.prog[D.pk(l, q)]) return [l, q]; return nextOpen(); }
 function nextOpen() { for (let L = 1; L <= S.unl; L++) for (let i = 0; i < 10; i++) if (!S.prog[D.pk(L, i)]) return [L, i]; return null; }
+/* todo abierto (web, versión completa o aula): al saltar adelante se entrega lo que ya tendrías a esa altura */
+function kit(L, i) {
+  LEVELS.forEach(l => { if (l.n > L) return; (l.gift || []).forEach(s => { S.el[s] = 1; }); l.P.forEach((p, q) => { if (l.n === L && q >= i) return;
+    if (p.k === 'f') { p.r.split('+').forEach(k => { if (!/^\d+n$/.test(k) && NUC.parse(k)) S.nuc[k] = 1; }); const c = DE.rec.CANON[p.z], sy = D.elem(p.z).sym; if (c) S.nuc[c] = 1; if (S.el[sy] !== 1) S.el[sy] = p.det ? 'det' : 1; if (p.z === 126) S.eternio = 1; }
+    else if (p.k === 'r') REACT.rx[p.id].R.forEach(([, x]) => { if (x[0] === '@') S.el[x.slice(1)] = 1; else if (!S.fr[x]) S.fr[x] = { c: 1, t: 1 }; });
+    else if (p.k === 'm' && !S.fr[p.id]) S.fr[p.id] = { c: 1, t: 1 }; }); }); renderTray();
+}
 function startProblem(L, i) {
   closeModal(); const p = LEVELS[L - 1].P[i]; if (!p) return;
   if (!D.problemOpen(S, L, i)) return toast('Resuelve primero el problema anterior', 'bad');
-  BOOST = LAB && DE.lab ? DE.lab.boost(L, i) : null;
+  BOOST = QUIET ? null : DE.lab.boost(L, i);
   if (CH) chalEnd(true);
-  if (L === 51 && !S.seen.s6i) { S.seen.s6i = 1; save(); if (!QUIET) { slides(STORY.s6i, () => { levelTalk(51); startProblem(L, i); }); return; } }
-  if (L === 41 && !S.seen.s5i) { S.seen.s5i = 1; save(); if (!QUIET) { slides(STORY.s5i, () => { levelTalk(41); startProblem(L, i); }); return; } }
-  if (L === 31 && !S.seen.s4i) { S.seen.s4i = 1; save(); if (!QUIET) { slides(STORY.s4i, () => { levelTalk(31); startProblem(L, i); }); return; } }
-  if (L === 21 && !S.seen.s3i) { S.seen.s3i = 1; save(); if (!QUIET) { slides(STORY.s3i, () => { levelTalk(21); startProblem(L, i); }); return; } }
-  if (L === 11 && !S.seen.s2i) { S.seen.s2i = 1; save(); if (!QUIET) { slides(STORY.s2i, () => { levelTalk(11); startProblem(L, i); }); return; } }
+  { const n = +SEASON(L)[0], sk = 's' + n + 'i'; if (n > 1 && L % 10 === 1 && !S.seen[sk]) { S.seen[sk] = 1; save(); if (!QUIET && STORY[sk]) { slides(STORY[sk], () => { levelTalk(L); startProblem(L, i); }); return; } } }
+  if (L > S.unl) kit(L, i);
   { const k = D.pk(L, i), t = S.pt[k] || (S.pt[k] = {}); t.a = (t.a || 0) + 1; PT0[k] = Date.now(); }
   S.cur = L; hud();
   if (p.k === 'b') return openDeck(L, i);
@@ -620,6 +629,7 @@ function startProblem(L, i) {
   if (p.k === 'g') { DE.genes.start(L, i); return; }
   if (p.k === 'o') { DE.org.start(L, i); return; }
   if (p.k === 'e') { DE.obs.start(L, i); return; }
+  if (p.k === 'd' || p.k === 'v' || p.k === 'n') { DE.retos.start(L, i); return; }
   MIS = { L, i, p, t: p.T, T: p.T, hint: false, late: false };
   const g = dOf(L).g;
   setTab('lab');
@@ -632,7 +642,7 @@ function startProblem(L, i) {
   renderSide(); renderTray();
 }
 function endMission() { MIS = null; Lab.ghost = null; redraw(); renderSide(); }
-function completeMission() { const m = MIS; if (!m) return; if (m.ch) return chalNext(); const used = 1 - m.t / m.T, stars = m.late ? 1 : used <= .4 ? 3 : used <= .7 ? 2 : 1; endMission(); if (DE.lab && DE.lab.medals) DE.lab.medals(m); win(m.L, m.i, stars, Math.round(Math.max(0, m.t)) * 2); }
+function completeMission() { const m = MIS; if (!m) return; if (m.ch) return chalNext(); const used = 1 - m.t / m.T, stars = m.late ? 1 : used <= .4 ? 3 : used <= .7 ? 2 : 1; endMission(); DE.lab.medals(m); win(m.L, m.i, stars, Math.round(Math.max(0, m.t)) * 2); }
 function failMission(why) {
   const m = MIS; if (!m) return; if (m.ch) { chalEnd(true); return; } endMission(); const p = m.p;
   const hint = p.k === 'f' ? 'Receta posible: ' + esc(p.r.replace(/\+/g, ' + ')) : p.k === 'r' ? 'Ecuación: ' + esc(REACT.rx[p.id].eq.replace(/@/g, '').replace(/\+/g, ' + ').replace('=', ' → ')) : 'Fórmula: ' + fHTML(DB.comp[p.id] ? DB.comp[p.id].f : DB.poly[p.id] ? DB.poly[p.id].mk : p.id) + '. Cuenta las manos de cada átomo.';
@@ -678,22 +688,26 @@ function win(L, i, stars, bonus) {
   BOOST = null;
   const k = D.pk(L, i), was = D.levelDone(S, L), prev = S.prog[k] || 0;
   S.prog[k] = Math.max(prev, stars); { const t = S.pt[k] || (S.pt[k] = {}); t.w = (t.w || 0) + 1; if (PT0[k]) { t.s = (t.s || 0) + (Date.now() - PT0[k]) / 1000; delete PT0[k]; } }
-  const sc = 100 * stars + bonus; S.sc += sc; S.en = D.clamp(S.en + 20 + 10 * stars, 0, MAXE); S.st.win++;
-  let up = false; if (!was && D.levelDone(S, L) && S.unl === L && L < LEVELS.length) { S.unl = L + 1; giftLevel(L + 1); up = true; }
+  const sc = 100 * stars + bonus, done = !was && D.levelDone(S, L); S.sc += sc; S.en = D.clamp(S.en + 20 + 10 * stars, 0, MAXE); S.st.win++;
+  const g = DE.eco.gain(L, i, stars, prev, done);
+  let up = false; while (S.unl < LEVELS.length && D.levelDone(S, S.unl)) { S.unl++; giftLevel(S.unl); up = true; }
   save(true); hud(); sfx('win'); vib([30, 40, 60]);
-  if (DE.lab && DE.lab.onResult && DE.lab.onResult(L, i, stars)) { if (up) S.cur = L + 1; renderMap(); renderTray(); renderSide(); return; }
-  const lvl = LEVELS[L - 1], done = !was && D.levelDone(S, L), isEnd = L % 10 === 0 && done; if (up) S.cur = L + 1; const nx = nextOpen();
-  say(done ? 'level' : 'win');
-  modal(`<div class="res"><div class="por big">${D.CH.doc(stars === 3 ? 'loco' : 'feliz', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced ok-b">Resuelto</div><h2 class="mega">${esc(lvl.P[i].t)}</h2><div class="stars">${[0, 1, 2].map(k => `<span class="${k < stars ? 'on' : 'off'}" style="animation-delay:${.15 + k * .18}s">★</span>`).join('')}</div><p>+${sc} puntos · ⚡ +${20 + 10 * stars}</p>` +
-    (done ? `<div class="film">Nivel ${L} completado: ${esc(lvl.t)}.${up ? ' Se abre el nivel ' + (L + 1) + ': ' + esc(LEVELS[L].t) + '.' : ''}</div>` : '') +
-    `<div class="row" style="margin-top:10px">${isEnd ? `<button class="btn pri" data-act="ending" data-arg="${L / 10}">Final de temporada ▸</button>` : nx ? `<button class="btn pri" data-act="go" data-arg="${nx[0]},${nx[1]}">Siguiente ▸</button>` : ''}<button class="btn gh" data-act="tomap">Mapa</button><button class="btn gh" data-act="toship">⌂ Nave</button>${done ? '<button class="btn gh" data-act="donate">☕ Apoyar</button>' : ''}</div></div></div>`);
-  renderMap(); renderTray(); renderSide(); if (up) levelTalk(L + 1);
+  if (up) S.cur = S.unl;
+  if (DE.lab.onResult(L, i, stars)) { renderMap(); renderTray(); renderSide(); return; }
+  const lvl = LEVELS[L - 1], isEnd = L % 10 === 0 && done, nx = nextAfter(L, i), rm = nx && roomOfP(LEVELS[nx[0] - 1].P[nx[1]]), same = nx && rm === roomOfP(lvl.P[i]), r = rm && DE.ship.ROOM[rm];
+  if (!(lvl.P[i].k === 'd' && lvl.P[i].mode === 'dil')) say(done ? 'level' : 'win');
+  const show = () => modal(`<div class="res win"><div class="por big">${D.CH.doc(stars === 3 ? 'loco' : 'feliz', rankN())}</div><div><div class="pag">Nivel ${L} · reto ${i + 1} de 10</div><h2 class="mega">${esc(lvl.P[i].t)}</h2><div class="stars">${[0, 1, 2].map(k => `<span class="${k < stars ? 'on' : 'off'}" style="animation-delay:${.15 + k * .18}s">★</span>`).join('')}</div><div class="gains"><span>✦ +${g.xp} exp</span><span>🪙 +${g.co}</span><span>⚡ +${20 + 10 * stars}</span></div>` +
+    (done ? `<div class="film">Nivel ${L} completado: ${esc(lvl.t)}.${up && S.unl > L ? ' Se abre el nivel ' + S.unl + ': ' + esc(LEVELS[S.unl - 1].t) + '.' : ''}</div>` : '') +
+    g.got.map(it => `<button class="gotit" data-act="shop" data-arg="${it.cat}"><b>🎁 ${esc(it.n)}</b><small>${esc(it.lore)}</small></button>`).join('') +
+    `<div class="row" style="margin-top:10px">${isEnd ? `<button class="btn pri" data-act="ending" data-arg="${L / 10}">Final de temporada ▸</button>` : nx ? same ? `<button class="btn pri" data-act="go" data-arg="${nx[0]},${nx[1]}">Siguiente ▸</button>` : `<button class="btn pri" data-act="travel" data-arg="${nx[0]},${nx[1]}">${r.ic} Ir ${esc(r.a)} ▸</button><button class="btn gh" data-act="go" data-arg="${nx[0]},${nx[1]}">⏩ Empezar ya</button>` : ''}<button class="btn gh" data-act="toship">⌂ Nave</button></div></div></div>`);
+  if (done && !QUIET) DE.eco.inter(L, show); else show();
+  renderMap(); renderTray(); renderSide(); if (up) levelTalk(S.unl);
 }
 function lose(L, i, why, hint) {
   BOOST = null;
   S.st.fail++; { const t = S.pt[D.pk(L, i)] || (S.pt[D.pk(L, i)] = {}); t.f = (t.f || 0) + 1; } save(); sfx('lose'); vib(120); say('lose');
-  if (DE.lab && DE.lab.onResult && DE.lab.onResult(L, i, 0, why)) return;
-  ADS.inter(() => modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced bad-b">Fallo</div><h2 class="mega">${esc(LEVELS[L - 1].P[i].t)}</h2><p class="w">${esc(why)}</p><div class="film">ÉTER: ${hint}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="go" data-arg="${L},${i}">Reintentar ▸</button><button class="btn gh" data-act="close">Laboratorio</button></div></div></div>`));
+  if (DE.lab.onResult(L, i, 0, why)) return;
+  modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10</div><div class="boxed spaced bad-b">Fallo</div><h2 class="mega">${esc(LEVELS[L - 1].P[i].t)}</h2><p class="w">${esc(why)}</p><div class="film">ÉTER: ${hint}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="go" data-arg="${L},${i}">Reintentar ▸</button><button class="btn gh" data-act="toship">⌂ Nave</button></div></div></div>`);
 }
 
 /* ============================================================
@@ -849,7 +863,8 @@ function renderDiario(box) {
 function renderFr() {
   const box = $('#frBody'); if (!box) return;
   $$('#t-fr .filt button').forEach(b => b.classList.toggle('on', b.dataset.arg === FF));
-  if (FF === 'tab') return renderTable(box);
+  if (FF === 'tab') { box.innerHTML = DE.nave.tableHTML(); return; }
+  if (FF === 'rec') { box.innerHTML = DE.nave.bookHTML(); return; }
   if (FF === 'diario') return renderDiario(box);
   const items = [];
   if (FF === 'all' || FF === 'el') Object.keys(S.el).filter(s => S.el[s] === 1).sort((a, b) => (D.SYM[a] || 126) - (D.SYM[b] || 126)).forEach(s => { const z = D.SYM[s] || 126, e = D.elem(z); items.push(`<button class="card el" style="--c:${colOf(D.SYM[s] ? s : 'Og')}" data-act="det" data-arg="el:${s}"><span class="k">Z ${z}</span><span class="f">${esc(s)}</span><span class="nm">${esc(z === 126 && S.eternio ? 'Eternio' : e.name)}</span><span class="tg">${tagChips(D.parseTags(ELTAGS[s] || ''), 2)}</span></button>`); });
@@ -861,12 +876,6 @@ function renderFr() {
   });
   const tot = Object.keys(DB.comp).length + Object.keys(DB.poly).length, have = Object.keys(S.fr).filter(id => DB.comp[id] || DB.poly[id]).length;
   box.innerHTML = `<div class="sect"><span class="outline">${have}</span><div><div class="pag">descubiertos de ${tot} · ${Object.keys(S.hyb).length} híbridos · ${Object.values(S.el).filter(v => v === 1).length} elementos</div><h2 class="mega">Frascos</h2></div></div>` + (items.length ? `<div class="grid">${items.join('')}</div>` : '<p class="m">Aún no hay nada aquí. Sintetiza en el laboratorio.</p>');
-}
-function renderTable(box) {
-  let h = '';
-  for (let z = 1; z <= 118; z++) { const e = D.elem(z), [r, c] = D.tablePos(z), st = S.el[e.sym], col = D.CAT[D.catOf(z)][1]; h += `<button class="${st === 1 ? 'on' : st === 'det' ? 'det' : ''}" style="grid-row:${r > 7 ? r + 1 : r};grid-column:${c};--c:${col}" data-act="det" data-arg="el:${e.sym}" aria-label="${esc(e.name)}">${e.sym}</button>`; }
-  const n = Object.values(S.el).filter(v => v === 1).length;
-  box.innerHTML = `<div class="sect"><span class="outline">${n}</span><div><div class="pag">elementos descubiertos · toca para ver datos</div><h2 class="mega">Tabla</h2></div></div><div style="overflow-x:auto"><div class="ptab">${h}<div class="gap" style="grid-row:8"></div></div></div><p class="m sm">${Object.entries(D.CAT).map(([k, v]) => `<span style="color:${v[1]}">■</span> ${v[0]}`).join(' · ')}</p>`;
 }
 function drawMini(cv, lay) {
   const c = cv.getContext('2d'), W = cv.width, H = cv.height, xs = lay.a.map(a => a[1]), ys = lay.a.map(a => a[2]);
@@ -880,16 +889,17 @@ function detail(id) {
   let html, lay = null;
   if (id.startsWith('el:')) {
     const s = id.slice(3), z = D.SYM[s] || 126, e = D.elem(z), st = S.el[s], pos = D.tablePos(z);
-    html = `<div class="pag">Elemento · Z ${z}</div><div class="sect"><span class="outline">${z}</span><h2 class="mega">${esc(z === 126 && S.eternio ? 'Eternio' : e.name)}</h2></div><div class="kv"><b>Símbolo</b><span class="w">${esc(s)}</span><b>Masa atómica</b><span>${String(e.mass).replace('.', ',')} u</span><b>Familia</b><span style="color:${D.CAT[D.catOf(z)][1]}">${D.CAT[D.catOf(z)][0]}</span><b>Periodo</b><span>${pos[0] > 7 ? pos[0] - 3 : pos[0]}</span><b>Valencia (manos)</b><span>${D.valence(s).join(' o ')}</span><b>Estado</b><span class="${st === 1 ? 'ok' : st === 'det' ? 'gold' : 'm'}">${st === 1 ? 'Descubierto' : st === 'det' ? 'Detectado (inestable)' : 'Sin descubrir'}</span></div>` + (st === 1 ? `<div class="tg" style="margin-top:10px">${tagChips(D.parseTags(ELTAGS[s] || ''))}</div>` : '') + (z === 126 ? '<p>Ficción casi real: los físicos predicen que el 126 con 184 neutrones sería “doblemente mágico” y viviría mucho más que sus vecinos.</p>' : '');
+    html = `<div class="pag">Elemento · Z ${z}</div><div class="sect"><span class="outline">${z}</span><h2 class="mega">${esc(z === 126 && S.eternio ? 'Eternio' : e.name)}</h2></div><div class="kv"><b>Símbolo</b><span class="w">${esc(s)}</span><b>Masa atómica</b><span>${String(e.mass).replace('.', ',')} u</span><b>Familia</b><span style="color:${D.CAT[D.catOf(z)][1]}">${D.CAT[D.catOf(z)][0]}</span><b>Periodo</b><span>${pos[0] > 7 ? pos[0] - 3 : pos[0]}</span><b>Valencia (manos)</b><span>${D.valence(s).join(' o ')}</span><b>Estado</b><span class="${st === 1 ? 'ok' : st === 'det' ? 'gold' : 'm'}">${st === 1 ? 'Descubierto' : st === 'det' ? 'Detectado (inestable)' : 'Sin descubrir'}</span></div><p>${esc(DE.rec.fact(z))}</p><button class="btn pri" data-act="rec" data-arg="${z}">⚒ Cómo se crea</button>` + (st === 1 ? `<div class="tg" style="margin-top:10px">${tagChips(D.parseTags(ELTAGS[s] || ''))}</div>` : '') + (z === 126 ? '<p>Ficción casi real: los físicos predicen que el 126 con 184 neutrones sería “doblemente mágico” y viviría mucho más que sus vecinos.</p>' : '');
   } else {
     const c = DB.comp[id] || DB.poly[id] || S.hyb[id]; if (!c) return; const e = S.fr[id] || {}, n = nameOf(id);
     lay = e.lay || (DB.comp[id] ? (() => { const b = bpOf(id, true); return { a: b.atoms.map(a => [a.el, a.x, a.y]), b: b.bonds.map(x => [x.a, x.b, x.o]) }; })() : null);
     html = `<div class="pag">${DB.comp[id] ? 'Compuesto real' : DB.poly[id] ? 'Polímero real' : 'Híbrido · ficción casi real'} · creado ×${e.c || 0}</div><h2 class="mega">${esc(n.name)}</h2><div class="mega" style="font-size:30px;color:var(--wht)">${DB.poly[id] ? '[' + fHTML(DB.poly[id].ms.map(m => DB.comp[m].f).join('/')) + ']ₙ' : fHTML(n.f)}</div><div class="det2">` + (lay ? '<canvas class="mini" id="miniCv" width="300" height="170"></canvas>' : '') + `<div><p>${esc(c.desc)}</p><div class="tg">${tagChips(c.tags)}</div>` +
-      (c.mass ? `<div class="kv" style="margin-top:10px"><b>Masa molar</b><span>${c.mass.toFixed(2).replace('.', ',')} g/mol</span>${c.groups && c.groups.length ? `<b>Grupos</b><span>${esc(c.groups.join(', '))}</span>` : ''}${DB.comp[id] && DB.comp[id].mono ? '<b>Uso</b><span class="ok">Monómero: bloque para polímeros</span>' : ''}</div>` : '') + '</div></div>';
+      (c.mass ? `<div class="kv" style="margin-top:10px"><b>Masa molar</b><span>${c.mass.toFixed(2).replace('.', ',')} g/mol</span>${c.groups && c.groups.length ? `<b>Grupos</b><span>${esc(c.groups.join(', '))}</span>` : ''}${DB.comp[id] && DB.comp[id].mono ? '<b>Uso</b><span class="ok">Monómero: bloque para polímeros</span>' : ''}</div>` : '') + (DB.comp[id] ? `<div class="row" style="margin-top:10px"><button class="btn pri" data-act="recC" data-arg="${esc(id)}">⚒ Cómo se crea</button></div>` : '') + '</div></div>';
   }
   modal(html); const m = $('#miniCv'); if (m && lay) drawMini(m, lay);
 }
-const ICON = { m: '⚗', p: '⛓', f: '☢', b: '☣', r: '⇄', s: '⚱', g: '⚭', o: '❀', e: '✺' };
+const ICON = { m: '⚗', p: '⛓', f: '☢', b: '☣', r: '⇄', s: '⚱', g: '⚭', o: '❀', e: '✺', d: '✧', v: '🚀', n: '🛡' }, icOf = p => p.k === 'd' ? { quiz: '✧', sim: '📶', dil: '⚖' }[p.mode] : p.ic || ICON[p.k];
+const KIND = p => p.boss ? 'Jefe' : { m: 'Síntesis', p: 'Polímero', f: 'Forja', b: 'Batalla', r: 'Reacción', s: 'Destilación', g: 'Genética', o: p.room === 'obs' ? 'Observatorio' : 'Cultivo', e: 'Observatorio', d: { quiz: 'Pregunta', sim: 'Señales', dil: 'Decisión' }[p.mode], v: 'Vuelo', n: 'Defensa' }[p.k];
 /* ============================================================
    LA NAVE: cada sala es un botón dibujado (ship.js)
    ============================================================ */
@@ -900,10 +910,13 @@ const CREW = [
   { n: 'Bióloga Nakamura', s: 3, room: 'gen', at: [872, 296], look: { skin: 0, hair: 'largo', hc: 5, eyes: 'nada', suit: 2, acc: 'nada', fl: 2 }, tips: ['A con T, G con C. En el ARN, la T se cambia por U.', 'Los codones se leen de tres en tres, como palabras de tres letras.', 'Una sola letra cambiada puede cambiar toda una proteína.'] },
   { n: 'Doctor Adeyemi', s: 4, room: 'cult', at: [962, 474], look: { skin: 5, hair: 'calvo', hc: 0, eyes: 'gafas', suit: 1, acc: 'bufanda', fl: 1 }, tips: ['Los antibióticos no sirven contra virus.', 'En un brote, cierra primero los pasos estrechos.', 'De cada cien tipos de bacterias, menos de uno enferma.'] },
   { n: 'Astrónoma Ríos', s: 5, room: 'obs', at: [700, 112], look: { skin: 2, hair: 'rizos', hc: 6, eyes: 'visor', suit: 0, acc: 'orbitas', fl: 2 }, tips: ['Cada elemento tiene su código de barras de luz.', 'Los electrones llenan primero el piso de abajo.', 'El hierro es el último elemento que una estrella fabrica sin explotar.'] },
-  { n: 'Cosmólogo Quispe', s: 6, room: 'puente', at: [1130, 296], look: { skin: 4, hair: 'corto', hc: 1, eyes: 'visor', suit: 3, acc: 'orbitas', fl: 3 }, tips: ['El universo es casi todo hidrógeno y helio: lo demás lo cocinaron las estrellas.', 'Las piezas de la vida se forman solas con energía: rayos, calor o luz.', 'Una copia con pequeños errores, más un ambiente que elige: evolución.'] }
+  { n: 'Cosmólogo Quispe', s: 6, room: 'puente', at: [1130, 296], look: { skin: 4, hair: 'corto', hc: 1, eyes: 'visor', suit: 3, acc: 'orbitas', fl: 3 }, tips: ['El universo es casi todo hidrógeno y helio: lo demás lo cocinaron las estrellas.', 'Las piezas de la vida se forman solas con energía: rayos, calor o luz.', 'Una copia con pequeños errores, más un ambiente que elige: evolución.'] },
+  { n: 'Radista Duarte', s: 7, room: 'antena', look: { skin: 3, hair: 'rizos', hc: 1, eyes: 'nada', suit: 9, acc: 'audifonos', fl: 1 }, tips: ['La luz de una estrella es una carta vieja.', 'Si alguien repite un número primo, no es ruido: es un saludo.', 'Escucha primero. Contesta después.'] }
 ];
-const seasonDone = n => LEVELS.filter(l => SEASON(l.n)[0] === String(n)).every(l => D.levelDone(S, l.n));
-const crewAwake = () => CREW.map((c, i) => Object.assign({ i }, c)).filter(c => seasonDone(c.s));
+const seasonDone = n => { for (let l = n * 10 - 9; l <= n * 10; l++) if (!D.levelDone(S, l)) return false; return true; };
+/* en la temporada 10 se descubre que la tripulación eran voces de ÉTER: se vuelven translúcidos y se despiden (91–96); tras el final siguen a bordo como recuerdos */
+const GONE = [91, 92, 93, 94, 95, 95, 96];
+const crewAwake = () => { const rev = !!S.seen.s10i, fin = S.end >= 10; return CREW.map((c, i) => Object.assign({ i, ghost: rev ? 1 : 0 }, c)).filter(c => seasonDone(c.s) && (fin || !rev || !D.levelDone(S, GONE[c.i]))); };
 /* ---------- logros (S.ach = { id: fecha }) ---------- */
 const ACH = [
   ['enlace', '⚛', 'Primer enlace', 'Crea tu primera molécula.', () => S.st.synth >= 1],
@@ -925,6 +938,12 @@ const ACH = [
   ['t4', '④', 'Temporada 4', 'Termina ORGANISMOS. Despierta el Doctor Adeyemi.', () => seasonDone(4)],
   ['t5', '⑤', 'Tesis aprobada', 'Termina TESIS. Despierta la Astrónoma Ríos.', () => seasonDone(5), null, 'Traje dorado'],
   ['t6', '⑥', 'Génesis', 'Termina GÉNESIS. Despierta el Cosmólogo Quispe.', () => seasonDone(6)],
+  ['t7', '⑦', 'Alfabeto', 'Termina TABLA. Despierta el Radista Duarte.', () => seasonDone(7)],
+  ['t8', '⑧', 'La isla', 'Termina ISLA y crea lo imposible.', () => seasonDone(8)],
+  ['t9', '⑨', 'Embajador', 'Termina CONTACTO.', () => seasonDone(9)],
+  ['t10', '⑩', 'Disolución', 'Llega al final de la historia.', () => seasonDone(10)],
+  ['tabla', '▦', 'Tabla completa', 'Consigue los 118 elementos.', () => Object.keys(S.el).filter(k => D.SYM[k]).length >= 118, () => [Object.keys(S.el).filter(k => D.SYM[k]).length, 118]],
+  ['espejo', '☾', 'El Espejo', 'Mira de frente todo lo que hizo daño.', () => DE.sombra.ids.every(x => S.seen['esp_' + x]), () => [DE.sombra.ids.filter(x => S.seen['esp_' + x]).length, DE.sombra.ids.length]],
   ['ente', '◉', 'Ente de la Creación', 'Llega al rango máximo.', () => rankN() >= 4]
 ];
 const orbDone = () => LEVELS.reduce((a, l) => a + l.P.filter((p, i) => p.k === 'e' && p.mode === 'orb' && S.prog[D.pk(l.n, i)]).length, 0);
@@ -949,43 +968,41 @@ const VOZ = {
       u.rate = .96; u.pitch = who === 'eter' ? .72 : who === 'doc' ? 1.18 : 1; ss.speak(u); } catch (e) { }
   }
 };
-const ROOM_OF = { m: 'lab', p: 'lab', r: 'react', f: 'forge', s: 'destil', g: 'gen', o: 'cult', b: 'puente', e: 'obs' };
-const TYPED = ['destil', 'gen', 'cult', 'obs'], roomOfP = p => p.room || ROOM_OF[p.k] || 'lab';
-const ENTER = { lab: () => { setTab('lab'); setMode('mol'); }, react: () => { setTab('lab'); setMode('react'); }, forge: () => { setTab('lab'); setMode('forge'); }, bodega: () => setTab('fr'), puente: () => setTab('bt'), tx: () => setTab('tx'), eter: () => menu(), cryo: () => cryoSheet(), antena: () => antenaSheet() };
-const ROOM_INFO = { lab: 'Arrastra átomos al centro y únelos por sus manos. Cuando ninguna mano quede libre, pulsa CREAR.', react: 'Mezcla sustancias de tus frascos y balancea la receta: los átomos de los dos lados deben ser iguales.', forge: 'Une núcleos en el acelerador: los protones (Z) dicen qué elemento sale. Así nacen los elementos nuevos.', destil: 'Separa líquidos: vierte capa por capa hasta dejar un solo color por tubo.', gen: 'El ADN se escribe con A, T, G y C. Aquí lo copias, lo traduces y lo reparas.', cult: 'Estudia seres vivos sin tocarlos: partes de la célula, microbios, defensas y brotes.', obs: 'El techo de cristal de la nave: aquí ves los átomos por dentro (orbitales) y la luz de las estrellas (espectros).', puente: 'El mapa de misiones y amenazas de cada nivel.', bodega: 'Todo lo que has creado: elementos, compuestos, polímeros e híbridos.', tx: 'Los guiones de video que narra Doc, uno por nivel.', eter: 'La mente de la nave: guía, ajustes, créditos y más.', cryo: 'Aquí despertaste. Los demás durmientes siguen en sus cápsulas. En el espejo de tu cápsula puedes cambiar tu aspecto.', antena: 'Reto diario y duelos con amigos por LAN o Bluetooth.' };
-const firstL = k => { const i = LEVELS.findIndex(l => l.P.some(p => p.k === k)); return i < 0 ? 1 : i + 1; };
-function roomLocks() { const lk = {}; [['destil', 's'], ['gen', 'g'], ['cult', 'o'], ['obs', 'e']].forEach(([id, k]) => { const n = firstL(k); if (S.unl < n && !S.set.sandbox) lk[id] = 'Se abre en el nivel ' + n; }); return lk; }
+const ROOM_OF = { m: 'lab', p: 'lab', r: 'react', f: 'forge', s: 'destil', g: 'gen', o: 'cult', b: 'puente', e: 'obs', v: 'puente', n: 'puente' };
+const TYPED = ['destil', 'gen', 'cult', 'obs'], roomOfP = p => p.room || (p.k === 'd' ? { quiz: 'eter', sim: 'antena', dil: 'camarote' }[p.mode] : ROOM_OF[p.k]) || 'lab';
+const ENTER = { lab: () => { setTab('lab'); setMode('mol'); }, react: () => { setTab('lab'); setMode('react'); }, forge: () => { setTab('lab'); setMode('forge'); }, bodega: () => setTab('fr'), puente: () => DE.nave.bridge(), tx: () => setTab('tx'), eter: () => DE.nave.eterSheet(), cryo: () => cryoSheet(), antena: () => antenaSheet(), camarote: () => DE.eco.sheet() };
+const ROOM_INFO = { lab: 'Arrastra átomos al centro y únelos por sus manos. Cuando ninguna mano quede libre, pulsa CREAR.', react: 'Mezcla sustancias de tus frascos y balancea la receta: los átomos de los dos lados deben ser iguales.', forge: 'Une núcleos en el acelerador: los protones (Z) dicen qué elemento sale. Así nacen los elementos nuevos.', destil: 'Separa líquidos: vierte capa por capa hasta dejar un solo color por tubo.', gen: 'El ADN se escribe con A, T, G y C. Aquí lo copias, lo traduces y lo reparas.', cult: 'Estudia seres vivos sin tocarlos: partes de la célula, microbios, defensas y brotes.', obs: 'El techo de cristal de la nave: aquí ves los átomos por dentro (orbitales) y la luz de las estrellas (espectros).', camarote: 'Tu cuarto. Aquí te cambias, eliges mascota, pintas la nave y piensas con calma.', puente: 'Aquí se pilota la nave, se eligen misiones y se organiza la defensa.', bodega: 'Todo lo que has creado: elementos, compuestos, polímeros e híbridos.', tx: 'Los guiones de video que narra Doc, uno por nivel.', eter: 'La mente de la nave: guía, ajustes, créditos y más.', cryo: 'Aquí despertaste. Los demás durmientes siguen en sus cápsulas. En el espejo de tu cápsula puedes cambiar tu aspecto.', antena: 'Reto diario y duelos con amigos por LAN o Bluetooth.' };
+/* cada cuarto se abre en el nivel de la historia que lo usa por primera vez */
+const OPENAT = {}; ['forge', 'react', 'destil', 'gen', 'cult', 'obs', 'puente'].forEach(r => { const l = LEVELS.find(l => l.P.some(p => roomOfP(p) === r)); OPENAT[r] = l ? l.n : 1; }); OPENAT.tx = 2; OPENAT.antena = 2;
+function roomLocks() { const lk = {}; if (S.set.sandbox || DE.eco.full()) return lk; Object.keys(OPENAT).forEach(id => { if (S.unl < OPENAT[id]) lk[id] = 'Se abre en el nivel ' + OPENAT[id]; }); return lk; }
 function nextInfo() { const nx = nextOpen(); if (!nx) return null; const p = LEVELS[nx[0] - 1].P[nx[1]]; return { L: nx[0], i: nx[1], p, room: roomOfP(p) }; }
-function renderHub() {
-  const box = $('#hub'); if (!box) return; const n = nextInfo(), se = SEASON(n ? n.L : S.cur), RM = DE.ship.ROOM;
-  const cw = crewAwake();
-  box.innerHTML = DE.ship.svg({ crew: cw, awake: cw.length, next: n && n.room, threat: n && n.p.k === 'b', locks: roomLocks(), newFr: NEWFR, nFr: Object.keys(S.fr).length, lvl: S.cur, mood: n ? 'feliz' : 'loco', rank: rankN(), eter: n && n.p.k === 'b' ? 'enojado' : 'neutral' });
-  $('#hubGo').innerHTML = MIS ? `<button class="console" data-act="resume"><span class="ck">◂ Misión en curso</span><b>${esc(MIS.ch ? 'Reto' : MIS.p.t)}</b><small>Volver a la sala · el reloj sigue corriendo</small></button>` : n ? `<button class="console" data-act="go" data-arg="${n.L},${n.i}"><span class="ck">▶ Siguiente misión · ${RM[n.room].ic} ${esc(RM[n.room].n)}</span><b>${esc(n.p.t)}</b><small>Temporada ${se[0]} · nivel ${n.L} · problema ${n.i + 1}</small></button>` : `<button class="console" data-act="antena"><span class="ck">✦ Todo resuelto</span><b>Reto diario y duelos</b><small>en la Antena</small></button>`;
-  const lk = roomLocks();
-  $('#hubList').innerHTML = DE.ship.ROOMS.map(r => `<button class="hroom${n && n.room === r.id ? ' next' : ''}${lk[r.id] ? ' lock' : ''}" data-act="room" data-arg="${r.id}"><i>${r.ic}</i><b>${esc(r.n)}</b><small>${esc(lk[r.id] || r.s)}</small></button>`).join('');
-}
+function renderHub() { if (DE.nave) DE.nave.render(); }
 const LABR = { mol: 'lab', react: 'react', forge: 'forge' };
 function roomBar() {
   const el = $('#hRoom'); if (!el) return; if (TAB === 'nave') { el.innerHTML = ''; return; }
   const RM = DE.ship.ROOM, cur = TAB === 'lab' ? LABR[Lab.mode] : { fr: 'bodega', bt: 'puente', tx: 'tx' }[TAB], r = RM[cur];
-  const doors = TAB === 'lab' ? Object.keys(LABR).filter(m => m !== Lab.mode).map(m => `<button class="door" data-act="mode" data-arg="${m}" aria-label="Ir a ${esc(RM[LABR[m]].n)}"><i>${RM[LABR[m]].ic}</i><span>${esc(RM[LABR[m]].n)}</span></button>`).join('') : '';
+  const doors = TAB === 'lab' ? Object.keys(LABR).filter(m => m !== Lab.mode && !roomLocks()[LABR[m]]).map(m => `<button class="door" data-act="mode" data-arg="${m}" aria-label="Ir a ${esc(RM[LABR[m]].n)}"><i>${RM[LABR[m]].ic}</i><span>${esc(RM[LABR[m]].n)}</span></button>`).join('') : '';
   el.innerHTML = `<span class="rname">${r.ic} ${esc(r.n)}</span>${doors}`;
 }
+let TRAVEL = null; // misión a la que se camina: al llegar empieza sola
+function travel(L, i) { closeModal(); if (BT) return; const p = LEVELS[L - 1].P[i], r = roomOfP(p); if (!D.problemOpen(S, L, i)) return toast('Resuelve primero el reto anterior', 'bad'); if (roomLocks()[r]) return startProblem(L, i); setTab('nave'); TRAVEL = [L, i]; if (!DE.world.go(r, 1)) { TRAVEL = null; startProblem(L, i); } }
 function openRoom(id) {
   const r = DE.ship.ROOM[id]; if (!r) return; const lk = roomLocks()[id];
   if (lk) { sfx('bad'); return toast(esc(r.n) + ': ' + esc(lk), 'bad'); }
   { const v = (S.seen.rooms || '').split(',').filter(Boolean); if (!v.includes(id)) { v.push(id); S.seen.rooms = v.join(','); save(); checkAch(); } }
-  sfx('tap'); const n = nextInfo(), here = n && n.room === id, k = TYPED.includes(id);
+  sfx('tap'); const n = TRAVEL && LEVELS[TRAVEL[0] - 1] ? { L: TRAVEL[0], i: TRAVEL[1], p: LEVELS[TRAVEL[0] - 1].P[TRAVEL[1]], room: roomOfP(LEVELS[TRAVEL[0] - 1].P[TRAVEL[1]]) } : nextInfo(), here = n && n.room === id, k = TYPED.includes(id);
+  if (TRAVEL && here) { TRAVEL = null; return startProblem(n.L, n.i); }
   if (!here && !k && ENTER[id]) return ENTER[id]();
   const done = k ? LEVELS.flatMap(l => l.P.map((p, i) => [l.n, i, p])).filter(([L, i, p]) => roomOfP(p) === id && S.prog[D.pk(L, i)]).slice(-6).reverse() : [];
-  modal(`<div class="pag">Ouroboros · sala</div><h2 class="mega">${r.ic} ${esc(r.n)}</h2><p class="kick">${esc(r.s)}</p><p>${esc(ROOM_INFO[id] || '')}</p>
+  modal(`<div class="pag">Ouroboros · cuarto</div><h2 class="mega">${r.ic} ${esc(r.n)}</h2><p class="kick">${esc(r.s)}</p><p>${esc(ROOM_INFO[id] || '')}</p>
     ${here ? `<button class="btn pri wide" data-act="go" data-arg="${n.L},${n.i}">▶ Misión: ${esc(n.p.t)} · nivel ${n.L}</button>` : ''}
-    <div class="row" style="margin-top:8px">${ENTER[id] ? `<button class="btn gh" data-act="roomin" data-arg="${id}">Entrar sin misión</button>` : ''}${!here && n ? `<button class="btn gh" data-act="go" data-arg="${n.L},${n.i}">Siguiente misión: ${esc(n.p.t)} (${esc(DE.ship.ROOM[n.room].n)})</button>` : ''}</div>
+    <div class="row" style="margin-top:8px">${ENTER[id] ? `<button class="btn gh" data-act="roomin" data-arg="${id}">Entrar sin misión</button>` : ''}${!here && n ? `<button class="btn gh" data-act="travel" data-arg="${n.L},${n.i}">Ir a la misión: ${esc(n.p.t)} (${esc(DE.ship.ROOM[n.room].n)})</button>` : ''}</div>
     ${done.length ? `<div class="sec-t">Repetir</div><div class="row">${done.map(([L, i, p]) => `<button class="btn sm" data-act="go" data-arg="${L},${i}">N${L}·${i + 1} ${esc(p.t)} ${'★'.repeat(S.prog[D.pk(L, i)])}</button>`).join('')}</div>` : k && !here ? '<p class="m sm">Todavía no resuelves problemas de esta sala.</p>' : ''}`);
 }
 function cryoSheet() {
-  const eps = [['intro', 'El despertar', 1], ['ending', 'Final de la temporada 1', S.end >= 1], ['s2i', 'Temporada 2', S.seen.s2i], ['s2e', 'Final de la temporada 2', S.end >= 2], ['s3i', 'Temporada 3', S.seen.s3i], ['s3e', 'Final de la temporada 3', S.end >= 3], ['s4i', 'Temporada 4', S.seen.s4i], ['s4e', 'Final de la temporada 4', S.end >= 4], ['s5i', 'Temporada 5', S.seen.s5i], ['s5e', 'Final de la temporada 5', S.end >= 5], ['s6i', 'Temporada 6', S.seen.s6i], ['s6e', 'Final de la temporada 6', S.end >= 6]].filter(e => e[2] && STORY[e[0]]);
-  modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Ouroboros · cubierta B</div><h2 class="mega">❄ Criogenia</h2><p>${esc(ROOM_INFO.cryo)}</p><div class="row"><button class="btn pri" data-act="school">🍼 Química para bebés (1 min)</button><button class="btn" data-act="custom">🪞 Espejo: tu personaje</button></div></div></div>
+  const eps = [['intro', 'El despertar', 1], ['ending', 'Final de la temporada 1', S.end >= 1]]; for (let n = 2; n <= SNAME.length; n++) eps.push(['s' + n + 'i', 'Temporada ' + n + ' · ' + SNAME[n - 1], S.seen['s' + n + 'i']], ['s' + n + 'e', 'Final de la temporada ' + n, S.end >= n]);
+  for (let q = eps.length - 1; q >= 0; q--) if (!eps[q][2] || !STORY[eps[q][0]]) eps.splice(q, 1);
+  modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Ouroboros · cubierta B</div><h2 class="mega">❄ Criogenia</h2><p>${esc(ROOM_INFO.cryo)}</p><div class="row"><button class="btn pri" data-act="school">🍼 Química para bebés (1 min)</button><button class="btn" data-act="custom">🪞 Espejo: tu personaje</button></div>${S.seen.s10i ? '<p class="m">Las siete cápsulas están vacías. Siempre lo estuvieron.</p>' : ''}</div></div>
     <div class="sec-t">Recuerdos · la historia hasta ahora</div><div class="row">${eps.map(e => `<button class="btn sm" data-act="story" data-arg="${e[0]}">▶ ${esc(e[1])}</button>`).join('')}</div>`);
 }
 function antenaSheet() {
@@ -996,8 +1013,7 @@ function antenaSheet() {
    ESPEJO: personalizar a Doc (aspecto guardado en S.look, nombre en S.name)
    ============================================================ */
 let CUST_CB = null;
-const lookReq = (k, v) => ((DE.CH.OPT[k] || {}).req || {})[v] || 0;
-const lookLocked = (k, v) => { if (S.set.sandbox) return 0; const a = ((DE.CH.OPT[k] || {}).ach || {})[v]; if (a && !(S.ach || {})[a]) { const x = ACH.find(z => z[0] === a); return '🏅 ' + (x ? x[2] : a); } const r = lookReq(k, v); return r && D.totalStars(S) < r ? '★' + r : 0; };
+const lookLocked = (k, v) => { if (S.set.sandbox) return 0; const it = DE.eco.ITEM[k + ':' + v]; if (it) return DE.eco.owned(it.id) ? 0 : 'Nivel ' + it.lv; if (DE.eco.full()) return 0; const O = DE.CH.OPT[k] || {}, a = (O.ach || {})[v]; if (a && !(S.ach || {})[a]) { const x = ACH.find(z => z[0] === a); return '🏅 ' + (x ? x[2] : a); } const r = (O.req || {})[v] || 0; return r && D.totalStars(S) < r ? '★' + r : 0; };
 function custom(cb) {
   CUST_CB = cb || null; S.look = DE.CH.setLook(S.look);
   modal(`<div class="pag">Ouroboros · espejo de la cápsula</div><h2 class="mega">🪞 Tu personaje</h2>
@@ -1016,7 +1032,7 @@ function lookRender() {
 }
 function lookSet(k, v) {
   const q = DE.CH.OPT[k]; if (!q) return; if (!q.k) v = +v;
-  const lk = lookLocked(k, v); if (lk) { sfx('bad'); return toast('Se desbloquea con ' + esc(lk) + (lk[0] === '★' ? ' (tienes ★' + D.totalStars(S) + ')' : ''), 'bad'); }
+  const lk = lookLocked(k, v); if (lk) { sfx('bad'); return toast('Se consigue con: ' + esc(lk) + (lk[0] === '★' ? ' (tienes ★' + D.totalStars(S) + ')' : lk[0] === 'N' ? ' de la historia, o con monedas en la tienda' : ''), 'bad'); }
   S.look = DE.CH.setLook(Object.assign({}, S.look, { [k]: v })); sfx('tap'); vib(8); lookRender();
 }
 function lookDone() {
@@ -1027,64 +1043,69 @@ function lookDone() {
 }
 function renderMap() {
   const box = $('#mapBody'); if (!box) return; const L = S.cur, lv = LEVELS[L - 1];
-  $('#lvls').innerHTML = LEVELS.map(l => `<button class="${l.n === L ? 'on' : ''} ${D.levelDone(S, l.n) ? 'done' : ''} ${l.n > S.unl ? 'lock' : ''}" data-act="lvl" data-arg="${l.n}" aria-label="Nivel ${l.n}">${l.n > S.unl ? '·' : l.n}</button>`).join('');
+  $('#lvls').innerHTML = LEVELS.map(l => `<button class="${l.n === L ? 'on' : ''} ${D.levelDone(S, l.n) ? 'done' : ''} ${l.n > S.unl && !DE.eco.full() ? 'lock' : ''}" data-act="lvl" data-arg="${l.n}" aria-label="Nivel ${l.n}">${l.n > S.unl && !DE.eco.full() ? '·' : l.n}</button>`).join('');
   const pts = lv.P.map((p, i) => [60 + i * 96, 112 + Math.sin(i * 1.3) * 56]);
-  const nodes = lv.P.map((p, i) => { const k = D.pk(L, i), st = S.prog[k] || 0, open = D.problemOpen(S, L, i), nx = open && !st; return `<button class="node ${p.boss ? 'boss' : ''} ${st ? 'done' : ''} ${open ? '' : 'lock'} ${nx ? 'next' : ''}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" data-act="open" data-arg="${L},${i}" aria-label="Problema ${i + 1}"><span class="ic">${p.boss ? '✹' : p.ic || ICON[p.k]}</span><span class="nn">${i + 1}</span><span class="st">${st ? '★'.repeat(st) : ''}</span></button>`; }).join('');
+  const nodes = lv.P.map((p, i) => { const k = D.pk(L, i), st = S.prog[k] || 0, open = D.problemOpen(S, L, i), nx = open && !st; return `<button class="node ${p.boss ? 'boss' : ''} ${st ? 'done' : ''} ${open ? '' : 'lock'} ${nx ? 'next' : ''}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" data-act="open" data-arg="${L},${i}" aria-label="Problema ${i + 1}"><span class="ic">${p.boss ? '✹' : icOf(p)}</span><span class="nn">${i + 1}</span><span class="st">${st ? '★'.repeat(st) : ''}</span></button>`; }).join('');
   const d = dOf(L), lvlTag = d.g === 3 ? 'Guiado' : d.g === 2 ? 'Aprendiz' : d.g === 1 ? (d.rg <= 1 ? 'Medio' : 'Difícil') : 'Experto', se = SEASON(L);
   box.innerHTML = `<div class="sect"><span class="outline">${L}</span><div><div class="pag">Temporada ${se[0]} · ${se[1]} · ${D.starsOf(S, L)}/30 ★ · dificultad: ${lvlTag}</div><h2 class="mega">${esc(lv.t)}</h2><p class="kick">${esc(lv.s)}</p></div></div>
   <div class="map"><div class="mapin"><svg viewBox="0 0 1020 230" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#4d1785" stroke-width="3" stroke-dasharray="8 7"/></svg>${nodes}</div></div>
-  <div class="row" style="margin-top:8px"><button class="btn" data-act="txl" data-arg="${L}">▶ Transmisión ${L}</button><span class="m sm">⚗ síntesis · ⇄ reacción · ⛓ polímero · ☢ forja · ⚱ destilación · ⚭ genética · ❀ cultivo · ✺ observatorio · ☣ batalla · ✹ jefe · ayudas: ${['solo nombre', 'lista de átomos', 'plano sin H', 'plano completo'][d.g]}</span></div>`;
+  <div class="row" style="margin-top:8px"><button class="btn" data-act="txl" data-arg="${L}">▶ Transmisión ${L}</button><span class="m sm">⚗ síntesis · ⇄ reacción · ⛓ polímero · ☢ forja · ⚱ destilación · ⚭ genética · ❀ cultivo · ✺ observatorio · ✧ pregunta · 📶 señales · ⚖ decisión · 🚀 vuelo · 🛡 defensa · ☣ batalla · ✹ jefe · ayudas: ${['solo nombre', 'lista de átomos', 'plano sin H', 'plano completo'][d.g]}</span></div>`;
   const lc = $('#lvls .on'); if (lc && lc.scrollIntoView) lc.scrollIntoView({ inline: 'center', block: 'nearest' });
   const map = $('.map', box), nx = $('.node.next', box); if (map && nx) map.scrollLeft = Math.max(0, parseFloat(nx.style.left) - map.clientWidth / 2);
 }
 function openProblem(L, i) {
   const p = LEVELS[L - 1].P[i]; if (!D.problemOpen(S, L, i)) return toast('Resuelve primero el problema anterior');
-  const st = S.prog[D.pk(L, i)] || 0, kind = p.boss ? 'Jefe' : { m: 'Síntesis', p: 'Polímero', f: 'Forja', b: 'Batalla', r: 'Reacción', s: 'Destilación', g: 'Genética', o: p.room === 'obs' ? 'Observatorio' : 'Cultivo', e: 'Observatorio' }[p.k];
-  const tgt = p.k === 'b' ? `Escáner: ${esc(p.sc)}<br>Amenaza ${p.hp}` : p.k === 'f' ? `Objetivo: Z = ${p.z}${p.a ? ' · A = ' + p.a : ''} · ${esc(D.elem(p.z).name)}${p.det ? ' (basta detectarlo)' : ''}` : p.k === 'r' ? `Reacción: ${esc(REACT.rx[p.id].name)}` : p.k === 's' ? `${p.n} sustancias · ${p.n + 2} tubos` : p.k === 'g' ? { pair: 'Completar la doble hélice', rna: 'Transcribir el ADN a ARN', fix: p.tgt ? 'Editar el gen hacia el objetivo' : 'Encontrar y corregir la mutación', trad: 'Traducir los codones a proteína' }[p.mode] : p.k === 'o' ? { cel: 'Señalar las partes de: ' + esc(ORG.CELL[p.cel || 'bact'][0]), ord: 'Ordenar: ' + esc(p.rule || ''), cls: 'Clasificar: ' + esc(p.rule || ''), epi: 'Contener el brote · a salvo ' + p.save + ' o más' }[p.mode] : p.k === 'e' ? (p.mode === 'orb' ? 'Llenar los orbitales de ' + esc(D.elem(p.z).name) : 'Identificar ' + (p.mix.length > 1 ? p.mix.length + ' elementos' : 'el elemento') + ' por su espectro') : `Objetivo: ${dOf(L).g ? nameOf(p.id).html : esc(nameOf(p.id).name)}`;
+  const st = S.prog[D.pk(L, i)] || 0, kind = KIND(p);
+  const tgt = p.k === 'b' ? `Escáner: ${esc(p.sc)}<br>Amenaza ${p.hp}` : p.k === 'f' ? `Objetivo: Z = ${p.z}${p.a ? ' · A = ' + p.a : ''} · ${esc(D.elem(p.z).name)}${p.det ? ' (basta detectarlo)' : ''}` : p.k === 'r' ? `Reacción: ${esc(REACT.rx[p.id].name)}` : p.k === 's' ? `${p.n} sustancias · ${p.n + 2} tubos` : p.k === 'g' ? { pair: 'Completar la doble hélice', rna: 'Transcribir el ADN a ARN', fix: p.tgt ? 'Editar el gen hacia el objetivo' : 'Encontrar y corregir la mutación', trad: 'Traducir los codones a proteína' }[p.mode] : p.k === 'o' ? { cel: 'Señalar las partes de: ' + esc(ORG.CELL[p.cel || 'bact'][0]), ord: 'Ordenar: ' + esc(p.rule || ''), cls: 'Clasificar: ' + esc(p.rule || ''), epi: 'Contener el brote · a salvo ' + p.save + ' o más' }[p.mode] : p.k === 'e' ? (p.mode === 'orb' ? 'Llenar los orbitales de ' + esc(D.elem(p.z).name) : 'Identificar ' + (p.mix.length > 1 ? p.mix.length + ' elementos' : 'el elemento') + ' por su espectro') : p.k === 'd' ? { quiz: 'Responde ' + (p.q || []).length + ' preguntas de ÉTER', sim: 'Repite señales de hasta ' + p.n + ' sonidos', dil: 'Una decisión. No hay respuesta correcta' }[p.mode] : p.k === 'v' ? 'Pilota y reúne ' + p.z + ' p⁺ y ' + (p.nn != null ? p.nn : p.z) + ' n' : p.k === 'n' ? 'Neutraliza ' + (p.n + (p.boss ? 1 : 0)) + ' invasores dentro de la nave' : `Objetivo: ${dOf(L).g ? nameOf(p.id).html : esc(nameOf(p.id).name)}`;
   modal(`<div class="res"><div class="por big">${D.CH.eter(p.k === 'b' ? 'enojado' : 'neutral')}</div><div><div class="pag">Nivel ${L} · Problema ${i + 1} / 10${dOf(L).fail ? '' : ' · sin prisa'}</div><div class="boxed spaced">${spaced(kind)}</div><h2 class="mega">${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="film">${tgt}<br>Tiempo: ${p.T} s</div>${st ? `<div class="stars" style="font-size:22px">${'★'.repeat(st)}</div>` : ''}<div class="row" style="margin-top:10px"><button class="btn pri" data-act="go" data-arg="${L},${i}">${p.k === 'b' ? 'Preparar mazo' : 'Iniciar'} ▸</button><button class="btn gh" data-act="close">Cerrar</button></div></div></div>`);
 }
 function renderTx() {
-  $('#txBody').innerHTML = `<div class="sect"><span class="outline">${S.unl}</span><div><div class="pag">Guiones de video narrados por Doc · 1 por nivel</div><h2 class="mega">Transmisiones</h2></div></div><div class="txg">` + LEVELS.map(l => `<button class="tx-card ${l.n > S.unl ? 'lock' : ''}" data-act="txl" data-arg="${l.n}"><span class="outline">${String(l.n).padStart(2, '0')}</span><span><span class="mega" style="font-size:24px">${esc(l.t)}</span><br><span class="m sm">${l.n > S.unl ? 'Señal cifrada' : esc(l.s)}</span></span></button>`).join('') + '</div>';
+  $('#txBody').innerHTML = `<div class="sect"><span class="outline">${S.unl}</span><div><div class="pag">Guiones de video narrados por Doc · 1 por nivel</div><h2 class="mega">Transmisiones</h2></div></div><div class="txg">` + LEVELS.map(l => `<button class="tx-card ${l.n > S.unl && !DE.eco.full() ? 'lock' : ''}" data-act="txl" data-arg="${l.n}"><span class="outline">${String(l.n).padStart(2, '0')}</span><span><span class="mega" style="font-size:24px">${esc(l.t)}</span><br><span class="m sm">${l.n > S.unl && !DE.eco.full() ? 'Señal cifrada' : esc(l.s)}</span></span></button>`).join('') + '</div>';
 }
 function txLevel(L) {
-  const l = LEVELS[L - 1]; if (L > S.unl) return toast('Señal cifrada: llega al nivel ' + L);
+  const l = LEVELS[L - 1]; if (L > S.unl && !DE.eco.full()) return toast('Señal cifrada: llega al nivel ' + L);
   modal(`<div class="pag">Transmisión ${String(L).padStart(2, '0')} · Guion de video · Narra: Doc</div><h2 class="mega">${esc(l.t)}</h2><p class="kick">${esc(l.s)}</p><div class="tx3"><div><div class="sec-t">Teoría</div><div class="film">${esc(l.tx.teo)}</div></div><div><div class="sec-t">Dato curioso</div><div class="film">${esc(l.tx.dato)}</div></div><div><div class="sec-t">Ficción · bitácora de Doc</div><div class="film">${esc(l.tx.fic)}</div></div></div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="channel">▶ Ver el video</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
 }
 
 /* ============================================================
    PORTADA · HISTORIA · MENÚ
    ============================================================ */
-function cover() {
-  const c = document.createElement('div'); c.className = 'cover'; c.id = 'cover'; const has = S.intro || Object.keys(S.prog).length;
-  c.innerHTML = `<div class="cband"><div>${esc(CFG.STUDIO)}</div><div>Temporadas 1–6 · De los núcleos a la Génesis</div></div>
-  <svg class="cship" viewBox="0 0 1280 600" aria-hidden="true">${DE.ship.hull(1)}</svg><div class="cgrid"><div class="ctitle"><div class="srf">Química real, núcleos, polímeros, vida, ficción y más</div><h1 class="mega">Doc</h1><h1 class="mega b2">Element${LAB ? '<i class="labtag">LAB</i>' : ''}</h1><span class="kick">¿Sabes de qué está hecho todo?</span></div>
-  <div class="cside"><div class="cpor"><div class="por">${D.CH.doc('loco', 2)}</div><div class="por">${D.CH.eter('feliz')}</div></div><div class="ctag">Crea elementos.<br>Resuelve el universo.</div><div class="cbtns">${has ? '<button class="btn pri" data-act="cont">Continuar ▸</button>' : ''}<button class="btn ${has ? 'gh' : 'pri'}" data-act="newgame">${has ? 'Nueva partida' : 'Despertar ▸'}</button>${has ? '<button class="btn gh" data-act="schoolC">🍼 Química para bebés (1 min)</button>' : ''}</div></div></div>
-  <div class="cfoot"><span class="pag">Por: ${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</span><span class="adv">Lab advisory<b>Verídico</b>Contenido seguro</span><span class="mega">El laboratorio más actual</span></div>`;
-  document.body.appendChild(c);
+function cover() { // la portada es la nave de verdad: detrás se ve el mundo del juego, alejado
+  const c = document.createElement('div'); c.className = 'cover home'; c.id = 'cover'; const has = S.intro || Object.keys(S.prog).length, web = DE.eco.CANAL === 'web'; setTab('nave');
+  c.innerHTML = `<div class="hm-t"><span class="hm-s">${esc(CFG.STUDIO)} presenta</span><h1><span>Doc</span> Element</h1><p>Despiertas solo, a años luz de casa.<br>La nave te enseña a crearlo todo.</p>
+  <div class="hm-b">${has ? '<button class="btn pri big" data-act="cont">Continuar ▸</button>' : '<button class="btn pri big" data-act="newgame">Despertar ▸</button>'}${has ? '<button class="btn gh" data-act="newgame">Nueva partida</button>' : ''}${web ? '<button class="btn gh" data-act="links">⇩ Descargas y tiendas</button>' : ''}</div></div>
+  <div class="hm-f"><span>100 niveles · 1000 retos · 126 elementos</span><span>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)} · v${CFG.VERSION}</span></div>`;
+  document.body.appendChild(c); document.body.classList.add('oncover');
 }
 let SLIDES = null, SI = 0, AFTER = null;
-function slides(list, after) { SLIDES = list; SI = 0; AFTER = after; const el = document.createElement('div'); el.className = 'cover'; el.id = 'story'; document.body.appendChild(el); slide(); }
-function slide() {
-  const el = $('#story'); if (!el) return; const [who, mood, t, x] = SLIDES[SI];
-  el.innerHTML = `<div class="cband"><div>Ouroboros · Bitácora</div><div>${SI + 1} / ${SLIDES.length}</div></div><div class="sgrid">${who === 'doc' ? `<div class="full">${D.CH.full(mood, rankN())}</div>` : `<div class="por huge">${D.CH.eter(mood)}</div>`}<div class="stext"><div class="pag">${who === 'doc' ? 'Doc' : 'ÉTER · IA de la nave'}</div><div class="boxed spaced">${spaced(t)}</div><div class="film">${esc(x)}</div><div class="row"><button class="btn pri" data-act="snext">${SI < SLIDES.length - 1 ? 'Siguiente ▸' : 'Comenzar ▸'}</button><button class="btn gh" data-act="sskip">Saltar</button></div></div></div><div class="cfoot"><span class="pag">Pag ${SI + 1}</span><span class="pag">Doc Element</span></div>`;
+function slides(list, after) { SLIDES = list; SI = 0; AFTER = after; const o = $('#story'); if (o) o.remove(); const el = document.createElement('div'); el.className = 'cover tale'; el.id = 'story'; document.body.appendChild(el); slide(); }
+function slide() { // [quien, ánimo, título, texto] · decisión: ['dec', clave, título, pregunta, [[eje, opción, respuesta], …]]
+  const el = $('#story'); if (!el) return; const q = SLIDES[SI], dec = q[0] === 'dec', cr = /^c\d$/.test(q[0]) && CREW[+q[0][1]], last = SI === SLIDES.length - 1;
+  const art = dec ? `<div class="full">${D.CH.full('neutral', rankN())}</div>` : cr ? `<div class="full">${D.CH.full(q[1], 0, cr.look)}</div>` : q[0] === 'doc' ? `<div class="full">${D.CH.full(q[1], rankN())}</div>` : `<div class="por huge">${D.CH.eter(q[1])}</div>`;
+  el.innerHTML = `<div class="tl-b">${SLIDES.map((_, i) => `<i class="${i <= SI ? 'on' : ''}"></i>`).join('')}</div><div class="sgrid">${art}<div class="stext"><div class="pag">${dec ? 'Tú decides' : cr ? esc(cr.n) : q[0] === 'doc' ? esc(S.name || 'Doc') : 'ÉTER · la nave'}</div><h2 class="mega">${esc(tx(q[2]))}</h2><p class="tl-p">${esc(tx(q[3]))}</p>${dec ? `<div class="qzo" id="decO">${q[4].map((o, i) => `<button class="btn" data-act="sdec" data-arg="${i}">${esc(o[1])}</button>`).join('')}</div>` : `<div class="row"><button class="btn pri" data-act="snext">${last ? 'Continuar ▸' : 'Siguiente ▸'}</button><button class="btn gh" data-act="sskip">Saltar</button></div>`}</div></div>`;
+  VOZ.say(tx(q[3]), q[0]);
 }
-function endSlides() { const el = $('#story'); if (el) el.remove(); const f = AFTER; AFTER = null; f && f(); }
+function decide(i) { const q = SLIDES && SLIDES[SI]; if (!q || q[0] !== 'dec') return; const o = q[4][+i]; if (!o) return; const nw = !S.dec[q[1]]; S.dec[q[1]] = o[0]; if (nw) { S.en = D.clamp(S.en + 25, 0, MAXE); S.co += 5; } save(); sfx('bond'); const b = $('#decO'); if (b) b.outerHTML = `<p class="tl-p gold">${esc(o[2])}</p><div class="row"><button class="btn pri" data-act="snext">Continuar ▸</button></div>`; }
+/* saltar nunca se salta una decisión */
+function skipSlides() { const n = SLIDES ? SLIDES.findIndex((q, i) => i > SI && q[0] === 'dec') : -1; if (n > 0) { SI = n; slide(); } else endSlides(); }
+function endSlides() { const el = $('#story'); if (el) el.remove(); SLIDES = null; const f = AFTER; AFTER = null; f && f(); }
 function levelTalk(L) { if (S.seen['t' + L]) return; S.seen['t' + L] = 1; save(); const t = LEVELS[L - 1].talk; if (t) talk(t); }
+const firstSteps = () => { levelTalk(1); setTab('nave'); DE.nave.coach(); };
 function enterGame() {
-  const c = $('#cover'); if (c) c.remove(); hud(); renderTray(); setTab(TAB); requestAnimationFrame(resize);
-  if (!S.intro) { S.intro = 1; save(); slides(STORY.intro, () => custom(() => { const go = () => { levelTalk(1); startProblem(1, 0); }; if (DE.school && !S.seen.school) DE.school.start(go); else go(); })); }
+  const c = $('#cover'); if (c) c.remove(); document.body.classList.remove('oncover'); if (S.intro) TAB = 'nave'; if (!S.intro) DE.world.tele('cryo'); hud(); renderTray(); setTab(TAB); requestAnimationFrame(resize);
+  if (!S.intro) { S.intro = 1; save(); slides(STORY.intro, () => custom(() => { const go = () => firstSteps(); if (DE.school && !S.seen.school) DE.school.start(go); else go(); })); }
   else { levelTalk(S.cur); if (!TQ.length) say('win'); }
 }
-function menu() { modal(`<div class="pag">Ouroboros · menú</div><h2 class="mega">Menú</h2><div class="grid g3">${[...(LAB ? [['labAbout', '✦ Edición Lab'], ['labQuiz', '🧠 Repaso rápido'], ['labBak', '💾 Copias']] : []), ['custom', '🪞 Tu personaje'], ['logros', '🏅 Logros'], ['school', '🍼 Química para bebés'], ['daily', '🔥 Reto diario'], ['duel', '⚔ Duelo LAN / Bluetooth'], ['cards', '🃏 Cartas imprimibles'], ['guide', '📖 Guía'], ['credits', '✦ Créditos'], ['settings', '⚙ Ajustes'], ['donate', '☕ Apoyar'], ['diag', '🤖 Bot de pruebas'], ['tocover', '⌂ Portada']].map(([a, t]) => `<button class="btn gh" data-act="${a}">${t}</button>`).join('')}</div><div class="film" style="margin-top:12px">Rango: ${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · reacciones ${S.st.react || 0} · fusiones ${S.st.fuse} · híbridos ${S.st.hyb} · victorias ${S.st.win} · fallos ${S.st.fail}</div>`); }
+function menu() { modal(`<div class="pag">Ouroboros</div><h2 class="mega">Menú</h2><div class="mgrid">${[['mapa', '🗺', 'Mapa de la nave'], ['misiones', '☣', 'Niveles'], ['tabla', '▦', 'Tabla periódica'], ['recetas', '⚒', 'Recetario'], ['shop', '🎁', 'Tienda y ropero'], ['logros', '🏅', 'Logros'], ['custom', '🪞', 'Tu personaje'], ['espejo', '☾', 'El Espejo'], ['guide', '📖', 'Guía'], ['school', '🍼', 'Química para bebés'], ['labQuiz', '🧠', 'Repaso rápido'], ['daily', '🔥', 'Reto diario'], ['duel', '⚔', 'Duelo cercano'], ['labAbout', '🎓', 'Para docentes'], ['settings', '⚙', 'Ajustes'], ['links', '☕', DE.eco.CANAL === 'web' ? 'Apoyar y descargar' : 'Apoyar'], ['credits', '✦', 'Créditos'], ['tocover', '⌂', 'Portada']].map(([a, i, t]) => `<button data-act="${a}"><i>${i}</i><span>${t}</span></button>`).join('')}</div><p class="m sm">${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · fusiones ${S.st.fuse} · victorias ${S.st.win}</p>`); }
 function guide() { modal(`<div class="pag">Manual de ÉTER</div><h2 class="mega">Guía</h2><div class="gcols">` + GUIDE.map(([t, x]) => `<div><div class="sec-t">${esc(t)}</div><p>${esc(x)}</p></div>`).join('') + '</div>'); }
 function credits() {
-  modal(`<div class="pag">Doc Element${LAB ? ' · Edición Lab' : ''} · v${CFG.VERSION} · Temporadas 1–6: Núcleo, Fármacos, Genes, Organismos, Tesis y Génesis</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
-  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Ingeniera Vega, Farmacéutico Ibarra, Bióloga Nakamura, Doctor Adeyemi y Astrónoma Ríos.</p>${LAB ? '<div class="sec-t">Edición Lab</div><p>Propuesta de mejoras sobre el juego original: ayuda adaptativa, accesibilidad, repaso, copias y modo aula.</p>' : ''}</div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos y la isla de estabilidad son ficción casi real.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>El juego es gratis. Donación voluntaria en la Página Oficial.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
+  modal(`<div class="pag">Doc Element · v${CFG.VERSION} · 10 temporadas: ${SNAME.join(', ')}</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
+  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Vega, Ibarra, Nakamura, Adeyemi, Ríos, Quispe y Duarte.</p></div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos, los elementos 119 a 126, las especies y la historia son ficción.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>Todo se consigue jugando. Comprarlo o donar solo ayuda al equipo.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
 }
 function settings() {
   const tg = (k, t) => `<button class="btn ${S.set[k] ? 'pri' : 'gh'}" data-act="set" data-arg="${k}">${t}: ${S.set[k] ? 'Sí' : 'No'}</button>`;
-  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}${tg('kids', '🧸 Modo infantil')}${LAB ? tg('big', '🔠 Letra grande') + tg('hc', '◐ Alto contraste') + tg('calm', '☾ Sin animaciones') + tg('aula', '🎓 Modo aula') : ''}</div>${LAB ? '<p class="m sm">Modo aula: abre todos los niveles, elementos y núcleos en el equipo del profe.</p>' : ''}<p class="m sm">Modo infantil: la temporada 2 habla de medicinas y del cuerpo sin mencionar drogas, alcohol ni tabaco. Mismos retos.</p><p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button></div>`);
-  $('#impF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = o; S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); if (DE.kids) DE.kids.apply(!!S.set.kids); save(true); closeModal(); hud(); renderTray(); setTab(TAB); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); });
+  modal(`<div class="pag">Ajustes · tu partida es tuya</div><h2 class="mega">Ajustes</h2><div class="row">${tg('snd', '♪ Sonido')}${tg('mus', '♫ Música')}${tg('vib', '≋ Vibración')}${tg('sandbox', '⚛ Sandbox')}${tg('voz', '🔊 Leer en voz alta')}${tg('kids', '🧸 Modo infantil')}${tg('big', '🔠 Letra grande')}${tg('hc', '◐ Alto contraste')}${tg('calm', '☾ Sin animaciones')}${tg('aula', '🎓 Modo aula')}</div><p class="m sm">Modo aula: abre todos los niveles y elementos en el equipo del profe, para enseñar.</p><p class="m sm">Modo infantil: la temporada 2 habla de medicinas y del cuerpo sin mencionar drogas, alcohol ni tabaco, y El Espejo queda cerrado. Mismos retos.</p><p class="m">Sandbox: todos los elementos comunes en la bandeja para experimentar libremente.</p><div class="sec-t">Partida</div><div class="row"><button class="btn" data-act="export">⇩ Exportar</button><label class="btn">⇧ Importar<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh" data-act="reset" style="border-color:var(--mag)">Borrar partida</button></div><div class="sec-t">Pruebas con jugadores</div><p class="m sm">El juego anota intentos, fallos, pistas y tiempos por problema (solo en este dispositivo). Exporta el informe para ajustar la dificultad.</p><div class="row"><button class="btn" data-act="report">⇩ Informe de prueba (CSV)</button><button class="btn" data-act="cards">🃏 Cartas imprimibles</button><button class="btn gh" data-act="diag">🤖 Diagnóstico</button><button class="btn gh" data-act="labBak">💾 Copias</button></div>`);
+  $('#impF').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = DE.eco.migrate(o); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); if (DE.kids) DE.kids.apply(!!S.set.kids); save(true); closeModal(); hud(); renderTray(); setTab(TAB); DE.eco.apply(); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); });
 }
 function download(text, fname, mime) { try { const b = new Blob([text], { type: mime || 'text/plain' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('Archivo: ' + esc(fname), 'ok'); return true; } catch (e) { toast('No se pudo guardar el archivo', 'bad'); return false; } }
 function exportSave() { download(JSON.stringify(S), 'doc-element-partida-' + dateKey() + '.json', 'application/json'); }
@@ -1107,7 +1128,6 @@ function cardsHTML() {
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Cartas · Doc Element</title><style>@page{size:A4;margin:8mm}*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif}.g{display:grid;grid-template-columns:repeat(3,63mm);gap:3mm;justify-content:center}.c{width:63mm;height:88mm;border:2.4mm solid #a42cff;background:#05010b;color:#e9f6ff;padding:3mm;display:flex;flex-direction:column;gap:1.4mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.c.poly{border-color:#2dffb3}.c.hyb{border-color:#ff2fb3;border-style:dashed}.c.el{border-color:#39c8ff}.k{font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#ffc23a}.f{font:700 24pt 'Arial Narrow',Impact,sans-serif;color:#39c8ff}.n{font-size:10pt;font-weight:700}.s{display:flex;flex-direction:column;gap:.6mm;font-size:7.5pt}.d{font-size:7pt;color:#8fb3ff;flex:1;overflow:hidden}.p{font-size:6pt;letter-spacing:.3em;color:#5d6c9a;text-align:center}sub{font-size:.6em}</style></head><body><div class="g">${cards.map(one).join('')}</div><script>setTimeout(function(){print()},500)<\/script></body></html>`;
 }
 function printCards() { const html = cardsHTML(); let w = null; try { w = window.open('', '_blank'); } catch (e) { } if (w && w.document) { w.document.write(html); w.document.close(); } else download(html, 'cartas-doc-element.html', 'text/html'); }
-function openLink(u, label) { if (u) { try { window.open(u, '_blank', 'noopener'); } catch (e) { } } else toast(label + ': próximamente en la Página Oficial'); }
 function diag() {
   modal('<div class="pag">Diagnóstico</div><h2 class="mega">Bot de pruebas</h2><p id="dg">Validando datos y jugando partidas simuladas…</p>');
   setTimeout(() => { const t0 = performance.now(), a = DE.test.selfTest(), b = DE.test.monkey(15, 7); const el = $('#dg'); if (!el) return; el.innerHTML = `<div class="film">Validación: ${a.errors.length ? '<span class="bad">' + a.errors.length + ' errores</span>' : '<span class="ok">0 errores</span>'} · ${a.warnings.length} avisos<br>${a.stats}<br>Partidas simuladas: ${b.games} · acciones ${b.actions} · <span class="${b.errors.length ? 'bad' : 'ok'}">${b.errors.length} errores</span><br>Tiempo: ${Math.round(performance.now() - t0)} ms</div>` + [...a.errors, ...b.errors].slice(0, 12).map(x => '<p class="bad">' + esc(x) + '</p>').join(''); }, 30);
@@ -1120,33 +1140,33 @@ function fullscreen() { const d = document.documentElement; try { const f = d.re
 const two = s => s.split(',').map(Number);
 const ACT = {
   close: () => closeModal(), noop() { }, tab: t => { closeModal(); setTab(t); }, mode: m => setMode(m),
-  nave: () => { if (BT) return toast('Termina la batalla o huye primero', 'bad'); closeModal(); setTab('nave'); }, room: id => openRoom(id), roomin: id => { closeModal(); const f = ENTER[id]; if (f) f(); },
-  resume: () => { if (!MIS) return setTab('nave'); setTab('lab'); setMode(MIS.ch ? 'mol' : { r: 'react', f: 'forge' }[MIS.p.k] || 'mol'); },
+  nave: () => { if (BT) return toast('Termina la batalla o huye primero', 'bad'); closeModal(); setTab('nave'); }, room: id => openRoom(id), roomin: id => { closeModal(); const f = ENTER[id]; if (f) f(); }, travel: a => { const [L, i] = two(a); travel(L, i); }, misiones: () => { closeModal(); if (!BT) setTab('bt'); }, sdec: i => decide(i),
+  resume: () => { closeModal(); if (!MIS) return setTab('nave'); setTab('lab'); setMode(MIS.ch ? 'mol' : { r: 'react', f: 'forge' }[MIS.p.k] || 'mol'); },
   look: a => { const i = a.indexOf(':'); lookSet(a.slice(0, i), a.slice(i + 1)); }, lookRand: () => { const O = DE.CH.OPT, o = {}; Object.keys(O).forEach(k => { const q = O[k], vs = (q.k || q.c).map((x, i) => q.k ? x : i).filter(v => !lookLocked(k, v)); o[k] = vs[Math.floor(Math.random() * vs.length)]; }); S.look = DE.CH.setLook(o); sfx('tap'); lookRender(); },
   lookReset: () => { S.look = DE.CH.setLook({}); sfx('tap'); lookRender(); }, lookDone: () => lookDone(), custom: () => custom(),
   logros: () => achSheet(), speak: () => { if (LASTL) VOZ.say(LASTL[2], LASTL[0], true); },
-  crew: i => { const c = CREW[+i]; if (!c) return; sfx('tap'); showLine(['crew', 'feliz', c.tips[Math.floor(Math.random() * c.tips.length)], c.look, c.n]); },
-  hubgo: () => { if (MIS) return ACT.resume(); const nx = nextOpen(); if (nx) startProblem(nx[0], nx[1]); else openRoom('lab'); }, story: k => { closeModal(); const n = { ending: 1, s2e: 2, s3e: 3, s4e: 4, s5e: 5, s6e: 6 }[k]; slides(STORY[k] || STORY.intro, () => { if (n) credits(); }); }, cryo: () => cryoSheet(), antena: () => antenaSheet(),
+  crew: i => DE.ACTX.crewTalk(i),
+  hubgo: () => { if (MIS) return ACT.resume(); const nx = nextOpen(); if (nx) startProblem(nx[0], nx[1]); else openRoom('lab'); }, story: k => { closeModal(); slides(STORY[k] || STORY.intro, () => { if (/e$|ending/.test(k)) credits(); }); }, cryo: () => cryoSheet(), antena: () => antenaSheet(),
   spawn: s => spawn(s), mono: id => spawnMono(id), synth: () => synth(), autoH: () => autoH(), undo: () => undo(), del: () => delSel(), clear: () => { clearLab(); toast('Laboratorio limpio'); },
   zin: () => zoom(1.2), zout: () => zoom(1 / 1.2), fit: () => fit(Lab.ghost && !Lab.atoms.length ? Lab.ghost.atoms : null),
   nuc: k => addNuc(k), unslot: i => { Forge.slots[+i] = null; renderForge(); }, flux: d => { Forge.flux = D.clamp(Forge.flux + (+d), 0, 40); renderForge(); }, fuse: () => fuse(), fclear: () => { Forge.slots = [null, null, null]; Forge.flux = 0; renderForge(); },
   rxadd: id => rxAdd(id), rxdel: i => { React_.L.splice(+i, 1); React_.route = 0; syncRx(true); renderReact(); }, rxc: a => { const [s, i, d] = a.split(','); rxCoef(s, +i, +d); }, react: () => react(), rxclear: () => { React_.L = []; React_.R = []; renderReact(); }, rxroute: () => { React_.route++; syncRx(true); renderReact(); }, rxhint: () => useHint(), hint: () => useHint(),
   stube: k => sortTap(+k), sundo: () => { if (SO && SO.hist.length) { if (MIS) MIS.u = (MIS.u || 0) + 1; SO.st = SO.hist.pop(); SO.moves++; SO.sel = null; renderSort(); } }, sreset: () => { if (SO) { SO.st = SO.init.map(t => t.slice()); SO.hist = []; SO.sel = null; renderSort(); } }, squit: () => { if (SO) { const s = SO; SO = null; $('#sortOv').hidden = true; lose(s.L, s.i, 'Abandonaste la destilación.', 'Primero libera un tubo vacío; luego agrupa colores de a uno.'); } },
-  lvl: L => { L = +L; if (L > S.unl) return toast('Completa el nivel ' + (L - 1)); closeModal(); S.cur = L; giftLevel(L); save(); hud(); setTab('bt'); levelTalk(L); },
+  lvl: L => { L = +L; if (L > S.unl && !DE.eco.full()) return toast('Completa el nivel ' + (L - 1)); closeModal(); S.cur = L; if (L > S.unl) kit(L, 0); giftLevel(L); save(); hud(); setTab('bt'); levelTalk(L); },
   open: a => { const [L, i] = two(a); closeModal(); openProblem(L, i); }, go: a => { const [L, i] = two(a); startProblem(L, i); },
   pick: (id, el) => pick(id, el), fight: a => { const [L, i] = two(a); startBattle(L, i); }, throw: k => throwCard(+k), flee: () => flee(),
   abandon: () => { if (MIS) failMission('Abandonaste la misión.'); }, tomap: () => { closeModal(); setTab('bt'); }, toship: () => { closeModal(); setTab('nave'); },
   det: id => detail(id), filt: f => { FF = f; renderFr(); }, txl: L => txLevel(+L), talk: () => nextLine(),
   menu: () => menu(), guide: () => guide(), credits: () => credits(), settings: () => settings(), diag: () => diag(), fs: () => fullscreen(), vok: () => document.body.classList.add('vok'),
-  set: k => { if (k === 'aula' && !S.set.aula && DE.lab && !DE.lab.aula(true)) return; S.set[k] = S.set[k] ? 0 : 1; save(); settings(); if (DE.lab) { DE.lab.apply(); if (k === 'aula') { hud(); renderTray(); } } if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'kids' && DE.kids) { DE.kids.apply(!!S.set.kids); hud(); } if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
+  set: k => { if (k === 'aula' && !S.set.aula && !DE.lab.aula(true)) return; S.set[k] = S.set[k] ? 0 : 1; save(); settings(); DE.lab.apply(); if (k === 'aula') { hud(); renderTray(); } if (k === 'voz' && S.set.voz) VOZ.say('Voz activada. Leeré lo que digan ÉTER y la tripulación.', 'eter'); if (k === 'sandbox') renderTray(); if (k === 'kids' && DE.kids) { DE.kids.apply(!!S.set.kids); hud(); } if (k === 'mus') S.set.mus ? MUS.start() : MUS.stop(); },
   daily: () => { if (!D.levelDone(S, 1)) return toast('Completa el nivel 1 primero'); closeModal(); const d = new Date(); startChallenge('daily', d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); },
   chskip: () => chalSkip(), chquit: () => chalEnd(true), cards: () => printCards(), report: () => download(reportCSV(), 'informe-doc-element-' + dateKey() + '.csv', 'text/csv'), dshare: t => shareOut(t),
   export: () => exportSave(), reset: () => { if (confirm('¿Borrar toda tu partida? No se puede deshacer.')) { S = D.newState(); save(true); location.reload(); } },
-  donate: () => openLink(CFG.DONATE_URL, 'Donaciones'), channel: () => openLink(CFG.CHANNEL_URL, 'Videos'),
-  tocover: () => { closeModal(); cover(); }, cont: () => enterGame(), schoolC: () => { enterGame(); if (DE.school) DE.school.start(() => renderSide()); },
-  newgame: () => { if ((S.intro || Object.keys(S.prog).length) && !confirm('¿Empezar de cero? Se borrará tu partida actual.')) return; S = D.newState(); S.seen = {}; save(true); clearLab(true); Forge.log = []; enterGame(); },
-  snext: () => { if (SI < SLIDES.length - 1) { SI++; slide(); } else endSlides(); }, sskip: () => endSlides(),
-  ending: n => { closeModal(); S.end = Math.max(S.end || 0, +n || 1); save(); slides(+n === 6 ? STORY.s6e : +n === 5 ? STORY.s5e : +n === 4 ? STORY.s4e : +n === 3 ? STORY.s3e : +n === 2 ? STORY.s2e : STORY.ending, () => credits()); }
+  donate: () => DE.eco.links(), channel: () => { if (CFG.CHANNEL_URL) DE.ACTX.out(CFG.CHANNEL_URL); else toast('Los videos llegan pronto a la página oficial'); },
+  tocover: () => { closeModal(); cover(); }, cont: () => enterGame(), 
+  newgame: () => { if ((S.intro || Object.keys(S.prog).length) && !confirm('¿Empezar de cero? Se borrará tu partida actual.')) return; { const keep = [S.own, S.eq, S.full, S.set]; S = D.newState(); S.seen = {}; S.v4 = 1; [S.own, S.eq, S.full, S.set] = keep; } save(true); clearLab(true); Forge.log = []; DE.eco.apply(); enterGame(); },
+  snext: () => { if (SI < SLIDES.length - 1) { SI++; slide(); } else endSlides(); }, sskip: () => skipSlides(),
+  ending: n => { closeModal(); n = +n || 1; S.end = Math.max(S.end || 0, n); save(); hud(); slides(n === 1 ? STORY.ending : STORY['s' + n + 'e'], () => { setTab('nave'); if (n >= 10) return credits(); const nx = nextOpen(); modal(`<div class="pag">Fin de la temporada ${n}</div><h2 class="mega">${esc(SNAME[n])}</h2><p>${CREW[n - 1] ? 'Alguien más despertó: <b class="w">' + esc(CREW[n - 1].n) + '</b> te espera a bordo.' : ''} La historia sigue en la temporada ${n + 1}.</p><div class="row">${nx ? `<button class="btn pri" data-act="travel" data-arg="${nx}">Seguir ▸</button>` : ''}<button class="btn gh" data-act="close">Pasear por la nave</button></div>`); }); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) { if (e.target.id === 'ov' && modalClose) closeModal(); return; } const f = ACT[b.dataset.act] || (DE.ACTX && DE.ACTX[b.dataset.act]); if (f) f(b.dataset.arg, b, e); });
 document.addEventListener('input', e => { if (e.target.id === 'lookName') { S.name = e.target.value.trim().slice(0, 14) || 'Doc'; save(); } });
@@ -1173,6 +1193,7 @@ function tick(dt) {
   if (DE.genes) DE.genes.tick(dt);
   if (DE.org) DE.org.tick(dt);
   if (DE.obs) DE.obs.tick(dt);
+  DE.retos.tick(dt);
   regen += dt; if (regen >= 2) { regen = 0; if (S.en < 100) { S.en++; hud(); } }
 }
 let anaT = 0;
@@ -1180,40 +1201,43 @@ function frame(t) {
   const dt = Math.min(.1, (t - (last || t)) / 1000); last = t;
   if (!TEST) tick(dt);
   if (DE.school) DE.school.frame(t);
-  if (MUS.ctx) { const mm = BT ? 'battle' : SO ? 'sort' : document.getElementById('cover') || document.getElementById('story') ? 'menu' : 'lab'; if (mm !== MUS.mode) MUS.mode = mm; }
+  if (TAB === 'nave') DE.world.frame(dt); DE.retos.frame();
+  if (MUS.ctx) { const mm = BT || DE.world.inv() ? 'battle' : SO ? 'sort' : document.getElementById('cover') || document.getElementById('story') ? 'menu' : 'lab'; if (mm !== MUS.mode) MUS.mode = mm; }
   if (TAB === 'lab' && Lab.mode === 'mol' && (Lab.dirty || Lab.ghost || Lab.sel != null || t / 1000 < Lab.animT || BT)) { const d = Lab.dirty; Lab.dirty = false; draw(); if (d || (anaT += dt) > .5) { anaT = 0; analysis(); if (MIS && MIS.p.k === 'm' && d) renderSide(); } }
   requestAnimationFrame(frame);
 }
 
 /* ---------- arranque ---------- */
 function boot() {
-  load(); giftLevel(1); if (DE.kids) DE.kids.apply(!!S.set.kids); if (DE.lab) setTimeout(() => DE.lab.apply(), 0);
+  load(); giftLevel(1); if (DE.kids) DE.kids.apply(!!S.set.kids); setTimeout(() => DE.lab.apply(), 0);
   document.body.innerHTML = `<div id="app">
-  <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b>${LAB ? '<i class="labtag">LAB</i>' : ''}</div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
+  <header id="hud"><button class="back" data-act="nave" aria-label="Volver a la nave">◂ Nave</button><div class="brand">Doc<b>Element</b></div><div id="hRoom"></div><span class="chip" id="hLv"></span><span class="chip en" id="hEn"></span><span class="chip" id="hSc"></span><button class="chip rk" id="hRk" data-act="logros" aria-label="Logros"></button><span class="sp"></span><button class="hb2" data-act="fs" aria-label="Pantalla completa">⛶</button><button class="hb2" data-act="menu" aria-label="Menú">☰</button></header>
   <main id="stage">
-   <div class="tab" id="t-nave"><div id="hub"></div><div id="hubCom"></div><div id="hubGo"></div><div id="hubList"></div></div>
+   <div class="tab" id="t-nave">${DE.nave.html()}</div>
    <div class="tab" id="t-lab">
     <div class="pane" id="molPane"><div id="bstrip" hidden></div><div id="cvWrap"><canvas id="cv"></canvas><div id="coach"></div><div class="cvb panel"><button data-act="zin" aria-label="Acercar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M10 7v6M7 10h6"/></svg><span>Acercar</span></button><button data-act="zout" aria-label="Alejar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M7 10h6"/></svg><span>Alejar</span></button><button data-act="fit" aria-label="Centrar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>Centrar</span></button></div><div class="tools-v panel"><button data-act="undo" aria-label="Deshacer"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 8H3V3"/><path d="M3.6 8A9 9 0 1 1 5 17"/></svg><span>Deshacer</span></button><button data-act="del" aria-label="Quitar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 2l5 15h2l5-15"/><path d="M9.5 12h5"/><circle cx="12" cy="20.5" r="2"/></svg><span>Quitar</span></button><button data-act="clear" aria-label="Vaciar"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 9h18l-2.2 9.5a2 2 0 0 1-2 1.5H7.2a2 2 0 0 1-2-1.5z"/><path d="M12 20v2M8 5.5l4-3 4 3"/></svg><span>Vaciar</span></button><button data-act="autoH" id="bAH" aria-label="+H"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 3h6M12 3v2"/><rect x="6.5" y="5" width="11" height="17" rx="3"/><path d="M10 10v7M14 10v7M10 13.5h4"/></svg><span>+H</span></button></div><button class="syn" id="bSyn" data-act="synth" aria-label="Crear la molécula"><span class="sico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 2.5h6M10 2.5v6.5L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9V2.5"/><path d="M6.5 15.5h11"/></svg></span><span class="t">Crear</span></button></div><div id="tray"></div></div>
     <div class="pane" id="reactPane" hidden></div><div class="pane" id="forgePane" hidden></div></div>
-   <div class="tab" id="t-fr"><div class="filt">${[['all', 'Todos'], ['el', 'Elementos'], ['mol', 'Compuestos'], ['med', 'Bio y fármacos'], ['poly', 'Polímeros'], ['hyb', 'Híbridos'], ['diario', '📖 Diario'], ['tab', 'Tabla periódica']].map(([k, t]) => `<button data-act="filt" data-arg="${k}">${t}</button>`).join('')}</div><div class="scroll" id="frBody"></div></div>
+   <div class="tab" id="t-fr"><div class="filt">${[['all', 'Todos'], ['el', 'Elementos'], ['mol', 'Compuestos'], ['med', 'Bio y fármacos'], ['poly', 'Polímeros'], ['hyb', 'Híbridos'], ['diario', '📖 Diario'], ['rec', '⚒ Recetario'], ['tab', '▦ Tabla']].map(([k, t]) => `<button data-act="filt" data-arg="${k}">${t}</button>`).join('')}<button data-act="espejo">☾ El Espejo</button></div><div class="scroll" id="frBody"></div></div>
    <div class="tab" id="t-bt"><div class="lvls" id="lvls"></div><div class="scroll" id="mapBody"></div></div>
    <div class="tab" id="t-tx"><div class="scroll" id="txBody"></div></div>
   </main>
   <aside id="side"><div id="comms" data-act="talk"><button id="cVoz" data-act="speak" aria-label="Escuchar en voz alta">🔊</button><div class="por" id="cPor"></div><div class="cb"><b id="cWho"></b><p id="cTxt"></p></div><button id="cNext" hidden>▸</button></div><div id="mis"></div><div id="ana"></div></aside></div>
-  <div class="ov" id="ov" hidden></div><div id="sortOv" hidden></div><div id="geneOv" hidden></div><div id="orgOv" hidden></div><div id="obsOv" hidden></div><div id="toast" aria-live="polite"></div>
+  <div class="ov" id="ov" hidden></div><div id="sortOv" class="fullov" hidden></div><div id="geneOv" class="fullov" hidden></div><div id="orgOv" class="fullov" hidden></div><div id="obsOv" class="fullov" hidden></div><div id="retoOv" class="fullov" hidden></div><div id="toast" aria-live="polite"></div>
   <div id="rotate"><div class="phone"></div><h2 class="mega">Gira tu dispositivo</h2><p>Doc Element se juega en horizontal.</p><div class="row"><button class="btn pri" data-act="fs">⛶ Pantalla completa</button><button class="btn gh" data-act="vok">Seguir en vertical</button></div></div>`;
   bindCanvas(); window.addEventListener('resize', resize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
-  hud(); setTab('nave'); renderTray(); showLine(['eter', 'neutral', 'Bienvenido a la Ouroboros. Toca una sala de la nave o el botón ▶ de abajo.']); cover(); requestAnimationFrame(frame);
+  DE.nave.mount(); DE.eco.apply(); hud(); setTab('nave'); renderTray(); showLine(['eter', 'neutral', 'Muévete arrastrando el dedo o con las flechas. La flecha amarilla te lleva a tu misión.']); cover(); requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { save(true); if (MUS.ctx) MUS.stop(); } });
   document.addEventListener('pointerdown', () => MUS.start());
   if (window.Capacitor) document.body.classList.add('native', 'vok');
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !TEST) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').catch(() => { }); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || document.querySelector('.upd')) return; const u = document.createElement('button'); u.className = 'upd'; u.textContent = '✦ Nueva versión de Doc Element lista · toca para actualizar'; u.onclick = () => { save(true); location.reload(); }; document.body.appendChild(u); }); }
 }
-DE.k = { voz: (t, w) => VOZ.say(t, w), win, lose, dOf, S: () => S, save, toast, modal, closeModal, sfx, vib, say, talk, renderSide, startChallenge, shareOut, download, hud, Lab, Forge, React: React_, fxBurst, setTab, setMode, clearLab, startProblem, quiet: () => QUIET, MIS: () => MIS, BT: () => BT, SO: () => SO, TAB: () => TAB,
+function freeGhost(id) { if (MIS || BT) return; clearLab(true); const bp = bpOf(id, true); Lab.view = { x: 0, y: 0, z: 1 }; Lab.ghost = { free: id, atoms: bp.atoms.map(a => ({ ...a, f: null })), bonds: bp.bonds, withH: true }; const g = Lab.ghost; redraw(); requestAnimationFrame(() => { resize(); if (Lab.ghost === g) fit(g.atoms); }); }
+const layOf = id => { const b = bpOf(id, true); return { a: b.atoms.map(a => [a.el, a.x, a.y]), b: b.bonds.map(x => [x.a, x.b, x.o]) }; };
+DE.k = { freeGhost, layOf, renderForge, line: showLine, nextInfo, roomLocks, roomOfP, KIND, icOf, SEASON, SNAME, axis, crewAwake, CREW, rankN, travel, openRoom, bpOf, drawMini, colOf, known: id => id[0] === '@' ? S.el[id.slice(1)] === 1 : !!S.fr[id], setTravel: v => { TRAVEL = v; }, talking: () => TQ.length > 0, setFilt: f => { FF = f; }, voz: (t, w) => VOZ.say(t, w), win, lose, dOf, S: () => S, save, toast, modal, closeModal, sfx, vib, say, talk, renderSide, startChallenge, shareOut, download, hud, Lab, Forge, React: React_, fxBurst, setTab, setMode, clearLab, startProblem, quiet: () => QUIET, MIS: () => MIS, BT: () => BT, SO: () => SO, TAB: () => TAB,
   atomRect: id => { const a = A(id), cv = $('#cv'); if (!a || !cv) return null; const c = cv.getBoundingClientRect(), [x, y] = w2s(a.x, a.y), r = (rad(a) || 30) * Lab.view.z + 6; return { left: c.left + x - r, top: c.top + y - r, width: 2 * r, height: 2 * r }; },
   bondRect: b => { const p = A(b.a), q = A(b.b), cv = $('#cv'); if (!p || !q || !cv) return null; const c = cv.getBoundingClientRect(), [x, y] = w2s((p.x + q.x) / 2, (p.y + q.y) / 2); return { left: c.left + x - 16, top: c.top + y - 16, width: 32, height: 32 }; } };
 DE.ui = { achSheet, checkAch, ACH, CREW, crewAwake, VOZ, custom, lookSet, openRoom, renderHub, roomLocks, TAB: () => TAB, startChallenge, CH: () => CH, chalSkip, chalEnd, chalList, labEls, cardsHTML, reportCSV, shareOut, MUS, Lab, Forge, React: React_, spawn, spawnMono, tapAtom, tapBond, dropAtom, synth, autoH, clearLab, buildSmiles, addNuc, fuse, rxAdd, rxCoef, react, startProblem, startBattle, throwCard, openProblem, setTab, setMode, closeModal, renderMap, renderFr, renderSide, detail, txLevel, menu, guide, credits, settings, endBattle, sortTap, SO: () => SO,
-  guideStep, tick, delSel, undo, flee, failMission, useHint, render: () => { draw(); analysis(); }, quiet: v => { QUIET = !!v; }, ADS, state: () => S, setState: s => { S = D.sanitize(s); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); hud(); renderTray(); renderSide(); }, MIS: () => MIS, BT: () => BT, squit: () => ACT.squit(), enterGame, identify, toGraph, KEY, TEST, talk, say };
+  guideStep, tick, delSel, undo, flee, failMission, useHint, render: () => { draw(); analysis(); }, quiet: v => { QUIET = !!v; }, slides, decide, kit, nextOpen, refresh: () => { hud(); renderTray(); if (TAB === 'nave') renderHub(); else setTab(TAB); }, state: () => S, setState: s => { S = D.sanitize(s); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); hud(); renderTray(); renderSide(); }, MIS: () => MIS, BT: () => BT, squit: () => ACT.squit(), enterGame, identify, toGraph, KEY, TEST, talk, say };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

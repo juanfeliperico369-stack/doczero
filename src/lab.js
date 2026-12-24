@@ -1,12 +1,10 @@
 /* ============================================================
-   DOC ELEMENT · EDICIÓN LAB (solo activa si CFG.ED === 'lab'; la compila tools/build.mjs --edition lab)
-   Mismo juego, misma historia y mismos 600 problemas, con mejoras propuestas:
+   DOC ELEMENT · APRENDER MEJOR (desde la 4.0 forma parte del juego; antes era la edición Lab)
    1. Ayuda adaptativa: si fallas un problema, ÉTER sube la ayuda y quita la presión del reloj en ese problema.
    2. Accesibilidad: letra grande, alto contraste y sin animaciones.
    3. Repaso rápido: 8 preguntas sobre lo que ya descubriste (repetición espaciada sencilla).
    4. Copias de seguridad automáticas de la partida (3 últimas) y restauración.
    5. Modo aula: abre todos los niveles, elementos y núcleos en el dispositivo del profe.
-   6. Trae sola la partida de la edición original la primera vez.
    7. Contrarreloj (v3.5): cinco moléculas al azar contra tu récord.
    9. Medallas de eficiencia (v3.5): sin pistas, sin deshacer y veloz, por problema (DE.lab.medals en completeMission).
    10. Editor de retos para docentes (v3.5): código RETO-DOC|1|título|ids, validado con parseCode.
@@ -14,7 +12,6 @@
    ============================================================ */
 'use strict';
 (function () {
-if (CFG.ED !== 'lab') { DE.lab = null; return; }
 const K = () => DE.k, esc = DE.esc;
 const BAK = 'docelement.lab.bak';
 /* 1. ayuda adaptativa: devuelve cambios de dificultad para este problema según cuántas veces falló */
@@ -85,7 +82,7 @@ function sprint() {
     const best = sprintBest(), rec = !best || total < best; if (rec) try { localStorage.setItem(SPR, String(Math.round(total * 10) / 10)); } catch (e) { }
     const S = k.S(); S.en = Math.min(CFG.MAX_ENERGY, S.en + 15); k.save(); k.hud(); k.sfx('win');
     const f = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-    k.modal(`<div class="pag">Contrarreloj · Edición Lab</div><h2 class="mega">${f(total)}</h2><p>${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Tu récord: ' + f(best)} · ⚡ +15</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labSprint">⏱ Otra vez</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
+    k.modal(`<div class="pag">Contrarreloj</div><h2 class="mega">${f(total)}</h2><p>${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Tu récord: ' + f(best)} · ⚡ +15</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labSprint">⏱ Otra vez</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
   } });
 }
 /* 7. expedición (v3.5): cadena de 5 problemas ya resueltos, al azar y de dificultad creciente, con 3 vidas y multiplicador por racha */
@@ -117,7 +114,7 @@ function end(done) {
   const k = K(), sc = EX ? EX.score : 0, best = exBest(), rec = sc > best; EX = null;
   if (rec) try { localStorage.setItem(EXK, String(sc)); } catch (e) { }
   const S = k.S(), en = Math.round(sc / 40); S.en = Math.min(CFG.MAX_ENERGY, S.en + en); k.save(); k.hud();
-  k.modal(`<div class="pag">Expedición · Edición Lab</div><h2 class="mega">${sc}</h2><p>${done ? 'Expedición completa.' : 'Te quedaste sin vidas.'} ${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Récord: ' + best} · ⚡ +${en}</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labExp">🧭 Otra expedición</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
+  k.modal(`<div class="pag">Expedición</div><h2 class="mega">${sc}</h2><p>${done ? 'Expedición completa.' : 'Te quedaste sin vidas.'} ${rec ? '<b class="gold">¡Nuevo récord!</b>' : 'Récord: ' + best} · ⚡ +${en}</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labExp">🧭 Otra expedición</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
   return true;
 }
 /* 8. medallas de eficiencia (v3.5): 🎯 sin pistas · ↺ sin deshacer · ⚡ veloz (menos del 25 % del tiempo). Se guardan por problema */
@@ -141,7 +138,7 @@ function parseCode(code) {
 }
 function editor() {
   ED = ED || { sel: [], title: '' }; const pool = edPool(), k = K();
-  k.modal(`<div class="pag">Edición Lab · Editor de retos para docentes</div><h2 class="mega">Crear reto</h2>
+  k.modal(`<div class="pag">Editor de retos para docentes</div><h2 class="mega">Crear reto</h2>
    <p class="m sm">Elige de 1 a 10 moléculas (solo elementos comunes). Se juegan en orden con el reloj del reto diario.</p>
    <label class="m sm">Nombre del reto <input id="edT" maxlength="30" value="${esc(ED.title)}" placeholder="Química de 7.º B"></label>
    <div class="sec-t">Elegidas · ${ED.sel.length} de 10</div><div class="row">${ED.sel.map((id, j) => `<button class="btn sm" data-act="labEdDel" data-arg="${j}">${j + 1}. ${esc(DE.DB.comp[id].name)} ✕</button>`).join('') || '<span class="m sm">Toca moléculas abajo.</span>'}</div>
@@ -151,7 +148,7 @@ function editor() {
 }
 function edCode() {
   const code = 'RETO-DOC|1|' + (cleanT(ED.title) || 'Reto del profe') + '|' + ED.sel.join(','), k = K();
-  k.modal(`<div class="pag">Código del reto</div><h2 class="mega">Listo</h2><p class="m sm">Compártelo con tus alumnos: en la edición Lab, Editor de retos → Jugar un código.</p><textarea readonly rows="3" style="width:100%">${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="labEdShare">Compartir</button><button class="btn gh" data-act="labEditor">◂ Editor</button></div>`);
+  k.modal(`<div class="pag">Código del reto</div><h2 class="mega">Listo</h2><p class="m sm">Compártelo con tus alumnos: Menú → Para docentes → Editor de retos → Jugar un código.</p><textarea readonly rows="3" style="width:100%">${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="labEdShare">Compartir</button><button class="btn gh" data-act="labEditor">◂ Editor</button></div>`);
   ED.code = code;
 }
 function edPlay() {
@@ -160,14 +157,14 @@ function edPlay() {
 function edGo(code) {
   const k = K(), r = parseCode(code); if (!r) return k.toast('Código inválido', 'bad');
   k.startChallenge('custom', 0, { list: r.list, title: r.title, onEnd: total => {
-    const f = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), txt = '🎓 «' + r.title + '» en Doc Element Lab: ' + r.list.length + ' moléculas en ' + f(total) + '.';
+    const f = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), txt = '🎓 «' + r.title + '» en Doc Element: ' + r.list.length + ' moléculas en ' + f(total) + '.';
     k.sfx('win'); k.modal(`<div class="pag">🎓 ${esc(r.title)}</div><h2 class="mega">${f(total)}</h2><p>${r.list.length} moléculas. Muéstrale este tiempo a tu profe.</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="labEdRes" data-arg="${esc(txt)}">Compartir resultado</button><button class="btn gh" data-act="toship">⌂ Nave</button></div>`);
   } });
 }
 /* novedades de la edición */
 function about() {
-  K().modal(`<div class="pag">Doc Element · Edición Lab</div><h2 class="mega">Edición Lab</h2><p class="kick">El mismo juego, con mejoras para aprender mejor</p>
-   <div class="achs">${[['🎓', 'Editor de retos (nuevo)', 'El profe elige hasta 10 moléculas y comparte un código; los alumnos lo pegan y compiten por tiempo.'], ['🏅', 'Medallas de eficiencia (nuevo)', 'Además de las estrellas: 🎯 sin pistas, ↺ sin deshacer y ⚡ veloz. Llevas ' + medCount() + ' de ' + LEVELS.length * 30 + '.'], ['🧭', 'Expedición (nuevo)', 'Cinco problemas que ya resolviste, al azar, con 3 vidas: la racha multiplica los puntos.'], ['⏱', 'Contrarreloj (nuevo)', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
+  K().modal(`<div class="pag">Doc Element · para docentes y familias</div><h2 class="mega">Aprender mejor</h2><p class="kick">Ayuda adaptativa, repaso, retos propios e informes</p>
+   <div class="achs">${[['🎓', 'Editor de retos', 'El profe elige hasta 10 moléculas y comparte un código; los alumnos lo pegan y compiten por tiempo.'], ['🏅', 'Medallas de eficiencia', 'Además de las estrellas: 🎯 sin pistas, ↺ sin deshacer y ⚡ veloz. Llevas ' + medCount() + ' de ' + LEVELS.length * 30 + '.'], ['🧭', 'Expedición', 'Cinco problemas que ya resolviste, al azar, con 3 vidas: la racha multiplica los puntos.'], ['⏱', 'Contrarreloj', 'Cinco moléculas al azar contra tu propio récord. Ideal para competir en clase.'], ['🧭', 'Ayuda adaptativa', 'Si fallas un problema dos veces, ÉTER sube la ayuda y quita la presión del reloj solo en ese problema.'], ['🔠', 'Accesibilidad', 'Letra grande, alto contraste y modo sin animaciones en Ajustes.'], ['🧠', 'Repaso rápido', 'Ocho preguntas sobre lo que ya descubriste. Cada acierto da energía.'], ['💾', 'Copias automáticas', 'Tu partida se respalda sola cada 5 minutos (3 copias).'], ['🎓', 'Modo aula', 'Para profes: abre todos los niveles en el equipo de clase.'], ['⇄', 'Tu partida viaja', 'La primera vez trae sola tu avance de la edición original.']].map(a => `<div class="ach ok"><i>${a[0]}</i><div><b>${a[1]}</b><small>${a[2]}</small></div></div>`).join('')}</div>
    <div class="row" style="margin-top:10px"><button class="btn pri" data-act="labQuiz">🧠 Repaso rápido</button><button class="btn" data-act="labSprint">⏱ Contrarreloj</button><button class="btn" data-act="labExp">🧭 Expedición</button><button class="btn" data-act="labEditor">🎓 Editor de retos</button><button class="btn" data-act="labBak">💾 Copias</button><button class="btn gh" data-act="settings">⚙ Ajustes</button></div>`);
 }
 Object.assign(DE.ACTX = DE.ACTX || {}, { labQuiz: () => quiz(), labSprint: () => sprint(), labEditor: () => editor(), labEdAdd: id => { if (ED && ED.sel.length < 10 && DE.DB.comp[id]) ED.sel.push(id); editor(); }, labEdDel: j => { if (ED) ED.sel.splice(+j, 1); editor(); }, labEdCode: () => ED && ED.sel.length && edCode(), labEdShare: () => ED && ED.code && K().shareOut(ED.code, 'reto-doc-element.txt'), labEdPlay: () => edPlay(), labEdGo: () => { const t = document.getElementById('edIn'); edGo(t ? t.value : ''); }, labEdRes: t => K().shareOut(t, 'resultado-reto.txt'), labExp: () => expedition(), labExNext: () => EX && next(), labExQuit: () => { K().closeModal(); end(false); }, labAns: o => answer(o), labBak: () => backups(), labSnap: () => { snapshot(true); backups(); K().toast('Copia guardada', 'ok'); }, labRestore: j => restore(j), labAbout: () => about() });
