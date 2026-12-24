@@ -6,19 +6,28 @@ def row(p, label):
     f = os.path.join(G, p); h = hashlib.sha256(open(f, 'rb').read()).hexdigest(); kb = os.path.getsize(f) // 1024
     return f'<tr><td><a href="{html.escape(p)}" download>{html.escape(label)}</a></td><td>{kb:,} KB</td><td><code>{h}</code></td></tr>'.replace(',', '.')
 def have(items): return [(p, l) for p, l in items if os.path.exists(os.path.join(G, p))]
-grupos = [('Doc Element 3.5.0 · edición Original (nueva)', [('DocElement-v3.5.0-debug.apk', 'Android (APK con firma de prueba)'), ('DocElement-v3.5.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.5.0-web.zip', 'App web instalable (zip)')]),
-          ('Doc Element Lab 3.5.0 · edición Lab (nueva)', [('DocElement-Lab-v3.5.0-debug.apk', 'Android (APK con firma de prueba)'), ('DocElement-Lab-v3.5.0.html', 'Juego en un solo archivo HTML'), ('DocElement-Lab-v3.5.0-web.zip', 'App web instalable (zip)')]),
-          ('Doc Element 3.4.0 · edición Original (firmada por el autor)', [('DocElement-v3.4.0.apk', 'Android (APK firmado)'), ('DocElement-v3.4.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.4.0-web.zip', 'App web instalable (zip)')]),
-          ('Doc Element Lab 3.4.0 · edición Lab (firmada por el autor)', [('DocElement-Lab-v3.4.0.apk', 'Android (APK firmado)'), ('DocElement-Lab-v3.4.0.html', 'Juego en un solo archivo HTML'), ('DocElement-Lab-v3.4.0-web.zip', 'App web instalable (zip)')]),
-          ('Doc Element 3.3.0 · versión anterior', [('DocElement-v3.3.0.apk', 'Android (APK firmado)'), ('DocElement-v3.3.0.html', 'Juego en un solo archivo HTML'), ('DocElement-v3.3.0-web.zip', 'App web instalable (zip)')]),
-          ('Documentos del proyecto (PDF)', [('documentos/' + f, f.replace('-', ' ').replace('.pdf', '')) for f in sorted(os.listdir(os.path.join(G, 'documentos')))] if os.path.isdir(os.path.join(G, 'documentos')) else [])]
-body = ''.join(f'<h2>{html.escape(t)}</h2><table><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr>' + ''.join(row(p, l) for p, l in have(items)) + '</table>' for t, items in grupos if have(items))
+R = 'https://github.com/juanfeliperico369-stack/doczero/releases'
+V = '4.0.0'
+W = f'DocElement-v{V}.html'
+PC = lambda pid, n, pasos: f'<section id="{pid}"><h2>{n}</h2><p><a class="b" href="{W}" download>Descargar el juego (1 archivo)</a></p><p>{pasos}</p><p class="s">También hay un programa con ventana propia (unos 105 MB) en <a href="{R}">la página de versiones</a> cuando el autor lo publica.</p></section>'
+anteriores = [(f, f) for f in sorted(os.listdir(G), reverse=True) if f.startswith('DocElement') and f'v{V}' not in f]
+docs = [('documentos/' + f, f.replace('-', ' ').replace('.pdf', '')) for f in sorted(os.listdir(os.path.join(G, 'documentos')))] if os.path.isdir(os.path.join(G, 'documentos')) else []
+tabla = lambda items: '<div class="t"><table><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr>' + ''.join(row(p, l) for p, l in have(items)) + '</table></div>'
 page = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><title>Descargas · Doc Element</title>
-<style>body{{margin:0 auto;background:#000;color:#e9f6ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;max-width:980px}}h1{{color:#39c8ff;text-transform:uppercase;letter-spacing:.02em}}h2{{color:#ffc23a;font-size:18px;margin-top:26px}}
-table{{width:100%;border-collapse:collapse;font-size:14px}}td,th{{border:1px solid #4d1785;padding:6px 8px;text-align:left;vertical-align:top}}th{{background:#14063a}}a{{color:#2dffb3}}code{{font-size:11px;word-break:break-all;color:#8fb3ff}}.n{{border:2px solid #a42cff;padding:10px 14px;margin:14px 0;background:#0b0418;line-height:1.5}}</style></head><body>
-<h1>Descargas · Doc Element</h1><p>One Zero por Infinite Tree · <a href="../">Jugar en línea (Original)</a> · <a href="../lab/">Jugar edición Lab</a></p>
-<div class="n"><b>3.5.0 con firma de prueba:</b> si tienes instalada la 3.4 firmada, exporta tu partida (Ajustes → Exportar), desinstálala, instala la 3.5 e importa la partida. Cuando el autor firme la 3.5 con su llave, las actualizaciones vuelven a instalarse encima.<br><b>Android:</b> descarga el APK, ábrelo y permite «instalar apps de origen desconocido» si el teléfono lo pide. La Original y la Lab se pueden instalar juntas.<br><b>¿Tenías un APK de prueba anterior?</b> Exporta tu partida (Ajustes → Exportar), desinstala, instala esta versión e importa la partida.<br><b>Verifica</b> cada archivo con su huella SHA-256 (sha256sum en Linux y Mac; certutil -hashfile archivo SHA256 en Windows).<br>Certificado Original: A3:D8:3A:FA:…:B1:AA · Certificado Lab: D3:9B:AE:B4:…:2F:91</div>
-{body}<p style="color:#5d6c9a;font-size:12px;margin-top:24px">© 2026 One Zero · Infinite Tree. Todos los derechos reservados. Uso personal y educativo sin fines de lucro (ver LICENSE en el repositorio).</p></body></html>'''
+<meta name="referrer" content="no-referrer"><title>Descargas · Doc Element</title><link rel="icon" href="../favicon.png">
+<style>*{{box-sizing:border-box}}body{{margin:0;background:#0a0d26;color:#e8ecff;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}main{{max-width:980px;margin:auto;padding:20px 16px 60px}}header{{display:flex;gap:16px;align-items:center;flex-wrap:wrap}}header img{{width:84px;border-radius:20px}}h1{{margin:0;font-size:30px}}h2{{margin:0 0 6px;color:#ffc93c;font-size:22px}}a{{color:#7fe3ff}}
+.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:20px 0}}section{{background:#171c45;border:3px solid #070918;border-radius:18px;padding:16px}}section:target{{border-color:#ffc93c}}.b{{display:inline-block;background:#ffc93c;color:#1a1405;font-weight:800;text-decoration:none;padding:12px 16px;border-radius:14px;border-bottom:4px solid #b9851a}}.s{{font-size:13px;color:#aab3e6;margin-bottom:0}}
+.t{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}}td,th{{border-bottom:1px solid #2b3270;padding:7px 8px;text-align:left;vertical-align:top}}code{{font-size:11px;word-break:break-all;color:#aab3e6}}summary{{cursor:pointer;padding:12px 0;font-weight:700}}</style></head><body><main>
+<header><img src="../icon-192.png" alt=""><div><h1>Doc Element {V}</h1><div>One Zero por Infinite Tree · <a href="../">Jugar en línea</a></div></div></header>
+<p>Gratis, completo y sin internet. Tu partida queda en tu equipo: pásala de uno a otro con Ajustes → Exportar.</p>
+<div class="g"><section id="android"><h2>Android</h2><p><a class="b" href="DocElement-v{V}-prueba.apk" download>Descargar APK</a></p><p>Ábrelo y permite instalar apps de este origen si el teléfono lo pide. Lleva firma de prueba: si tienes una versión con otra firma, exporta la partida, desinstálala, instala esta e importa.</p></section>
+{PC('windows', 'Windows', 'Ábrelo con doble clic: se juega en Edge o Chrome. Pon pantalla completa con F11.')}
+{PC('mac', 'Mac', 'Ábrelo con doble clic: se juega en Safari o Chrome. Pantalla completa: Control + Comando + F.')}
+{PC('linux', 'Linux', 'Ábrelo con tu navegador. Pantalla completa con F11.')}
+<section id="iphone"><h2>iPhone y iPad</h2><p>Abre <a href="../">el juego</a> en Safari, toca Compartir y luego «Agregar a inicio». Después funciona sin internet.</p></section></div>
+<h2>Verificar archivos</h2><p class="s">Compara la huella: <code>sha256sum</code> en Linux, <code>shasum -a 256</code> en Mac, <code>certutil -hashfile archivo SHA256</code> en Windows.</p>{tabla([(f'DocElement-v{V}-prueba.apk', 'Android (APK, firma de prueba)'), (W, 'Juego en un solo archivo HTML')])}
+<details><summary>Documentos del proyecto (PDF; la biblia cuenta el final de la historia)</summary>{tabla(docs)}</details>
+<details><summary>Versiones anteriores</summary>{tabla(anteriores)}</details>
+<p class="s">© 2026 One Zero · Infinite Tree. Todos los derechos reservados. Uso personal y educativo sin fines de lucro (ver LICENSE en el repositorio).</p></main></body></html>'''
 open(os.path.join(G, 'index.html'), 'w', encoding='utf-8').write(page); print('descargas/index.html listo')

@@ -87,5 +87,10 @@ self.addEventListener('fetch', e => {
 });
 `);
 writeFileSync(U(OUT + '/.nojekyll'), '');
-if (CANAL === 'web') { mkdirSync(U(OUT + '/lab'), { recursive: true }); writeFileSync(U(OUT + '/lab/index.html'), '<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>Doc Element</title><p>La edición Lab ahora es parte del juego. <a href="../">Entrar</a></p></html>'); }
+if (CANAL === 'web') { mkdirSync(U(OUT + '/lab'), { recursive: true });
+  /* la antigua edición Lab tenía su propio service worker: este se retira solo y borra su caché */
+  writeFileSync(U(OUT + '/lab/sw.js'), `/* La edición Lab ahora es parte del juego: este service worker se da de baja. Solo GET del mismo origen. */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('doc-element-lab-v')).map(x => caches.delete(x)))).then(() => self.registration.unregister()).then(() => self.clients.matchAll({ type: 'window' })).then(c => c.forEach(w => w.navigate(new URL('../', self.registration.scope).href)))));
+`); writeFileSync(U(OUT + '/lab/index.html'), '<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>Doc Element</title><p>La edición Lab ahora es parte del juego. <a href="../">Entrar</a></p></html>'); }
 console.log(NAME + ' · canal ' + CANAL + ' · ' + (page(false).length / 1024).toFixed(0) + ' KB · ' + OUT + ' v' + VERSION + ' · CSP con ' + bodies.length + ' huellas');

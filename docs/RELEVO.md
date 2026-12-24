@@ -20,7 +20,8 @@
 | 4 | Temporadas 7 a 10 (61–100), decisiones, especies y tres epílogos | ✅ Completado |
 | 5 | El Espejo: todo se puede crear (`src/sombra.js`) | ✅ Completado |
 | 6 | Una sola edición (Lab integrada) y cuatro canales (`--canal`) | ✅ Completado |
-| 7 | Web, APK de prueba y programas de Windows, Mac y Linux | ✅ Completado (ver la bitácora para lo no probado) |
+| 7 | Web, APK de prueba y archivo único para PC publicados | ✅ Completado |
+| 7b | Programas de Windows, Mac y Linux: el empaquetado funciona; falta que el autor pulse «Publicar programas de PC» en Actions | 🔄 En proceso |
 | 8 | Anuncios y compras reales: el código está; faltan los identificadores y el complemento nativo | 🔄 En proceso |
 | 9 | Prueba con personas y en teléfonos, Mac y Windows reales | ⏳ No completado |
 | 10 | Firma del autor, cuentas de tiendas, iOS | ⏳ No completado (solo el autor) |
@@ -84,11 +85,12 @@ docs/                biblia, guía, bitácora, legal, estrategia y coordinación
 4. APK de lanzamiento (§3) y PC: `RCODESIGN=/ruta/rcodesign node tools/pc.mjs`. Sin `rcodesign` la app no abre en Mac con chip Apple.
 5. Publica `dist/web/` en la raíz de `gh-pages`, sin borrar `/descargas/`.
 6. `node tools/verify-pages.mjs`.
-7. Copia el APK y el HTML a `gh-pages/descargas/` y corre `python3 tools/descargas.py <ghp>/descargas`. Los programas de PC pasan de 100 MB: van en GitHub Releases o partidos, no en git.
+7. Copia el APK y el HTML a `gh-pages/descargas/` y corre `python3 tools/descargas.py <ghp>/descargas`. Los programas de PC pasan de 100 MB y no van en git: el autor los publica con Actions → «Publicar programas de PC» → Run workflow (la sesión de IA no tiene permiso para crear Releases).
 8. Añade una entrada en `docs/BITACORA.md`.
 
 ## 5. Pendientes que solo puede hacer el autor
 
+0. Publicar los programas de PC: Actions → «Publicar programas de PC» → Run workflow.
 1. Firmar el APK/AAB con su llave (§3).
 2. Cuentas de tiendas y sus identificadores. En `src/data.js`: `ADMOB`, `IAP: true`, `STORES` y `DONATE_URL`. Hasta entonces la tienda dice «Muy pronto» y no cobra.
 3. Complementos nativos al compilar para tiendas: `@capacitor-community/admob` y `@capgo/native-purchases`. **No están instalados ni probados.** Ids de producto: `docelement.full` y `docelement.<categoría>.<valor>`.

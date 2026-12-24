@@ -1,6 +1,7 @@
 // Empaqueta Doc Element para Windows, Mac y Linux con Electron (sin internet, sin permisos, ventana aislada).
 //   node tools/pc.mjs [pc|premium] [win|mac|macintel|linux …]   (sin plataformas: todas)
 //   pc      = descarga gratis de la página oficial · premium = para Steam, Epic, Microsoft Store y Amazon
+// PC_SIN_COMPILAR=1 reutiliza dist/web-<canal> (para empaquetar varias plataformas a la vez).
 // Salida: dist/pc/DocElement-<versión>-<plataforma>.zip y .sha256. Los ejecutables no van firmados: la firma la pone el autor.
 import { execFileSync as run } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, cpSync, writeFileSync, readFileSync, renameSync, readdirSync, statSync, createReadStream } from 'node:fs';
@@ -11,7 +12,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url)), EV = process.env.ELE
 const args = process.argv.slice(2), canal = args[0] === 'premium' ? 'premium' : 'pc', want = args.filter(a => ['win', 'mac', 'macintel', 'linux'].includes(a));
 const VER = readFileSync(ROOT + 'src/data.js', 'utf8').match(/VERSION: '([^']+)'/)[1];
 const W = ROOT + 'dist/pc-work/', OUT = ROOT + 'dist/pc/'; mkdirSync(W, { recursive: true }); mkdirSync(OUT, { recursive: true });
-run('node', [ROOT + 'tools/build.mjs', '--canal', canal], { stdio: 'inherit' });
+if (!process.env.PC_SIN_COMPILAR) run('node', [ROOT + 'tools/build.mjs', '--canal', canal], { stdio: 'inherit' });
 const MAIN = `// Ventana de Doc Element: el juego es local, no se abre ninguna otra página dentro y los enlaces salen al navegador.
 const { app, BrowserWindow, shell, session, Menu } = require('electron'); const path = require('path');
 const HOME = 'file://' + path.join(__dirname, 'web', 'index.html').split(path.sep).join('/');
