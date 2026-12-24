@@ -1,5 +1,13 @@
 # Bitácora de Doc Element
 
+## v4.1.0 — Novela gráfica en ocho idiomas (2026-12-24)
+Pedido del autor: Doc adulto en el logo, juego para mayores de 13 años con modo educativo, mejores ajustes y música, estética de cómic, idiomas, optimización y todos los documentos.
+1. **Dibujo de novela gráfica** que cambia con cada temporada. Logo nuevo con Doc adulto.
+2. **Ocho idiomas.** Español e inglés completos. Portugués, francés, alemán, ruso, chino y japonés: 39 % (historia, menús, sustancias y niveles 1–3); el resto sale en inglés. Traducción sin revisar por personas nativas.
+3. **Ajustes por pestañas** y modo educativo en lugar del infantil. **18 temas** de música y sala para oírlos.
+4. **Más liviano:** código minificado, resolución que se adapta, ahorro de batería y menos dibujo detrás de las ventanas. Con CPU 4 veces más lenta y sin tarjeta gráfica, la nave aún va a unos 20 cuadros por segundo: falta medir en un celular real.
+5. **Documentos nuevos:** historia completa, plan de negocios, simulación con datos de 2026, lanzamiento y lista del autor.
+
 ## v4.0.0 — El juego completo: la nave se camina (2026-12-24)
 Pedido del autor: rehacer el juego, terminar todas las temporadas y dejarlo listo para lanzar.
 1. **Mundo:** vista desde arriba, cámara ajustable, 14 cuartos que se abren al avanzar, minimapa, tripulantes e invasiones.

@@ -11,13 +11,13 @@
 
 | Campo | Dato |
 |---|---|
-| Título | **Doc Element** (y su segunda edición **Doc Element Lab**) |
+| Título | **Doc Element** (la edición **Doc Element Lab** quedó integrada en la 4.0) |
 | Lema | «Crea elementos. Resuelve el universo.» |
 | Clase de obra | Software (programa de ordenador) con elementos literarios (historia, guiones, textos educativos) y artísticos (personajes, nave, interfaz e íconos en SVG/PNG) |
 | Lenguajes | JavaScript, HTML y CSS (Android: Capacitor 7) |
 | Fecha de creación | Desde el 3 de noviembre de 2026 (primer commit `c0fb195`) |
 | Primera publicación | **4 de noviembre de 2026**, en `https://juanfeliperico369-stack.github.io/doczero/` (commit `077173d` de la rama `gh-pages`, 02:35 UTC) |
-| Versión que se registra | 4.0.0, diciembre de 2026 (las anteriores quedan en el historial) |
+| Versión que se registra | 4.1.0, diciembre de 2026 (las anteriores quedan en el historial) |
 | País de origen | [PAÍS] |
 | Seudónimo y marca del autor | **One Zero** (estudio) · **Infinite Tree** (sello editor) |
 | Autor (persona natural) | [NOMBRE LEGAL COMPLETO] · [TIPO Y NÚMERO DE DOCUMENTO] · [CIUDAD] |
@@ -26,7 +26,7 @@
 
 ### 1.1 Descripción de funciones (para el formulario de registro de software)
 
-Videojuego educativo de química para web y Android. Funciones:
+Videojuego de química con historia de novela gráfica para web, Android, Windows, Mac y Linux, en ocho idiomas. Funciones:
 
 1. Construcción de moléculas con validación de valencias e identificación química (analizador SMILES y hash de grafos).
 2. Simulación de fusión nuclear con valle de estabilidad y decaimiento beta.
@@ -34,7 +34,7 @@ Videojuego educativo de química para web y Android. Funciones:
 4. Puzles de separación de mezclas con solucionador.
 5. Batallas en tiempo real contra amenazas con debilidades químicas.
 6. Salas de genética (doble hélice, ARN, codones, mutaciones), de biología celular (células y brotes) y de física atómica (orbitales y espectros).
-7. Historia en 5 temporadas y 500 problemas.
+7. Historia ramificada en 10 temporadas, 100 niveles y 1000 problemas, con tres epílogos.
 8. Personalización del personaje, logros y tripulación.
 9. Duelo por red local sin servidor (WebRTC + QR).
 10. Funcionamiento sin internet (PWA).

@@ -22,7 +22,7 @@ No abras un *issue* público. Usa **Security → Report a vulnerability** en est
 - **Las partidas importadas se validan campo por campo** (`sanitize` en `src/engine.js`). Un archivo manipulado no puede inyectar HTML ni romper el juego. Se prueba con un archivo malicioso de ejemplo.
 - **Duelos LAN**: los mensajes del rival se leen como JSON y solo se usan números y un nombre de 16 caracteres escapado. La conexión es WebRTC directa y cifrada (DTLS), sin servidor.
 - **Service worker**: solo guarda y responde pedidos GET del mismo sitio y de su propia carpeta. Cada edición usa su propia caché.
-- **Sin cookies, sin analíticas, sin publicidad y sin envío de datos.** La partida vive solo en el dispositivo (localStorage). Exportarla es decisión del jugador.
+- **Sin cookies, sin analíticas, sin redes de anuncios conectadas y sin envío de datos.** La partida vive solo en el dispositivo (localStorage). Exportarla es decisión del jugador.
 
 **En Android (APK)**
 - Sin tráfico sin cifrar (`usesCleartextTraffic=false` y configuración de red estricta).

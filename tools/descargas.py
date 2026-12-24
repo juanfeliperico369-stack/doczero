@@ -11,7 +11,6 @@ V = '4.1.0'
 W = f'DocElement-v{V}.html'
 PC = lambda pid, n, pasos: f'<section id="{pid}"><h2>{n}</h2><p><a class="b" href="{W}" download>Descargar el juego (1 archivo)</a></p><p>{pasos}</p><p class="s">También hay un programa con ventana propia (unos 105 MB) en <a href="{R}">la página de versiones</a> cuando el autor lo publica.</p></section>'
 anteriores = [(f, f) for f in sorted(os.listdir(G), reverse=True) if f.startswith('DocElement') and f'v{V}' not in f]
-docs = [('documentos/' + f, f.replace('-', ' ').replace('.pdf', '')) for f in sorted(os.listdir(os.path.join(G, 'documentos')))] if os.path.isdir(os.path.join(G, 'documentos')) else []
 tabla = lambda items: '<div class="t"><table><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr>' + ''.join(row(p, l) for p, l in have(items)) + '</table></div>'
 page = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
@@ -27,7 +26,6 @@ page = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name
 {PC('linux', 'Linux', 'Ábrelo con tu navegador. Pantalla completa con F11.')}
 <section id="iphone"><h2>iPhone y iPad</h2><p>Abre <a href="../">el juego</a> en Safari, toca Compartir y luego «Agregar a inicio». Después funciona sin internet.</p></section></div>
 <h2>Verificar archivos</h2><p class="s">Compara la huella: <code>sha256sum</code> en Linux, <code>shasum -a 256</code> en Mac, <code>certutil -hashfile archivo SHA256</code> en Windows.</p>{tabla([(f'DocElement-v{V}-prueba.apk', 'Android (APK, firma de prueba)'), (W, 'Juego en un solo archivo HTML')])}
-<details><summary>Documentos del proyecto (PDF; la biblia cuenta el final de la historia)</summary>{tabla(docs)}</details>
 <details><summary>Versiones anteriores</summary>{tabla(anteriores)}</details>
 <p class="s">© 2026 One Zero · Infinite Tree. Todos los derechos reservados. Uso personal y educativo sin fines de lucro (ver LICENSE en el repositorio).</p></main></body></html>'''
 open(os.path.join(G, 'index.html'), 'w', encoding='utf-8').write(page); print('descargas/index.html listo')

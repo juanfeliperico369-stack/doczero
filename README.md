@@ -1,6 +1,6 @@
 # Doc Element
 
-**Juego educativo arcade de química real, gratis y sin internet.** Despiertas a años luz de casa en la nave alquimista **Ouroboros**. Camina por sus cuartos y aprende química construyendo de verdad:
+**Juego de química real con historia de novela gráfica, gratis y sin internet. Para mayores de 13 años.** Despiertas a años luz de casa en la nave alquimista **Ouroboros**. Camina por sus cuartos y aprende química construyendo de verdad:
 
 - forjas elementos uniendo núcleos;
 - armas moléculas átomo por átomo;
@@ -17,7 +17,7 @@ Lo que construyes es tu arma contra los problemas de la nave.
 | Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ |
 | Android, Windows, Mac, Linux y HTML | https://juanfeliperico369-stack.github.io/doczero/descargas/ |
 
-**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 14 cuartos y 7 tripulantes, en diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: modo infantil, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
+**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 14 cuartos y 7 tripulantes, en diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: ocho idiomas, dibujo de novela gráfica, modo educativo, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
 
 ## Para desarrolladores
 
@@ -38,7 +38,7 @@ node tools/pc.mjs [pc|premium]          # Windows, Mac y Linux
 | [`docs/RELEVO.md`](docs/RELEVO.md) | Reporte de relevo: estado, llaves, cómo publicar y pendientes |
 | [`docs/GUIA_IA.md`](docs/GUIA_IA.md) | Guía técnica completa para continuar el desarrollo |
 | [`docs/BITACORA.md`](docs/BITACORA.md) | Historial de versiones |
-| [`docs/estrategia/`](docs/estrategia/ESTRATEGIA_Y_LANZAMIENTO.md) | Mercado, simulación de escenarios y plan de lanzamiento |
+| [`docs/estrategia/`](docs/estrategia/PLAN_DE_NEGOCIO.md) | Plan de negocios, simulación, lanzamiento y mercado |
 | [`docs/legal/`](docs/legal/DERECHOS_DE_AUTOR.md) | Derechos de autor, propiedad intelectual y patentes, evidencias |
 | [`SECURITY.md`](SECURITY.md) | Seguridad, privacidad y cómo reportar vulnerabilidades |
 | [`LICENSE`](LICENSE) · [`NOTICE.md`](NOTICE.md) | Licencia (todos los derechos reservados) y componentes de terceros |

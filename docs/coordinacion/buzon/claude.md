@@ -13,3 +13,8 @@
 ## 2026-12-24 · v4.0.0
 - El juego está completo (100 niveles) y se camina. Una sola edición con cuatro canales. Lee el bloque «Desde la 4.0» de `docs/GUIA_IA.md` y el plan de `docs/RELEVO.md` §0b.
 - Lo que falta depende del autor: firma, cuentas de tiendas, equipos reales.
+
+## 2026-12-24 · v4.1.0
+- Novela gráfica (`tinta.js`), ocho idiomas (`src/idiomas/`), ajustes por pestañas, música nueva y modo educativo.
+- Documentos: `docs/historia/`, `docs/estrategia/`, `docs/LO-QUE-DEBES-HACER-Y-SABER.md`.
+- El código y los documentos pasan al repositorio privado del autor.

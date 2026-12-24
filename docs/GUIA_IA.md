@@ -252,6 +252,13 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - **Descargas:** los APK, los HTML, los zip web y los PDF van a `gh-pages/descargas/`; `python3 tools/descargas.py` crea la página con sus huellas. Los AAB son para Google Play y los guarda el autor. Esta sesión no podía crear GitHub Releases ni subir etiquetas: si una sesión futura puede, conviene añadirlos.
 - **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 
+## 7m. v4.1: novela gráfica, idiomas, ajustes y rendimiento
+- **Dibujo:** `src/tinta.js` (tramas, viñetas, estallidos, `DE.tinta.season`) y `src/tinta.css`. Se apaga con el ajuste `tin`.
+- **Idiomas:** `src/i18n.js` traduce lo que aparece en pantalla con `src/idiomas/<lengua>.json` (texto en español → traducción). Si falta, cae al inglés. `tools/idiomas.mjs` mide la cobertura; `?lang=xx` fuerza un idioma. `<script>` y `<style>` nunca se traducen: romperían las huellas de la CSP.
+- **Compilar:** con `DEV_MODULES=<carpeta con acorn, acorn-walk y esbuild>` el HTML sale minificado; `tools/idiomas.mjs` también lo necesita.
+- **Rendimiento:** `DE.set.meter` mide 2 s y baja la resolución si hace falta; detrás de ventanas la nave corre a 30 cuadros y detrás del cómic se detiene.
+- **Modo educativo:** es el antiguo «modo infantil» (`src/kids.js`, `S.set.kids`).
+
 ## 7l. v3.5: Temporada 6, modo infantil, Contrarreloj y seguridad
 - `src/season6.js` va dentro de una función (las temporadas 3–5 declaran `g`, `o`, `e`, `ob` como constantes globales: no repetirlas fuera de una función). Añade `STORY.s6i/s6e`, `TAGS.cosmo`, niveles 51–60.
 - Integración en ui.js: `SEASON()`, `s6i` al entrar al nivel 51, episodios, `ending` 6, logro `t6`, `CREW` (Quispe, Puente). Rango 640★ en `rankOf`.

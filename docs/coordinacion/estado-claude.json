@@ -1,10 +1,10 @@
 {
   "agente": "claude",
   "rama": "claude/affectionate-newton-sn6uq8",
-  "timestamp_utc": "2026-12-24T23:00:00Z",
-  "version": "4.0.0",
-  "estado": "juego completo; falta conectar tiendas y probar en equipos reales",
-  "resumen": "100 niveles, nave que se camina, tabla y recetas, El Espejo, una edición y cuatro canales.",
+  "timestamp_utc": "2026-12-24T23:59:00Z",
+  "version": "4.1.0",
+  "estado": "4.1 lista; falta conectar tiendas, probar en equipos reales y terminar seis idiomas",
+  "resumen": "Novela gráfica, ocho idiomas, ajustes, música, 13+ con modo educativo y documentos de negocio e historia.",
   "invariantes": [
     "bot.mjs en OK con 0 errores",
     "seguridad.mjs en 0 problemas",

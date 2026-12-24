@@ -1,159 +1,328 @@
 {
  "supuestos": {
-  "webInicial": [
-   300,
-   1200,
-   4000
+  "playMes": [
+   [
+    30,
+    250,
+    2500
+   ],
+   "Instalaciones al mes en Google Play",
+   "Supuesto propio: sin publicidad fuerte"
   ],
-  "tiendaMes": [
-   150,
-   600,
-   2500
+  "playCae": [
+   [
+    0.93,
+    0.97,
+    1
+   ],
+   "Cuánto queda de esas instalaciones de un mes al siguiente",
+   "Supuesto propio"
   ],
-  "viral": [
-   0.05,
-   0.18,
-   0.45
+  "niveles": [
+   [
+    1,
+    4,
+    20
+   ],
+   "Niveles que termina cada jugador (un anuncio por nivel)",
+   "Supuesto propio; la retención mediana a 30 días es cerca de 0,7 %"
   ],
-  "retMes1": [
-   0.1,
-   0.18,
-   0.3
+  "ecpm": [
+   [
+    1,
+    2,
+    4
+   ],
+   "USD por mil anuncios en América Latina",
+   "Playio y Playwire, 2026"
   ],
-  "retLarga": [
-   0.55,
-   0.68,
-   0.8
+  "llenado": [
+   [
+    0.5,
+    0.75,
+    0.95
+   ],
+   "Parte de los anuncios que sí se muestra",
+   "Supuesto propio"
   ],
-  "pDestacado": 0.15,
-  "donacion": [
-   0.002,
-   0.005,
-   0.012
+  "compra": [
+   [
+    0.003,
+    0.01,
+    0.025
+   ],
+   "Jugadores de Play que compran la versión completa (2,99 USD)",
+   "Supuesto propio"
   ],
-  "donProm": [
-   2,
-   3,
-   6
+  "objetos": [
+   [
+    0.002,
+    0.006,
+    0.02
+   ],
+   "Jugadores de Play que compran un objeto (cerca de 0,99 USD)",
+   "Supuesto propio"
   ],
-  "proConv": [
-   0.008,
-   0.02,
-   0.045
+  "otrasPC": [
+   [
+    0.03,
+    0.1,
+    0.25
+   ],
+   "Epic, Microsoft Store e itch.io, como parte de lo que venda Steam",
+   "Supuesto propio"
   ],
-  "proPrecio": [
-   1.99,
-   2.99,
-   4.99
+  "donaMes": [
+   [
+    1,
+    8,
+    60
+   ],
+   "Donaciones de la página, USD al mes",
+   "Supuesto propio"
   ],
-  "colegiosTrim": [
-   0,
-   2,
-   7
+  "colegios": [
+   [
+    0,
+    0.8,
+    4
+   ],
+   "Colegios nuevos por trimestre, desde el mes 7",
+   "Supuesto propio: exige visitas del autor"
   ],
   "licencia": [
-   120,
-   300,
-   800
+   [
+    80,
+    200,
+    500
+   ],
+   "USD al año por colegio",
+   "Supuesto propio"
   ],
-  "churnColegio": 0.2,
-  "alumnosColegio": [
-   60,
-   180,
-   500
-  ],
-  "pBeca": 0.3,
   "beca": [
-   3000,
-   8000,
-   20000
+   [
+    2000,
+    6000,
+    15000
+   ],
+   "USD de una convocatoria ganada",
+   "Supuesto propio"
   ],
-  "costosFijosAno": 139,
-  "marca": 505.25,
-  "marketingMes": [
-   0,
-   60,
-   250
+  "publicidad": [
+   [
+    0,
+    40,
+    150
+   ],
+   "Gasto al mes en publicidad",
+   "Lo decide el autor"
+  ],
+  "revision": [
+   [
+    0,
+    150,
+    700
+   ],
+   "Revisión de traducciones por personas, una vez",
+   "Supuesto propio"
   ]
  },
- "N": 10000,
+ "fijos": {
+  "steamMediana": 600,
+  "steamSigma": 1.6,
+  "pBeca": 0.15,
+  "renueva": 0.75,
+  "netoPlay": 0.85,
+  "netoSteam": 0.63,
+  "netoOtras": 0.792
+ },
+ "costos": {
+  "play": 25,
+  "steam": 100,
+  "dominio": 15,
+  "apple": 99,
+  "marca": 505,
+  "telefonos": 150
+ },
+ "N": 20000,
  "MESES": 24,
  "resultados": {
-  "A · Gratis + donaciones": {
+  "A · Solo Google Play": {
    "ingresos24": [
-    471.0620466519332,
-    1142.496759876254,
-    2670.091390337266
+    194.94714083751546,
+    476.11575727615616,
+    1141.930413730837
    ],
-   "activosMes24": [
-    1150.9871346856978,
-    2546.7714590427454,
-    5169.13801659648
+   "ano1": [
+    106.6988647534448,
+    260.4322841229698,
+    630.7086285351922
+   ],
+   "ano2": [
+    87.11663678522443,
+    214.18564313159487,
+    513.2064587313107
+   ],
+   "neto24": [
+    -2861.61113498759,
+    -1585.958167482684,
+    -587.9961129005277
+   ],
+   "costos": [
+    1302.4710198449518,
+    2146.340556444715,
+    3356.4972991365876
    ],
    "instalaciones24": [
-    17463.964578198807,
-    35467.90074574084,
-    66073.31807943915
+    1295.6185128677296,
+    4398.414283964797,
+    15443.164113271667
    ],
-   "equilibrioMediana": 99,
-   "pEquilibrio": 0.1077
+   "pRecupera": 0.0235,
+   "pMas5k": 0,
+   "pMas20k": 0
   },
-  "B · Gratis + pase de apoyo (sin anuncios)": {
+  "B · Play + Steam y PC": {
    "ingresos24": [
-    1627.1016094898982,
-    3523.1425465015946,
-    7308.456160021284
+    416.8619831628104,
+    1113.3954809875247,
+    4048.4211634682224
    ],
-   "activosMes24": [
-    1157.5030418607923,
-    2568.2500060373523,
-    5125.53685225317
+   "ano1": [
+    245.9639786266475,
+    682.2816656725847,
+    2712.7695245679606
+   ],
+   "ano2": [
+    167.3727146423882,
+    427.20390624913716,
+    1335.1939816376703
+   ],
+   "neto24": [
+    -2728.6272403119033,
+    -1277.5659986707005,
+    1577.3660258786372
+   ],
+   "costos": [
+    1653.9462295171172,
+    2506.335648392046,
+    3718.424286938109
    ],
    "instalaciones24": [
-    17896.66047694714,
-    35777.63206222262,
-    66267.17896756412
+    1311.7389220969637,
+    4403.538135980205,
+    15532.351003099378
    ],
-   "equilibrioMediana": 18,
-   "pEquilibrio": 0.5808
+   "pRecupera": 0.2086,
+   "pMas5k": 0.0748,
+   "pMas20k": 0.00825
   },
-  "C · B + licencias para colegios (Edición Lab/Aula)": {
+  "C · B + colegios": {
    "ingresos24": [
-    5014.468201909384,
-    8145.078698660418,
-    12954.522886056257
+    2553.9217389396376,
+    4376.906474181007,
+    7918.297312884001
    ],
-   "activosMes24": [
-    2981.78421480809,
-    5008.906583765281,
-    8053.144848863785
+   "ano1": [
+    801.793560203304,
+    1586.4609882726822,
+    3663.5524931292093
+   ],
+   "ano2": [
+    1598.6371475820583,
+    2739.3995188902304,
+    4594.679758482453
+   ],
+   "neto24": [
+    -312.29960642669266,
+    1843.971665293413,
+    5451.920373553152
+   ],
+   "costos": [
+    1653.2880024055262,
+    2506.8451399908913,
+    3732.0339737228906
    ],
    "instalaciones24": [
-    23526.78346433534,
-    42934.10201175401,
-    74822.10682030379
+    1304.0473075074835,
+    4366.3332392055045,
+    15362.507827703805
    ],
-   "equilibrioMediana": 12,
-   "pEquilibrio": 0.9766
+   "pRecupera": 0.85965,
+   "pMas5k": 0.3784,
+   "pMas20k": 0.01215
   },
-  "D · C + convocatorias y premios": {
+  "D · C + convocatorias": {
    "ingresos24": [
-    5912.8633883606935,
-    13180.533822647914,
-    25258.98224152188
+    2784.0735182044464,
+    5422.101092205367,
+    14920.340734340156
    ],
-   "activosMes24": [
-    2969.4031176562194,
-    4971.43510881315,
-    7948.62802626461
+   "ano1": [
+    859.796861217754,
+    1798.0294937093554,
+    9092.481260839591
+   ],
+   "ano2": [
+    1679.760978510336,
+    2987.3862233321206,
+    9323.185785417363
+   ],
+   "neto24": [
+    11.895794294508505,
+    2938.977786574505,
+    12394.945665162391
+   ],
+   "costos": [
+    1664.9339147732715,
+    2521.8632057817813,
+    3739.8037632201936
    ],
    "instalaciones24": [
-    23320.230532079295,
-    42656.327003021666,
-    74063.95506209032
+    1330.2318952373867,
+    4412.547979659829,
+    15340.936525396188
    ],
-   "equilibrioMediana": 9,
-   "pEquilibrio": 0.9879
+   "pRecupera": 0.90105,
+   "pMas5k": 0.55235,
+   "pMas20k": 0.0295
+  }
+ },
+ "fuentesPlanD": {
+  "Anuncios en Play": {
+   "mediana": 31.66997808049271,
+   "media": 59.65658116633679,
+   "p90": 140.67883065915456
+  },
+  "Compras en Play": {
+   "mediana": 169.98264930921096,
+   "media": 268.1694239567807,
+   "p90": 624.4762696677392
+  },
+  "Steam": {
+   "mediana": 373.9313368556593,
+   "media": 1341.2762184217052,
+   "p90": 2910.466405161952
+  },
+  "Epic, Microsoft e itch.io": {
+   "mediana": 55.73277154485129,
+   "media": 214.4502592909906,
+   "p90": 452.69715085158924
+  },
+  "Donaciones": {
+   "mediana": 191.5498014621867,
+   "media": 265.32233205187674,
+   "p90": 584.9560541202126
+  },
+  "Colegios": {
+   "mediana": 2916.9076442605,
+   "media": 3136.7016319997338,
+   "p90": 5004.587107717529
+  },
+  "Convocatorias": {
+   "mediana": 0,
+   "media": 2285.8889964244704,
+   "p90": 8989.54251812181
   }
  }
 }

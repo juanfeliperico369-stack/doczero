@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 4.0.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 4.1.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -21,15 +21,15 @@ Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CO
 | Pilar | Qué significa | Cómo se nota |
 |---|---|---|
 | **Química real** | Valencias, fórmulas, reacciones balanceadas, energías nucleares, código genético y espectros reales (aproximados donde haga falta) | Nada de «magia»: si un compuesto no existe, se llama *híbrido* y se marca como ficción |
-| **Aprender haciendo** | Primero se juega, después se explica | Escuela para bebés, planos guía, cada error explica la regla rota |
+| **Aprender haciendo** | Primero se juega, después se explica | Escuela de ÉTER, planos guía, cada error explica la regla rota |
 | **De niño a experto** | Dificultad progresiva por temporada | Guiado → Aprendiz → Medio → Difícil → Experto (tabla `DIFF`) |
 | **Offline, y gratis si quieres** | Un solo HTML que funciona sin internet y en teléfonos modestos. Terminando el juego se consigue todo sin pagar | Página oficial y tiendas (§11) |
-| **Seguro para menores** | Sin datos personales; anuncios solo para niños y sin personalizar; sin rutas de síntesis; modo infantil | Ver §9 |
+| **Seguro para menores** | Sin datos personales; anuncios sin personalizar; sin rutas de síntesis; modo educativo | Ver §9 |
 | **Una nave que se camina** | Mundo 2D vectorial visto desde arriba, dibujado por código. Trazo grueso, colores vivos y espacio detrás | Se entra a cada cuarto caminando; nada de menús largos |
 
 ### 1.2 Público
 
-- **Principal:** de 10 a 16 años (desde el final de primaria hasta el bachillerato) que ven química por primera vez.
+- **Principal:** de 13 años en adelante (decisión del autor, 24‑dic: por la historia). Con el modo educativo sirve en clase.
 - **Secundario:** docentes de ciencias que quieren una herramienta lista para clase, y adultos curiosos.
 - **Accesible para menores de 10:** la Escuela de ÉTER y los niveles guiados permiten jugar sin leer mucho. La voz lee los textos en voz alta.
 
@@ -238,17 +238,19 @@ En el Espejo del camarote se cambian nombre, piel, peinado, pelo, ojos, traje, a
 - **Interfaz** (`src/arcade.css`): paneles azul noche, botones con canto y respuesta al tocarlos, amarillo para avanzar. Cinco temas: Nave, Atardecer, Bosque, Cuaderno y Neón.
 - **Cada cuarto tiene su color** y sus muebles; se reconoce sin leer el letrero.
 - **Tipografía:** «Titulos» (TeX Gyre Heros Condensed Bold) e Inter.
+- **Novela gráfica (4.1):** papel, trama de puntos, trazo que tiembla y onomatopeyas. El dibujo cambia con cada temporada (`src/tinta.js`, `src/tinta.css`). Doc es siempre un científico adulto.
+- **Ocho idiomas:** español e inglés completos; pt, fr, de, ru, zh y ja con historia, menús, sustancias y tres primeros niveles (`src/idiomas/`).
 - **Horizontal primero;** en vertical el juego propone girar y se puede seguir.
 - **Accesibilidad:** letra grande, alto contraste, sin animaciones y control izquierdo o derecho.
 
 ## 8. Audio
 
-Música procedural (Web Audio) que cambia con el estado: menú, laboratorio, batalla y destilación. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
+Música procedural (Web Audio): 18 temas, uno por temporada y por situación, con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
 
 ## 9. Reglas de contenido y seguridad (obligatorias)
 
 1. **Medicinas y drogas legales:** se pueden construir, con información real de efectos, dosis segura en general y riesgos. Siempre con la nota «educativo, no consejo médico».
-2. **Sustancias oscuras (El Espejo, decisión del autor del 24‑dic):** se pueden crear como rompecabezas de átomos, con su escena de reflexión, el daño real y dónde está la salida. En modo infantil no aparecen.
+2. **Sustancias oscuras (El Espejo, decisión del autor del 24‑dic):** se pueden crear como rompecabezas de átomos, con su escena de reflexión, el daño real y dónde está la salida. En el modo educativo no aparecen.
 3. **Prohibido, sin excepción:** rutas de síntesis, precursores, cantidades, condiciones o purificación de sustancias controladas o peligrosas. Las sustancias de El Espejo nunca tienen reacción en `REACTIONS`. No se agregan agentes nerviosos ni otras armas químicas modernas, ni explosivos.
 4. **Patógenos y edición genética:** solo como concepto. Nada de cultivo, obtención ni «mejora de función».
 5. **La ficción se marca** como ficción.
@@ -269,11 +271,11 @@ La edición Lab se integró en el juego en la 4.0. `/doczero/lab/` redirige y la
 | `web` | Página oficial | Gratis | Todo abierto, un anuncio por nivel, donación, descargas y enlaces a tiendas |
 | `pc` | Descarga gratis para Windows, Mac y Linux | Gratis | Igual que la web |
 | `tienda` | Google Play e iOS | Gratis | Se abre por etapas, un anuncio por nivel, objetos sueltos y **versión completa por 2,99 USD** |
-| `premium` | Steam, Epic, Microsoft Store y Amazon | 2,99 USD | Sin anuncios y todo abierto |
+| `premium` | Steam, Epic, Microsoft Store e itch.io | 2,99 USD | Sin anuncios y todo abierto |
 
 ## 12. Hoja de ruta
 
-El contenido está completo (100 niveles). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`ESTRATEGIA_Y_LANZAMIENTO.md`](estrategia/ESTRATEGIA_Y_LANZAMIENTO.md) §0.
+El contenido está completo (100 niveles). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`PLAN_DE_LANZAMIENTO.md`](estrategia/PLAN_DE_LANZAMIENTO.md).
 
 ## 13. Glosario
 

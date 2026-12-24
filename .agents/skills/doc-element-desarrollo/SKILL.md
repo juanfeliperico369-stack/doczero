@@ -1,6 +1,6 @@
 ---
 name: doc-element-desarrollo
-description: Trabajar en el código y el contenido de Doc Element (juego educativo de química, repositorio doczero) - estructura de src/, compilación a un solo HTML en cuatro canales (web, pc, tienda, premium), cómo agregar compuestos, reacciones, problemas, temporadas y batallas, el modo infantil, las reglas de seguridad de contenido y las pruebas (bot y auditoría). Úsala antes de leer, cambiar, probar o publicar Doc Element.
+description: Trabajar en el código y el contenido de Doc Element (juego educativo de química, repositorio doczero) - estructura de src/, compilación a un solo HTML en cuatro canales (web, pc, tienda, premium), cómo agregar compuestos, reacciones, problemas, temporadas y batallas, el modo educativo, los idiomas, las reglas de seguridad de contenido y las pruebas (bot y auditoría). Úsala antes de leer, cambiar, probar o publicar Doc Element.
 ---
 # Doc Element · desarrollo
 
@@ -14,7 +14,8 @@ description: Trabajar en el código y el contenido de Doc Element (juego educati
    - Temporada nueva: archivo `src/seasonN.js` **dentro de una función** (las temporadas 3–5 declaran `g`, `o`, `e`, `ob` globales), 10 niveles + 10 `DIFF`, `STORY.sNi/sNe`; luego en `ui.js`: `SEASON()`, intro al entrar al primer nivel, episodios, `ending`, logro `tN`, `CREW`; y `rankOf` en `engine.js`.
    - Batalla imposible según el bot → baja `hp` (≈ hp × 0,8 / daño) o cambia `w`/`h`. Brote nuevo → `node tools/epi-solver.cjs` da `sol` (deja `save` 2 por debajo del mejor).
 4. **Reglas que no se rompen:** partidas viejas cargan (`sanitize` en `engine.js` con listas blancas; un ajuste nuevo va en `newState().set`), escapar todo texto externo con `esc()`, créditos «One Zero por Infinite Tree», nada de llaves ni datos personales en git.
-5. **Seguridad de contenido (Biblia §9):** química real; nada de rutas de síntesis, cantidades ni purificación de sustancias controladas; las sustancias oscuras solo en `src/sombra.js` (El Espejo): estructura y reflexión, sin reacción en `REACTIONS`, sin agentes nerviosos ni explosivos; organismos como bloques abstractos. Si tocas textos de la temporada 2, revisa `src/kids.js` (modo infantil) y su prueba en `src/test.js`.
+5. **Seguridad de contenido (Biblia §9):** química real; nada de rutas de síntesis, cantidades ni purificación de sustancias controladas; las sustancias oscuras solo en `src/sombra.js` (El Espejo): estructura y reflexión, sin reacción en `REACTIONS`, sin agentes nerviosos ni explosivos; organismos como bloques abstractos. Si tocas textos de la temporada 2, revisa `src/kids.js` (modo educativo) y su prueba en `src/test.js`.
 6. **Canales y economía:** `src/eco.js`. Todo objeto nuevo lleva nivel en que se regala y motivo en la historia; nada es solo de pago. Anuncios: uno por nivel.
    **Mundo:** `world.js`, `figuras.js`, `nave.js`. **Retos** `d`/`v`/`n`: `retos.js`; se escriben con las ayudas `PX` de `season7.js`.
+   **Dibujo:** `tinta.js` y `tinta.css`. **Idiomas:** `node tools/idiomas.mjs` (cobertura; `faltan <lengua> <n> <grupo>` saca los textos por traducir a `dist/idiomas/`). **Historia:** `node tools/historia.mjs`.
 7. **Al terminar:** entrada breve en `docs/BITACORA.md`, estado en `docs/RELEVO.md` §0b (✅/🔄/⏳) y `docs/coordinacion/`.

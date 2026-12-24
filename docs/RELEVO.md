@@ -1,4 +1,4 @@
-# Reporte de relevo · Doc Element 4.0.0
+# Reporte de relevo · Doc Element 4.1.0
 
 **Para la persona o la IA que continúe el proyecto** · 24 de diciembre de 2026 (antes: 20‑dic, v3.5.0)
 
@@ -25,7 +25,12 @@
 | 8 | Anuncios y compras reales: el código está; faltan los identificadores y el complemento nativo | 🔄 En proceso |
 | 9 | Prueba con personas y en teléfonos, Mac y Windows reales | ⏳ No completado |
 | 10 | Firma del autor, cuentas de tiendas, iOS | ⏳ No completado (solo el autor) |
-| 11 | Versión en inglés | ⏳ No completado |
+| 11 | Idiomas: español e inglés completos | ✅ Completado |
+| 11b | Portugués, francés, alemán, ruso, chino y japonés: historia, menús, sustancias y niveles 1–3 (39 %). Faltan retos, lecciones y reacciones; hoy salen en inglés | 🔄 En proceso |
+| 12 | Novela gráfica, Doc adulto, 13+, modo educativo, ajustes por pestañas y 18 temas de música | ✅ Completado |
+| 13 | Documentos: historia completa, plan de negocios, simulación, lanzamiento y lista del autor | ✅ Completado |
+| 14 | Repositorio privado con código y documentos; en el público solo el juego | 🔄 En proceso |
+| 15 | Cambios que pida el autor después de leer la historia | ⏳ No completado |
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
 
@@ -35,13 +40,13 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 |---|---|
 | Juego | 10 temporadas, 100 niveles, 1000 problemas, 160 compuestos, 14 cuartos, 7 tripulantes |
 | Ediciones | Una sola. Canales `web`, `pc`, `tienda` y `premium` (Biblia §11) |
-| Pruebas | `node tools/bot.mjs 6`: 1000/1000, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
+| Pruebas | `node tools/bot.mjs 1`: 1000/1000, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/`; descargas en `…/descargas/`; `…/lab/` redirige |
-| Android | APK 4.0.0 con firma de prueba. **No se ha probado en un teléfono físico** |
+| Android | APK 4.1.0 con firma de prueba. **No se ha probado en un teléfono físico** |
 | PC | Zip de Windows, Mac y Linux (`tools/pc.mjs`). Linux abre y carga; **Windows y Mac no se han probado en un equipo real**. Sin firma comercial |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
-| Estrategia | `docs/estrategia/`: investigación, simulación y plan de lanzamiento |
+| Estrategia | `docs/estrategia/`: plan de negocios, simulación, lanzamiento e investigación. Lista del autor en `docs/LO-QUE-DEBES-HACER-Y-SABER.md` |
 
 ## 2. Dónde está cada cosa
 
@@ -53,6 +58,8 @@ tools/pc.mjs         node tools/pc.mjs [pc|premium] [win|mac|macintel|linux]
 tools/bot.mjs        node tools/bot.mjs 6
 tools/seguridad.mjs  auditoría
 tools/biblia.mjs     regenera docs/biblia/CONTENIDO.md
+tools/historia.mjs   regenera docs/historia/HISTORIA-COMPLETA.md
+tools/idiomas.mjs    cobertura y textos por traducir
 tools/assets.mjs     íconos y tarjeta para compartir, con el dibujo del juego
 tools/descargas.py   página de descargas de gh-pages
 tools/evidencias.mjs regenera docs/legal/EVIDENCIAS.md
@@ -94,7 +101,7 @@ docs/                biblia, guía, bitácora, legal, estrategia y coordinación
 1. Firmar el APK/AAB con su llave (§3).
 2. Cuentas de tiendas y sus identificadores. En `src/data.js`: `ADMOB`, `IAP: true`, `STORES` y `DONATE_URL`. Hasta entonces la tienda dice «Muy pronto» y no cobra.
 3. Complementos nativos al compilar para tiendas: `@capacitor-community/admob` y `@capgo/native-purchases`. **No están instalados ni probados.** Ids de producto: `docelement.full` y `docelement.<categoría>.<valor>`.
-4. Probar en un Android, un Windows y un Mac reales, y con 5 niños y 2 docentes.
+4. Probar en un Android, un Windows y un Mac reales, y con 5 personas de más de 13 años y 2 docentes.
 5. Marca en la SIC y derechos de autor en la DNDA (`docs/legal/`).
 6. Protección de ramas y alertas en GitHub (`SECURITY.md`).
 
