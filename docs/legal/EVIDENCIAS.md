@@ -1,6 +1,6 @@
 # Evidencias de autoría y fecha · Doc Element
 
-> Generado por `node tools/evidencias.mjs` el 2026-12-16. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
+> Generado por `node tools/evidencias.mjs` el 2026-12-24. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
 
 ## 1. Historial de versiones (rama principal)
 
@@ -21,6 +21,18 @@
 | `418bad9` | 2026-11-12 09:04:00 | Doc Element v3.3: la tripulación, logros y voz |
 | `8b9f772` | 2026-12-16 00:11:40 | Doc Element v3.4: seguridad, edición Lab, documentación completa y publicación |
 | `61f5eba` | 2026-12-16 00:13:58 | Descargas en GitHub Pages, huellas actualizadas y guía de publicación |
+| `74e4082` | 2026-12-16 00:14:46 | Seguridad: aclarar qué ajustes de GitHub debe activar el dueño |
+| `7c823f7` | 2026-12-20 03:32:40 | Doc Element v3.5.0: Temporada 6 «Génesis», modo infantil, Contrarreloj Lab y seguridad automática |
+| `d8b789f` | 2026-12-20 04:13:44 | Kit de skills y plugins para cualquier IA (desde el motor, 20-dic) |
+| `5a5848e` | 2026-12-21 05:15:03 | Skills del proyecto y del método del autor, instrucciones por IA |
+| `fbd17c4` | 2026-12-21 06:23:39 | Lab: Expedición (5 problemas al azar, 3 vidas, racha) e investigación de juegos parecidos (fase D) |
+| `dec4585` | 2026-12-21 18:49:46 | Lab: medallas de eficiencia (sin pistas, sin deshacer, veloz) |
+| `2d02ba1` | 2026-12-21 23:40:18 | Frascos: Diario de descubrimientos con huecos (reemplaza la pestaña Organismos rota) |
+| `998cd3f` | 2026-12-22 00:14:50 | Lab: editor de retos para docentes con código para compartir |
+| `a807e6c` | 2026-12-22 00:21:03 | Descargas 3.5.0 y relevo: web publicada y APK con firma de prueba |
+| `d3e632e` | 2026-12-22 11:10:29 | Merge pull request #4 from juanfeliperico369-stack/ia/claude/kit-skills-20261220 |
+| `b45b987` | 2026-12-24 22:27:07 | Doc Element 4.0.0: la nave se camina, 100 niveles, tabla y recetas, El Espejo, tienda y canales |
+| `52c7c43` | 2026-12-24 22:30:08 | Publicación 4.0: página de descargas, programas de PC a un clic del autor y baja de la antigua Lab |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -40,6 +52,9 @@
 | `b6874ee` | 2026-11-12 09:05:44 | Doc Element v3.3.0: la tripulación, logros y voz |
 | `d523ff6` | 2026-12-16 00:11:53 | Doc Element v3.4.0: edición Original en la raíz y edición Lab en /lab/ |
 | `ecb016c` | 2026-12-16 00:13:49 | Descargas: APK firmados, HTML, apps web y documentos con huellas SHA-256 |
+| `0b04b59` | 2026-12-16 00:14:50 | Documentos PDF actualizados |
+| `36b506e` | 2026-12-22 00:12:43 | Doc Element v3.5.0: Original en la raíz, Lab en /lab/ y descargas con APK de prueba |
+| `0f353d1` | 2026-12-22 00:19:32 | Publicar Doc Element 3.5.0 (Original y Lab) y descargas |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -48,17 +63,25 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
 | DocElement-Lab-v3.4.0-web.zip | 702 KB | `2d36de9e94b76eb4b519c1d046febacffbde7c3dd20ae1fe82261be8d63714f2` |
-| DocElement-Lab-v3.4.0.aab | 4380 KB | `7712169b15bebbb0501d72ece5e4fe7965f694429c9d37df3cadf985b7773168` |
 | DocElement-Lab-v3.4.0.apk | 4566 KB | `c7f1eec7a2347c155a9a71857b3a0bd8f6d37d19db41418f5938fef85b7b77e0` |
 | DocElement-Lab-v3.4.0.html | 763 KB | `dad18e79d5da3dacac79ad1b37f44c73f05e3a491d963f4b9615d696151f857c` |
+| DocElement-Lab-v3.5.0-debug.apk | 5502 KB | `d4c000b9aa32cecbabfcc29d70cf07f27db5f2ec6c39c67a5c90375a7c1f112e` |
+| DocElement-Lab-v3.5.0-prueba.apk | 5500 KB | `662c2fc5f05124b8129a2150dfbd97d187e25cf631646fc7141cc75d5f3575c3` |
+| DocElement-Lab-v3.5.0-web.zip | 719 KB | `ad4f0a6d1ac9d94ac79dbc0e526188c3a4ff082f98d9e0829618bad5650f0bf6` |
+| DocElement-Lab-v3.5.0.html | 815 KB | `10bfc94dbb5f5711516971099c093232dc5d0caedf5dd66bc1f44b46f0bae359` |
 | DocElement-v3.3.0-web.zip | 667 KB | `0440b8e06d3ca9a7b73d708db79ba105abc80e6cdaac2c5da4201f1ba7ff2eb3` |
-| DocElement-v3.3.0.aab | 4304 KB | `dfe85378eb4bde1edb67c7644252b5c9bed74a42922010d0dd218477e3cb36c3` |
 | DocElement-v3.3.0.apk | 4489 KB | `7e72987bb04d77b6e219affd709daff8beb492bd0d01575e0f55c12f6291e00c` |
 | DocElement-v3.3.0.html | 746 KB | `8953e2b1eab610ec8316cc3ba5ae2e4f344ee81020072baaca61f4eb2daef5d6` |
 | DocElement-v3.4.0-web.zip | 845 KB | `c8042989a35cb5b2312920db72f7fedccca070602f9d1ea6b43e421bb0e148ab` |
-| DocElement-v3.4.0.aab | 4482 KB | `cf77e3b2cc302e87f7318afb5b9eb6040b3d885e55f6e36b8d18d28d53960c18` |
 | DocElement-v3.4.0.apk | 4668 KB | `fc1d2e86141abe89ac540fbb16924f28220aad8b196b591c40e512f9144b556e` |
 | DocElement-v3.4.0.html | 763 KB | `13aa5df75a84f0a0e1dd87dc19ca9efdea7222a189ea112f771765e6a2e43f1e` |
+| DocElement-v3.5.0-debug.apk | 5600 KB | `f60bb643ccaa9853bcbc7d93e5cf987767c84adb3447d2b56e1e08a946073638` |
+| DocElement-v3.5.0-prueba.apk | 5599 KB | `737ec05f818e043568abe726f8e0bf72a57ce2d03f6b8beef085fc66679cbf40` |
+| DocElement-v3.5.0-web.zip | 862 KB | `a66c8088f53f6be9c890d34bc1613b3133d8152ade71f7728340c721669f4dc9` |
+| DocElement-v3.5.0.html | 815 KB | `0dbae6343402ecbe38a791f6771f91dd55bc55e27305a9c19502f4a96c17dbbe` |
+| DocElement-v4.0.0-prueba.apk | 5854 KB | `4d96955366a3378b4a2dfc367c2fc15ea03e47f9bf7e0e60ab1ac5d66c1b07d3` |
+| DocElement-v4.0.0.html | 1074 KB | `6ae530e4f84a03a59faefbc97a357b50bdf2dc3e1ab1df9c3f2a1974617296c8` |
+| index.html | 10 KB | `5f0d04e41d5d9786b7ae12bc3ccdec062b3e9f10d7a9edc40265a318ae11014d` |
 
 ## 4. Certificados de firma de los APK
 
