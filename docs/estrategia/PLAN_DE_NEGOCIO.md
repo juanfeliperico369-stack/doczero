@@ -42,7 +42,7 @@
 - **Anuncios:** unos 32 USD en dos años en el caso del medio. En América Latina, mil anuncios pagan entre 1,5 y 4 USD ([Playio](https://blog.playio.co/mobile-game-ecpm-benchmarks-2026), [Playwire](https://www.playwire.com/blog/admob-ecpm-benchmarks-what-publishers-should-expect)). Salir sin anuncios los primeros meses cuesta muy poco y mejora las reseñas.
 - **Steam:** es una lotería. Cerca de 2 de cada 3 juegos de 2025 no llegaron a 1.000 USD y alrededor del 40 % no llegó a 100 ([PC Gamer](https://www.pcgamer.com/games/with-over-13-000-new-games-on-steam-this-year-so-far-over-a-third-of-them-havent-even-made-enough-to-break-even-on-valves-submission-fee), [Steam Page Analyzer](https://www.steampageanalyzer.com/blog/median-steam-game-2026)).
 - **Colegios:** es la fuente más fuerte, y también el supuesto **menos comprobado**. Supone cerca de seis colegios por año a unos 200 USD. Si no visitas colegios, tu plan real es el B.
-- **Convocatorias:** 15 % de probabilidad al año. La mitad de las veces suma cero.
+- **Convocatorias:** 15 % de probabilidad al año. En 7 de cada 10 escenarios no se gana ninguna en los dos años.
 
 ## 4. Lo que hay que gastar
 

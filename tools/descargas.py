@@ -26,6 +26,6 @@ page = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name
 {PC('linux', 'Linux', 'Ábrelo con tu navegador. Pantalla completa con F11.')}
 <section id="iphone"><h2>iPhone y iPad</h2><p>Abre <a href="../">el juego</a> en Safari, toca Compartir y luego «Agregar a inicio». Después funciona sin internet.</p></section></div>
 <h2>Verificar archivos</h2><p class="s">Compara la huella: <code>sha256sum</code> en Linux, <code>shasum -a 256</code> en Mac, <code>certutil -hashfile archivo SHA256</code> en Windows.</p>{tabla([(f'DocElement-v{V}-prueba.apk', 'Android (APK, firma de prueba)'), (W, 'Juego en un solo archivo HTML')])}
-<details><summary>Versiones anteriores</summary>{tabla(anteriores)}</details>
+{'<details><summary>Versiones anteriores</summary>' + tabla(anteriores) + '</details>' if anteriores else ''}
 <p class="s">© 2026 One Zero · Infinite Tree. Todos los derechos reservados. Uso personal y educativo sin fines de lucro (ver LICENSE en el repositorio).</p></main></body></html>'''
 open(os.path.join(G, 'index.html'), 'w', encoding='utf-8').write(page); print('descargas/index.html listo')
