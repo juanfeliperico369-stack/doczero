@@ -37,19 +37,21 @@ if (lang !== 'es') {
   K0.forEach((k, i) => { const v = T[i] || E[i]; if (!v) return; if (k.includes('{}')) { const q = k.split('{}'); PT.push([q[0].slice(0, 3), new RegExp('^' + q.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)') + '$', 's'), v, q[0].length + q.join('').length]); } else M.set(k, v); });
   PT.sort((a, b) => b[3] - a[3]); // primero las más específicas
 }
+const SUF = /^(ru|zh|ja|ko|de)$/.test(lang);
+const CJK = /^(zh|ja)$/.test(lang);
 const LET = /[a-záéíóúñü]{2}/i;
 /* traduce un texto; conserva los espacios de los lados */
 function t(s, deep = 0) {
   if (lang === 'es' || typeof s !== 'string' || !LET.test(s)) return s; const k = nz(s), pre = /^\s*/.exec(s)[0], post = /\s*$/.exec(s)[0]; let v = M.get(k);
   if (v === undefined) { v = memo.get(k); if (v === undefined) {
-    if (deep < 3) for (const [h, re, tr] of PT) { if (h && !k.startsWith(h)) continue; const m = re.exec(k); if (!m) continue; let i = 1; v = tr.replace(/\{(\d?)\}/g, (_, n) => t(m[n ? +n : i++] || '', deep + 1)); break; }
+    if (deep < 3) for (const [h, re, tr] of PT) { if (h && !k.startsWith(h)) continue; const m = re.exec(k); if (!m) continue; let i = 1; v = tr.replace(/\{(\d?)\}/g, (_, n) => { const x = m[n ? +n : i++] || ''; return SUF && /^e?s$/.test(x) ? '' : t(x, deep + 1); }); break; } // la «s» del plural no pasa a ruso, chino, japonés, coreano ni alemán
     if (v === undefined && /^[¡¿"«(]*[a-záéíóúñ]/.test(k)) { const c = M.get(k[0].toUpperCase() + k.slice(1)); if (c) v = c[0].toLowerCase() + c.slice(1); } // «forja» por «Forja»
     if (v === undefined && k.length > 3 && k === k.toUpperCase()) { const l = k.toLowerCase(), c = M.get(l[0].toUpperCase() + l.slice(1)) || M.get(l); if (c) v = c.toUpperCase(); } // «CRIOGENIA» por «Criogenia»
     if (v === undefined && deep < 2) { const q = /^([^a-záéíóúñ]{1,3} )(.+)$/i.exec(k), w = q ? null : k.split(/(: |, | · )/); // «⚛ Laboratorio», «Ojos: Visor»
       if (q) { const c = t(q[2], deep + 1); if (c !== q[2]) v = q[1] + c; } else if (w.length > 1 && w.length < 12) { const c = w.map((x, i) => i % 2 ? x : t(x, 2)).join(''); if (c !== k) v = c; }
       for (let i = k.indexOf('. '); v === undefined && i > 0; i = k.indexOf('. ', i + 1)) { const A1 = k.slice(0, i + 1), B1 = k.slice(i + 2), a1 = t(A1, 2), b1 = t(B1, 2); if (a1 !== A1 && b1 !== B1 || out.has(A1) && b1 !== B1) v = a1 + ' ' + b1; } }
     if (v === undefined) { if (!deep && !out.has(k)) miss.add(k); v = null; } if (memo.size > 4000) memo.clear(); memo.set(k, v); } }
-  if (v == null) return s; if (!deep && out.size < 20000) out.add(nz(v)); return pre + v + post;
+  if (v == null) return s; if (!deep && out.size < 20000) out.add(nz(v)); return (/^[,.;:!?、。，；：！？)]/.test(v) || CJK && !/^[\w⚡🪙]/.test(v) ? '' : pre) + v + (CJK && !/[\w]$/.test(v) ? '' : post);
 }
 /* recorre datos y cambia en su sitio los textos que estén en el diccionario (los identificadores no están) */
 function walk(o, seen = new Set()) { if (!o || typeof o !== 'object' || seen.has(o)) return o; seen.add(o); for (const k in o) { const v = o[k]; if (typeof v === 'string') { const x = v.length > 1 && M.get(nz(v)); if (x) { o[k] = x; out.add(nz(x)); } } else if (typeof v === 'object') walk(v, seen); } return o; }

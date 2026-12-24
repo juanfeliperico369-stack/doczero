@@ -1175,12 +1175,13 @@ function tick(dt) {
   regen += dt; if (regen >= 2) { regen = 0; if (S.en < 100) { S.en++; hud(); } }
 }
 let anaT = 0, sceT = 0; let tinT = 0;
+let wdt = 0;
 function frame(t) {
   if (S.set.f30 && t - last < 30) return requestAnimationFrame(frame);
   DE.set.meter((t - (last || t)) / 1000); const dt = Math.min(.1, (t - (last || t)) / 1000); last = t;
   if (!TEST) tick(dt);
   if (DE.school) DE.school.frame(t);
-  if (TAB === 'nave') DE.world.frame(dt); DE.retos.frame();
+  if (TAB === 'nave' && !document.getElementById('story')) { wdt += dt; if (wdt > .03 || !(DE.set.slow || !$('#ov').hidden || document.getElementById('cover'))) { DE.world.frame(Math.min(.1, wdt)); wdt = 0; } } DE.retos.frame(); // detrás de una ventana o de la portada bastan 30 cuadros; detrás del cómic, ninguno
   if (DE.audio.on && (sceT -= dt) < 0) { sceT = .25; DE.audio.go(scene()); }
   if ((tinT -= dt) < 0) { tinT = .5; DE.tinta.apply(); }
   if (TAB === 'lab' && Lab.mode === 'mol' && (Lab.dirty || Lab.ghost || Lab.sel != null || t / 1000 < Lab.animT || BT)) { const d = Lab.dirty; Lab.dirty = false; draw(); if (d || (anaT += dt) > .5) { anaT = 0; analysis(); if (MIS && MIS.p.k === 'm' && d) renderSide(); } }

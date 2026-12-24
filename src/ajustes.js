@@ -18,7 +18,7 @@ const PG = {
    <div class="row"><button class="btn gh sm" data-act="guide">📖 Guía</button><button class="btn gh sm" data-act="school">⚗ Química desde cero</button></div>`,
   pan: () => `${seg('cal', 'Calidad', ['Auto', 'Ahorro', 'Media', 'Alta'], 'Auto baja el detalle si el equipo va lento.')}${sw('f30', 'Ahorrar batería', 'Dibuja a 30 cuadros por segundo.')}${sw('tin', 'Tinta viva', 'El trazo tiembla como en un cómic dibujado a mano, con onomatopeyas.')}${sw('shk', 'Sacudidas de cámara', 'Al recibir golpes o explosiones.')}${sw('big', 'Letra grande', 'Textos y botones más grandes.')}${sw('hc', 'Alto contraste', 'Textos secundarios más claros.')}${sw('calm', 'Sin animaciones', 'Quita los movimientos de la interfaz.')}
    <div class="row"><button class="btn gh sm" data-act="fs">⛶ Pantalla completa</button><button class="btn gh sm" data-act="shop" data-arg="theme">🎨 Color de la interfaz</button></div>`,
-  idi: () => `<p class="m sm">El juego se reinicia en el idioma nuevo. Tu partida no cambia.</p><div class="langs">${DE.i18n.LANGS.map(l => `<button class="${DE.i18n.lang === l[0] ? 'on' : ''}" data-act="lang" data-arg="${l[0]}" lang="${l[0]}" translate="no">${l[1]}</button>`).join('')}</div>`,
+  idi: () => `<p class="m sm">El juego se reinicia en el idioma nuevo. Tu partida no cambia.</p><div class="langs">${DE.i18n.LANGS.map(l => `<button class="${DE.i18n.lang === l[0] ? 'on' : ''}" data-act="lang" data-arg="${l[0]}" lang="${l[0]}" translate="no">${l[1]}</button>`).join('')}</div><p class="m sm">Español e inglés están completos. En los demás idiomas están traducidos la historia, los menús, las sustancias y los primeros niveles; las lecciones y los retos avanzados salen en inglés.</p>`,
   edu: () => `<p class="m sm">Doc Element es para mayores de 13 años. Para una clase o para jugar en familia, usa el modo educativo.</p>${sw('kids', 'Modo educativo', 'Quita las menciones a drogas, alcohol y tabaco de la temporada 2, cierra El Espejo y no muestra anuncios. Mismos retos.')}${sw('aula', 'Modo aula', 'Abre todos los niveles y elementos en el equipo del profe.')}
    <div class="row"><button class="btn gh sm" data-act="labAbout">🎓 Herramientas para docentes</button><button class="btn gh sm" data-act="report">⇩ Informe (CSV)</button><button class="btn gh sm" data-act="cards">🃏 Cartas para imprimir</button></div><p class="m sm">El informe anota intentos, pistas y tiempos. Solo se guarda en este equipo.</p>`,
   par: () => `<div class="pst"><span><b>${DE.totalStars(S())}</b> ★ de 3000</span><span><b>${Object.keys(S().prog).length}</b> retos resueltos</span><span><b>${Object.keys(S().el).length}</b> elementos</span></div><p class="m sm">Tu partida es tuya y vive en este equipo. Guárdala en un archivo para pasarla a otro.</p>
@@ -34,14 +34,15 @@ function sheet(t) {
   const f = $('#impF'); if (f) f.addEventListener('change', e => K().importSave(e.target.files[0]));
 }
 /* ---------- calidad: cuántos píxeles se dibujan · auto mide la fluidez y baja un escalón si hace falta ---------- */
-let lv = 2, acc = 0, n = 0;
+let lv = 2, acc = 0, n = 0, warm = 0, slow = 0;
 const dpr = () => Math.min([2, 1, 1.5, 2][S().set.cal] || 2, S().set.cal ? 9 : [1, 1.5, 2][lv], window.devicePixelRatio || 1);
-function meter(dt) { if (S().set.cal || S().set.f30 || dt <= 0 || dt > .09) return; acc += dt; n++; if (n >= 90) { const ms = acc / n * 1000; if (ms > 24 && lv > 0) lv--; acc = 0; n = 0; } }
+function meter(dt) { if (S().set.cal || S().set.f30 || dt <= 0 || dt > .6) return; acc += dt; n++; if (acc < 2 || n < 12) return; const ms = acc / n * 1000; acc = 0; n = 0; if (!warm) { warm = 1; return; } // los dos primeros segundos son de carga y no cuentan
+  if (ms > 24 && lv > 0) { lv--; K().resize(); } else if (ms > 30) slow = 1; }
 function apply() { const s = S().set, b = document.body.classList; b.toggle('a-izq', !!s.izq); if (DE.lab) DE.lab.apply(); DE.tinta.apply(); A().volume(); }
 Object.assign(DE.ACTX = DE.ACTX || {}, {
   settings: t => sheet(t), song: x => { A().solo(A().solo_() === x ? '' : x); sheet(); },
   setN: a => { const [k, v] = a.split(','); S().set[k] = +v; K().save(); sheet(); apply(); K().resize(); },
   lang: l => DE.i18n.change(l)
 });
-DE.set = { sheet, dpr, meter, apply };
+DE.set = { sheet, dpr, meter, apply, get slow() { return slow; } };
 })();

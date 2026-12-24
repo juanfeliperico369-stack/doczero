@@ -872,6 +872,7 @@ Textos secundarios más claros.
 Sin animaciones
 Quita los movimientos de la interfaz.
 El juego se reinicia en el idioma nuevo. Tu partida no cambia.
+Español e inglés están completos. En los demás idiomas están traducidos la historia, los menús, las sustancias y los primeros niveles; las lecciones y los retos avanzados salen en inglés.
 Doc Element es para mayores de 13 años. Para una clase o para jugar en familia, usa el modo educativo.
 🎓 Herramientas para docentes
 ⇩ Informe (CSV)
