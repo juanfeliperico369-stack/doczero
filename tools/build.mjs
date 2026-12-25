@@ -19,7 +19,7 @@ const mini = (s, loader) => esb ? esb.transformSync(s, { loader, minify: true, c
 const data = r('src/data.js').toString().replace("CANAL: 'web'", "CANAL: '" + (CANAL === 'pc' ? 'web' : CANAL) + "'");
 const VERSION = data.match(/VERSION: '([^']+)'/)[1], URL0 = data.match(/URL: '([^']+)'/)[1];
 const NAME = 'Doc Element';
-const css = mini((r('src/style.css').toString() + r('src/arcade.css').toString() + r('src/tinta.css').toString()).replace('__TITULOS__', r('src/fonts/titulos.woff').toString('base64')).replace('__CUERPO__', r('src/fonts/cuerpo.woff2').toString('base64')), 'css');
+const css = mini((r('src/style.css').toString() + r('src/arcade.css').toString() + r('src/tinta.css').toString()).replace(/__(TITULOS|TEXTO500|TEXTO800|SIGNOS)__/g, (_, n) => r('src/fonts/' + n.toLowerCase() + '.woff2').toString('base64')), 'css');
 const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'i18n.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'season6.js', 'season7.js', 'season8.js', 'season9.js', 'season10.js', 'sombra.js', 'engine.js', 'audio.js', 'recetas.js', 'chars.js', 'ship.js', 'figuras.js', 'tinta.js', 'world.js', 'nave.js', 'ajustes.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'retos.js', 'eco.js', 'school.js', 'kids.js', 'lab.js', 'test.js'];
 /* idiomas: es.txt son las claves; cada idioma va comprimido, alineado línea por línea con ellas (src/i18n.js los abre) */
 const keys = r('src/idiomas/es.txt').toString().split('\n'), z = s => deflateRawSync(Buffer.from(s), { level: 9 }).toString('base64');

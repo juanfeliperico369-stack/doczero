@@ -3,7 +3,7 @@
    Bordes de pincel (radios desiguales), sombras duras, papel, tramas de imprenta y letreros torcidos.
    --t1 y --t2 son las dos tintas de la temporada (las pone src/tinta.js).
    ===================================================================== */
-:root{--pap:#f1e6cd;--tin:#12121f;--t1:#2f9fd0;--t2:#ffc93c;
+:root{--pap:#f1e6cd;--tin:#12121f;--t1:#2f9fd0;--t2:#f0b435;
 --w1:255px 14px 225px 12px/12px 225px 14px 255px;--w2:12px 225px 14px 255px/255px 14px 225px 12px;--w3:18px 190px 10px 210px/190px 12px 230px 16px;
 --dots:radial-gradient(circle at 25% 25%,rgba(8,8,20,.3) 0 1.3px,transparent 1.6px),radial-gradient(circle at 75% 75%,rgba(8,8,20,.3) 0 1.3px,transparent 1.6px);
 --hat:repeating-linear-gradient(-45deg,rgba(8,8,20,.26) 0 1.4px,transparent 1.4px 5px);--ton:var(--dots);--tsz:8px 8px}
@@ -77,5 +77,49 @@
 .hm-d{position:absolute!important;left:35%;bottom:-12%;height:112%;aspect-ratio:128/236;z-index:0!important;pointer-events:none}.hm-d .full{width:100%;height:100%}
 @media (orientation:portrait){.hm-d{left:auto;right:2%;top:3%;bottom:auto;height:46%}}
 .hm-d{left:40%}#comms #cNext{color:#8a2f1f;border-color:#8a2f1f;box-shadow:none}
-/* escrituras que la letra del título no trae: la del equipo, gruesa */
-.l-ru,.l-zh,.l-ja,.l-ko{--fd:"Arial Narrow",Impact,"Roboto Condensed","Noto Sans SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif}.l-ru .mega,.l-ru .btn,.l-ru h1,.l-zh .mega,.l-zh .btn,.l-zh h1,.l-ja .mega,.l-ja .btn,.l-ja h1,.l-ko .mega,.l-ko .btn,.l-ko h1{font-weight:800}.l-zh .mega,.l-ja .mega,.l-ko .mega{line-height:1.15}
+/* escrituras que la letra del título no trae: la del equipo, gruesa (el ruso sí la trae) */
+.l-zh,.l-ja,.l-ko{--fd:"Signos","Noto Sans SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif}.l-zh .mega,.l-zh .btn,.l-zh h1,.l-ja .mega,.l-ja .btn,.l-ja h1,.l-ko .mega,.l-ko .btn,.l-ko h1{font-weight:800}.l-zh .mega,.l-ja .mega,.l-ko .mega{line-height:1.15}
+
+/* =====================================================================
+   DOC ELEMENT 4.3 · TALLER: letra tallada (tools/letra.py), signos propios y tintas de imprenta.
+   Nada brilla: lo encendido se marca con tinta llena, contorno y sombra dura.
+   ===================================================================== */
+.mega,.btn,.syn,.fuse{letter-spacing:.012em}.btn{font-size:19px}.btn.sm{font-size:15.5px}
+.pag{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:800}
+/* portada: el emblema de la nave detrás del título */
+.cover.home{background:linear-gradient(97deg,#17343a 0 43%,transparent 43.4%)}
+.cover.home:after{background:var(--uro) center/contain no-repeat;opacity:.3;clip-path:none;inset:auto auto -34% -13%;width:min(52vw,96vh);height:min(52vw,96vh);transform:rotate(-8deg);mask-image:none}
+.hm-t h1{text-shadow:3px 3px 0 #0a1214,6px 7px 0 #d9563f;line-height:.84;letter-spacing:.01em}.hm-t h1 span{color:var(--amb)}.hm-s{color:var(--amb);text-transform:none;letter-spacing:0;font-size:15px}
+@media (orientation:portrait){.cover.home{background:linear-gradient(7deg,#17343a 0 52%,transparent 52.3%)}.cover.home:after{inset:auto -22% -12% auto;width:92vw;height:92vw}}
+/* mesa del laboratorio y botón de crear */
+.syn{border:4px solid var(--ol);background:var(--pri);box-shadow:4px 6px 0 var(--ol);color:var(--prit);font-size:26px}.syn .sico{background:var(--wht);border:3px solid var(--ol);color:#b8402f}.syn .sico:after{border:0}.inbattle .syn{background:#ef5f54;color:#fff}.inbattle .syn .sico{color:#b8402f}
+.at{background-color:#fbf2dd;color:#12121f;background-image:linear-gradient(transparent 0 66%,var(--c) 66.5%)}.at .s{color:#12121f;text-shadow:none;font-size:25px}.at span,.at small,.at .n,.at .z{color:#12121f}
+/* forja: anillo de hierro y remaches en vez de luces */
+.ring{border:3px solid var(--ol);opacity:.5}.ring.on{border-color:var(--amb);box-shadow:none;opacity:1}
+.port .slot,.port .slot.empty{background:var(--pn);box-shadow:3px 4px 0 var(--ol);border:4px solid var(--ol)}.port .slot:not(.empty){background:var(--c);color:#12121f}.port .slot:not(.empty) *{color:#12121f}.port .slot.empty{border-style:solid;border-color:var(--ol);color:var(--dim)}
+.port.flux{border:4px solid var(--ol);border-radius:14px 9px 16px 8px/9px 16px 8px 14px;background:var(--wht);box-shadow:3px 4px 0 var(--ol)}.port.flux span{color:#12121f;font-size:23px}.port.flux button{border:2px solid var(--ol);background:var(--btn);color:var(--wht)}
+.ptile{border:5px solid var(--ol);background:var(--c);box-shadow:5px 6px 0 var(--ol);border-radius:9px 16px 8px 18px/16px 8px 18px 9px;background-image:var(--hat)}.ptile b{color:#12121f;font-size:clamp(28px,9vh,54px)}.ptile span,.ptile small{color:#12121f;font-weight:800;font-size:11px}.ptile.q{background:var(--pn);border:4px dashed var(--pur)}.ptile.q b{color:var(--dim)}.ptile.q span{color:var(--dim)}
+.fuse{border:4px solid var(--ol);border-radius:var(--w1);background:var(--pri);box-shadow:4px 6px 0 var(--ol);color:var(--prit);font-size:27px}
+.nuc{background:var(--pn2)}.flog{background:var(--pn);border:2px solid var(--ol);border-radius:10px 6px 12px 7px}.eq,.forge .prev{background:var(--pn);border-color:var(--ol)}
+.panel{background:none;border:0;box-shadow:none}.boom{background:var(--amb);border-radius:0;width:26px;height:26px;clip-path:polygon(50% 0,58% 22%,74% 6%,73% 27%,96% 20%,83% 39%,100% 50%,82% 58%,95% 80%,72% 73%,71% 95%,57% 78%,46% 100%,40% 78%,22% 94%,26% 72%,3% 80%,17% 58%,0 46%,19% 39%,6% 16%,29% 27%,31% 5%,43% 22%);animation:boom .5s steps(6) forwards}.boom:after{content:"";position:absolute;inset:22%;background:#ef5f54;clip-path:inherit}.hl{text-shadow:none}
+/* tabla periódica: el número cabe aunque tenga tres cifras */
+.pt i{font-size:8.5px;left:3px;top:1px;letter-spacing:-.03em}.pt b{font-size:21px;padding:5px 0 0 3px}
+.btl .mega,.hb{letter-spacing:0}
+/* interfaz de neón (premio): conserva sus luces */
+.th-neon .btn,.th-neon .syn,.th-neon .fuse{box-shadow:var(--pglow)}
+.accel .rt{stroke:#c98a2b;stroke-width:15;stroke-dasharray:none;opacity:1;}.accel .ri{fill:var(--pn);stroke:var(--ol);stroke-width:5}.accel .mg{fill:#b9c4bd;stroke:var(--ol);stroke-width:3}.accel .inj{stroke:var(--ol);stroke-width:12;stroke-linecap:butt}.accel .pa,.accel .pb{stroke:var(--ol);stroke-width:2.5}
+.accel svg{overflow:visible}.accel .rt{outline:0}.accel.armed .glow{fill:none}
+.accel .rt0{fill:none;stroke:var(--ol);stroke-width:23}
+/* genética: fichas de cartón sobre papel milimetrado */
+.gbody{gap:9px;justify-content:center;background:var(--ton),var(--bg);background-size:var(--tsz),auto}.gbody .rule{border:3px solid var(--ol);background:var(--pap);color:var(--tin);border-radius:var(--w2);font-size:16px}
+.gt,.gb{border:3px solid var(--ol);border-radius:9px 5px 10px 6px/6px 10px 5px 9px;color:#12121f;box-shadow:2px 3px 0 var(--ol)}.gt{width:34px;height:42px;font-size:25px}.gt.cur{box-shadow:2px 5px 0 var(--ol)}.gt.next{background:var(--pn)}.gt.empty{background:var(--pn);color:var(--dim)}
+.gb{width:78px;height:66px;font-size:42px;background-image:var(--hat);box-shadow:3px 5px 0 var(--ol)}.gb:active{transform:translate(2px,3px);box-shadow:0 0 0 var(--ol)}
+@media (max-height:520px){.gt{width:28px;height:34px;font-size:21px}.gb{width:66px;height:52px;font-size:34px}}
+@media (orientation:portrait){.gt{width:27px;height:34px;font-size:20px}}
+.hm-t p{max-width:34ch}
+/* con tildes grandes, el título no pisa su rótulo */
+.sheet .pag+.mega,.sheet .pag+h2,.sheet .pag+h1{margin-top:7px}
+#rotate{background:var(--bg)}
+.sheet .pag+.mega,.sheet .pag+h2,.sheet .pag+h1{margin-top:15px}.cust .sec-t,.cust label{margin-top:12px;display:block}
+@media (orientation:portrait){.hm-t h1{font-size:min(23.5vw,170px)!important}.hm-s{background:var(--ol);padding:2px 9px;width:fit-content}.cover.home .hm-d{top:1%;height:42%}.fctl{flex-wrap:wrap}.fctl .fuse{flex:1 0 100%;max-width:none;margin-bottom:4px}}
+.pop{background:var(--ol);padding:3px 10px;font-size:21px;border-radius:var(--w2);z-index:6}

@@ -1,6 +1,6 @@
-# Reporte de relevo · Doc Element 4.2.1
+# Reporte de relevo · Doc Element 4.3.0
 
-**Para la persona o la IA que continúe el proyecto** · 24 de diciembre de 2026 (antes: 20‑dic, v3.5.0)
+**Para la persona o la IA que continúe el proyecto** · 25 de diciembre de 2026 (antes: 20‑dic, v3.5.0)
 
 ## 0. Cómo trabajamos (pedido del autor, 20‑dic, manda sobre todo)
 - Cuatro IA en relevo trabajan como una sola. No se auditan entre sí: lo nuevo se añade de inmediato y el autor avisa los fallos.
@@ -30,6 +30,7 @@
 | 12 | Novela gráfica, Doc adulto, 13+, modo educativo, ajustes por pestañas y 18 temas de música | ✅ Completado |
 | 12b | Música 4.2: instrumentos propios, partes A y B, reacción al peligro | ✅ Completado; falta que el autor la oiga |
 | 12c | Material de tiendas: portadas, capturas y tráiler en español e inglés (`tools/tienda.mjs`) | ✅ Completado; falta subirlo a las tiendas |
+| 12d | Diseño «Taller» 4.3: letras, íconos, emblema, tintas y detalle de personajes | ✅ Completado; falta la opinión del autor |
 | 13 | Documentos: historia completa, plan de negocios, simulación, lanzamiento y lista del autor | ✅ Completado |
 | 14 | Repositorio privado con código y documentos; en el público solo el juego | 🔄 En proceso |
 | 15 | Cambios que pida el autor después de leer la historia | ⏳ No completado |
@@ -44,7 +45,7 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 | Ediciones | Una sola. Canales `web`, `pc`, `tienda` y `premium` (Biblia §11) |
 | Pruebas | `node tools/bot.mjs 1`: 1000/1000, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/`; descargas en `…/descargas/`; `…/lab/` redirige |
-| Android | APK 4.2.1 con firma de prueba. **No se ha probado en un teléfono físico** |
+| Android | APK 4.3.0 con firma de prueba. **No se ha probado en un teléfono físico** |
 | PC | Zip de Windows, Mac y Linux (`tools/pc.mjs`). Linux abre y carga; **Windows y Mac no se han probado en un equipo real**. Sin firma comercial |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
@@ -62,6 +63,8 @@ tools/seguridad.mjs  auditoría
 tools/biblia.mjs     regenera docs/biblia/CONTENIDO.md
 tools/historia.mjs   regenera docs/historia/HISTORIA-COMPLETA.md
 tools/idiomas.mjs    cobertura y textos por traducir
+tools/letra.py       letras del juego (tools/signos.py: íconos)
+tools/tienda.mjs     portadas, capturas y tráiler
 tools/assets.mjs     íconos y tarjeta para compartir, con el dibujo del juego
 tools/descargas.py   página de descargas de gh-pages
 tools/evidencias.mjs regenera docs/legal/EVIDENCIAS.md

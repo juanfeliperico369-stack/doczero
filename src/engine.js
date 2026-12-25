@@ -40,7 +40,7 @@ function catOf(z) {
   if ((z >= 21 && z <= 30) || (z >= 39 && z <= 48) || (z >= 72 && z <= 80) || (z >= 104 && z <= 112)) return 'tran';
   return 'post';
 }
-const CAT = { noble: ['Gas noble', '#c77dff'], alk: ['Alcalino', '#ff2fb3'], alkt: ['Alcalinotérreo', '#ff8a3d'], hal: ['Halógeno', '#5affd9'], nonm: ['No metal', '#39c8ff'], metd: ['Metaloide', '#2dffb3'], lan: ['Lantánido', '#ff7ad9'], act: ['Actínido', '#ff5a7a'], tran: ['Transición', '#ffc23a'], post: ['Post-transición', '#a8ff60'], shv: ['Superpesado', '#ffffff'] };
+const CAT = { noble: ['Gas noble', '#a893d6'], alk: ['Alcalino', '#ef5f54'], alkt: ['Alcalinotérreo', '#f08a45'], hal: ['Halógeno', '#cfcb62'], nonm: ['No metal', '#6cc0c4'], metd: ['Metaloide', '#8ccf8a'], lan: ['Lantánido', '#e592b4'], act: ['Actínido', '#d9607e'], tran: ['Transición', '#f0b435'], post: ['Post-transición', '#c2ab8a'], shv: ['Superpesado', '#fbf2dd'] };
 function elem(z) {
   if (ELEMENTS[z]) return ELEMENTS[z];
   const s = sysName(z); return { z, sym: s.sym, name: s.name, mass: z * 2.5, sys: 1 };

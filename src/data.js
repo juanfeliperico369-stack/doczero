@@ -4,7 +4,7 @@
    ============================================================ */
 'use strict';
 const CFG = {
-  VERSION: '4.2.1',
+  VERSION: '4.3.0',
   URL: 'https://juanfeliperico369-stack.github.io/doczero/',
   CANAL: 'web',             // 'web' (página oficial: todo abierto) · 'tienda' (Play/App Store: gratis por niveles, con versión completa) · 'premium' (Steam, Epic, Microsoft, Amazon: pagado, sin anuncios). Lo cambia tools/build.mjs --canal
   ADS: true,                // un anuncio por nivel completado (nunca al perder); sin ADMOB se muestra un aviso propio del equipo

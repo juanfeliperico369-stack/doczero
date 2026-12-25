@@ -43,7 +43,7 @@ function place(t) {
 function go(i) {
   if (!RUN) return; RUN.i = i; const st = RUN.steps[i]; if (!st) return finish(true);
   if (st.enter) st.enter(RUN); RUN.c0 = st.count ? frc(st.count) : 0; render();
-  if (st.cheer) { K().sfx('win'); K().vib([30, 40, 60]); K().fxBurst && K().fxBurst(0, 0, ['#2dffb3', '#ffc23a', '#39c8ff', '#ff2fb3'], 40); }
+  if (st.cheer) { K().sfx('win'); K().vib([30, 40, 60]); K().fxBurst && K().fxBurst(0, 0, ['#8ccf8a', '#f0b435', '#6cc0c4', '#ef5f54'], 40); }
 }
 function next() { if (!RUN) return; K().sfx('ok'); go(RUN.i + 1); }
 function finish(completed) {
@@ -75,7 +75,7 @@ function school(onEnd) {
     { t: 'Paso 7 · Únelas', p: '<b>Arrastra</b> una O encima de la otra.', target: A('O'), drag: () => { const [a, b] = atoms('O'); if (!a || !b) return null; const p = k.atomRect(a.id), q = k.atomRect(b.id); return [[p.left + p.width / 2, p.top + p.height / 2], [q.left + q.width / 2, q.top + q.height / 2]]; }, done: () => !!bondEl('O', 'O') },
     { t: 'Paso 8 · Doble apretón', p: 'Cada O aún tiene una mano libre 😟. Toca la <b class="hl">rayita</b> entre ellas: se darán las dos manos (enlace <b>doble</b>).', target: () => { const b = bondEl('O', 'O'); return b ? k.bondRect(b) : null; }, done: () => { const b = bondEl('O', 'O'); return !!b && b.o >= 2; } },
     { t: 'Paso 9 · ¡Crear!', p: 'Pulsa <b class="hl">⚗ CREAR</b>.', target: '#bSyn', count: 'O2', done: r => frc('O2') > r.c0 },
-    { t: '¡OXÍGENO! 🌬️', p: 'O=O es el aire que respiras. Ya sabes las <b>tres reglas</b>:<br>✋ cada átomo tiene sus manos.<br>😀 todas las manos ocupadas = carita feliz.<br>⚗ CREAR guarda la molécula.', btn: '▸ Siguiente', who: 'doc', mood: 'feliz', cheer: 1 },
+    { t: '¡OXÍGENO! 🌬', p: 'O=O es el aire que respiras. Ya sabes las <b>tres reglas</b>:<br>✋ cada átomo tiene sus manos.<br>😀 todas las manos ocupadas = carita feliz.<br>⚗ CREAR guarda la molécula.', btn: '▸ Siguiente', who: 'doc', mood: 'feliz', cheer: 1 },
     { t: 'Las salas de la nave', p: '⇄ <b>Reactor</b>: mezcla moléculas como una receta.<br>☢ <b>Forja</b>: aplasta núcleos y nacen átomos nuevos.<br>⚱ <b>Destilación</b>: separa líquidos por colores.<br>☣ <b>Batalla</b>: lanza moléculas contra los problemas.<br>La primera vez que entres a cada sala te lo explico.', btn: '▸ ¡A jugar!' }
   ], { skip: 'Saltar tutorial', onEnd: done => { k.clearLab(true); if (onEnd) onEnd(done); } });
 }

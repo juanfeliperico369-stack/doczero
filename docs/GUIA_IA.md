@@ -29,7 +29,7 @@
 - **HORIZONTAL primero** (decisión del autor): HUD arriba · escenario al centro · panel lateral derecho (comunicaciones con personajes + misión + análisis). Desde la v3.0 no hay barra de pestañas: **la nave dibujada es el menú** (ver 7g). En teléfonos en vertical aparece "Gira tu dispositivo" (⛶ pantalla completa + bloqueo de orientación, o "seguir en vertical" con diseño apilado).
 - **DOC** (chars.js, SVG original): tupé asimétrico morado, visor de un ojo, traje de criogenia con el emblema Ouroboros; evoluciona con el rango (0 despierto → 4 ente: bata con manchas, ojos que brillan, aura). Ánimos: neutral, feliz, sorpresa, loco, triste, enojado. NO copiar personajes existentes.
 - **ÉTER**: IA de la nave, un ojo dentro de una serpiente que se muerde la cola; seca y sarcástica (tono de humor tipo ciencia ficción animada, guion original).
-- Fuentes embebidas: "Titulos" (TeX Gyre Heros Cn Bold, GUST) e Inter (OFL). Símbolos Unicode del sistema.
+- Fuentes embebidas (4.3): «Titulos» = Doc Linóleo (de Yanone Kaffeesatz, OFL), «Cuerpo» = Doc Texto (de Alegreya Sans, OFL) y «Signos» = 103 íconos propios puestos en los mismos códigos de los emoji. Se regeneran con `python3 tools/letra.py <carpeta @fontsource> src/fonts`; un ícono nuevo se dibuja en `tools/signos.py`. El japonés y el chino usan la letra del equipo en los títulos.
 
 ## 4. Arquitectura (un solo HTML offline)
 ```

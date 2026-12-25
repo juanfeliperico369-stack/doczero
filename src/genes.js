@@ -6,7 +6,7 @@
 'use strict';
 (function () {
 const K = () => DE.k, $ = s => document.querySelector(s), esc = DE.esc;
-const COL = { A: '#2dffb3', T: '#ff2fb3', U: '#ffc23a', G: '#39c8ff', C: '#c77dff' };
+const COL = { A: '#8ccf8a', T: '#ef5f54', U: '#f0b435', G: '#6cc0c4', C: '#a893d6' };
 let GN = null;
 const tile = (b, cls, act, arg) => `<${act ? 'button' : 'span'} class="gt ${cls || ''}" style="--b:${COL[b] || '#333'}"${act ? ` data-act="${act}" data-arg="${arg}"` : ''}>${b}</${act ? 'button' : 'span'}>`;
 const strand = (s, f) => '<div class="strand">' + s.split('').map((b, i) => (i && i % 3 === 0 ? '<i class="gap"></i>' : '') + f(b, i)).join('') + '</div>';

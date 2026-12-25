@@ -40,6 +40,7 @@
 | `25df38e` | 2026-12-24 23:54:29 | Evidencias de autoría 4.1.0 |
 | `3e2193f` | 2026-12-24 23:55:22 | Descargas sin documentos y plan de negocios corregido |
 | `49c0c1d` | 2026-12-25 04:23:19 | Doc Element 4.2.0: música nueva con instrumentos propios, partes A y B y reacción al peligro |
+| `a51315d` | 2026-12-25 17:26:18 | Doc Element 4.2.1: material de tiendas, tráiler y arreglos de batalla, idiomas y zoom |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -65,6 +66,7 @@
 | `e00c34a` | 2026-12-24 22:30:09 | Publicar Doc Element 4.0.0 y descargas |
 | `4ba8abf` | 2026-12-24 23:54:52 | Publicar Doc Element 4.1.0 |
 | `605518c` | 2026-12-25 04:23:19 | Publicar Doc Element 4.2.0 |
+| `1d9c8c8` | 2026-12-25 17:26:19 | Publicar Doc Element 4.2.1 |
 
 ## 4. Certificados de firma de los APK
 

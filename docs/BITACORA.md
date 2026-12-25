@@ -1,5 +1,15 @@
 # Bitácora de Doc Element
 
+## v4.3.0 — Taller: diseño con sello propio (2026-12-25)
+Pedido del autor: que no parezca hecho por una IA; tipografías nuevas, dibujos más originales sin cambiarlo todo, terminar lo que falte y optimizar.
+1. **Letras propias:** títulos tallados, letra de lectura nueva y 103 íconos dibujados para el juego. Ya no se usan los emoji del equipo, así que se ve igual en todos.
+2. **Tintas de imprenta** en lugar de neón; se quitaron los halos, las transparencias de vidrio y los rótulos en mayúsculas espaciadas.
+3. **Emblema:** la serpiente hexagonal (el benceno y la nave Ouroboros) está en la portada, el ícono, ÉTER, el cómic y las tiendas.
+4. **Doc con detalle:** manos de verdad, orejas, lápiz, mechón blanco, gafete tachado, bolsillo, parche y bata quemada.
+5. **Laboratorio:** cada elemento con su propia tinta, cerca del código de color de los modelos moleculares; átomo lleno si está completo, hueco si le faltan enlaces.
+6. **Corregido de paso:** el título de la portada se salía en vertical; el botón Fusionar quedaba apretado; las fichas eran ilegibles en el tema Cuaderno.
+7. **Material de tiendas** rehecho con el diseño nuevo.
+
 ## v4.2.1 — Material de tiendas (2026-12-25)
 Pedido del autor: preparar lo que piden Google Play y Steam.
 1. **`node tools/tienda.mjs`** saca todo del juego: ícono, portadas, cápsulas de Steam, 10 capturas (limpias y con frase) y un tráiler de 50 segundos a 1080p, en español e inglés. Queda en `dist/tienda/`, que no se sube a git.

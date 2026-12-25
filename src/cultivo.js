@@ -6,7 +6,7 @@
 'use strict';
 (function () {
 const K = () => DE.k, $ = s => document.querySelector(s), esc = DE.esc;
-const PU = '#c77dff', BL = '#39c8ff', GR = '#2dffb3', PK = '#ff2fb3', AM = '#ffc23a', BG = '#0b0418';
+const PU = '#a893d6', BL = '#6cc0c4', GR = '#8ccf8a', PK = '#ef5f54', AM = '#f0b435', BG = '#16292c';
 let OG = null;
 const dots = (pts, c) => `<g fill="${c || PK}">${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</g>`;
 const mito = (x, y, a, s) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s || 1})"><ellipse rx="22" ry="10" fill="${BG}" stroke="${AM}" stroke-width="3"/><path d="M-15 0l5-6 5 12 5-12 5 12 5-12 5 6" fill="none" stroke="${AM}" stroke-width="2"/></g>`;
@@ -17,22 +17,22 @@ const DRAW = {
       + wave('M112 98c8-20 22 16 34-2s22 18 34 2 14-12 22 0', GR) + `<circle cx="216" cy="116" r="8" fill="none" stroke="${AM}" stroke-width="3"/>`
       + dots([[96, 84], [106, 117], [150, 76], [182, 120], [222, 82], [140, 122]]) + wave('M258 97c12-16 16 14 28 0s14 12 26 2', PU, 3),
     m: { par: [34, 32, 76, 64], mem: [130, 20, 130, 60], adn: [150, 172, 150, 100], pla: [252, 172, 219, 123], rib: [40, 156, 106, 117], fla: [298, 54, 290, 94] } },
-  animal: { s: `<path d="M160 22c60-6 122 22 124 72s-50 80-122 78S34 140 36 92 100 28 160 22z" fill="${BG}" stroke="${BL}" stroke-width="4"/><circle cx="150" cy="96" r="30" fill="#160830" stroke="${PU}" stroke-width="4"/>`
+  animal: { s: `<path d="M160 22c60-6 122 22 124 72s-50 80-122 78S34 140 36 92 100 28 160 22z" fill="${BG}" stroke="${BL}" stroke-width="4"/><circle cx="150" cy="96" r="30" fill="#16292c" stroke="${PU}" stroke-width="4"/>`
       + wave('M134 96c6-12 12 10 18 0s10 8 14 0', GR, 3) + mito(232, 70, 25) + mito(88, 132, -20, .9)
       + `<g fill="none" stroke="${GR}" stroke-width="3" stroke-linecap="round"><path d="M200 124q22-10 44 0"/><path d="M202 134q20-9 40 0"/><path d="M206 144q16-7 32 0"/></g><circle cx="92" cy="68" r="9" fill="${PU}"/>`
       + dots([[70, 100], [190, 52], [124, 50], [256, 108], [150, 148]]),
     m: { mem: [22, 40, 58, 56], nuc: [160, 12, 152, 66], mit: [300, 38, 244, 64], rib: [20, 108, 70, 100], gol: [298, 164, 238, 136], lis: [76, 14, 90, 60] } },
   planta: { s: `<rect x="44" y="24" width="232" height="144" rx="14" fill="${BG}" stroke="${GR}" stroke-width="7"/><rect x="53" y="33" width="214" height="126" rx="9" fill="none" stroke="${BL}" stroke-width="2.5"/>`
-      + `<rect x="112" y="56" width="110" height="80" rx="26" fill="#0a1c33" stroke="${BL}" stroke-width="2" stroke-dasharray="5 4"/><circle cx="84" cy="122" r="19" fill="#160830" stroke="${PU}" stroke-width="4"/>`
+      + `<rect x="112" y="56" width="110" height="80" rx="26" fill="#0a1c33" stroke="${BL}" stroke-width="2" stroke-dasharray="5 4"/><circle cx="84" cy="122" r="19" fill="#16292c" stroke="${PU}" stroke-width="4"/>`
       + `<g fill="#0b2a1c" stroke="${GR}" stroke-width="2.5"><ellipse cx="84" cy="58" rx="17" ry="9"/><ellipse cx="246" cy="62" rx="9" ry="17"/><ellipse cx="170" cy="147" rx="17" ry="8"/></g>`
       + mito(244, 124, 70, .75) + dots([[70, 90], [126, 46], [232, 96], [216, 148], [150, 44]]),
     m: { par: [20, 20, 46, 28], mem: [120, 176, 120, 159], nuc: [20, 150, 70, 128], clo: [302, 36, 252, 54], vac: [167, 96], mit: [302, 132, 254, 126], rib: [20, 84, 70, 90] } },
   virus: { s: `<g stroke="${PK}" stroke-width="3" fill="${PK}">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const a = k * Math.PI / 5, c = Math.cos(a), s = Math.sin(a), f = n => n.toFixed(1); return `<line x1="${f(160 + 62 * c)}" y1="${f(95 + 62 * s)}" x2="${f(160 + 76 * c)}" y2="${f(95 + 76 * s)}"/><circle cx="${f(160 + 79 * c)}" cy="${f(95 + 79 * s)}" r="4"/>`; }).join('')}</g>`
-      + `<circle cx="160" cy="95" r="62" fill="${BG}" stroke="${AM}" stroke-width="4" stroke-dasharray="3 5"/><polygon points="160,52 197,73 197,117 160,138 123,117 123,73" fill="#160830" stroke="${PU}" stroke-width="4"/>`
+      + `<circle cx="160" cy="95" r="62" fill="${BG}" stroke="${AM}" stroke-width="4" stroke-dasharray="3 5"/><polygon points="160,52 197,73 197,117 160,138 123,117 123,73" fill="#16292c" stroke="${PU}" stroke-width="4"/>`
       + wave('M140 95c6-16 12 14 20 0s12 12 20-2', GR),
     m: { gen: [40, 166, 148, 100], cap: [284, 162, 197, 112], esp: [286, 24, 226, 48], env: [38, 24, 124, 45] } },
   hongo: { s: `<ellipse cx="246" cy="62" rx="34" ry="27" fill="${BG}" stroke="${AM}" stroke-width="6"/><ellipse cx="140" cy="100" rx="86" ry="62" fill="${BG}" stroke="${AM}" stroke-width="7"/>`
-      + `<circle cx="112" cy="92" r="22" fill="#160830" stroke="${PU}" stroke-width="4"/><ellipse cx="172" cy="122" rx="28" ry="20" fill="#0a1c33" stroke="${BL}" stroke-width="2" stroke-dasharray="5 4"/>` + mito(172, 70, -15, .8),
+      + `<circle cx="112" cy="92" r="22" fill="#16292c" stroke="${PU}" stroke-width="4"/><ellipse cx="172" cy="122" rx="28" ry="20" fill="#0a1c33" stroke="${BL}" stroke-width="2" stroke-dasharray="5 4"/>` + mito(172, 70, -15, .8),
     m: { gem: [300, 24, 262, 48], par: [24, 34, 70, 64], nuc: [24, 152, 98, 106], vac: [292, 166, 196, 128], mit: [150, 14, 168, 62] } }
 };
 function cellSVG() {

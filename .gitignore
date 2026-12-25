@@ -37,3 +37,4 @@ claves.txt
 skills-lock.json
 .skill-lock.json
 .hallmark/
+__pycache__/
