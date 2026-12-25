@@ -44,6 +44,9 @@
 | `1a854c6` | 2026-12-25 18:12:25 | Doc Element 4.3.0: diseño con sello propio (letras, íconos, emblema y tintas) |
 | `c30ec4d` | 2026-12-25 18:22:08 | Relevo y evidencias de la 4.3.0 |
 | `c27b853` | 2026-12-25 22:59:13 | Doc Element 4.4.0: ocho idiomas completos |
+| `18c0572` | 2026-12-25 23:01:11 | Evidencias de la 4.4.0 |
+| `eadd799` | 2026-12-25 23:27:38 | Relevo: por ahora todo queda en este repositorio |
+| `06ff962` | 2026-12-25 23:27:47 | index.html: vuelve a la compilación comprimida de la 4.4.0 |
 
 ## 2. Publicaciones web (rama gh-pages)
 

@@ -32,7 +32,7 @@
 | 12c | Material de tiendas: portadas, capturas y tráiler en español e inglés (`tools/tienda.mjs`) | ✅ Completado; falta subirlo a las tiendas |
 | 12d | Diseño «Taller» 4.3: letras, íconos, emblema, tintas y detalle de personajes | ✅ Completado; falta la opinión del autor |
 | 13 | Documentos: historia completa, plan de negocios, simulación, lanzamiento y lista del autor | ✅ Completado |
-| 14 | Repositorio privado con código y documentos; en el público solo el juego. Por ahora todo está aquí, en la rama de trabajo, por decisión del autor (25-dic); se pasa cuando él cree el privado | 🔄 En proceso |
+| 14 | Repositorio privado con código y documentos; en el público solo el juego. Por ahora todo está aquí, en `main` y en la rama de trabajo, por decisión del autor (25-dic); se pasa cuando él cree el privado | 🔄 En proceso |
 | 15 | Cambios que pida el autor después de leer la historia | ⏳ No completado |
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
