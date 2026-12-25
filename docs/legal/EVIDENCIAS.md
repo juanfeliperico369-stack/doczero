@@ -41,6 +41,7 @@
 | `3e2193f` | 2026-12-24 23:55:22 | Descargas sin documentos y plan de negocios corregido |
 | `49c0c1d` | 2026-12-25 04:23:19 | Doc Element 4.2.0: música nueva con instrumentos propios, partes A y B y reacción al peligro |
 | `a51315d` | 2026-12-25 17:26:18 | Doc Element 4.2.1: material de tiendas, tráiler y arreglos de batalla, idiomas y zoom |
+| `1a854c6` | 2026-12-25 18:12:25 | Doc Element 4.3.0: diseño con sello propio (letras, íconos, emblema y tintas) |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -67,6 +68,23 @@
 | `4ba8abf` | 2026-12-24 23:54:52 | Publicar Doc Element 4.1.0 |
 | `605518c` | 2026-12-25 04:23:19 | Publicar Doc Element 4.2.0 |
 | `1d9c8c8` | 2026-12-25 17:26:19 | Publicar Doc Element 4.2.1 |
+| `2a0dfd2` | 2026-12-25 18:20:26 | Publica Doc Element 4.3.0: diseño con sello propio |
+
+## 3. Huellas SHA-256 de los archivos entregados
+
+Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile archivo SHA256` (Windows).
+
+| Archivo | Tamaño | SHA-256 |
+|---|---|---|
+| DocElement-GooglePlay-v4.3.0-prueba.apk | 7485 KB | `5fbb454afdb38a69b96c023f3425c4b7455add0cdb47f1515f5abfac46042bbe` |
+| DocElement-musica.zip | 26405 KB | `e21b113d45143a9c30de760b96950dd6f0bcb0b6eb0a89c44c79697c9ebed645` |
+| DocElement-v4.3.0-Linux.zip | 102904 KB | `4cabd8d1b88a8ba83edd8ffa643ef30f45ce7f8fdfc5d93c9d03c590a7202376` |
+| DocElement-v4.3.0-Mac-Apple.zip | 111323 KB | `4d2c408705e197e72aeb62e249ed6836c36f6dd85233874a54f3109bd7e0e57a` |
+| DocElement-v4.3.0-Mac-Intel.zip | 113072 KB | `f106a7aa5bad2b51388892ca0ff3968a064451c40adeea2b15071e829587d096` |
+| DocElement-v4.3.0-Windows.zip | 113427 KB | `bfbb55303f5836db081c00173f95a0b41b94fb78af6534ec2649665adfca638b` |
+| DocElement-v4.3.0-prueba.apk | 7486 KB | `e0e5b71fcb2b9def476b678d2ef3b05ff3bdca61311b5d48be91451ab867683c` |
+| DocElement-v4.3.0.html | 1591 KB | `1d9646f0be83f4397be5404da10c6ea1668bdec5fa719e00065ce50f7db69b57` |
+| Muestra-musica-4.2.mp3 | 3059 KB | `606550602f79327b0c7f9e736faa4ab9c29664be21ebb11891047d9a49615051` |
 
 ## 4. Certificados de firma de los APK
 

@@ -37,6 +37,8 @@
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
 
+**Repositorios que mandó el autor (25‑dic, reel «juegos AAA»):** JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2 y The-Forge. Son para motores 3D; Doc Element es 2D y sin librerías, así que no se usó ninguno. Para Run City y Motor City interesan tres con versión web: `meshoptimizer`, `jolt-physics` y `recast-navigation`; adoptarlos cambia la regla «sin librerías» y lo decide el autor.
+
 ## 1. Estado actual
 
 | Tema | Estado |
