@@ -252,6 +252,11 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - **Descargas:** los APK, los HTML, los zip web y los PDF van a `gh-pages/descargas/`; `python3 tools/descargas.py` crea la página con sus huellas. Los AAB son para Google Play y los guarda el autor. Esta sesión no podía crear GitHub Releases ni subir etiquetas: si una sesión futura puede, conviene añadirlos.
 - **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 
+## 7n. v4.2: música
+- `src/audio.js`: `PR` (acordes y melodías A y B), `TH` y `SEAS` (temas), `MAKE` y `DRUM` (sonidos que se calculan una vez), `voice` (mezcla y arreglo). El `plan` de cada tema dice parte y capas: `Apabdmc`.
+- `DE.audio.heat(0–1)` sube el arreglo en batalla; `DE.audio.dim(true)` lo apaga detrás de ventanas.
+- Después de tocar algo: `node tools/musica.mjs` (nivel y picos). `--wav carpeta` guarda los temas para oírlos.
+
 ## 7m. v4.1: novela gráfica, idiomas, ajustes y rendimiento
 - **Dibujo:** `src/tinta.js` (tramas, viñetas, estallidos, `DE.tinta.season`) y `src/tinta.css`. Se apaga con el ajuste `tin`.
 - **Idiomas:** `src/i18n.js` traduce lo que aparece en pantalla con `src/idiomas/<lengua>.json` (texto en español → traducción). Si falta, cae al inglés. `tools/idiomas.mjs` mide la cobertura; `?lang=xx` fuerza un idioma. `<script>` y `<style>` nunca se traducen: romperían las huellas de la CSP.

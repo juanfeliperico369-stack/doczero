@@ -1,6 +1,6 @@
 # Evidencias de autoría y fecha · Doc Element
 
-> Generado por `node tools/evidencias.mjs` el 2026-12-24. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
+> Generado por `node tools/evidencias.mjs` el 2026-12-25. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
 
 ## 1. Historial de versiones (rama principal)
 
@@ -37,6 +37,8 @@
 | `2d37ff0` | 2026-12-24 23:15:35 | Doc Element 4.1 (en curso): estética de novela gráfica, idiomas, ajustes, música y logo adulto |
 | `0f5a2e7` | 2026-12-24 23:46:27 | Doc Element 4.1: portugués, francés, alemán, ruso, chino y japonés; menos dibujo detrás de las ventanas |
 | `81b9c55` | 2026-12-24 23:54:20 | Doc Element 4.1.0: novela gráfica en ocho idiomas, logo nuevo, historia completa y plan de negocios |
+| `25df38e` | 2026-12-24 23:54:29 | Evidencias de autoría 4.1.0 |
+| `3e2193f` | 2026-12-24 23:55:22 | Descargas sin documentos y plan de negocios corregido |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -60,6 +62,7 @@
 | `36b506e` | 2026-12-22 00:12:43 | Doc Element v3.5.0: Original en la raíz, Lab en /lab/ y descargas con APK de prueba |
 | `0f353d1` | 2026-12-22 00:19:32 | Publicar Doc Element 3.5.0 (Original y Lab) y descargas |
 | `e00c34a` | 2026-12-24 22:30:09 | Publicar Doc Element 4.0.0 y descargas |
+| `4ba8abf` | 2026-12-24 23:54:52 | Publicar Doc Element 4.1.0 |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -67,13 +70,14 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-GooglePlay-v4.1.0-prueba.apk | 6737 KB | `d451fc26a12e49213b5aa225c87a7619a3e6315af4ee8bd3e21112bad60a8aab` |
-| DocElement-v4.1.0-Linux.zip | 102668 KB | `75f12a73165eba7d72869d14a937dd67e67d7c8ec4952feaac326727ef275a23` |
-| DocElement-v4.1.0-Mac-Apple.zip | 111028 KB | `c27d599bc7b43f96f39c9a425e7e510b1f960efbaa61e4555ac011be783c2ea1` |
-| DocElement-v4.1.0-Mac-Intel.zip | 112777 KB | `8ee93d212ec6c569f4e834a33546682cfd723ce35a8475b4c9161c85563c1f6b` |
-| DocElement-v4.1.0-Windows.zip | 113178 KB | `21dd69c0f45c2f5c7c69a535905d06509739b9eacec8af95b0d8fe11eaaa3bdb` |
-| DocElement-v4.1.0-prueba.apk | 6738 KB | `c3fc969bb07749c8c29556e017fe16c7eae7a43596f0baa8e7b583bfbafb2c47` |
-| DocElement-v4.1.0.html | 1685 KB | `8828c8f5d3fece7516aba286af1c41559f5f1d6b44fecebea8ae4053eea913f0` |
+| DocElement-GooglePlay-v4.2.0-prueba.apk | 6742 KB | `1a46c50555c0ed1ef37bbf95aa9cff32dc497cf4c2c8e2d925e105a2a4c2d17f` |
+| DocElement-v4.2.0-Linux.zip | 102673 KB | `3880c1a9dfe9ed5cb2f7ae18a4e9fe1c49b4dee7a5a3039b563f506841e63500` |
+| DocElement-v4.2.0-Mac-Apple.zip | 111032 KB | `f6d76d577f289813e059ef9249b3cc9020cf820f3f8abbdb5ffa4320838347d1` |
+| DocElement-v4.2.0-Mac-Intel.zip | 112782 KB | `dac37c964ff5b5939dcbc98baf3866687f9bae75ea848ba1a3a43e921863e7cc` |
+| DocElement-v4.2.0-Windows.zip | 113183 KB | `f573afadcef85f164d67c292b165127b1fdaa043e6c1ddcf728c8b366a135b12` |
+| DocElement-v4.2.0-prueba.apk | 6743 KB | `53aa8cb0369eceeb7a284f0246a0c203530a28241869e157e410887bbfbdabe3` |
+| DocElement-v4.2.0.html | 1542 KB | `783fef1866eac2454688d935aecb280574ea322cd88263b5d03d1b842486ed56` |
+| Muestra-musica-4.2.mp3 | 3059 KB | `606550602f79327b0c7f9e736faa4ab9c29664be21ebb11891047d9a49615051` |
 
 ## 4. Certificados de firma de los APK
 

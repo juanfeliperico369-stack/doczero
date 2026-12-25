@@ -1182,7 +1182,7 @@ function frame(t) {
   if (!TEST) tick(dt);
   if (DE.school) DE.school.frame(t);
   if (TAB === 'nave' && !document.getElementById('story')) { wdt += dt; if (wdt > .03 || !(DE.set.slow || !$('#ov').hidden || document.getElementById('cover'))) { DE.world.frame(Math.min(.1, wdt)); wdt = 0; } } DE.retos.frame(); // detrás de una ventana o de la portada bastan 30 cuadros; detrás del cómic, ninguno
-  if (DE.audio.on && (sceT -= dt) < 0) { sceT = .25; DE.audio.go(scene()); }
+  if (DE.audio.on && (sceT -= dt) < 0) { sceT = .25; DE.audio.go(scene()); DE.audio.dim(!$('#ov').hidden && !DE.audio.solo_()); DE.audio.heat(BT ? 1 - Math.min(BT.b.hp / BT.b.max, BT.b.integ / 100) : 0); }
   if ((tinT -= dt) < 0) { tinT = .5; DE.tinta.apply(); }
   if (TAB === 'lab' && Lab.mode === 'mol' && (Lab.dirty || Lab.ghost || Lab.sel != null || t / 1000 < Lab.animT || BT)) { const d = Lab.dirty; Lab.dirty = false; draw(); if (d || (anaT += dt) > .5) { anaT = 0; analysis(); if (MIS && MIS.p.k === 'm' && d) renderSide(); } }
   requestAnimationFrame(frame);

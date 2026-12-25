@@ -1,6 +1,6 @@
 # Doc Element · La historia completa
 
-**Una novela gráfica que se juega** · versión 4.1.0 · One Zero por Infinite Tree
+**Una novela gráfica que se juega** · versión 4.2.0 · One Zero por Infinite Tree
 
 > **Cómo leer este documento.** Es todo lo que el jugador lee de la historia, en orden y con las palabras exactas del juego. Para pedir un cambio basta con escribir el número del nivel o el título de la escena y la frase nueva. **La sinopsis cuenta el final.**
 

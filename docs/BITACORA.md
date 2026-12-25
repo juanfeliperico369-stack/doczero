@@ -1,5 +1,13 @@
 # Bitácora de Doc Element
 
+## v4.2.0 — Música nueva (2026-12-25)
+Pedido del autor: mejorar la música.
+1. **Instrumentos de verdad, calculados por el juego:** piano, piano eléctrico, guitarra, marimba, campana, cuerdas, coro, chelo, violín, flauta, bajo y batería. Sin archivos ni música ajena.
+2. **Los 18 temas tienen parte A y parte B,** contracanto, redobles y una segunda vuelta con variaciones. Cada temporada tiene su propio conjunto.
+3. **Responde al juego:** en batalla entran más instrumentos cuando sube el peligro; detrás de una ventana suena como en el cuarto de al lado.
+4. **Mezcla:** estéreo, sala, volumen parejo entre temas y menos graves, para que se oiga en un celular. Con ahorro de batería se apaga la sala.
+5. **Medido, no escuchado por una persona:** `node tools/musica.mjs` da los 18 temas en OK. Falta la opinión del autor.
+
 ## v4.1.0 — Novela gráfica en ocho idiomas (2026-12-24)
 Pedido del autor: Doc adulto en el logo, juego para mayores de 13 años con modo educativo, mejores ajustes y música, estética de cómic, idiomas, optimización y todos los documentos.
 1. **Dibujo de novela gráfica** que cambia con cada temporada. Logo nuevo con Doc adulto.

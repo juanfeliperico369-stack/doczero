@@ -14,7 +14,7 @@ const isText = s => LET.test(s) && (/[áéíóúñ¿¡]/i.test(s) || /[A-ZÁÉÍ
 function ui(f) {
   const ast = acorn.parse(rd('src/' + f), { ecmaVersion: 2023, sourceType: 'script' }), str = n => n.type === 'Literal' ? (typeof n.value === 'string' ? n.value : '{}') : n.type === 'TemplateLiteral' ? n.quasis.map(q => q.value.cooked).join('{}') : n.type === 'BinaryExpression' && n.operator === '+' ? str(n.left) + str(n.right) : '{}';
   const has = n => n.type === 'TemplateLiteral' || n.type === 'Literal' && typeof n.value === 'string' || n.type === 'BinaryExpression' && n.operator === '+' && (has(n.left) || has(n.right));
-  const go = (n, up) => { if (!n || typeof n.type !== 'string') return; if (has(n) && !up) { const s = str(n).replace(/(\{\})+/g, '{}'); if (s.includes('<') || isText(s.replace(/\{\}/g, ''))) parts(s, f); }
+  const go = (n, up) => { if (!n || typeof n.type !== 'string') return; if (has(n) && !up) { const s = str(n).replace(/(\{\})+/g, '{}'); if (s.includes('<') || !/^[AB][pabmcd]+$/.test(s) && isText(s.replace(/\{\}/g, ''))) parts(s, f); }
     for (const k in n) { const v = n[k]; if (k === 'key' && !n.computed) continue; const inside = has(n) && (n.type === 'BinaryExpression' && has(v || {})); if (Array.isArray(v)) v.forEach(x => x && go(x, 0)); else if (v && typeof v === 'object' && v.type) go(v, inside); } };
   go(ast);
 }

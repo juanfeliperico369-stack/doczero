@@ -1,8 +1,8 @@
 {
   "agente": "claude",
   "rama": "claude/affectionate-newton-sn6uq8",
-  "timestamp_utc": "2026-12-24T23:59:00Z",
-  "version": "4.1.0",
+  "timestamp_utc": "2026-12-25T00:30:00Z",
+  "version": "4.2.0",
   "estado": "4.1 lista; falta conectar tiendas, probar en equipos reales y terminar seis idiomas",
   "resumen": "Novela gráfica, ocho idiomas, ajustes, música, 13+ con modo educativo y documentos de negocio e historia.",
   "invariantes": [

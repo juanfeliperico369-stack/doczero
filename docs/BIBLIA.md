@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 4.1.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 4.2.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -245,7 +245,7 @@ En el Espejo del camarote se cambian nombre, piel, peinado, pelo, ojos, traje, a
 
 ## 8. Audio
 
-Música procedural (Web Audio): 18 temas, uno por temporada y por situación, con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
+Música procedural (Web Audio): 18 temas con parte A y B e instrumentos calculados por el juego, uno por temporada y por situación; sube con el peligro en batalla; con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
 
 ## 9. Reglas de contenido y seguridad (obligatorias)
 
