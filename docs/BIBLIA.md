@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 4.3.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 4.4.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -240,7 +240,7 @@ En el Espejo del camarote se cambian nombre, piel, peinado, pelo, ojos, traje, a
 - **Tipografía (4.3):** títulos tallados como un grabado de linóleo, con dos dibujos por letra para que no se repitan; texto en una letra de lectura argentina; 103 íconos propios en vez de emoji.
 - **Taller (4.3):** tintas de imprenta (petróleo, ocre, coral y crema) en vez de neón; nada brilla con halo. El emblema es una serpiente hexagonal que se muerde la cola: el uróboro con el que Kekulé contó que vio el benceno, y el nombre de la nave. Los átomos completos van en tinta llena; los que tienen manos libres, huecos. Doc lleva lápiz en la oreja, mechón blanco, gafete tachado, parche cosido y bata quemada.
 - **Novela gráfica (4.1):** papel, trama de puntos, trazo que tiembla y onomatopeyas. El dibujo cambia con cada temporada (`src/tinta.js`, `src/tinta.css`). Doc es siempre un científico adulto.
-- **Ocho idiomas:** español e inglés completos; pt, fr, de, ru, zh y ja con historia, menús, sustancias y tres primeros niveles (`src/idiomas/`).
+- **Ocho idiomas:** es, en, pt, fr, de, ru, zh y ja completos (`src/idiomas/`). Falta la revisión de personas nativas.
 - **Horizontal primero;** en vertical el juego propone girar y se puede seguir.
 - **Accesibilidad:** letra grande, alto contraste, sin animaciones y control izquierdo o derecho.
 

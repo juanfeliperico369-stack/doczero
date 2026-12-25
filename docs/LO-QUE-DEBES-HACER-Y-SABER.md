@@ -60,5 +60,5 @@ Además hay que instalar y probar los complementos de anuncios y compras. **Hoy 
 - No subir la llave de firma ni contraseñas a ningún repositorio o chat.
 - No comprar reseñas ni instalaciones: Google puede cerrar la cuenta para siempre.
 - No gastar en publicidad antes de ver que la gente vuelve al día siguiente.
-- No anunciar «ocho idiomas completos»: completos son dos.
+- Los ocho idiomas están completos, pero ninguno de los siete traducidos fue revisado por una persona nativa. Hazlo revisar antes de vender en ese idioma.
 - No quitar el mensaje final sobre hablar con alguien de confianza.

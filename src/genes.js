@@ -35,7 +35,7 @@ function render() {
   } else {
     const c = GN.cod[GN.pos];
     body = `<div class="lbl">ARN mensajero · se lee de tres en tres</div><div class="strand">${GN.cod.map((x, i) => `<span class="cod ${i === GN.pos ? 'cur' : i < GN.pos ? 'ok' : ''}">${x.split('').map(b => tile(b)).join('')}</span>`).join('')}</div>
-      <div class="lbl">Tu proteína</div><div class="chain">${GN.ans.map(a => `<span class="aa">${a === '*' ? 'FIN' : a}</span>`).join('<i>–</i>') || '<span class="m">…</span>'}</div>
+      <div class="lbl">Tu proteína</div><div class="chain">${GN.ans.map(a => `<span class="aa">${a === '*' ? '■' : a}</span>`).join('<i>–</i>') || '<span class="m">…</span>'}</div>
       ${c ? `<div class="lbl">¿Qué significa <b>${c}</b>?</div><div class="opts">${GN.opts[GN.pos].map(a => `<button class="btn gh" data-act="gnAA" data-arg="${a}"><b>${a === '*' ? '■' : a}</b> ${esc(GENE.AA[a])}</button>`).join('')}</div>` : ''}
       ${GN.table ? table(c) : ''}`;
   }

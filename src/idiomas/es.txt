@@ -2492,6 +2492,7 @@ Leucina
 Serina
 Tirosina
 FIN (stop)
+FIN
 Cisteína
 Triptófano
 Prolina
@@ -2508,6 +2509,8 @@ Alanina
 Ácido aspártico
 Ácido glutámico
 Glicina
+Doc
+Ouroboros
 LA IDEA
 Los átomos son piezas con MANOS (los puntos rosados). Cada mano se une a la mano de otro átomo. Una molécula es estable cuando no queda ninguna mano libre. Con eso resuelves 100 problemas del universo.
 Toca un átomo de la bandeja: aparece en el plano punteado y se une solo a sus vecinos. Para unir dos átomos: arrástralo sobre otro, o toca uno y luego el otro. Toca un ENLACE para hacerlo doble o triple (y una vez más para borrarlo). ⚡H llena las manos libres con hidrógeno. ⚗ CREAR identifica tu molécula.

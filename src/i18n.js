@@ -31,10 +31,11 @@ function inflate(u) {
   return new TextDecoder().decode(o.subarray(0, w));
 }
 const load = l => inflate(Uint8Array.from(atob(PACK[l]), c => c.charCodeAt(0))).split('\n');
+// «{} de {}» solo cuenta cosas (3 de 10): si aceptara letras, partiría nombres como «Cloruro de sodio»
 const nz = s => s.replace(/\s+/g, ' ').trim();
 if (lang !== 'es') {
-  const K0 = load('es'), T = load(lang), E = lang !== 'en' && has('en') ? load('en') : T;
-  K0.forEach((k, i) => { const v = T[i] || E[i]; if (!v) return; if (k.includes('{}')) { const q = k.split('{}'); PT.push([q[0].slice(0, 3), new RegExp('^' + q.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)') + '$', 's'), v, q[0].length + q.join('').length]); } else M.set(k, v); });
+  const K0 = load('es'), T = load(lang), E = lang !== 'en' && has('en') && T.includes('') ? load('en') : T; // el inglés solo se abre si falta algo
+  K0.forEach((k, i) => { const v = T[i] || E[i]; if (!v) return; if (k.includes('{}')) { const q = k.split('{}'); PT.push([q[0].slice(0, 3), new RegExp('^' + q.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)').replace(/\(\.\*\?\) de \(\.\*\?\)/g, '(\\d+) de (\\d+)') + '$', 's'), v, q[0].length + q.join('').length]); } else M.set(k, v); });
   PT.sort((a, b) => b[3] - a[3]); // primero las más específicas
 }
 const SUF = /^(ru|zh|ja|ko|de)$/.test(lang);
@@ -43,7 +44,7 @@ const LET = /[a-záéíóúñü]{2}/i;
 /* traduce un texto; conserva los espacios de los lados */
 function t(s, deep = 0) {
   if (lang === 'es' || typeof s !== 'string' || !LET.test(s)) return s; const k = nz(s), pre = /^\s*/.exec(s)[0], post = /\s*$/.exec(s)[0]; let v = M.get(k);
-  if (v === undefined) { v = memo.get(k); if (v === undefined) {
+  if (v === undefined) { if (!deep && out.has(k)) return s; /* ya está traducido */ v = memo.get(k); if (v === undefined) {
     if (deep < 3) for (const [h, re, tr] of PT) { if (h && !k.startsWith(h)) continue; const m = re.exec(k); if (!m) continue; let i = 1; v = tr.replace(/\{(\d?)\}/g, (_, n) => { const x = m[n ? +n : i++] || ''; return SUF && /^e?s$/.test(x) ? '' : t(x, deep + 1); }); break; } // la «s» del plural no pasa a ruso, chino, japonés, coreano ni alemán
     if (v === undefined && /^[¡¿"«(]*[a-záéíóúñ]/.test(k)) { const c = M.get(k[0].toUpperCase() + k.slice(1)); if (c) v = c[0].toLowerCase() + c.slice(1); } // «forja» por «Forja»
     if (v === undefined && k.length > 3 && k === k.toUpperCase()) { const l = k.toLowerCase(), c = M.get(l[0].toUpperCase() + l.slice(1)) || M.get(l); if (c) v = c.toUpperCase(); } // «CRIOGENIA» por «Criogenia»

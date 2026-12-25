@@ -77,7 +77,7 @@ Doc Element
 > • 100 niveles y 1000 retos de química, genética y física
 > • Funciona sin internet y no pide datos personales
 > • Modo educativo para la clase
-> • Español e inglés
+> • Ocho idiomas: español, inglés, portugués, francés, alemán, ruso, chino y japonés
 >
 > La química es real. La nave, los elementos más allá del 118 y lo que vive afuera son ficción, y el juego te dice cuál es cuál.
 >
@@ -106,7 +106,7 @@ Doc Element
 > • 100 levels and 1000 chemistry, genetics and physics challenges
 > • Works offline and asks for no personal data
 > • Educational mode for the classroom
-> • English and Spanish
+> • Eight languages: English, Spanish, Portuguese, French, German, Russian, Chinese and Japanese
 >
 > The chemistry is real. The ship, the elements beyond 118 and what lives outside are fiction, and the game tells you which is which.
 >
@@ -126,7 +126,7 @@ Doc Element
 | Público objetivo en Google Play | 13 a 15, 16 a 17 y 18 o más. **No marques edades menores** |
 | Seguridad de los datos | No recoge ni comparte datos. **Cambia si activas anuncios o compras** |
 | Cuestionario de edad | Sí a violencia de fantasía y a referencias a drogas y alcohol. No a sangre, sexo, apuestas y chat |
-| Idiomas en Steam | Marca solo español e inglés. Los otros seis todavía están a medias |
+| Idiomas en Steam | Marca los ocho en «interfaz» y «subtítulos»; en «audio completo», ninguno. Falta que personas nativas revisen las traducciones |
 | Contenido hecho con IA en Steam | Sí, prehecho. No hay IA funcionando mientras se juega |
 
 Texto para la pregunta de IA en Steam:

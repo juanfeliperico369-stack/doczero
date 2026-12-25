@@ -7,7 +7,7 @@ def row(p, label):
     return f'<tr><td><a href="{html.escape(p)}" download>{html.escape(label)}</a></td><td>{kb:,} KB</td><td><code>{h}</code></td></tr>'.replace(',', '.')
 def have(items): return [(p, l) for p, l in items if os.path.exists(os.path.join(G, p))]
 R = 'https://github.com/juanfeliperico369-stack/doczero/releases'
-V = '4.3.0'
+V = '4.4.0'
 W = f'DocElement-v{V}.html'
 PC = lambda pid, n, pasos: f'<section id="{pid}"><h2>{n}</h2><p><a class="b" href="{W}" download>Descargar el juego (1 archivo)</a></p><p>{pasos}</p><p class="s">También hay un programa con ventana propia (unos 105 MB) en <a href="{R}">la página de versiones</a> cuando el autor lo publica.</p></section>'
 anteriores = [(f, f) for f in sorted(os.listdir(G), reverse=True) if f.startswith('DocElement') and f'v{V}' not in f]

@@ -74,12 +74,12 @@
 
 En Steam, en agosto de 2026, el inglés tenía el 38,3 % de los usuarios, el chino simplificado el 24,0 %, el ruso el 9,9 % y el español el 4,5 % ([iXBT Games](https://ixbt.games/en/news/2026/09/02/valve-nazvala-samye-populiarnye-videokarty-steam-v-avguste-2026-goda-i-podtverdila-vaznost-russkoi-lokalizacii.amp.html)). En marzo, el portugués de Brasil tenía el 4,4 % y el alemán el 3,0 % ([Quantumrun](https://www.quantumrun.com/consulting/steam-language-statistics/)).
 
-| Idioma | Estado en la 4.1 |
+| Idioma | Estado en la 4.4 |
 |---|---|
 | Español e inglés | Completos |
-| Portugués, francés, alemán, ruso, chino y japonés | Historia, menús, sustancias y tres primeros niveles. Lecciones y retos avanzados salen en inglés (39 % de los textos) |
+| Portugués, francés, alemán, ruso, chino y japonés | Completos (100 % de los textos). Falta la revisión de personas nativas |
 
-En las tiendas anuncia como completos **solo** español e inglés. Ninguna traducción la ha revisado todavía una persona nativa.
+Puedes anunciar los ocho en las tiendas. Ninguna traducción la ha revisado todavía una persona nativa: conviene hacerlo antes de gastar en publicidad en cada idioma.
 
 ## 7. Clientes
 

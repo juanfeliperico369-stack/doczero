@@ -35,7 +35,7 @@
 | **Fortalezas** | **Debilidades** |
 |---|---|
 | 1000 problemas validados automáticamente; química real | Sin pruebas con jugadores reales todavía |
-| Funciona sin internet, en teléfonos modestos y en un solo archivo | Las lecciones y los retos avanzados aún salen en inglés en seis de los ocho idiomas |
+| Funciona sin internet, en teléfonos modestos y en un solo archivo | Las traducciones a siete idiomas aún no las ha revisado una persona nativa |
 | Estética propia: novela gráfica cambiante | La dificultad no está medida con personas |
 | Sin datos personales; el modo educativo no tiene anuncios | Sin presencia en tiendas ni comunidad |
 | Modo educativo y herramientas para docentes | El APK no está probado en teléfonos reales |

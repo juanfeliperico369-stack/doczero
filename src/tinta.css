@@ -78,7 +78,7 @@
 @media (orientation:portrait){.hm-d{left:auto;right:2%;top:3%;bottom:auto;height:46%}}
 .hm-d{left:40%}#comms #cNext{color:#8a2f1f;border-color:#8a2f1f;box-shadow:none}
 /* escrituras que la letra del título no trae: la del equipo, gruesa (el ruso sí la trae) */
-.l-zh,.l-ja,.l-ko{--fd:"Signos","Noto Sans SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif}.l-zh .mega,.l-zh .btn,.l-zh h1,.l-ja .mega,.l-ja .btn,.l-ja h1,.l-ko .mega,.l-ko .btn,.l-ko h1{font-weight:800}.l-zh .mega,.l-ja .mega,.l-ko .mega{line-height:1.15}
+.l-zh,.l-ja,.l-ko{--fd:"Titulos","Signos","Noto Sans SC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif}.l-zh .mega,.l-zh .btn,.l-zh h1,.l-ja .mega,.l-ja .btn,.l-ja h1,.l-ko .mega,.l-ko .btn,.l-ko h1{font-weight:800}.l-zh .mega,.l-ja .mega,.l-ko .mega{line-height:1.15}
 
 /* =====================================================================
    DOC ELEMENT 4.3 · TALLER: letra tallada (tools/letra.py), signos propios y tintas de imprenta.

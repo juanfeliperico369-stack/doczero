@@ -1,4 +1,4 @@
-# Anexo de contenido de Doc Element (v4.3.0)
+# Anexo de contenido de Doc Element (v4.4.0)
 
 > Generado automáticamente por `node tools/biblia.mjs` desde los datos del juego. No editar a mano.
 

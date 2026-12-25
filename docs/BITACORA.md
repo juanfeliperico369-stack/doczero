@@ -1,5 +1,14 @@
 # Bitácora de Doc Element
 
+## v4.4.0 — Ocho idiomas completos (2026-12-25)
+Pedido del autor: terminar los seis idiomas que faltaban y entregar todo.
+1. **Portugués, francés, alemán, ruso, chino y japonés pasan de 39 % a 100 %:** 3705 textos nuevos por idioma (retos, preguntas, lecciones, reacciones, bitácora de Doc y las diez temporadas). Ya nada sale en inglés de relleno.
+2. **Nombres unificados** en todas las pantallas: los siete elementos imposibles, ÉTER, Doc y la Ouroboros.
+3. **Error corregido:** los nombres con «de» se retraducían como si fueran un conteo («Chlorure sur sodium»). Ahora «{} de {}» solo acepta números y lo ya traducido no se vuelve a tocar.
+4. **Ajustes de pantalla:** botones del laboratorio más cortos en ruso y alemán; los símbolos de la tabla ya no se parten en chino y japonés.
+5. **Rendimiento:** un idioma completo ya no abre también el diccionario inglés. El HTML pasa de 1582 a 2144 KB por los textos nuevos.
+6. **Pendiente:** ninguna traducción fue revisada por una persona nativa.
+
 ## v4.3.0 — Taller: diseño con sello propio (2026-12-25)
 Pedido del autor: que no parezca hecho por una IA; tipografías nuevas, dibujos más originales sin cambiarlo todo, terminar lo que falte y optimizar.
 1. **Letras propias:** títulos tallados, letra de lectura nueva y 103 íconos dibujados para el juego. Ya no se usan los emoji del equipo, así que se ve igual en todos.
