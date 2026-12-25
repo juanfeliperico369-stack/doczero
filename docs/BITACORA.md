@@ -1,5 +1,11 @@
 # Bitácora de Doc Element
 
+## v4.2.1 — Material de tiendas (2026-12-25)
+Pedido del autor: preparar lo que piden Google Play y Steam.
+1. **`node tools/tienda.mjs`** saca todo del juego: ícono, portadas, cápsulas de Steam, 10 capturas (limpias y con frase) y un tráiler de 50 segundos a 1080p, en español e inglés. Queda en `dist/tienda/`, que no se sube a git.
+2. **Textos y formularios:** `docs/estrategia/MATERIAL-DE-TIENDAS.md`.
+3. **Errores que aparecieron al hacer las capturas, corregidos:** los números de las barras de batalla salían cortados; la propagación mostraba 1.7999999999999998; en otros idiomas quedaban en español los avisos de medallas, el elemento nuevo y la propagación; el zoom hecho con los dedos se perdía al cambiar la resolución.
+
 ## v4.2.0 — Música nueva (2026-12-25)
 Pedido del autor: mejorar la música.
 1. **Instrumentos de verdad, calculados por el juego:** piano, piano eléctrico, guitarra, marimba, campana, cuerdas, coro, chelo, violín, flauta, bajo y batería. Sin archivos ni música ajena.

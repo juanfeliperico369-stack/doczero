@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 4.2.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 4.2.1 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 

@@ -245,7 +245,7 @@ function drawMini(cn, big) {
   if (INV) INV.foes.forEach(f => circ(x, f.x, f.y, 34, '#ff3d55', 0)); circ(x, me.x, me.y, 7 / s, INK, 0); circ(x, me.x, me.y, 4.6 / s, '#ff3d7a', 0);
 }
 let mt = 0; const running = () => !!cv && document.body.classList.contains('hub') && !document.getElementById('cover') && !document.getElementById('story') && document.getElementById('ov').hidden && !document.querySelector('.fullov:not([hidden])');
-function size() { if (!cv) return; const r = cv.parentNode.getBoundingClientRect(); if (!r.width) return; const w = Math.round(r.width), h = Math.round(r.height), d = DE.set.dpr(); if (w === VW && h === VH && d === DPR && cv.width === Math.round(w * d)) return; const k = Math.max(0, zs().findIndex(z => Math.abs(z - cam.tz) < .06 * z)); VW = w; VH = h; DPR = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; cam.tz = zs()[first ? 1 : k]; if (first) { cam.z = cam.tz; first = 0; } KT = 0; }
+function size() { if (!cv) return; const r = cv.parentNode.getBoundingClientRect(); if (!r.width) return; const w = Math.round(r.width), h = Math.round(r.height), d = DE.set.dpr(); if (w === VW && h === VH && d === DPR && cv.width === Math.round(w * d)) return; const oh = VH, k = zs().findIndex(z => Math.abs(z - cam.tz) < .06 * z); VW = w; VH = h; DPR = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; if (first || k >= 0) cam.tz = zs()[first ? 1 : k]; else setZoom(cam.tz * h / (oh || h)); /* un zoom hecho con los dedos se conserva */ if (first) { cam.z = cam.tz; first = 0; } KT = 0; }
 let first = 1;
 DE.world = {
   ROOMS, AMMO, HULLS, TRAIL, IDS,

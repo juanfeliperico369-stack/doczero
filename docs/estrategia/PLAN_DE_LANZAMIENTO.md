@@ -28,27 +28,9 @@
 | Sábado | Video 2: forjar oro |
 | Domingo | Una sola actualización con los arreglos de la semana |
 
-## 3. Textos listos para las tiendas
+## 3. Textos y archivos para las tiendas
 
-**Nombre:** Doc Element
-
-**Frase corta (80 letras o menos):** Química real, una nave perdida y una historia que no vas a olvidar.
-
-**Descripción:**
-
-> Despiertas solo en una nave a la deriva. No recuerdas tu nombre. La mente de la nave te enseña la única regla que importa: los átomos tienen manos, y no les gusta tenerlas vacías.
->
-> Camina por la Ouroboros. Forja los 118 elementos como lo hacen las estrellas. Arma moléculas átomo por átomo y lánzalas contra lo que amenaza la nave. Y cuando algo empiece a tocar la tabla periódica desde afuera, decide qué contestar.
->
-> • 100 niveles y 1000 problemas de química, genética y física reales
-> • Una novela gráfica que cambia con tus decisiones, con tres finales
-> • Funciona sin internet y no pide datos personales
-> • Modo educativo para la clase
-> • Español e inglés completos; historia y menús en portugués, francés, alemán, ruso, chino y japonés
->
-> Para mayores de 13 años.
-
-**Etiquetas de Steam:** Puzle, Educativo, Ciencia, Rico en historia, Novela gráfica, Espacio, Crafteo, Decisiones importantes, Un jugador, Indie.
+Están en [Material de tiendas](MATERIAL-DE-TIENDAS.md): nombre, descripciones en español e inglés, qué archivo va en cada campo y qué contestar en los formularios.
 
 ## 4. Ideas de videos (de 20 a 40 segundos)
 
@@ -65,8 +47,7 @@ Regla de oro: **nunca mostrar los niveles 91 a 100**.
 
 ## 5. Kit de prensa
 
-- Tráiler de 45 segundos: despertar, explosión, forja, batalla, señal, título.
-- 8 capturas: portada, cómic, nave, laboratorio, forja, batalla, tabla y contacto.
+- Tráiler de 50 segundos y 10 capturas, ya listos.
 - Un párrafo sobre ti y por qué hiciste el juego.
 - Enlace para jugar en la web y correo de contacto nuevo, no el personal.
 

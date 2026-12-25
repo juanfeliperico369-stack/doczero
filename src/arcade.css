@@ -153,3 +153,6 @@ body.oncover #hubTop,body.oncover #hubMap,body.oncover #hubR,body.oncover #hubGo
 body.a-izq #hubR{right:auto;left:10px}body.a-izq #useB,body.a-izq #fireB{right:auto;left:20px}body.a-izq #hubGo{left:auto;right:10px}body.a-izq #hubCom{left:auto;right:206px}
 .l-zh,.l-ja,.l-ko,.l-ru{--cjk:1}.l-ja body,.l-zh body,.l-ko body{line-break:strict;word-break:normal;overflow-wrap:anywhere}
 @media (max-width:620px){.setw{grid-template-columns:1fr}.setn{grid-template-columns:repeat(3,1fr)}.setn button{flex-direction:column;gap:1px;font-size:12px;text-align:center;padding:4px;justify-content:center}.sld{grid-template-columns:70px 1fr 26px}}
+/* barras de batalla: el número cabe entero y se lee sobre cualquier color */
+.hb{height:18px;box-sizing:border-box}.hb span{top:0;right:7px;line-height:14px;font-family:var(--fb);font-weight:800;text-shadow:1px 1px 0 #0b0b18,-1px 1px 0 #0b0b18,1px -1px 0 #0b0b18,-1px -1px 0 #0b0b18}
+@media (max-height:520px){.hb{height:16px}.hb span{line-height:12px}}

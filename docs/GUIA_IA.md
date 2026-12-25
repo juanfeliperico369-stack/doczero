@@ -252,6 +252,10 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - **Descargas:** los APK, los HTML, los zip web y los PDF van a `gh-pages/descargas/`; `python3 tools/descargas.py` crea la página con sus huellas. Los AAB son para Google Play y los guarda el autor. Esta sesión no podía crear GitHub Releases ni subir etiquetas: si una sesión futura puede, conviene añadirlos.
 - **Documentos:** biblia (`docs/BIBLIA.md` + `tools/biblia.mjs`), relevo (`docs/RELEVO.md`), legal (`docs/legal/` + `tools/evidencias.mjs`) y estrategia (`docs/estrategia/` + `tools/simulacion.mjs`).
 
+## 7ñ. v4.2.1: material de tiendas
+- `node tools/tienda.mjs [arte] [capturas] [trailer] [--lang es,en]`. `SHOTS` son las capturas, `ART` las portadas y `TR` las escenas del tráiler. Para probar solo unas escenas: `SOLO=batalla,vuelo`.
+- El tráiler congela el reloj de la página y avanza cuadro a cuadro; el sonido sale de `DE.audio.mix`. Pide ffmpeg.
+
 ## 7n. v4.2: música
 - `src/audio.js`: `PR` (acordes y melodías A y B), `TH` y `SEAS` (temas), `MAKE` y `DRUM` (sonidos que se calculan una vez), `voice` (mezcla y arreglo). El `plan` de cada tema dice parte y capas: `Apabdmc`.
 - `DE.audio.heat(0–1)` sube el arreglo en batalla; `DE.audio.dim(true)` lo apaga detrás de ventanas.

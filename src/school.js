@@ -92,7 +92,7 @@ const TIPS = {
   tip_sort: () => [
     { t: 'Destilación', p: 'Cada color es un líquido. Toca un tubo para levantarlo y luego otro para verter la capa de arriba. Solo cae sobre el <b>mismo color</b> o en un tubo <b>vacío</b>. Meta: un color por tubo.', target: '.tubes', btn: '¡Vale!' }],
   tip_gene: () => [
-    { t: 'Sala de Genética', p: 'El ADN se escribe con cuatro letras. Las parejas son fijas: <b>A con T</b> y <b>G con C</b> (en el ARN, la T se cambia por <b>U</b>). Toca la letra que falta y la sala te dice si acertaste.', target: '#geneOv .gbody', btn: '¡Vale!' }],
+    { t: 'Sala de Genética', p: 'El ADN se escribe con cuatro letras. Las parejas son fijas: <b>A con T</b> + <b>G con C</b> (en el ARN, la T se cambia por <b>U</b>). Toca la letra que falta y la sala te dice si acertaste.', target: '#geneOv .gbody', btn: '¡Vale!' }],
   tip_org: () => [
     { t: 'Sala de Cultivo', p: 'Aquí estudias seres vivos sin tocar ninguno. Lee la pregunta de arriba y toca la respuesta: un círculo <b>?</b>, un botón o una casilla. Si fallas, la sala te explica por qué.', target: '#orgOv .gbody', btn: '¡Vale!' }],
   tip_obs: () => [

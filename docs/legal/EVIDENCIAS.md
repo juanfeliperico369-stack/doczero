@@ -39,6 +39,7 @@
 | `81b9c55` | 2026-12-24 23:54:20 | Doc Element 4.1.0: novela gráfica en ocho idiomas, logo nuevo, historia completa y plan de negocios |
 | `25df38e` | 2026-12-24 23:54:29 | Evidencias de autoría 4.1.0 |
 | `3e2193f` | 2026-12-24 23:55:22 | Descargas sin documentos y plan de negocios corregido |
+| `49c0c1d` | 2026-12-25 04:23:19 | Doc Element 4.2.0: música nueva con instrumentos propios, partes A y B y reacción al peligro |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -63,21 +64,7 @@
 | `0f353d1` | 2026-12-22 00:19:32 | Publicar Doc Element 3.5.0 (Original y Lab) y descargas |
 | `e00c34a` | 2026-12-24 22:30:09 | Publicar Doc Element 4.0.0 y descargas |
 | `4ba8abf` | 2026-12-24 23:54:52 | Publicar Doc Element 4.1.0 |
-
-## 3. Huellas SHA-256 de los archivos entregados
-
-Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile archivo SHA256` (Windows).
-
-| Archivo | Tamaño | SHA-256 |
-|---|---|---|
-| DocElement-GooglePlay-v4.2.0-prueba.apk | 6742 KB | `1a46c50555c0ed1ef37bbf95aa9cff32dc497cf4c2c8e2d925e105a2a4c2d17f` |
-| DocElement-v4.2.0-Linux.zip | 102673 KB | `3880c1a9dfe9ed5cb2f7ae18a4e9fe1c49b4dee7a5a3039b563f506841e63500` |
-| DocElement-v4.2.0-Mac-Apple.zip | 111032 KB | `f6d76d577f289813e059ef9249b3cc9020cf820f3f8abbdb5ffa4320838347d1` |
-| DocElement-v4.2.0-Mac-Intel.zip | 112782 KB | `dac37c964ff5b5939dcbc98baf3866687f9bae75ea848ba1a3a43e921863e7cc` |
-| DocElement-v4.2.0-Windows.zip | 113183 KB | `f573afadcef85f164d67c292b165127b1fdaa043e6c1ddcf728c8b366a135b12` |
-| DocElement-v4.2.0-prueba.apk | 6743 KB | `53aa8cb0369eceeb7a284f0246a0c203530a28241869e157e410887bbfbdabe3` |
-| DocElement-v4.2.0.html | 1542 KB | `783fef1866eac2454688d935aecb280574ea322cd88263b5d03d1b842486ed56` |
-| Muestra-musica-4.2.mp3 | 3059 KB | `606550602f79327b0c7f9e736faa4ab9c29664be21ebb11891047d9a49615051` |
+| `605518c` | 2026-12-25 04:23:19 | Publicar Doc Element 4.2.0 |
 
 ## 4. Certificados de firma de los APK
 
