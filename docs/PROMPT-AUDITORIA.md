@@ -1,5 +1,7 @@
 # Prompt de auditoría total · Doc Element
 
+> Repositorio: https://github.com/juanfeliperico369-stack/doczero
+>
 > Para pegar en otra IA con acceso al repositorio, a una terminal y a un navegador (por ejemplo Codex, Gemini o una sesión nueva de Claude Code). Sirve igual si solo le dices: **«Lee `docs/PROMPT-AUDITORIA.md` y haz la auditoría completa»**.
 
 ---
@@ -29,6 +31,7 @@ De tus respuestas saldrán el plan de negocios y la simulación de ganancias def
 11. Mientras el repositorio sea público, tus notas también lo serán. No escribas un método de ataque utilizable; describe el riesgo y avisa al autor.
 12. El método del equipo dice que las IA «no se auditan entre sí» (`docs/RELEVO.md` §0). **Esta auditoría es una excepción pedida por el autor.**
 13. Escribe en español claro y todo público. Frases cortas, sin jerga innecesaria: el autor no es programador.
+14. **Evalúa absolutamente todo.** Si encuentras algo importante que no está en esta lista, audítalo también. Si algo no alcanzas a revisarlo, dilo claramente en vez de darlo por bueno.
 
 ## 2. Preparación
 
