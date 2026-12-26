@@ -10,4 +10,5 @@
 | 0 Preparación | ✅ Completado (build, seguridad, idiomas, bot: OK, 0 errores) |
 | 1 Primera impresión | ✅ Completado (a mano hasta nivel 1 reto 6; no hasta nivel 3) |
 | 2 Lectura | 🔄 En proceso |
-| 3 a 11 | ⏳ No completado |
+| 6 Ciencia e historia | 🔄 Parcial: datos verificados con RDKit y periodictable (elementos, compuestos, reacciones); sin leer `HISTORIA-COMPLETA.md` ni ~43 % de `es.txt`; ΔH sin fuente en línea |
+| 3, 4, 5, 7, 8, 9, 10, 11 | ⏳ No completado |
