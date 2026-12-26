@@ -12,4 +12,8 @@
 | 2 Lectura | 🔄 En proceso |
 | 6 Ciencia e historia | 🔄 Parcial: datos verificados con RDKit y periodictable (elementos, compuestos, reacciones); sin leer `HISTORIA-COMPLETA.md` ni ~43 % de `es.txt`; ΔH sin fuente en línea |
 | 7 Idiomas | 🔄 Parcial: marcadores, cobertura en vivo y portadas; 84 textos leídos (no 150 por idioma); sin revisión nativa ni capturas de zh/fr/pt |
-| 3, 4, 5, 8, 9, 10, 11 | ⏳ No completado |
+| 3 Jugabilidad | 🔄 Parcial: a mano solo nivel 1 retos 1–6; resto por datos y bot |
+| 4 Código y errores | ✅ Completado con límites: 34 archivos medidos, no leídos línea por línea; 4 daños probados en copias |
+| 5 Rendimiento | ✅ Completado con límites: sin teléfono real; fps solo en pantallas de nivel 1 |
+| 8 Arte y sonido | 🔄 Parcial: sonido solo medido, sin escuchar; sin lector de pantalla |
+| 9, 10, 11 | ⏳ No completado |

@@ -11,7 +11,7 @@ El juego está escrito en español. Cada idioma es un diccionario `{texto españ
 
 1. Si alguien escribe un texto nuevo en español y no lo agrega al diccionario, ese texto aparece **en español** dentro del juego en japonés. No da error. Nadie lo nota hasta que lo ve un jugador.
 2. Hay una lista interna de lo que no se pudo traducir (`DE.i18n.miss`), pero solo el programador la mira.
-3. Los textos armados por pedazos ("Te falta {} en los frascos") dependen de reglas para plurales y casos. Ruso, alemán y ruso son los que más sufren.
+3. Los textos armados por pedazos ("Te falta {} en los frascos") dependen de reglas para plurales y casos. El ruso y el alemán son los que más sufren.
 
 ## Pruebas que hice (repetibles)
 
@@ -24,7 +24,7 @@ El juego está escrito en español. Cada idioma es un diccionario `{texto españ
 | Desbordes por longitud | busqué etiquetas cortas que crecen más de 1,7× | 72 en alemán, 53 en francés, 35 en ruso (ej. "Halo" → "Heiligenschein", "Entra" → "Проникает внутрь"). **No los vi en pantalla**; son candidatos a revisar en un teléfono de 360 px. |
 | Pantallas | portada vertical y horizontal en ru, de y ja a 360×740 y 740×360 | **Comprobado.** Se ven los alfabetos cirílico, latino y japonés sin cuadritos. La portada japonesa se lee bien. |
 
-No capturé portada y pantallas de zh, fr y pt, ni la tienda, ni los 3 primeros temporadas completos en cada idioma. **No completado.**
+No capturé portada y pantallas de zh, fr y pt, ni la tienda, ni las 3 primeras temporadas completos en cada idioma. **No completado.**
 
 ## Lo más importante
 

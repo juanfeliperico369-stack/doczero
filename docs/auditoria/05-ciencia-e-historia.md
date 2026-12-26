@@ -34,15 +34,15 @@ Los propios chequeos del juego (`tools/bot.mjs`) no prueban esto: su solucionado
 - **Por qué importa:** un profesor que tenga a mano la tabla lo notará. Y es un caso en que el juego afirma algo falso de forma tranquila.
 - **Propuesta (sin aplicarla):** cambiar a −20 y revisar a mano el resto de ΔH con una fuente abierta. Esfuerzo: 10 minutos para este; 1–2 horas para revisar los 66.
 
-### [V-02] El modo educativo no esconde las sustancias oscuras, aunque el código dice que sí
-- **Gravedad:** alta (si se vende a colegios) · **Certeza:** Deducido, con una parte Comprobada
-- **Dónde:** `src/sombra.js:6` ("En el modo educativo no aparece"); `src/sombra.js:34` y `:48`; `src/nave.js:113` (`KID = kids && c.s2`).
-- **Cómo repetirlo:** con el modo educativo activo, abrir la receta de `METN` desde el Recetario (en la página: `DE.nave.recC('METN')`). Se abre con su fórmula C10H15N, su dibujo y el botón SINTETIZAR.
-- **Qué pasa y qué debería pasar:** el modo educativo solo cierra la *escena* del Espejo y la hoja "El Espejo". Pero los 7 compuestos (morfina, cocaína, THC, metanfetamina, fosgeno, DDT, tetraetilo de plomo) siguen existiendo en la base. El filtro del modo educativo (`KID`) solo esconde los marcados `S2`, y estos no tienen esa marca. En la lista del Recetario no los vi en mi prueba (153 compuestos), pero la receta se abre por id. **No pude** probar el Laboratorio a mano, pero busqué en `lab.js` y `engine.js` y no hay ningún filtro del modo educativo, así que **deduzco** que un niño en modo educativo puede armar la estructura de metanfetamina y el juego la reconoce como compuesto, solo que sin la historia que la acompaña.
-- **Por qué importa:** el modo educativo es la promesa para colegios y familias. Hoy la promesa escrita en el código no se cumple del todo. Y la versión sin escena es *peor* que la versión con escena: se quita la historia que dice "esto hizo daño" y queda la estructura sola.
-- **Qué NO es:** no hay ruta de síntesis, ni precursores ni cantidades en el juego. Es solo una estructura de enciclopedia armada con átomos. Por eso no la marco crítica.
-- **Cómo lo puede comprobar una persona en 15 minutos:** activar Ajustes → modo educativo, abrir el Laboratorio, armar C10H15N según el dibujo de la receta y ver si lo reconoce.
-- **Propuesta (sin aplicarla):** marcar los 7 con la misma marca que usa el modo educativo, y que el Laboratorio no los reconozca ahí. Esfuerzo: pequeño.
+### [V-02] En el modo educativo desaparece la historia de las sustancias oscuras, pero no las sustancias
+- **Gravedad:** media (sube a alta si se vende a colegios con la etiqueta "modo educativo") · **Certeza:** Comprobado (la receta se abre) y Deducido (el Laboratorio)
+- **Dónde:** `src/kids.js:3–5` (alcance real del modo), `src/sombra.js:6, 34, 48`, `src/nave.js:113` (`KID = kids && c.s2`).
+- **Cómo repetirlo:** activar el modo educativo y abrir la receta de `METN` (en la página: `DE.nave.recC('METN')`). Se abre con fórmula C10H15N, dibujo y botón SINTETIZAR.
+- **Qué pasa:** `kids.js` dice con claridad que el modo cambia *solo textos de la temporada 2* y que "las moléculas… no cambian". Eso se cumple. Y `sombra.js` dice "en el modo educativo no aparece": también se cumple, pero solo para la *escena* y la hoja "El Espejo". Resultado: los 7 compuestos (morfina, cocaína, THC, metanfetamina, fosgeno, DDT, tetraetilo de plomo) siguen existiendo. En mi prueba, el listado del Recetario no los mostró (153 de 160 visibles) pero la receta se abre por id. En `lab.js` y `engine.js` no hay ningún filtro del modo educativo, así que **deduzco** que el Laboratorio reconoce la estructura. **No lo probé a mano.**
+- **Por qué importa:** el nombre "modo educativo" y la frase de la Biblia ("Con el modo educativo sirve en clase") hacen pensar a un docente que sacó lo delicado. Lo que sacó es el texto *que advierte* del daño, no la estructura. Es una decisión de diseño defendible, pero no está dicha a quien compra.
+- **Qué NO es:** no hay ruta de síntesis, precursores ni cantidades. Es una estructura de enciclopedia armada con átomos. Por eso no lo marco crítico.
+- **Cómo lo puede comprobar una persona en 15 minutos:** Ajustes → modo educativo; Laboratorio libre; armar C10H15N según el dibujo; ver si el juego lo reconoce.
+- **Propuesta (sin aplicarla):** o bien esconder los 7 en modo educativo (como ya se hace con los marcados S2), o bien decir en la ficha: "el modo educativo no oculta moléculas". Esfuerzo: pequeño.
 
 ### [V-03] La portada y la tienda dicen "126 elementos"; solo existen 118
 - **Gravedad:** media · **Certeza:** Comprobado
