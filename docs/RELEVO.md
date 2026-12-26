@@ -34,6 +34,8 @@
 | 13 | Documentos: historia completa, plan de negocios, simulación, lanzamiento y lista del autor | ✅ Completado |
 | 14 | Repositorio privado con código y documentos; en el público solo el juego. Por ahora todo está aquí, en `main` y en la rama de trabajo, por decisión del autor (25-dic); se pasa cuando él cree el privado | 🔄 En proceso |
 | 15 | Cambios que pida el autor después de leer la historia | ⏳ No completado |
+| 16 | Auditoría total por otra IA con `docs/PROMPT-AUDITORIA.md`; deja sus notas en `docs/auditoria/`. Excepción a «no se auditan entre sí», pedida por el autor (26-dic) | ⏳ No completado |
+| 17 | Plan de negocios y simulación definitivos, con lo que diga la auditoría | ⏳ No completado |
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
 

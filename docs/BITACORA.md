@@ -1,5 +1,11 @@
 # Bitácora de Doc Element
 
+## Prompt de auditoría (2026-12-26)
+Pedido del autor: un prompt para que otra IA audite todo el proyecto, deje sus notas en el repositorio y diga con crudeza qué le espera.
+1. **`docs/PROMPT-AUDITORIA.md`:** once fases (juego, código, rendimiento, ciencia, historia, idiomas, arte, negocio y reflexión), formato de hallazgos, notas e informe final. El auditor no arregla nada: solo escribe en `docs/auditoria/`.
+2. Sus comandos se probaron en una copia limpia del repositorio.
+3. **Sigue:** con ese informe se hacen el plan de negocios y la simulación definitivos. El juego no cambió: sigue la 4.4.0.
+
 ## v4.4.0 — Ocho idiomas completos (2026-12-25)
 Pedido del autor: terminar los seis idiomas que faltaban y entregar todo.
 1. **Portugués, francés, alemán, ruso, chino y japonés pasan de 39 % a 100 %:** 3705 textos nuevos por idioma (retos, preguntas, lecciones, reacciones, bitácora de Doc y las diez temporadas). Ya nada sale en inglés de relleno.

@@ -1,6 +1,6 @@
 # Evidencias de autoría y fecha · Doc Element
 
-> Generado por `node tools/evidencias.mjs` el 2026-12-25. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
+> Generado por `node tools/evidencias.mjs` el 2026-12-26. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
 
 ## 1. Historial de versiones (rama principal)
 
@@ -47,6 +47,7 @@
 | `18c0572` | 2026-12-25 23:01:11 | Evidencias de la 4.4.0 |
 | `eadd799` | 2026-12-25 23:27:38 | Relevo: por ahora todo queda en este repositorio |
 | `06ff962` | 2026-12-25 23:27:47 | index.html: vuelve a la compilación comprimida de la 4.4.0 |
+| `2a56dae` | 2026-12-25 23:31:10 | Relevo y evidencias: la 4.4.0 queda en la rama principal |
 
 ## 2. Publicaciones web (rama gh-pages)
 
