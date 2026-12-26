@@ -8,7 +8,7 @@ Detalle en los archivos `01` a `09` de esta carpeta. Estado de cada fase: `ESTAD
 1. Doc Element es un prototipo **grande, bien hecho por dentro y sin probar con personas**.
 2. La química es limpia: 118 elementos, 160 compuestos y 66 reacciones sin un error de átomos con herramientas externas.
 3. Lo que falla está en la superficie: vertical roto en el primer minuto, botones pequeños, retos repetidos, "100 %" que miden máquinas.
-4. Hoy no puede cobrar a nadie, y el plan de ganancias depende de un número sin fuente (colegios).
+4. Hoy no puede cobrar a nadie, y el plan de ganancias se apoya en supuestos sin fuente (sobre todo los colegios).
 5. Mi recomendación: **reducir** (30 niveles pulidos, probados con 20 personas) y decidir después.
 
 ## Notas (0–10; escala: 3 no publicable, 5 mediocre, 7 bueno y competitivo, 9 de los mejores)
@@ -50,7 +50,7 @@ Mi propio chequeo: los números van de 3 a 8, no solo de 7 a 9. No estoy siendo 
 1. **[J-05 / P-01 / P-02] La vista vertical se ve rota en el primer minuto** (globos aplastados, tarjetas apiladas sobre la victoria). Gravedad alta. → `01`, `02`.
 2. **[I-02] "100 % traducido" mide un diccionario, no calidad;** sin revisión nativa en 7 idiomas. Alta. → `06`.
 3. **[N-01] El juego no puede cobrar hoy** (`IAP:false`, `ADMOB` vacío). Alta. → `08`.
-4. **[N-02] El mejor plan de la simulación depende de los colegios,** un número sin fuente. Alta. → `08`.
+4. **[N-02] El mejor plan de la simulación se apoya en supuestos sin fuente,** sobre todo los colegios. Alta. → `08`.
 5. **[V-02] El modo educativo no oculta las sustancias oscuras,** solo su historia. Media (alta si se vende a colegios). → `05`.
 6. **[J-01 / J-02] Un cuarto de los retos es la misma batalla y las preguntas se ganan por descarte.** Media. → `02`.
 7. **[C-10] Las pruebas no ven energías ni textos:** una energía de +999 kJ pasa "OK". Media. → `03`.

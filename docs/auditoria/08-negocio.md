@@ -13,10 +13,22 @@ Etiquetas: **Comprobado / Deducido / Opinión / No pude comprobar**.
 - **Gravedad:** alta · **Certeza:** Comprobado (`data.js:12`, `CFG.ADMOB` vacío, `eco.js:121–127`)
 - **Propuesta (sin aplicarla):** decidir primero **si** se quiere cobrar. Si sí: abrir las cuentas, activar compras y anuncios, y leer las políticas de menores. Esfuerzo: medio.
 
-### [N-02] El mejor plan de la simulación depende de un número que nadie sabe
-- **Gravedad:** alta · **Certeza:** Comprobado (la tabla de supuestos abajo)
-- **Qué pasa:** el plan C/D sube de "recupera el 15–21 %" a "recupera el 86–90 %" solo por los colegios (0,8 al trimestre × 200 USD), un supuesto sin fuente. Con valores más prudentes cae a 28–32 %.
-- **Propuesta:** no contar ese ingreso hasta que dos colegios hayan dicho que sí por escrito. Esfuerzo: ninguno ahora.
+### [N-02] El mejor plan de la simulación se apoya en supuestos sin fuente, sobre todo los colegios
+- **Gravedad:** alta · **Certeza:** Comprobado (simulación repetida cambiando un valor a la vez, tabla abajo)
+- **Qué pasa:** sin ningún colegio, el plan D baja de "recupera el 90 %" a 42 %, y el plan C queda igual que el B (21 %). Pero la caída hasta 28 % con mis valores **no es solo por los colegios**: se suman varios cambios míos.
+- **Propuesta:** no contar el ingreso de colegios hasta que dos hayan dicho que sí por escrito. Esfuerzo: ninguno ahora.
+
+| Un solo cambio sobre los valores del proyecto | Plan C: recupera | Plan D: recupera |
+|---|---|---|
+| Ninguno (proyecto) | 86 % | 90 % |
+| Menos colegios (0 · 0,3 · 2) | 56 % | 69 % |
+| Licencia más barata (50 · 150 · 400) | 76 % | 83 % |
+| Revisión de traducciones más cara (150 · 600 · 2.000) | 75 % | 82 % |
+| Probabilidad de convocatoria 5 % | 86 % | 87 % |
+| Costo de constituir empresa | 86 % | 80 % |
+| Cero colegios | 21 % | 42 % |
+
+Mis valores **tampoco tienen fuente** (salvo la probabilidad de convocatoria). El 28 % es un escenario prudente, no un dato. La tabla no incluye el impuesto como cambio aparte.
 
 ## Competidores y referentes (datos del 2026-12-26)
 
@@ -83,7 +95,7 @@ Repetí la simulación del autor con mis valores en una copia **fuera del reposi
 | C · B + colegios | 2.550 · 4.380 · 7.920 | 1.270 · 2.360 · 5.290 | −2.430 · −750 · 2.060 | 86 % → 32 % |
 | D · C + convocatorias | 2.780 · 5.420 · 14.920 | 1.310 · 2.540 · 9.020 | −3.180 · −1.280 · 4.600 | 90 % → 28 % |
 
-**Lo que dice esto:** el 90 % de "recupera lo gastado" del plan D depende casi todo de **cuántos colegios compren**, un número para el que no hay ninguna fuente. Con mis valores el caso del medio **no recupera lo gastado** en ninguno de los cuatro planes. Con estos números, el juego es un proyecto de portafolio con un 15–30 % de recuperar los gastos directos, no un negocio.
+**Lo que dice esto:** el 90 % de "recupera lo gastado" del plan D depende sobre todo de **cuántos colegios compren**, un número sin fuente, y después del precio de la licencia y del costo de revisar traducciones (ver N-02). Con mis valores el caso del medio **no recupera lo gastado** en ninguno de los cuatro planes. Con estos números, el juego es un proyecto de portafolio con un 15–30 % de recuperar los gastos directos, no un negocio.
 
 Esto **no incluye** el tiempo del autor (valorado en 0), ni la publicidad que sí cuesta (40 USD/mes en la simulación), ni que la compra y el anuncio real aún no existen.
 
