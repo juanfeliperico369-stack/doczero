@@ -76,6 +76,16 @@ Quitando el bloque de idiomas, el HTML bajaría a **439 KB comprimidos**. Quien 
 
 ## Hallazgos
 
+## 6. Pantallas de niveles altos (segunda pasada)
+
+CPU 4× más lenta, 1366×768, unos 43 retos entre los niveles 5 y 95 (preguntas, forja, destilación, orbitales, genes, organismos y selección de cartas de batalla): **60 fps** (p95 17 ms) en todos menos uno. **Comprobado.** Sin errores de consola. No medí una batalla en marcha ni la nave. Sustituye la reserva de la sección 2 para esas pantallas.
+
+### [R-04] El minijuego de vuelo va a 25–38 fps
+- **Gravedad:** media · **Certeza:** Comprobado (en CPU frenada y sin GPU; en un teléfono real no lo sé)
+- **Cómo repetirlo:** abrir el reto 95.6 con CPU 4×. Tres medidas: 38, 34 y 25 fps (p95 33 a 50 ms).
+- **Por qué importa:** es el único reto de reflejos; el tirón se nota como fallo del jugador.
+- **Propuesta (sin aplicarla):** perfilar el dibujo del vuelo y probarlo en un teléfono barato. · Esfuerzo: 2 a 4 h
+
 ### [R-01] El 66 % de la descarga es un diccionario que casi nadie usa entero
 - **Gravedad:** media · **Certeza:** Comprobado
 - **Qué pasa:** cada jugador descarga los 8 idiomas. Es la primera cosa que paga cualquiera con red lenta (8 s en 4G lenta, 27 s en 3G).
@@ -85,9 +95,9 @@ Quitando el bloque de idiomas, el HTML bajaría a **439 KB comprimidos**. Quien 
 - **Gravedad:** baja · **Certeza:** Comprobado
 - **Propuesta:** medir con el perfilador qué scripts tardan más al arrancar y posponer los que no se ven en la portada (por ejemplo `online.js`, `test.js`, `genes.js`). Esfuerzo: medio.
 
-### [R-03] Falta medir lo pesado
-- **Gravedad:** media (por falta de datos) · **Certeza:** No pude comprobar
-- **Qué falta:** fps en la nave, el cómic, la forja grande y las temporadas 7–10. Una tarde con un teléfono barato real y la herramienta `tools/bot.mjs` en modo grabación.
+### [R-03] Falta medir batalla en marcha, nave y cómic
+- **Gravedad:** baja (por falta de datos) · **Certeza:** No pude comprobar
+- **Qué falta:** fps en la nave, el cómic y una batalla en marcha, en un teléfono real. Una tarde con un teléfono barato real y la herramienta `tools/bot.mjs` en modo grabación.
 
 ## Las 5 mejoras de más efecto (en orden)
 

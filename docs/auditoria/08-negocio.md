@@ -127,3 +127,20 @@ Esto **no incluye** el tiempo del autor (valorado en 0), ni la publicidad que s�
 1. Cuántos jugadores reales va a tener. Hasta que 20 personas lo jueguen, todo número es de imaginación.
 2. Que **vender a colegios es otro trabajo** y lo más rentable de la simulación.
 3. Que las convocatorias exigen empresa, y que esa decisión (constituir una SAS) debe tomarse **antes** de querer el dinero.
+
+## Añadidos de la segunda pasada
+
+### [N-03] Tus documentos de negocio y legales tienen datos que no cuadran
+- **Gravedad:** media · **Certeza:** Comprobado (el texto)
+- **Qué pasa:**
+  1. `docs/legal/DERECHOS_DE_AUTOR.md:20` dice que se registra la versión 4.1.0; la línea 83, la 3.4.0. El juego va en 4.4.0.
+  2. El documento de propiedad intelectual aconseja dejar fuera del repositorio público la temporada 6, las llaves y los planes de precios. La temporada 6 y los planes de precios están publicados. Las llaves no.
+  3. Dos documentos dicen que el modo educativo quita las drogas. No es así (V-02).
+- **Por qué importa:** son los papeles que usarías para registrar la obra y para vender a un colegio.
+- **Propuesta (sin aplicarla):** corregir las tres cosas antes de registrar u ofrecer el juego. Decidir si el repositorio pasa a privado. · Esfuerzo: 1 a 2 h
+
+### Dos cosas que me faltaban
+- **Google Play, cuentas personales nuevas:** antes de publicar hay que hacer una prueba cerrada con al menos 12 personas inscritas 14 días seguidos ([Google](https://support.google.com/googleplay/android-developer/answer/14151465)). Tu plan de lanzamiento ya lo recoge; yo lo había omitido. Sirve además como tu primera prueba con personas.
+- **Competidores gratuitos:** PhET (simulaciones) y ChemCaper aparecen en tu investigación de mercado y yo no los incluí. PhET es gratis y conocido por docentes. No verifiqué hoy sus condiciones.
+- **A tu favor:** `LO-QUE-DEBES-HACER-Y-SABER.md` ya dice con claridad que hoy el juego no cobra ni muestra anuncios reales.
+

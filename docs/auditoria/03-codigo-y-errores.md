@@ -111,3 +111,11 @@ Notas por **mantenibilidad y claridad**, no por "si funciona". Las funciones/lí
 - Permisos de Android y el APK (solo `seguridad.mjs`: "sin tráfico sin cifrar, sin copias de seguridad").
 - Validación de compras en las tiendas (no hay compras activadas: `CFG.IAP=false`).
 - Fugas de memoria a largo plazo: ver `04-rendimiento.md`.
+
+### [C-11] Los números de la batalla salen sin redondear
+- **Gravedad:** media (se ve a simple vista) · **Certeza:** Comprobado (dos veces)
+- **Dónde:** `src/ui.js:708–710`: `rg = dOf(L).rg * (p.boss ? 1.5 : 1)` se escribe sin redondear.
+- **Cómo repetirlo:** abrir el reto 12.10. Se lee «se propaga +1.2000000000000002/s». Captura `capturas/C-numero-sin-redondear.jpg`. De 229 tarjetas de batalla revisadas, 17 lo muestran (niveles 12 a 48).
+- **Qué debería pasar:** «+1,2/s». En español, además, con coma decimal.
+- **Propuesta (sin aplicarla):** redondear a una cifra al mostrar. · Esfuerzo: 10 min
+

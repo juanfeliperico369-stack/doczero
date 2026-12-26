@@ -6,8 +6,8 @@ Detalle en los archivos `01` a `09` de esta carpeta. Estado de cada fase: `ESTAD
 ## Veredicto (5 líneas)
 
 1. Doc Element es un prototipo **grande, bien hecho por dentro y sin probar con personas**.
-2. La química es limpia: 118 elementos, 160 compuestos y 66 reacciones sin un error de átomos con herramientas externas.
-3. Lo que falla está en la superficie: vertical roto en el primer minuto, botones pequeños, retos repetidos, "100 %" que miden máquinas.
+2. La química es limpia en átomos (118 elementos, 160 compuestos, 66 reacciones), pero dos energías tienen el signo al revés.
+3. Fallan cosas visibles: el modo educativo deja crear drogas, hay números sin redondear, botones pequeños y retos repetidos.
 4. Hoy no puede cobrar a nadie, y el plan de ganancias se apoya en supuestos sin fuente (sobre todo los colegios).
 5. Mi recomendación: **reducir** (30 niveles pulidos, probados con 20 personas) y decidir después.
 
@@ -17,14 +17,14 @@ Detalle en los archivos `01` a `09` de esta carpeta. Estado de cada fase: `ESTAD
 |---|---|---|---|---|
 | Jugabilidad | 6* | Arranque excelente; repetición probable | J-01, J-02 | Variar batallas, preguntas con riesgo |
 | Mecánicas | 7 | Armar moléculas con los dedos funciona | J-02 | Reto de pregunta sin descarte |
-| Lógica y coherencia | 6 | Reglas claras; textos y documentos se contradicen | I-01, V-02 | Textos y docs al día |
-| Ciencia | 8 | Datos limpios | V-01, V-03 | Revisar las 66 energías |
-| Historia | 8* | Voz propia, ética clara | (no leí la historia completa) | Leerla entera |
-| Arte | 7 | Identidad fuerte, hecha por código | P-01, P-02 | Arreglar vertical |
+| Lógica y coherencia | 6 | Reglas claras; textos y documentos se contradicen | I-01, V-02, N-03 | Textos y docs al día |
+| Ciencia | 7 | Átomos limpios; energías con fallos | V-01 | Corregir y vigilar las 66 energías |
+| Historia | 8 | Leída entera; voz propia, ética clara | V-05 | Pulir coherencia |
+| Arte | 7 | Identidad fuerte, hecha por código | P-01, P-02 | Ordenar avisos y vertical |
 | Sonido | 5* | Solo medido; temas oscuros | No oído | Escucharlo en parlante de teléfono |
 | Interfaz | 6 | Jerarquía clara | A-01 | Botones de 44 px |
 | Accesibilidad | 5 | Hay 4 ajustes; falta daltonismo y lector | A-03 | Daltonismo, botones, texto alternativo |
-| Rendimiento | 7* | Carga rápida; pantallas ligeras bien | R-01, R-03 | Idiomas bajo demanda; probar forja grande |
+| Rendimiento | 7* | 60 fps en CPU frenada, salvo el vuelo | R-01, R-04 | Idiomas bajo demanda; arreglar el vuelo |
 | Código | 6 | Seguro, denso | C-01, C-02 | Partir `ui.js` |
 | Pruebas | 5 | Fuertes en química, ciegas en lo demás | C-10 | Pruebas de energías y textos |
 | Seguridad | 8 | CSP, validación, sin secretos | C-03 | Aceptar que `full` se edita |
@@ -47,31 +47,31 @@ Mi propio chequeo: los números van de 3 a 8, no solo de 7 a 9. No estoy siendo 
 
 ## Los 10 peores hallazgos (en orden)
 
-1. **[J-05 / P-01 / P-02] La vista vertical se ve rota en el primer minuto** (globos aplastados, tarjetas apiladas sobre la victoria). Gravedad alta. → `01`, `02`.
-2. **[I-02] "100 % traducido" mide un diccionario, no calidad;** sin revisión nativa en 7 idiomas. Alta. → `06`.
+1. **[V-02] El modo educativo deja crear las drogas:** probado, el juego nombra «Metanfetamina». Tus documentos dicen lo contrario. Alta. → `05`.
+2. **[I-02] "100 % traducido" mide un diccionario, no calidad;** sin revisión nativa. Alta. → `06`.
 3. **[N-01] El juego no puede cobrar hoy** (`IAP:false`, `ADMOB` vacío). Alta. → `08`.
-4. **[N-02] El mejor plan de la simulación se apoya en supuestos sin fuente,** sobre todo los colegios. Alta. → `08`.
-5. **[V-02] El modo educativo no oculta las sustancias oscuras,** solo su historia. Media (alta si se vende a colegios). → `05`.
-6. **[J-01 / J-02] Un cuarto de los retos es la misma batalla y las preguntas se ganan por descarte.** Media. → `02`.
-7. **[C-10] Las pruebas no ven energías ni textos:** una energía de +999 kJ pasa "OK". Media. → `03`.
-8. **[V-03] "126 elementos" en portada y ficha;** solo hay 118 reales. Media. → `05`.
-9. **[A-01] Botones de 24 a 38 px** en Laboratorio y tabla periódica. Media. → `07`.
-10. **[R-01] El 66 % de la descarga es el diccionario de 8 idiomas** que cada jugador baja entero. Media. → `04`.
+4. **[N-02] El mejor plan de la simulación se apoya en supuestos sin fuente.** Alta. → `08`.
+5. **[V-01] Dos reacciones con la energía al revés** (ácido carbónico y éter). Media. → `05`.
+6. **[C-11] Números como «+1.2000000000000002/s»** en 17 tarjetas de batalla. Media. → `03`.
+7. **[J-01 / J-02] Un cuarto de los retos es la misma batalla y las preguntas se ganan por descarte.** Media. → `02`.
+8. **[C-10] Las pruebas no ven energías ni textos:** por eso pasaron los tres anteriores de ciencia y pantalla. Media. → `03`.
+9. **[P-01 / P-02] Avisos que se pisan y globo aplastado** (este, solo en vertical). Media. → `01`.
+10. **[V-03] "126 elementos" en portada y ficha;** solo hay 118 reales. Media. → `05`.
 
-Otros que conviene arreglar pronto: [V-01] signo de la energía del CO₂ en agua; [I-01] el aviso de ajustes dice que hay menos traducido de lo que hay; [C-03] `full` se puede editar a mano; [C-08] créditos de tipografías que no coinciden; [P-03] reloj que corre tras el tutorial.
+Otros que conviene arreglar pronto: [A-01] botones de 24 a 38 px; [R-01] el 66 % de la descarga es el diccionario; [R-04] vuelo a 25–38 fps; [N-03] documentos legales y de negocio que no cuadran; [I-01]; [C-03]; [C-08]; [P-03].
 
 ## Lo que el proyecto decía y no era cierto (o no del todo)
 
 - **"126 elementos":** 118 reales + Eternio + 7 inventados. Dentro del juego sí se rotulan "ficción"; fuera no.
 - **"Ocho idiomas completos":** completos en cobertura de diccionario; sin revisión nativa (la Biblia lo admite), y el aviso de Ajustes dice otra cosa.
-- **"En el modo educativo no aparece":** cierto para la escena del Espejo; las sustancias siguen.
+- **"El modo educativo quita las drogas":** falso. Quita la escena del Espejo y cambia textos; las sustancias se pueden crear.
 - **"0 errores, 1000/1000":** el solucionador sigue la guía del juego. Prueba que no se rompe, no que sea bueno.
 - **Documentos desactualizados:** `GUIA_IA.md` dice "≈300 KB" (son 2.203 KB) y "Anuncios APAGADOS" (`CFG.ADS` es `true`).
-- **Plan D "90 % recupera lo gastado":** con valores más prudentes, 28 %.
+- **Plan D "90 % recupera lo gastado":** con mis valores, 28 %. La caída no es solo por los colegios: sale de sumar varios supuestos más prudentes.
 
 ## Qué hacer
 
-**Antes de publicar:** arreglar vertical y botones (P-01, P-02, A-01); corregir V-01 y V-03; decir "traducido por IA" en Ajustes (I-01); decidir qué hace el modo educativo (V-02); poner el juego ante 20 personas.
+**Antes de publicar:** ocultar las 7 sustancias en modo educativo (V-02); corregir V-01, V-03 y C-11; arreglar avisos y botones (P-02, A-01); decir "traducido por IA" en Ajustes (I-01); poner el juego ante 20 personas.
 **Primeros 90 días:** reducir a los niveles 1–30; piloto con 2 docentes; constituir una empresa solo si vas a postular; pagar revisión nativa de lo que ve todo jugador; cargar un solo idioma (R-01).
 **Qué dejar de hacer:** agregar temporadas antes de probar las primeras; fiarse del "0 errores" como señal de calidad; contar ingresos de colegios sin cartas de intención.
 
@@ -90,12 +90,10 @@ Otros que conviene arreglar pronto: [V-01] signo de la energía del CO₂ en agu
 
 - **Si es divertido:** jugar los niveles 1, 10, 30, 60 y 100 durante 3 minutos cada uno.
 - **La música:** escuchar 5 temas en el parlante de un teléfono.
-- **Teléfono real, batería y fps en forja grande y temporadas 7–10.**
+- **Teléfono real, batería, y fps de nave y batalla en marcha.**
 - **Calidad nativa** de los 7 idiomas (solo leí 14 textos por idioma).
-- **Laboratorio en modo educativo** (si reconoce las sustancias).
 - **Duelo en red con dos aparatos,** lector de pantalla, teclado, daltonismo.
-- **Historia completa** (`HISTORIA-COMPLETA.md`) y el 43 % final de `es.txt`.
-- **Energías (ΔH)** con una fuente abierta en línea.
+- **Parte de `es.txt`** y 24 energías sin dato de referencia.
 
 ## Una cosa incómoda que nadie te ha dicho
 

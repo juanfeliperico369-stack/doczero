@@ -38,13 +38,15 @@ En vertical, al salir del tutorial: el globo de ÉTER queda aplastado en una col
 ## Hallazgos
 
 ### [P-01] En vertical, el globo de ÉTER se aplasta en una columna de una palabra por línea
-- Gravedad: alta
+- Gravedad: media (el vertical es opcional; ver segunda comprobación)
 - Certeza: comprobado
 - Dónde: nave, 360×740, español. Captura `capturas/P-globo-aplastado.jpg`
 - Cómo repetirlo: 1. Partida nueva en vertical. 2. Terminar el tutorial con «¡A jugar!» estando en el reto 1. 3. Mirar la nave.
 - Qué pasa y qué debería pasar: el texto queda en unos 60 px de ancho detrás del minimapa; además otra tarjeta lo tapa. Debería tener el ancho de la pantalla y salir una sola tarjeta.
 - Por qué le importa: es de lo primero que se ve; parece un fallo.
 - Propuesta: ancho mínimo del globo y poner el minimapa debajo en vertical; no mostrar dos tarjetas a la vez. · Esfuerzo: 2 a 4 h
+
+- **Segunda comprobación (dos partidas nuevas):** el globo mide 140 × 329 px en 360 × 740, con una palabra por línea y el botón «▸2» encima de la última. En horizontal (740 × 360) mide 296 × 70 px y se lee bien. El juego pide girar el teléfono; el fallo aparece solo si se elige «Seguir en vertical». La medida de «unos 60 px» de arriba es el ancho aparente del texto en la captura.
 
 ### [P-02] Las tarjetas de tutorial se apilan sobre la pantalla de victoria
 - Gravedad: alta

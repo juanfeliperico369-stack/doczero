@@ -61,10 +61,10 @@ Si se quita el texto, hay **867 firmas distintas de 1000**. No hay relleno burdo
 - **Dónde:** salida de `node tools/bot.mjs 1`: "⚠ 1-6 Sed del invernadero: solo 1 carta efectiva".
 - **Por qué importa:** es el aviso que el juego se pone a sí mismo y no se ha atendido.
 
-### [J-05] En vertical, el juego se ve roto
-- **Gravedad:** alta · **Certeza:** Comprobado
+### [J-05] La vista vertical opcional se ve descuidada
+- **Gravedad:** media · **Certeza:** Comprobado
 - **Dónde:** ver P-01, P-02 y P-06 en `01-primera-impresion.md`.
-- **Resumen:** el juego pide girar el teléfono, pero ofrece "Seguir en vertical" y ahí aparecen globos aplastados a una palabra por línea y tarjetas apiladas encima de la pantalla de victoria. El bot prueba el modo vertical *solo en el reto 1-1*.
+- **Resumen:** el juego pide girar el teléfono, pero ofrece "Seguir en vertical" y ahí aparecen globos aplastados a una palabra por línea y tarjetas apiladas encima de la pantalla de victoria. El bot prueba el modo vertical *solo en el reto 1-1*. En horizontal, que es el modo pensado, el globo se lee bien.
 
 ### [J-06] El tutorial dura 22 toques y es bueno, pero se pisa solo
 - **Gravedad:** media · **Certeza:** Comprobado

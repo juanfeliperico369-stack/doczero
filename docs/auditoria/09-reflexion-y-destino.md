@@ -16,21 +16,21 @@ Tres cosas no se compran. La primera es la **voz**: ÉTER, Doc y las escenas del
 
 **El jugador** diría: "me gustó el comienzo y a la hora estaba haciendo lo mismo". Un cuarto de los retos son la misma batalla con otro nombre, y las preguntas se ganan probando hasta acertar.
 
-**La profesora** diría: "¿dónde está el informe de lo que aprendió cada alumno? ¿A qué currículo corresponde? ¿Y por qué el modo educativo deja las sustancias?". Hoy no hay nada de eso. Y dice "126 elementos" cuando solo existen 118.
+**La profesora** diría: "el informe en CSV me da intentos y estrellas, pero no qué aprendió cada alumno. ¿A qué currículo corresponde? ¿Y por qué en modo educativo un niño puede fabricar metanfetamina?". A lo primero hay media respuesta; a lo demás, ninguna. Y dice "126 elementos" cuando solo existen 118.
 
-**La diseñadora** diría: "tus botones son de 28 píxeles y en vertical tus globos de diálogo salen aplastados en el primer minuto".
+**La diseñadora** diría: "tus botones son de 28 píxeles y si alguien sigue en vertical, tus globos de diálogo salen aplastados".
 
-**El químico** diría: "casi todo está bien, y eso es lo que más molesta: un signo al revés en una energía te quita la confianza en el resto". Un solo error visible basta para que un docente desconfíe de los otros mil.
+**El químico** diría: "casi todo está bien, y eso es lo que más molesta: dos signos al revés en las energías te quitan la confianza en el resto". Un solo error visible basta para que un docente desconfíe de los otros mil.
 
 **El inversor** diría: "no hay usuarios, no hay ingresos activados y el plan que se ve mejor depende de cuántos colegios compren, un número sin fuente". Hoy el juego no puede cobrar a nadie.
 
 ## Diciembre de 2027: cómo fracasa
 
-Publicas en Google Play y Steam en marzo, sin haberlo puesto antes ante veinte personas. Llegan cuarenta instalaciones al mes. Dos reseñas dicen "se ve precioso, no supe qué hacer en vertical". Mientras tanto sigues agregando temporadas, porque agregar es lo que sabes hacer y es placentero. Un colegio lo prueba, ve "126 elementos" y un modo educativo que no oculta las sustancias oscuras, y no responde el correo. La traducción al japonés tiene un error de tono que un lector nativo cita en una reseña. Para diciembre llevas diez meses y no sabes por qué no creció, porque nunca mediste a nadie. Quedó como un archivo enorme en un repositorio.
+Publicas en Google Play y Steam en marzo, sin haberlo puesto antes ante veinte personas. Llegan cuarenta instalaciones al mes. Dos reseñas dicen "se ve precioso, no supe qué hacer en vertical". Mientras tanto sigues agregando temporadas, porque agregar es lo que sabes hacer y es placentero. Un colegio lo prueba, ve "126 elementos" y un modo educativo que no oculta las sustancias oscuras, aunque tus documentos decían que sí, y no responde el correo. La traducción al japonés tiene un error de tono que un lector nativo cita en una reseña. Para diciembre llevas diez meses y no sabes por qué no creció, porque nunca mediste a nadie. Quedó como un archivo enorme en un repositorio.
 
 ## Diciembre de 2027: cómo funciona
 
-En enero recortas. Pules las tres primeras temporadas (los niveles 1 a 30, unos trescientos retos), arreglas la vista vertical y los botones. Lo pones ante veinte personas reales: diez jóvenes, cinco docentes, cinco curiosos. Miras dónde se detienen. En abril lo publicas gratis, solo con ese tramo, con una frase honesta: "traducido por IA, revisión en curso". Dos docentes lo usan en clase y te piden un informe sencillo. Constituyes la empresa que necesitas para postular a una convocatoria. Lo que gana no es mucho dinero: es **evidencia**. Sabes quién lo juega, hasta dónde llega y qué le falta. Con eso decides con datos si el resto de las temporadas valen la pena.
+En enero recortas. Pules las tres primeras temporadas (los niveles 1 a 30, unos trescientos retos), arreglas la vista vertical y los botones. Lo pones ante veinte personas reales: diez jóvenes, cinco docentes, cinco curiosos. Miras dónde se detienen. En abril lo publicas gratis, solo con ese tramo, con una frase honesta: "traducido por IA, revisión en curso". Dos docentes lo usan en clase y te piden un informe que diga qué se aprendió. Constituyes la empresa que necesitas para postular a una convocatoria. Lo que gana no es mucho dinero: es **evidencia**. Sabes quién lo juega, hasta dónde llega y qué le falta. Con eso decides con datos si el resto de las temporadas valen la pena.
 
 ## Quién lo extrañaría
 
