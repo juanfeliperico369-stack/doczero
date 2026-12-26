@@ -7,7 +7,16 @@ Etiquetas: **Comprobado / Deducido / Opinión / No pude comprobar**.
 
 ## Lo primero que hay que saber
 
-**Hoy el juego no puede ganar dinero con nadie.** En el código compilado, `CFG.IAP` es `false` (no hay compras) y `CFG.ADMOB` está vacío (no hay anuncios reales). Lo que sale en pantalla cuando "hay anuncios" es publicidad **del propio equipo** (`eco.js:127`: "Publicidad · del propio equipo"). **Comprobado** en la salida del juego y en el código. La simulación del autor supone compras de 2,99 USD y anuncios pagados: ambas cosas todavía hay que construirlas y conectarlas.
+**Hoy el juego no puede ganar dinero con nadie.** En el código compilado, `CFG.IAP` es `false` (no hay compras) y `CFG.ADMOB` está vacío (no hay anuncios reales). Lo que sale en pantalla cuando "hay anuncios" es publicidad **del propio equipo** (`eco.js:127`: "Publicidad · del propio equipo"). **Comprobado** en la salida del juego y en el código. La simulación del autor supone compras de 2,99 USD y anuncios pagados: ambas cosas hay que activarlas y conectarlas con las cuentas del autor (el comentario de `data.js:12` lo dice).
+
+### [N-01] Hoy el juego no puede cobrar a nadie
+- **Gravedad:** alta · **Certeza:** Comprobado (`data.js:12`, `CFG.ADMOB` vacío, `eco.js:121–127`)
+- **Propuesta (sin aplicarla):** decidir primero **si** se quiere cobrar. Si sí: abrir las cuentas, activar compras y anuncios, y leer las políticas de menores. Esfuerzo: medio.
+
+### [N-02] El mejor plan de la simulación depende de un número que nadie sabe
+- **Gravedad:** alta · **Certeza:** Comprobado (la tabla de supuestos abajo)
+- **Qué pasa:** el plan C/D sube de "recupera el 15–21 %" a "recupera el 86–90 %" solo por los colegios (0,8 al trimestre × 200 USD), un supuesto sin fuente. Con valores más prudentes cae a 28–32 %.
+- **Propuesta:** no contar ese ingreso hasta que dos colegios hayan dicho que sí por escrito. Esfuerzo: ninguno ahora.
 
 ## Competidores y referentes (datos del 2026-12-26)
 
@@ -54,7 +63,7 @@ Cada supuesto es mínimo · más probable · máximo. "Confianza" es qué tan fi
 | Instalaciones por mes en Play | 30 · 250 · 2.500 | igual | Ninguna. Es "supuesto propio" | **Baja.** El número que más manda y el que menos se sabe |
 | Niveles que termina cada jugador | 1 · 4 · 20 | igual | Ninguna | Baja |
 | Pago por mil anuncios (América Latina) | 1 · 2 · 4 USD | igual | El proyecto cita "Playio y Playwire 2026". **No lo verifiqué.** | Media-baja |
-| Compra de versión completa (2,99 USD) | 0,3 % · 1 % · 2,5 % | igual | Ninguna. Y la compra **no existe** en el código hoy | Baja |
+| Compra de versión completa (2,99 USD) | 0,3 % · 1 % · 2,5 % | igual | Ninguna. Y la compra está **apagada** en el código hoy (`CFG.IAP=false`, `data.js:12`) | Baja |
 | Colegios nuevos por trimestre | 0 · 0,8 · 4 | **0 · 0,3 · 2** | Ninguna. Exige visitas del autor | **Muy baja** |
 | Licencia por colegio y año | 80 · 200 · 500 USD | **50 · 150 · 400** | Referencia: una plataforma de currículo por estudiante en G2 aparece a 13 USD por estudiante al año ([G2](https://www.g2.com/products/labster/pricing)); Labster vende por cotización | Baja |
 | Convocatoria ganada | 2.000 · 6.000 · 15.000 USD | igual | 97 millones de pesos por proyecto de videojuegos (fuente arriba). La conversión a dólares no la calculé | Media |
@@ -84,7 +93,7 @@ Esto **no incluye** el tiempo del autor (valorado en 0), ni la publicidad que s�
 |---|---|---|---|
 | **Gratis con anuncios** | Conectar AdMob y revisar política de menores. Hoy no hay cuenta (`ADMOB ""`) | Pago por mil anuncios sin verificar; se necesitan muchísimos jugadores | Ingreso ≈ 31 USD en el caso del medio en 24 meses (simulación). **No es un camino.** |
 | **Steam** | 100 USD (recuperables a los 1.000) y 30 días de espera | Juegos de química: 7–151 reseñas | Poco dinero, pero es la mejor **vitrina** y el público adulto que sí paga |
-| **Google Play** | 25 USD; 15 % | Alcance grande (Little Alchemy: 17,8 millones) pero de otro tipo de juego | Hay que construir la compra primero |
+| **Google Play** | 25 USD; 15 % | Alcance grande (Little Alchemy: 17,8 millones) pero de otro tipo de juego | Hay que activar la compra primero (`IAP:false`) |
 | **Colegios** | Visitas, demostraciones, versión para aula, factura | Labster vende por cotización a instituciones | **Único camino con ingresos repetidos.** Y es trabajo comercial, no de programar |
 | **Convocatorias** | **Empresa constituida.** Proyecto con video y plan | 4 premios de 97 millones de pesos en videojuegos; 7 % de éxito global | El mejor dinero por hora de trabajo si se constituye empresa. La de 2026 ya cerró |
 | **Licencia a editorial** | Contactar editoriales de contenido educativo | **No pude comprobar** precios ni interés | Sin datos. Es una pregunta para hacer en una llamada |

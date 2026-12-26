@@ -27,6 +27,11 @@ Qué significa:
 
 ## Hallazgos
 
+### [C-10] Las pruebas son ciegas a energías y a textos
+- **Gravedad:** media · **Certeza:** Comprobado (prueba de daños, tabla de arriba)
+- **Qué pasa:** una energía absurda (+999 kJ) pasa "OK, 0 errores"; una traducción que falta no baja el "100 %". Por eso sobrevivió el signo de V-01.
+- **Propuesta:** una comprobación de energías contra una tabla pequeña y una prueba que falle si queda texto en español en otro idioma. Esfuerzo: pequeño.
+
 ### [C-01] `ui.js` es el 30 % del código en un solo archivo difícil de mantener
 - **Gravedad:** media · **Certeza:** Comprobado (medición) / Opinión (el riesgo)
 - **Dónde:** `src/ui.js`: 1.233 líneas, 147 KB, 686 funciones, 153 líneas de más de 300 caracteres, la más larga de 2.083.
