@@ -1,0 +1,13 @@
+# Estado de la auditoría
+
+- Fecha: 2026-12-26 · Commit auditado: dfa30e3 · Rama: auditoria/2026-12-26
+- Herramienta: Claude Sonnet 5.6 en un espacio en la nube (Linux, 2 núcleos, sin GPU, sin audio audible, sin teléfono real)
+- Playwright 1.63.0 (el navegador disponible no servía con la versión más nueva)
+- No sigo la regla de `CLAUDE.md` de anotar en `docs/BITACORA.md`: el prompt de auditoría solo permite escribir aquí.
+
+| Fase | Estado |
+|---|---|
+| 0 Preparación | ✅ Completado (build, seguridad, idiomas, bot: OK, 0 errores) |
+| 1 Primera impresión | ✅ Completado (a mano hasta nivel 1 reto 6; no hasta nivel 3) |
+| 2 Lectura | 🔄 En proceso |
+| 3 a 11 | ⏳ No completado |
