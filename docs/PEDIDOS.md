@@ -11,7 +11,7 @@
 | Aspecto de novela gráfica que no parezca hecho por una IA | ✅ | Falta tu opinión |
 | Música mejor | ✅ | Falta que la oigas |
 | Ocho idiomas completos | ✅ | Sin revisión nativa |
-| Prompt de auditoría y aplicar sus notas | 🔄 | Aplicadas las graves; quedan J-01, R-01, C-01, A-02 |
+| Prompt de auditoría y aplicar sus notas | 🔄 | Aplicadas las graves; J-01 y R-01 hechas en la 5.1; quedan C-01 y A-02 |
 | Modo de biología con recetas | ✅ | 264 especies |
 | Modo de matemáticas y física | ✅ | 30 problemas |
 | Contenido sin fin | ✅ | En los dos modos |

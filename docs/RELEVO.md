@@ -1,4 +1,4 @@
-# Reporte de relevo · Doc Element 5.0.1
+# Reporte de relevo · Doc Element 5.1.0
 
 **Para la persona o la IA que continúe el proyecto** · 28 de diciembre de 2026
 
@@ -34,7 +34,7 @@
 | 13 | Documentos: historia completa, plan de negocios, simulación, lanzamiento y lista del autor | ✅ Completado |
 | 14 | Repositorio privado con código y documentos; en el público solo el juego. Por ahora todo está aquí, en `main` y en la rama de trabajo, por decisión del autor (25-dic); se pasa cuando él cree el privado | 🔄 En proceso |
 | 15 | Cambios que pida el autor después de leer la historia | ⏳ No completado |
-| 16 | Primera auditoría por otra IA (`docs/auditoria/`) y sus notas graves aplicadas | ✅ Completado; quedan J-01, R-01, C-01 y A-02 |
+| 16 | Primera auditoría por otra IA (`docs/auditoria/`) y sus notas graves aplicadas | ✅ Completado; J-01 y R-01 hechas en la 5.1; quedan C-01 y A-02 |
 | 17 | «Biología y Gravedad» (5.0): El Jardín y La Caída, ocho idiomas, publicado | ✅ Completado; falta que el autor lo juegue |
 | 17b | Plan de negocios, simulación y precios nuevos (5 USD; expansión 3 USD) | ✅ Completado |
 | 18 | Auditoría final con `docs/PROMPT-AUDITORIA.md`, seguridad primero | ⏳ No completado |
@@ -54,7 +54,7 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 | Ediciones | Una sola. Canales `web`, `pc`, `tienda` y `premium` (Biblia §11) |
 | Pruebas | `node tools/bot.mjs 1`: 1000/1000 y 200/200, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/`; descargas en `…/descargas/`; `…/lab/` redirige |
-| Android | APK 5.0.1 con firma de prueba. **No se ha probado en un teléfono físico** |
+| Android | APK 5.1.0 con firma de prueba. **No se ha probado en un teléfono físico** |
 | PC | Zip de Windows, Mac y Linux (`tools/pc.mjs`). Linux abre y carga; **Windows y Mac no se han probado en un equipo real**. Sin firma comercial |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |

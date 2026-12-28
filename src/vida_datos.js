@@ -235,7 +235,7 @@ pitay|Pitaya|fru|erizo:#e8408a:#fff|cactu!fruto|Una fruta con traje de dragón.
 atrap|Atrapamoscas|ver|trampa:#6fae3a:#e8405a|amara>rio|Cuenta: si la tocan dos veces en veinte segundos, cierra.
 aster|Margarita|ver|flor:#fff:#ffcf2e|cinco&abeja|No es una flor: son cientos que se pusieron de acuerdo.
 giras|Girasol|gra|flor:#ffc02e:#5a3420|aster!semilla|Sus semillas cuentan en espiral: 34, 55, 89.
-lechu|Lechuga|hor|repollo:#9ad85a:#f0ffd0|aster!hoja|La primera verdura cultivada y comida en el espacio.
+lechu|Lechuga|hor|repollo:#9ad85a:#f0ffd0|aster!hoja|En 2015 unos astronautas cenaron la que habían sembrado en órbita.
 alcac|Alcachofa|hor|repollo:#7a9a7a:#c4a0d8|aster!flor|Una flor de cardo, comida a tiempo.
 citr|Cítrico ancestral|ver|redonda:#c9c44a:#f0f0b0|cinco>aire|Bajó del Himalaya cuando cambió el monzón.
 manna|Mandarina|fru|redonda:#ff9a2e:#fff0c0|citr>frio|Una de las tres abuelas de todos los cítricos.

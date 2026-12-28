@@ -329,28 +329,47 @@ const BAT = {
   cpow: c => (1 + Math.min(1.5, (c.heavy || 1) / 8)) * (c.kind === 'hyb' ? 0.85 : 1), // complejidad: lo difícil de armar pega más
   phaseOf(p, n) { const q = n === 2 && p.ph2 ? p.ph2 : p; return { d: q.d, w: parseTags(q.w), h: parseTags(q.h), hx: (q.hx || '').split(',').filter(Boolean) }; },
   WIN: 1.6, WIN_ON: .34,
+  /* maneras de pelear (v5.1): desde la temporada 2, las batallas que no son de jefe ni mutan se turnan entre cinco. Ninguna es más dura que la normal si se juega con cabeza.
+     carga: cada 13 s junta fuerza 5 s; un acierto en ese rato la interrumpe y pega ×1,5 · coraza: hasta que la golpeen dos sustancias distintas (o tres golpes) recibe la mitad; rota, recibe ×1,4
+     foco: el punto débil cambia cada 10 s; acertar en él pega ×1,5 · aguanta: la nave se desgasta más rápido, cada acierto la repara, y llegar al final del reloj también es ganar */
+  MODOS: ['', 'carga', 'aguanta', 'foco', 'coraza'],
+  asignar(levels) { let n = 0; levels.forEach((L, l) => { if (l > 9) L.P.forEach(p => { if (p.k !== 'b' || p.boss || p.mut) return; let v = BAT.MODOS[n++ % 5]; if (v === 'foco' && Object.keys(parseTags(p.w)).length < 2) v = 'carga'; if (v) p.v = v; }); }); },
+  FOCO: 10, CARGA: 13, CARGA_ON: 5,
+  cargando: b => b.p.v === 'carga' && b.carT <= BAT.CARGA_ON,
+  foco: b => { const w = Object.keys(b.ph.w); return w[Math.floor(b.vt / BAT.FOCO) % w.length]; },
   inWin: b => !!b.crit && (b.cyc % BAT.WIN) < BAT.WIN_ON,
   create(p, deck, diff) {
     diff = diff || {}; const ammo = {}; deck.forEach(c => ammo[c.id] = BAT.AMMO);
-    return { p, deck, ammo, uses: {}, launches: 0, hp: p.hp, max: p.hp, t: p.T, T: p.T, integ: 100, combo: 0, comboT: 0, maxCombo: 0, cd: {}, phase: 1, ph: BAT.phaseOf(p, 1), over: false, win: false, spikeT: 5, mutT: p.mut || 0, ev: [], cyc: .8, crit: diff.crit || 0, rg: (diff.rg || 0) * (p.boss ? 1.5 : 1), crits: 0 };
+    return { p, deck, ammo, uses: {}, launches: 0, hp: p.hp, max: p.hp, t: p.T, T: p.T, integ: 100, combo: 0, comboT: 0, maxCombo: 0, cd: {}, phase: 1, ph: BAT.phaseOf(p, 1), over: false, win: false, spikeT: 5, mutT: p.mut || 0, ev: [], vt: 0, carT: BAT.CARGA, cor: p.v === 'coraza' ? [] : null, corN: 0, cyc: .8, crit: diff.crit || 0, rg: (diff.rg || 0) * (p.boss ? 1.5 : 1), crits: 0 };
   },
   step(b, dt) {
     if (b.over) return;
-    b.t -= dt; b.cyc += dt; b.integ -= b.p.dps * dt; b.comboT -= dt; if (b.comboT <= 0) b.combo = 0;
+    const V = b.p.v; b.t -= dt; b.cyc += dt; b.vt += dt; b.integ -= (V === 'aguanta' ? 150 / b.T : b.p.dps) * dt; b.comboT -= dt; if (b.comboT <= 0) b.combo = 0;
     if (b.rg && b.hp > 0) b.hp = Math.min(b.max, b.hp + b.rg * dt);
     for (const k in b.cd) b.cd[k] = Math.max(0, b.cd[k] - dt);
     if (b.p.mut && b.p.ph2) { b.mutT -= dt; if (b.mutT <= 0) { b.mutT = b.p.mut; b.phase = 3 - b.phase; b.ph = BAT.phaseOf(b.p, b.phase); b.ev.push({ k: 'phase' }); } } // muta: la debilidad alterna cada «mut» segundos
-    b.spikeT -= dt; if (b.spikeT <= 0) { b.spikeT = 5; b.integ -= b.p.dps * 2; b.ev.push({ k: 'spike' }); }
+    if (V === 'foco') { const f = BAT.foco(b); if (b.fo && b.fo !== f) b.ev.push({ k: 'foco' }); b.fo = f; }
+    if (V === 'carga') { const c = BAT.cargando(b); b.carT -= dt; if (!c && BAT.cargando(b)) b.ev.push({ k: 'carga' }); if (b.carT <= 0) { b.carT = BAT.CARGA; b.integ -= b.p.dps * 5; b.ev.push({ k: 'spike' }); } }
+    else if (V !== 'aguanta') b.spikeT -= dt; if (b.spikeT <= 0) { b.spikeT = 5; b.integ -= b.p.dps * 2; b.ev.push({ k: 'spike' }); }
+    if (V === 'aguanta' && b.t <= 0 && b.integ > 0) { b.t = 0; b.over = b.win = true; b.stars = BAT.stars(b); return; }
     if (b.integ <= 0 || b.t <= 0) { b.integ = Math.max(0, b.integ); b.over = true; b.win = false; b.why = b.integ <= 0 ? 'La integridad de la nave llegó a 0 %.' : 'Se acabó el tiempo.'; }
   },
+  stars: b => b.integ >= 70 ? 3 : b.integ >= 40 ? 2 : 1,
   hit(b, card, mul, f) {
-    const e = BAT.eff(card, b.ph), crit = e > 0 && BAT.inWin(b); let dmg, kind; f = f == null ? 1 : f;
-    if (e > 0) { b.combo++; b.comboT = BAT.COMBO_T; b.maxCombo = Math.max(b.maxCombo, b.combo); dmg = Math.round(e * mul * card.pow * BAT.mult(b.combo) * (crit ? 1.5 : 1) * f); b.hp -= dmg; kind = 'hit'; if (crit) b.crits++; }
+    const e = BAT.eff(card, b.ph), crit = e > 0 && BAT.inWin(b); let dmg, kind, x = 1, ex = ''; f = f == null ? 1 : f;
+    if (e > 0) {
+      if (BAT.cargando(b)) { x = 1.5; ex = 'corte'; b.carT = BAT.CARGA; }
+      else if (b.p.v === 'foco' && card.tags[BAT.foco(b)]) { x = 1.5; ex = 'foco'; }
+      else if (b.cor && b.cor.length > 1) x = 1.4;
+      else if (b.cor) { b.corN++; if (!b.cor.includes(card.id)) b.cor.push(card.id); if (b.cor.length > 1 || b.corN > 2) { b.cor.length = 2; x = 1.4; ex = 'rota'; } else x = .5; }
+      else if (b.p.v === 'aguanta') b.integ = Math.min(100, b.integ + 12 * f);
+    }
+    if (e > 0) { b.combo++; b.comboT = BAT.COMBO_T; b.maxCombo = Math.max(b.maxCombo, b.combo); dmg = Math.round(e * mul * card.pow * BAT.mult(b.combo) * (crit ? 1.5 : 1) * f * x); b.hp -= dmg; kind = 'hit'; if (crit) b.crits++; }
     else if (e < 0) { b.combo = 0; dmg = Math.round(-e * mul * card.pow); b.hp = Math.min(b.max, b.hp + Math.round(dmg / 2)); b.integ -= 4; kind = 'heal'; }
     else { b.combo = 0; dmg = 1; b.hp -= 1; kind = 'none'; }
     if (b.phase === 1 && b.p.ph2 && !b.p.mut && b.hp <= b.max / 2) { b.phase = 2; b.ph = BAT.phaseOf(b.p, 2); b.ev.push({ k: 'phase' }); }
-    if (b.hp <= 0) { b.hp = 0; b.over = true; b.win = true; b.stars = b.integ >= 70 ? 3 : b.integ >= 40 ? 2 : 1; }
-    return { e, dmg, kind, crit, f };
+    if (b.hp <= 0) { b.hp = 0; b.over = true; b.win = true; b.stars = BAT.stars(b); }
+    return { e, dmg, kind, crit, f, ex };
   },
   throw(b, card) { // munición preparada (cartas de los frascos): 3 tiros por carta
     if (b.over || (b.cd[card.id] || 0) > 0 || !(b.ammo[card.id] > 0)) return null;
@@ -568,4 +587,5 @@ const SORT = {
   }
 };
 
+BAT.asignar(LEVELS);
 Object.assign(DE, { layout2D, blueprint, REACT, SORT, CFG, ELEMENTS, SYM, CAT, elem, elBySym, catOf, valence, maxVal, tablePos, parseFormula, hill, fHTML, fUni, molarMass, parseSmiles, components, subgraph, wlHash, molKey, groupsOf, bondSums, freeOf, countOf, bondType, DB, buildDB, makeHybrid, NUC, BAT, newState, sanitize, pk, levelDone, problemOpen, starsOf, totalStars, rankOf, labElements, cardFromId, allCards, parseTags, mulberry, esc, sup, clamp, djb });

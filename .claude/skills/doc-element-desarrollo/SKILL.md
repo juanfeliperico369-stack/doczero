@@ -19,3 +19,9 @@ description: Trabajar en el código y el contenido de Doc Element (juego educati
    **Mundo:** `world.js`, `figuras.js`, `nave.js`. **Retos** `d`/`v`/`n`: `retos.js`; se escriben con las ayudas `PX` de `season7.js`.
    **Dibujo:** `tinta.js` y `tinta.css` (bloque «TALLER»: tintas planas, sin halos ni neón; el emblema es `DE.tinta.uro`). **Letras e íconos:** `tools/letra.py` y `tools/signos.py`; un símbolo nuevo en pantalla necesita su dibujo ahí. **Idiomas:** `node tools/idiomas.mjs` (cobertura; `faltan <lengua> <n> <grupo>` saca los textos por traducir a `dist/idiomas/`). **Historia:** `node tools/historia.mjs`. **Expansión (5.0):** El Jardín en `vida_datos.js`, `vida_arte.js` y `vida.js`; La Caída en `gravedad.js`; lo común en `dlc.js`; después de cambiar datos, `node tools/historia-dlc.mjs`.
 7. **Al terminar:** entrada breve en `docs/BITACORA.md`, estado en `docs/RELEVO.md` §0b (✅/🔄/⏳) y `docs/coordinacion/`.
+
+**Desde la 5.1**
+- En la página web cada idioma va en `idiomas/xx-huella.js` y lo pide `src/elige.js`; el HTML único y los demás canales los llevan adentro.
+- Las formas de pelear están en `BAT.MODOS` (`src/engine.js`) y sus textos en `MODO` (`src/ui.js`).
+- Las pruebas que llaman funciones no ven lo que queda tapado: comprueba también con toques reales.
+- Tras tocar `src/`, compila los cuatro canales antes de empaquetar PC (`PC_SIN_COMPILAR=1` usa lo que haya en `dist/`).

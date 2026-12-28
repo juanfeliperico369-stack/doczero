@@ -14,7 +14,28 @@ Diciembre de 2026. Se toman ideas y mecánicas; ningún nombre, arte, nivel ni c
 
 **Cuidado que se tuvo.** Enseñar solo a Mendel puede dejar la idea de que los genes lo deciden todo ([estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC5287419)). Por eso el Jardín también habla de ambiente, alianzas y azar.
 
-**Dato comprobado.** La fresa de cultivo nació de un cruce entre dos especies americanas ([1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7072068), [2](https://www.nature.com/articles/s41438-020-0252-1)). Los orígenes de los demás cultivos se escribieron con conocimiento general y **no se verificaron uno por uno**: es tarea para la auditoría o para una persona de biología.
+**Dato comprobado.** Los cruces del juego coinciden con los estudios:
+
+| Cultivo | Cruce | Fuente |
+|---|---|---|
+| Fresa | Dos especies americanas | [1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7072068), [2](https://www.nature.com/articles/s41438-020-0252-1) |
+| Maní | Un solo cruce, hace unos 9400 años | [Nature Genetics](https://link.springer.com/10.1038/s41588-019-0405-z), [PMC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12737836/) |
+| Limones y toronja | Naranja agria con cidra; papeda con cidra; pampelmusa con naranja | [Nature](https://www.doi.org/10.1038/nature25447) |
+| Café arábica | Robusta con *Coffea eugenioides*, un solo origen | [Scientific Reports](https://www.nature.com/articles/s41598-020-61216-7) |
+| Trigo panadero | Farro (28 cromosomas) con un egílope: 42 | [PubMed](https://pubmed.ncbi.nlm.nih.gov/35512194/) |
+| Canola y mostaza | Triángulo de U | [Wikipedia](https://en.wikipedia.org/wiki/Triangle_of_U) |
+| Plátano | Dos juegos de *acuminata* y uno de *balbisiana* | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC6340459) |
+| Maíz | Del teosinte, en México, hace unos 9000 años | [PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC122905/) |
+| Almendra | Cambio en un gen, que quitó lo amargo | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC10145170) |
+| Uva | Las silvestres tienen sexos separados; la cultivada no | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4167142) |
+
+**Discutido entre científicos.** Cómo llegó la batata a Polinesia ([Oxford](https://www.ox.ac.uk/node/1425397), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3568323)), qué egílope dio el segundo juego del farro y la fecha del café arábica.
+
+**Simplificado a propósito.** Maracuyá sale de la euforbiácea, y mango y marañón del cítrico, porque son parientes, no descendientes. La ficha lo dice.
+
+**Corregido.** La lechuga no fue la primera verdura comida en el espacio: los cosmonautas comieron hojas antes ([Scientific American](https://www.scientificamerican.com/article/astronauts-take-first-bites-of-lettuce-grown-in-space/)).
+
+**Sin fuente propia todavía.** Las selecciones menos conocidas, como el colinabo, el apio o la acelga.
 
 ## 2. Física y matemáticas
 
@@ -36,5 +57,5 @@ Diciembre de 2026. Se toman ideas y mecánicas; ningún nombre, arte, nivel ni c
 ## 4. Lo que sigue por investigar
 
 - Qué entienden de verdad 5 personas después de una hora de cada modo.
-- Origen de los cultivos, con una fuente por especie.
+- Fuente propia para las selecciones menos conocidas de cultivos.
 - Juegos que crean historias por partes sin perder el hilo, para la fase 9.

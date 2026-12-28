@@ -708,18 +708,25 @@ function openDeck(L, i) {
   const list = cards.map(c => `<button class="card ${c.kind === 'el' ? 'el' : c.kind}${DECK.has(c.id) ? ' sel' : ''}" style="--c:${c.kind === 'el' ? colOf(c.f) : ''}" data-act="pick" data-arg="${esc(c.id)}"><span class="k">${{ el: 'ELEM', mol: 'MOL', poly: 'POLI', hyb: 'HÍBR' }[c.kind]}</span><span class="f">${fHTML(c.f)}</span><span class="nm">${esc(c.name)}</span><span class="tg">${tagChips(c.tags, 3)}</span></button>`).join('');
   const kid = L <= 2 ? '<p class="ok sm">Consejo: en la batalla aparecerá el plano de una molécula útil. Constrúyela y pulsa ⚗ LANZAR.</p>' : '';
   const rg = Math.round(dOf(L).rg * (p.boss ? 15 : 10)) / 10;
-  modal(`<div class="pag">Nivel ${L} · Problema ${i + 1} / 10 · ${p.boss ? 'Jefe' : 'Batalla'} · síntesis bajo presión</div><h2 class="mega">${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="film">Escáner: ${esc(p.sc)}<br>Amenaza ${p.hp} · ${p.T} s · drena ${String(p.dps).replace('.', ',')} %/s${rg ? ' · se propaga +' + String(rg).replace('.', ',') + '/s' : ''}</div>${kid}<p class="m sm">Durante la batalla construyes moléculas en vivo y las LANZAS (×5 de daño, más si son complejas). Repetir la misma sustancia crea resistencia. Estas cartas son munición preparada: 2 tiros cada una.</p><div class="sec-t">Munición: elige hasta 4 cartas (<span id="dkn">${DECK.size}</span>/4) · opcional</div>` +
+  modal(`<div class="pag">Nivel ${L} · Problema ${i + 1} / 10 · ${p.boss ? 'Jefe' : 'Batalla'} · síntesis bajo presión</div><h2 class="mega">${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="film">Escáner: ${esc(p.sc)}<br>Amenaza ${p.hp} · ${p.T} s · drena ${String(p.dps).replace('.', ',')} %/s${rg ? ' · se propaga +' + String(rg).replace('.', ',') + '/s' : ''}</div>${kid}${p.v ? `<p class="bmodo"><b>${MODO[p.v][0]}</b> <span>${MODO[p.v][1]}</span></p>` : ''}<p class="m sm">Durante la batalla construyes moléculas en vivo y las LANZAS (×5 de daño, más si son complejas). Repetir la misma sustancia crea resistencia. Estas cartas son munición preparada: 2 tiros cada una.</p><div class="sec-t">Munición: elige hasta 4 cartas (<span id="dkn">${DECK.size}</span>/4) · opcional</div>` +
     (cards.length ? `<div class="grid">${list}</div>` : '<p class="m">Aún no tienes cartas: no importa, construirás en vivo.</p>') +
     `<div class="row sticky"><button class="btn pri" data-act="fight" data-arg="${L},${i}">☣ ¡A la batalla!</button><button class="btn gh" data-act="close">Volver</button></div>`);
 }
 function pick(id, el) { if (DECK.has(id)) DECK.delete(id); else { if (DECK.size >= 4) return toast('Máximo 4 cartas'); DECK.add(id); } el.classList.toggle('sel', DECK.has(id)); const n = $('#dkn'); if (n) n.textContent = DECK.size; sfx('tap'); }
+/* cómo se pelea cada batalla (v5.1): nombre, explicación y lo que dice ÉTER al empezar */
+const MODO = {
+  carga: ['Golpe cargado', 'Cada cierto tiempo la amenaza junta fuerza. Si aciertas mientras carga, le cortas el golpe y pegas más.', 'Está guardando un golpe grande. Ten algo listo y lánzalo cuando empiece a cargar.'],
+  aguanta: ['Aguanta', 'La nave se desgasta rápido, pero cada acierto la repara. Ganas si vences a la amenaza o si resistes hasta el final del reloj.', 'No hace falta vencerla. Mantén la nave en pie hasta que se acabe el tiempo.'],
+  foco: ['Punto débil', 'Su punto débil cambia cada 10 segundos. Lo que acierta ahí pega más.', 'Su punto débil se mueve. Mira cuál es antes de construir.'],
+  coraza: ['Coraza', 'Tiene una coraza que para la mitad del daño. Se rompe con dos sustancias distintas o con tres golpes.', 'Está blindada. Golpéala con dos sustancias distintas y la coraza cae.']
+};
 const GLYPH = ['☣', '✹', '☢', '⚠', '❂', '✺', '⌬', '☄', '✷', '⚛'];
 function recommend(b) { // la molécula más rentable que puedes armar ahora (para el plano en niveles guiados)
   const els = new Set(labEls()); let best = null, bv = 0;
   for (const id in DB.comp) {
     const c = DB.comp[id]; if (c.s2 || !Object.keys(c.cnt).every(e => els.has(e))) continue;
     const card = D.cardFromId(S, id), e = BAT.eff(card, b.ph); if (e <= 0) continue;
-    const v = e * BAT.cpow(card) * BAT.fatigue(b.uses[id]) / BAT.build(card.heavy, card.hasH) / (1 + c.atoms / 30);
+    const v = (b.p.v === 'foco' && card.tags[BAT.foco(b)] ? 1.5 : 1) * e * BAT.cpow(card) * BAT.fatigue(b.uses[id]) / BAT.build(card.heavy, card.hasH) / (1 + c.atoms / 30);
     if (v > bv) { bv = v; best = id; }
   }
   return best;
@@ -737,11 +744,11 @@ function startBattle(L, i, ids) {
   document.body.classList.add('inbattle'); setTab('lab'); setMode('mol'); clearLab(true); Lab.view = { x: 0, y: 0, z: 1 };
   const st = $('#bstrip');
   st.innerHTML = `<div class="tw"><div class="threat" id="thr">${GLYPH[(L * 3 + i) % GLYPH.length]}</div>${b.crit ? '<div class="ring" id="ring"></div>' : ''}</div>
-  <div class="bs-c"><div class="bs-t"><span class="mega">${esc(p.t)}</span><span class="combo" id="btC"></span></div><div class="hb"><i id="btHp" style="width:100%"></i><span id="btHpN">${p.hp}</span></div><div class="hb ship"><i id="btIn" style="width:100%"></i><span id="btInN">Nave 100 %</span></div><div class="phase" id="btPh">${esc(p.sc)}${b.rg ? ' · ☣ se propaga +' + +b.rg.toFixed(1) + '/s' : ''}${p.mut ? ' · ⟳ muta cada ' + p.mut + ' s' : ''}</div></div>
+  <div class="bs-c"><div class="bs-t"><span class="mega">${esc(p.t)}</span><span class="combo" id="btC"></span>${p.v ? '<span class="bmod" id="btMo"></span>' : ''}</div><div class="hb"><i id="btHp" style="width:100%"></i><span id="btHpN">${p.hp}</span></div><div class="hb ship"><i id="btIn" style="width:100%"></i><span id="btInN">Nave 100 %</span></div><div class="phase" id="btPh">${esc(p.sc)}${b.rg ? ' · ☣ se propaga +' + +b.rg.toFixed(1) + '/s' : ''}${p.mut ? ' · ⟳ muta cada ' + p.mut + ' s' : ''}</div></div>
   <div class="bs-r"><span class="tm" id="btT">${p.T}</span><button class="btn gh sm" data-act="flee">Huir</button></div>`;
   st.hidden = false; synT('Lanzar');
   battleGhost(); renderSide(); renderTray(); sfx('tap'); vib(40);
-  showLine(['eter', L <= 2 ? 'neutral' : 'enojado', L <= 2 ? 'Construye la molécula del plano y pulsa LANZAR. Lo que fabricas en vivo pega cinco veces más.' : 'Lee el escáner, construye y lanza. Si repites la misma sustancia, se vuelve resistente.']);
+  showLine(p.v ? ['eter', 'neutral', MODO[p.v][2]] : ['eter', L <= 2 ? 'neutral' : 'enojado', L <= 2 ? 'Construye la molécula del plano y pulsa LANZAR. Lo que fabricas en vivo pega cinco veces más.' : 'Lee el escáner, construye y lanza. Si repites la misma sustancia, se vuelve resistente.']);
 }
 function shotFx(fromEl, r, label) {
   if (QUIET || TEST) return; const thr = $('#thr'); if (!thr) return;
@@ -753,7 +760,7 @@ function shotFx(fromEl, r, label) {
   setTimeout(() => {
     const st = $('#bstrip'); if (!st) return; const pp = document.createElement('div'); pp.className = 'pop';
     pp.style.left = (12 + Math.random() * 40) + '%'; pp.style.top = '42%'; pp.style.color = r.kind === 'hit' ? 'var(--amb)' : r.kind === 'heal' ? 'var(--mag)' : '#999';
-    const I = DE.i18n.t; pp.textContent = r.kind === 'hit' ? (r.crit ? I('¡CRÍTICO!') + ' ' : '') + '−' + r.dmg + (r.f < 1 ? ' · ' + I('resistencia') + ' ×' + r.f.toFixed(2) : '') + (BT && BT.b.combo > 1 ? ' · combo ×' + BAT.mult(BT.b.combo).toFixed(1) : '') : r.kind === 'heal' ? I('¡EMPEORA! +' + Math.round(r.dmg / 2)) : I('SIN EFECTO');
+    const I = DE.i18n.t; pp.textContent = r.kind === 'hit' ? (r.ex ? I({ corte: '¡Golpe cortado!', foco: '¡En el punto!', rota: '¡Coraza rota!' }[r.ex]) + ' ' : r.crit ? I('¡CRÍTICO!') + ' ' : '') + '−' + r.dmg + (r.f < 1 ? ' · ' + I('resistencia') + ' ×' + r.f.toFixed(2) : '') + (BT && BT.b.combo > 1 ? ' · combo ×' + BAT.mult(BT.b.combo).toFixed(1) : '') : r.kind === 'heal' ? I('¡EMPEORA! +' + Math.round(r.dmg / 2)) : I('SIN EFECTO');
     if (label) pp.textContent = label + ' ' + pp.textContent;
     st.appendChild(pp); setTimeout(() => pp.remove(), 1000); thr.classList.remove('hit'); void thr.offsetWidth; thr.classList.add('hit');
   }, 300);
@@ -782,10 +789,11 @@ function battleUI() {
   set('btT', e => { e.textContent = Math.max(0, Math.ceil(b.t)); e.classList.toggle('low', b.t < 12); });
   set('btHp', e => e.style.width = (100 * Math.max(0, b.hp) / b.max) + '%'); set('btHpN', e => e.textContent = Math.max(0, Math.round(b.hp)) + ' / ' + b.max);
   set('btIn', e => e.style.width = Math.max(0, b.integ) + '%'); set('btInN', e => e.textContent = 'Nave ' + Math.max(0, Math.round(b.integ)) + ' %');
+  if (b.p.v) set('btMo', e => { const v = b.p.v, on = v === 'carga' ? BAT.cargando(b) : v === 'coraza' && b.cor.length > 1, f = v === 'foco' && TAGS[BAT.foco(b)]; let tx = v === 'carga' ? (on ? '¡Está cargando!' : 'Golpe cargado') : v === 'aguanta' ? 'Aguanta' : f ? 'Punto débil: ' + f[0] : on ? 'Coraza rota' : 'Coraza'; if (e.dataset.t !== tx) { e.dataset.t = tx; e.textContent = tx; e.classList.toggle('on', on); } });
   set('btC', e => e.textContent = b.combo > 1 ? 'COMBO ×' + b.combo : '');
   if (b.crit) set('ring', e => { const f = (b.cyc % BAT.WIN) / BAT.WIN, w = BAT.WIN_ON / BAT.WIN, on = f < w; e.style.transform = 'scale(' + (on ? 1 : 1 + .9 * (1 - (f - w) / (1 - w))) + ')'; e.classList.toggle('on', on); });
   b.deck.forEach((c, k) => set('cd' + k, e => e.style.height = (100 * (b.cd[c.id] || 0) / BAT.CD) + '%'));
-  while (b.ev.length) { const ev = b.ev.shift(); if (ev.k === 'spike') { shake($('#bstrip')); vib(40); } if (ev.k === 'phase') { const mu = b.p.mut, wk = Object.keys(b.ph.w).map(t => TAGS[t] ? TAGS[t][0] : t).join(' + '); set('btPh', e => e.innerHTML = '<b class="gold">' + (mu ? '⟳ MUTÓ' : 'FASE 2 · MUTACIÓN') + '</b> · ' + esc(mu && b.phase === 1 ? b.p.sc : b.ph.d) + (mu ? ' · débil a ' + esc(wk) : '')); toast((mu ? '⟳ MUTÓ · ahora es débil a ' + esc(wk) : 'MUTACIÓN: ' + esc(b.ph.d)), 'bad'); battleGhost(); } }
+  while (b.ev.length) { const ev = b.ev.shift(); if (ev.k === 'spike') { shake($('#bstrip')); vib(40); } if (ev.k === 'carga') { sfx('bad'); vib(30); } if (ev.k === 'foco') battleGhost(); if (ev.k === 'phase') { const mu = b.p.mut, wk = Object.keys(b.ph.w).map(t => TAGS[t] ? TAGS[t][0] : t).join(' + '); set('btPh', e => e.innerHTML = '<b class="gold">' + (mu ? '⟳ MUTÓ' : 'FASE 2 · MUTACIÓN') + '</b> · ' + esc(mu && b.phase === 1 ? b.p.sc : b.ph.d) + (mu ? ' · débil a ' + esc(wk) : '')); toast((mu ? '⟳ MUTÓ · ahora es débil a ' + esc(wk) : 'MUTACIÓN: ' + esc(b.ph.d)), 'bad'); battleGhost(); } }
   if (b.over) endBattle();
 }
 function endBattle() {
@@ -804,7 +812,7 @@ function renderSide() {
   const box = $('#mis'); if (!box) return;
   if (BT) {
     const b = BT.b;
-    box.innerHTML = `<div class="pag">☣ Batalla · N${BT.L}·${BT.i + 1} · lanzadas ${b.launches}</div><div class="m sm">Construye y pulsa <b class="hl">⚗ LANZAR</b>. Lo que repites pierde fuerza (resistencia).</div>` + (b.deck.length ? `<div class="sec-t">Munición preparada · teclas 1–4</div><div class="ars">${b.deck.map((c, k) => `<button class="dk" data-act="throw" data-arg="${k}"><span class="f">${fHTML(c.f)}</span><span class="nm">${esc(c.name)}</span><span class="am">${'●'.repeat(b.ammo[c.id] || 0)}${'○'.repeat(BAT.AMMO - (b.ammo[c.id] || 0))}</span><i class="cd" id="cd${k}" style="height:0"></i></button>`).join('')}</div>` : '<p class="m sm">Sin munición preparada: todo depende de lo que construyas.</p>') + (b.crit ? '<p class="m sm">Lanza cuando el anillo dorado toca la amenaza: CRÍTICO ×1,5.</p>' : '');
+    box.innerHTML = `<div class="pag">☣ Batalla · N${BT.L}·${BT.i + 1} · lanzadas ${b.launches}</div><div class="m sm">Construye y pulsa <b class="hl">⚗ LANZAR</b>. Lo que repites pierde fuerza (resistencia).</div>` + (b.p.v ? `<p class="bmodo"><b>${MODO[b.p.v][0]}</b> <span>${MODO[b.p.v][1]}</span></p>` : '') + (b.deck.length ? `<div class="sec-t">Munición preparada · teclas 1–4</div><div class="ars">${b.deck.map((c, k) => `<button class="dk" data-act="throw" data-arg="${k}"><span class="f">${fHTML(c.f)}</span><span class="nm">${esc(c.name)}</span><span class="am">${'●'.repeat(b.ammo[c.id] || 0)}${'○'.repeat(BAT.AMMO - (b.ammo[c.id] || 0))}</span><i class="cd" id="cd${k}" style="height:0"></i></button>`).join('')}</div>` : '<p class="m sm">Sin munición preparada: todo depende de lo que construyas.</p>') + (b.crit ? '<p class="m sm">Lanza cuando el anillo dorado toca la amenaza: CRÍTICO ×1,5.</p>' : '');
     analysis(); return;
   }
   if (MIS && MIS.ch) {
@@ -1228,7 +1236,7 @@ function boot() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { save(true); DE.audio.sleep(); } else DE.audio.start(); });
   document.addEventListener('pointerdown', () => DE.audio.start()); document.addEventListener('keydown', () => DE.audio.start());
   if (window.Capacitor) document.body.classList.add('native', 'vok');
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !TEST) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').catch(() => { }); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || document.querySelector('.upd')) return; const u = document.createElement('button'); u.className = 'upd'; u.textContent = '✦ Nueva versión de Doc Element lista · toca para actualizar'; u.onclick = () => { save(true); location.reload(); }; document.body.appendChild(u); }); }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !TEST) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js').catch(() => { }); if (DE.leng.f) caches.open('doc-element-v' + CFG.VERSION).then(async c => { if (!await c.match(DE.leng.f)) await c.add(DE.leng.f); }).catch(() => { }); /* tu idioma, guardado para abrir sin internet */ navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || document.querySelector('.upd')) return; const u = document.createElement('button'); u.className = 'upd'; u.textContent = '✦ Nueva versión de Doc Element lista · toca para actualizar'; u.onclick = () => { save(true); location.reload(); }; document.body.appendChild(u); }); }
 }
 function freeGhost(id) { if (MIS || BT) return; clearLab(true); const bp = bpOf(id, true); Lab.view = { x: 0, y: 0, z: 1 }; Lab.ghost = { free: id, atoms: bp.atoms.map(a => ({ ...a, f: null })), bonds: bp.bonds, withH: true }; const g = Lab.ghost; redraw(); requestAnimationFrame(() => { resize(); if (Lab.ghost === g) fit(g.atoms); }); }
 const layOf = id => { const b = bpOf(id, true); return { a: b.atoms.map(a => [a.el, a.x, a.y]), b: b.bonds.map(x => [x.a, x.b, x.o]) }; };

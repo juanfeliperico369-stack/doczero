@@ -1,5 +1,14 @@
 # Bitácora de Doc Element
 
+## v5.1.0 — Más liviana y con más formas de pelear (2026-12-28)
+Pedido del autor: seguir con el plan.
+1. **Fallo grave corregido.** En la 5.0.0 y la 5.0.1, las ventanas de acierto, de fallo y del herbario de El Jardín y La Caída quedaban detrás de la pantalla. El bot no lo vio porque llama funciones; ahora comprueba que la ventana se vea.
+2. **Descarga web (R-01):** cada quien baja solo su idioma. De 1,5 MB a 0,5 MB comprimidos en español y 0,74 MB en inglés. El HTML único, el APK y los programas traen todos.
+3. **Batallas (J-01):** cuatro formas nuevas desde el nivel 11, sin jefes ni las que mutan: golpe cargado, aguanta, punto débil y coraza. Textos en ocho idiomas.
+4. **Cultivos:** cruces comprobados con estudios (`estrategia/INVESTIGACION-DLC.md`). Se corrigió la lechuga: no fue la primera verdura comida en el espacio.
+5. **Tráiler** nuevo de 58 s, en español e inglés, con los dos modos.
+6. **Publicado.** Bot 1000/1000 y 200/200, seguridad en 0, página OK. **Pendiente:** italiano e hindi, notas del autor, auditoría final.
+
 ## v5.0.1 — Biología y Gravedad (2026-12-28)
 Pedido del autor: dos modos nuevos, biología y matemáticas con física, precios nuevos y todos los documentos al día.
 1. **El Jardín:** 264 especies con receta, herencia, terrario, taller de criaturas y la Ceiba.

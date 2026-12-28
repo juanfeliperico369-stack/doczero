@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 5.0.1 · diciembre de 2026
+**Documento maestro del proyecto** · versión 5.1.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -141,6 +141,11 @@ Puzle de ordenar líquidos: cada color es una sustancia y la meta es un color po
 - **Fatiga:** repetir la misma molécula le resta 15 % de efecto por uso (con un mínimo de 35 %). Los jefes con `fat:2` se adaptan el doble de rápido.
 - **Mutación:** las amenazas con `mut:N` cambian de debilidad cada N segundos.
 - **Ventana crítica:** si lanzas cuando el anillo dorado toca a la amenaza, el daño se multiplica por 1,5.
+- **Formas de pelear (5.1):** desde el nivel 11, las batallas que no son de jefe ni mutan se turnan entre la normal y cuatro más.
+  - **Golpe cargado:** cada 13 segundos la amenaza junta fuerza; un acierto en ese rato corta el golpe y pega más.
+  - **Aguanta:** la nave se desgasta más rápido y cada acierto la repara. Resistir hasta el final también es ganar.
+  - **Punto débil:** cambia cada 10 segundos; acertar ahí pega más.
+  - **Coraza:** para la mitad del daño hasta que la golpean dos sustancias distintas o tres golpes.
 
 ### 5.6 Genética (temporada 3)
 

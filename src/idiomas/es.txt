@@ -897,8 +897,8 @@ Tu partida es tuya y vive en este equipo. Guárdala en un archivo para pasarla a
 ⇩ Guardar en archivo
 ⇧ Cargar archivo
 💾 Copias automáticas
-🤖 Diagnóstico
 Borrar partida
+🤖 Diagnóstico
 Ajustes
 La nave Ouroboros vista desde arriba. Muévete con las flechas; tecla E para usar el cuarto.
 Nivel de Doc y ropero
@@ -1190,6 +1190,18 @@ Batalla
 · se propaga +{}/s
 Aún no tienes cartas: no importa, construirás en vivo.
 Máximo 4 cartas
+Golpe cargado
+Cada cierto tiempo la amenaza junta fuerza. Si aciertas mientras carga, le cortas el golpe y pegas más.
+Está guardando un golpe grande. Ten algo listo y lánzalo cuando empiece a cargar.
+Aguanta
+La nave se desgasta rápido, pero cada acierto la repara. Ganas si vences a la amenaza o si resistes hasta el final del reloj.
+No hace falta vencerla. Mantén la nave en pie hasta que se acabe el tiempo.
+Punto débil
+Su punto débil cambia cada 10 segundos. Lo que acierta ahí pega más.
+Su punto débil se mueve. Mira cuál es antes de construir.
+Coraza
+Tiene una coraza que para la mitad del daño. Se rompe con dos sustancias distintas o con tres golpes.
+Está blindada. Golpéala con dos sustancias distintas y la coraza cae.
 Nave 100 %
 Huir
 · ☣ se propaga +{}/s
@@ -1197,11 +1209,17 @@ Huir
 Lanzar
 Construye la molécula del plano y pulsa LANZAR. Lo que fabricas en vivo pega cinco veces más.
 Lee el escáner, construye y lanza. Si repites la misma sustancia, se vuelve resistente.
+¡Golpe cortado!
+¡En el punto!
+¡Coraza rota!
 ¡CRÍTICO!
 ¡EMPEORA! +{}
 SIN EFECTO
 Sin munición de {}: constrúyela
 Nave {} %
+¡Está cargando!
+Punto débil: {}
+Coraza rota
 ⟳ MUTÓ
 FASE 2 · MUTACIÓN
 · débil a {}
@@ -3352,7 +3370,7 @@ No es una flor: son cientos que se pusieron de acuerdo.
 Girasol
 Sus semillas cuentan en espiral: 34, 55, 89.
 Lechuga
-La primera verdura cultivada y comida en el espacio.
+En 2015 unos astronautas cenaron la que habían sembrado en órbita.
 Alcachofa
 Una flor de cardo, comida a tiempo.
 Cítrico ancestral

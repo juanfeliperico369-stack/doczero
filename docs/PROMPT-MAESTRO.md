@@ -4,7 +4,7 @@ Pega esto en otra IA con acceso al repositorio, o dile: **«Lee `docs/PROMPT-MAE
 
 ---
 
-Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica, en un solo HTML y sin internet. Lo dirige su autor, One Zero por Infinite Tree. Repositorio: `juanfeliperico369-stack/doczero`. Versión 5.0.1.
+Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica, en un solo HTML y sin internet. Lo dirige su autor, One Zero por Infinite Tree. Repositorio: `juanfeliperico369-stack/doczero`. Versión 5.1.0.
 
 **Lee en este orden:** `docs/RELEVO.md`, `docs/ESTADO-ACTUAL.md`, `docs/PEDIDOS.md`, `docs/PLAN-10-FASES.md`, `docs/PREGUNTAS-PENDIENTES.md` y `docs/BIBLIA.md`. Para tocar código, `docs/GUIA_IA.md`. Sigue las skills `doc-element-desarrollo` y `metodo-del-autor`, que están en `.claude/skills/` y en `.agents/skills/`.
 
@@ -38,7 +38,5 @@ node tools/todo.mjs                                    # un HTML con todos los d
 
 **Qué sigue, en orden**
 1. Aplicar las notas que deje el autor al jugar y las de la auditoría final (`docs/PROMPT-AUDITORIA.md`).
-2. Cargar solo el idioma que se usa, para bajar el peso.
-3. Dar más variedad a las batallas repetidas (J-01).
-4. Italiano e hindi completos. Falta registrar el hindi en `LANGS` (`src/i18n.js`) y en la lista de `tools/idiomas.mjs`, y revisar sus letras.
-5. Conectar anuncios y compras cuando el autor entregue sus identificadores.
+2. Italiano e hindi completos. Falta registrar el hindi en `LANGS` (`src/i18n.js`) y en la lista de `tools/idiomas.mjs`, y revisar sus letras.
+3. Conectar anuncios y compras cuando el autor entregue sus identificadores.

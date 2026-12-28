@@ -10,9 +10,9 @@
 window.DE = window.DE || {};
 DE.i18n = (function () {
 const LANGS = [['es', 'Español', 'es-CO'], ['en', 'English', 'en-US'], ['pt', 'Português', 'pt-BR'], ['fr', 'Français', 'fr-FR'], ['de', 'Deutsch', 'de-DE'], ['it', 'Italiano', 'it-IT'], ['ru', 'Русский', 'ru-RU'], ['zh', '简体中文', 'zh-CN'], ['ja', '日本語', 'ja-JP'], ['ko', '한국어', 'ko-KR']];
-const KEY = 'docelement.idioma', PACK = window.DE_IDIOMAS || {}, has = l => l === 'es' || !!PACK[l], Q = new URLSearchParams(location.search);
+const KEY = 'docelement.idioma', PACK = window.DE_IDIOMAS || {}, has = l => l === 'es' || !!PACK[l], here = l => !!PACK[l] && !/\.js$/.test(PACK[l]);
 const LIST = LANGS.filter(l => has(l[0]));
-let lang = 'es'; try { lang = Q.get('lang') || localStorage.getItem(KEY) || (Q.has('test') ? 'es' : (navigator.languages || [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase()).find(has)) || (has('en') ? 'en' : 'es'); } catch (e) { } if (!has(lang)) lang = 'es';
+const lang = DE.leng.l !== 'es' && here(DE.leng.l) ? DE.leng.l : 'es'; // si el archivo del idioma no llegó (sin internet la primera vez), en español
 const M = new Map(), PT = [], miss = new Set(), out = new Set(), memo = new Map();
 /* inflate mínimo (RFC 1951): abre el diccionario sin esperar, antes de que arranque el juego */
 function inflate(u) {
@@ -34,7 +34,7 @@ const load = l => inflate(Uint8Array.from(atob(PACK[l]), c => c.charCodeAt(0))).
 // «{} de {}» solo cuenta cosas (3 de 10): si aceptara letras, partiría nombres como «Cloruro de sodio»
 const nz = s => s.replace(/\s+/g, ' ').trim();
 if (lang !== 'es') {
-  const K0 = load('es'), T = load(lang), E = lang !== 'en' && has('en') && T.includes('') ? load('en') : T; // el inglés solo se abre si falta algo
+  const K0 = load('es'), T = load(lang), E = lang !== 'en' && here('en') && T.includes('') ? load('en') : T; // el inglés solo se abre si falta algo
   K0.forEach((k, i) => { const v = T[i] || E[i]; if (!v) return; if (k.includes('{}')) { const q = k.split('{}'); PT.push([q[0].slice(0, 3), new RegExp('^' + q.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)').replace(/\(\.\*\?\) de \(\.\*\?\)/g, '(\\d+) de (\\d+)') + '$', 's'), v, q[0].length + q.join('').length]); } else M.set(k, v); });
   PT.sort((a, b) => b[3] - a[3]); // primero las más específicas
 }
