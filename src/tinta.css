@@ -123,3 +123,12 @@
 .sheet .pag+.mega,.sheet .pag+h2,.sheet .pag+h1{margin-top:15px}.cust .sec-t,.cust label{margin-top:12px;display:block}
 @media (orientation:portrait){.hm-t h1{font-size:min(23.5vw,170px)!important}.hm-s{background:var(--ol);padding:2px 9px;width:fit-content}.cover.home .hm-d{top:1%;height:42%}.fctl{flex-wrap:wrap}.fctl .fuse{flex:1 0 100%;max-width:none;margin-bottom:4px}}
 .pop{background:var(--ol);padding:3px 10px;font-size:21px;border-radius:var(--w2);z-index:6}
+
+/* accesibilidad (auditoría A-01, P-01, P-06, A-03) */
+.cvb button,.tools-v button{min-width:44px;min-height:44px}.btn.sm{min-height:40px}#cVoz{min-width:32px;min-height:32px}
+@media (max-height:520px){.cvb,.tools-v{gap:2px}.cvb button span,.tools-v button span{display:none}}
+@media (orientation:portrait){#hubCom{top:auto!important;bottom:150px;left:10px;right:10px;width:auto!important}#hud .brand{display:none}.rname{font-size:14px}}
+.dal .tube i{background-size:12px 12px!important;position:relative}.dal .tube i:before{content:"";position:absolute;inset:0;opacity:.5}
+.dal .lq0:before{background:repeating-linear-gradient(45deg,#000 0 2px,transparent 2px 9px)}.dal .lq1:before{background:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 8px)}.dal .lq2:before{background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}.dal .lq3:before{background:radial-gradient(#000 0 2px,transparent 2.4px);background-size:10px 10px}
+.dal .lq4:before{background:repeating-linear-gradient(-45deg,#000 0 2px,transparent 2px 9px)}.dal .lq5:before{background:repeating-linear-gradient(45deg,#000 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,#000 0 2px,transparent 2px 9px)}.dal .lq6:before{background:radial-gradient(#fff 0 3px,transparent 3.4px);background-size:14px 14px}.dal .tube i span{position:relative}
+.dal .ok:before{content:"✓ "}.dal .bad:before{content:"✕ "}

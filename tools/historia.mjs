@@ -23,7 +23,7 @@ for (let s = 1; s <= 10; s++) {
   md += `## Temporada ${s} · ${SN[s - 1]}\n\n`; if (STORY[`s${s}i`]) md += `### Apertura\n\n${slides(STORY[`s${s}i`])}\n\n`;
   LEVELS.filter(l => Math.ceil(l.n / 10) === s).forEach(l => {
     md += `### ${l.n}. ${l.t}\n\n*${l.s}*\n\n` + l.talk.map(t => say(...t)).join('\n\n') + '\n\n';
-    const b = l.P.filter(p => p.k === 'b' || p.k === 'n'); if (b.length) md += `**Lo que pasa en la nave.** ` + b.map(p => `*${p.t}:* ${String(p.d || '').trim()}${p.ph2 ? ' Luego: ' + String(p.ph2.d).toLowerCase().replace(/[.\s]*$/, '') + '.' : ''}`).join(' ') + '\n\n';
+    const b = l.P.filter(p => p.k === 'b' || p.k === 'n'); if (b.length) md += `**Lo que pasa en la nave.** ` + b.map(p => `*${p.t}:* ${String(p.d || '').trim()}${p.ph2 ? ' Luego: ' + String(p.ph2.d).replace(/^[A-ZÁÉÍÓÚ](?=[a-záéíóúñ ])/, c => c.toLowerCase()).replace(/[.\s]*$/, '') + '.' : ''}`).join(' ') + '\n\n';
     l.P.filter(p => p.mode === 'dil').forEach(p => { md += dec(p.t, p.d, p.o) + '\n\n'; });
     if (l.tx && l.tx.fic) md += `**Diario de Doc.** ${ttl(l.tx.fic)}\n\n`;
   });

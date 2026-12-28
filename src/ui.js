@@ -261,6 +261,7 @@ function synth() {
   for (const c of comps) {
     const sg = D.subgraph(g, c), list = c.map(i => Lab.atoms[i]), r = identify(sg);
     if (!r.ok) { fails.push(r); continue; }
+    if (S.set.kids && DE.sombra.DARK.has(r.id)) { fails.push({ ok: false, msg: 'Esa molécula está cerrada en el modo educativo.' }); continue; }
     if (r.kind === 'el') { if (S.el[r.id.slice(3)] !== 1) S.el[r.id.slice(3)] = 1; list.forEach(a => gone.add(a.id)); made.push(r); continue; }
     if (r.kind === 'hyb' && !S.hyb[r.id]) { S.hyb[r.id] = r.def; S.st.hyb++; }
     r.first = store(r.id, 1, list.length <= 70 ? layoutOf(list) : null); made.push(r); list.forEach(a => gone.add(a.id));
@@ -574,7 +575,7 @@ function startSort(L, i) {
 function renderSort() {
   if (!SO) return; const el = $('#sortOv'), mix = SO.p.mix;
   el.innerHTML = `<div class="bt-top"><span class="mega">⚱ ${esc(SO.p.t)}</span><span class="m">Movimientos ${SO.moves}</span><span class="tm" id="soT">${Math.ceil(SO.t)}</span><button class="btn gh sm" data-act="sundo">⟲</button><button class="btn gh sm" data-act="sreset">Reiniciar</button><button class="btn gh sm" data-act="squit">Salir</button></div>
-  <div class="sbody"><div class="tubes">${SO.st.map((t, k) => `<button class="tube${SO.sel === k ? ' sel' : ''}" data-act="stube" data-arg="${k}" aria-label="Tubo ${k + 1}">${t.map(c => `<i style="background:${LIQ[c]}"><span>${fHTML(DB.comp[mix[c]] ? DB.comp[mix[c]].f : mix[c])}</span></i>`).join('')}</button>`).join('')}</div>
+  <div class="sbody"><div class="tubes">${SO.st.map((t, k) => `<button class="tube${SO.sel === k ? ' sel' : ''}" data-act="stube" data-arg="${k}" aria-label="Tubo ${k + 1}">${t.map(c => `<i class="lq${c % 8}" style="background:${LIQ[c]}"><span>${fHTML(DB.comp[mix[c]] ? DB.comp[mix[c]].f : mix[c])}</span></i>`).join('')}</button>`).join('')}</div>
   <div class="legend">${mix.map((m, c) => `<span><i style="background:${LIQ[c]}"></i>${esc(DB.comp[m] ? DB.comp[m].name : m)}</span>`).join('')}</div>
   <p class="m sm">Toca un tubo y luego otro: la capa de arriba se vierte si cae sobre el mismo líquido o en un tubo vacío.</p></div>`;
 }
@@ -706,8 +707,8 @@ function openDeck(L, i) {
   const p = LEVELS[L - 1].P[i], cards = D.allCards(S); DECK = new Set((S.deck || []).filter(id => cards.some(c => c.id === id)).slice(0, 4));
   const list = cards.map(c => `<button class="card ${c.kind === 'el' ? 'el' : c.kind}${DECK.has(c.id) ? ' sel' : ''}" style="--c:${c.kind === 'el' ? colOf(c.f) : ''}" data-act="pick" data-arg="${esc(c.id)}"><span class="k">${{ el: 'ELEM', mol: 'MOL', poly: 'POLI', hyb: 'HÍBR' }[c.kind]}</span><span class="f">${fHTML(c.f)}</span><span class="nm">${esc(c.name)}</span><span class="tg">${tagChips(c.tags, 3)}</span></button>`).join('');
   const kid = L <= 2 ? '<p class="ok sm">Consejo: en la batalla aparecerá el plano de una molécula útil. Constrúyela y pulsa ⚗ LANZAR.</p>' : '';
-  const rg = dOf(L).rg * (p.boss ? 1.5 : 1);
-  modal(`<div class="pag">Nivel ${L} · Problema ${i + 1} / 10 · ${p.boss ? 'Jefe' : 'Batalla'} · síntesis bajo presión</div><h2 class="mega">${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="film">Escáner: ${esc(p.sc)}<br>Amenaza ${p.hp} · ${p.T} s · drena ${p.dps} %/s${rg ? ' · se propaga +' + rg + '/s' : ''}</div>${kid}<p class="m sm">Durante la batalla construyes moléculas en vivo y las LANZAS (×5 de daño, más si son complejas). Repetir la misma sustancia crea resistencia. Estas cartas son munición preparada: 2 tiros cada una.</p><div class="sec-t">Munición: elige hasta 4 cartas (<span id="dkn">${DECK.size}</span>/4) · opcional</div>` +
+  const rg = Math.round(dOf(L).rg * (p.boss ? 15 : 10)) / 10;
+  modal(`<div class="pag">Nivel ${L} · Problema ${i + 1} / 10 · ${p.boss ? 'Jefe' : 'Batalla'} · síntesis bajo presión</div><h2 class="mega">${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="film">Escáner: ${esc(p.sc)}<br>Amenaza ${p.hp} · ${p.T} s · drena ${String(p.dps).replace('.', ',')} %/s${rg ? ' · se propaga +' + String(rg).replace('.', ',') + '/s' : ''}</div>${kid}<p class="m sm">Durante la batalla construyes moléculas en vivo y las LANZAS (×5 de daño, más si son complejas). Repetir la misma sustancia crea resistencia. Estas cartas son munición preparada: 2 tiros cada una.</p><div class="sec-t">Munición: elige hasta 4 cartas (<span id="dkn">${DECK.size}</span>/4) · opcional</div>` +
     (cards.length ? `<div class="grid">${list}</div>` : '<p class="m">Aún no tienes cartas: no importa, construirás en vivo.</p>') +
     `<div class="row sticky"><button class="btn pri" data-act="fight" data-arg="${L},${i}">☣ ¡A la batalla!</button><button class="btn gh" data-act="close">Volver</button></div>`);
 }
@@ -788,6 +789,7 @@ function battleUI() {
   if (b.over) endBattle();
 }
 function endBattle() {
+  if (DE.school && DE.school.blocking()) DE.school.finish(false);
   const { b, L, i } = BT; BT = null; document.body.classList.remove('inbattle'); const st = $('#bstrip'); st.hidden = true; st.innerHTML = '';
   synT('Crear'); Lab.ghost = null; clearLab(true); renderSide(); renderTray();
   if (b.win) { fxBurst(0, 0, ['#8ccf8a', '#f0b435', '#6cc0c4'], 40); win(L, i, b.stars, Math.round(b.t) * 3 + b.maxCombo * 10 + b.crits * 15 + b.launches * 5); }
@@ -1062,7 +1064,7 @@ function cover() { // la portada es la nave de verdad: detrás se ve el mundo de
   const c = document.createElement('div'); c.className = 'cover home'; c.id = 'cover'; const has = S.intro || Object.keys(S.prog).length, web = DE.eco.CANAL === 'web'; setTab('nave');
   c.innerHTML = `<div class="hm-d">${DE.CH.full("feliz", 3, S.look)}</div><div class="hm-t"><span class="hm-s">${esc(CFG.STUDIO)} presenta</span><h1><span>Doc</span> Element</h1><p>Despiertas solo, a años luz de casa.<br>La nave te enseña a crearlo todo.</p>
   <div class="hm-b">${has ? '<button class="btn pri big" data-act="cont">Continuar ▸</button>' : '<button class="btn pri big" data-act="newgame">Despertar ▸</button>'}${has ? '<button class="btn gh" data-act="newgame">Nueva partida</button>' : ''}${web ? '<button class="btn gh" data-act="links">⇩ Descargas y tiendas</button>' : ''}</div></div>
-  <div class="hm-f"><span><b class="a13">13+</b> 100 niveles · 1000 retos · 126 elementos</span><span>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)} · v${CFG.VERSION}</span></div>`;
+  <div class="hm-f"><span><b class="a13">13+</b> 100 niveles · 118 elementos reales y 8 imaginarios</span><span>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)} · v${CFG.VERSION}</span></div>`;
   document.body.appendChild(c); document.body.classList.add('oncover');
 }
 let SLIDES = null, SI = 0, AFTER = null;
@@ -1089,7 +1091,7 @@ function menu() { modal(`<div class="pag">Ouroboros</div><h2 class="mega">Menú<
 function guide() { modal(`<div class="pag">Manual de ÉTER</div><h2 class="mega">Guía</h2><div class="gcols">` + GUIDE.map(([t, x]) => `<div><div class="sec-t">${esc(t)}</div><p>${esc(x)}</p></div>`).join('') + '</div>'); }
 function credits() {
   modal(`<div class="pag">Doc Element · v${CFG.VERSION} · 10 temporadas: ${SNAME.join(', ')}</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
-  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Vega, Ibarra, Nakamura, Adeyemi, Ríos, Quispe y Duarte.</p></div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos, los elementos 119 a 126, las especies y la historia son ficción.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>Todo se consigue jugando. Comprarlo o donar solo ayuda al equipo.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
+  <div class="gcols"><div><div class="sec-t">Idea, historia y dirección</div><p>${esc(CFG.STUDIO)} · ${esc(CFG.PUBLISHER)}</p><div class="sec-t">Personajes</div><p>Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tripulación: Vega, Ibarra, Nakamura, Adeyemi, Ríos, Quispe y Duarte.</p></div><div><div class="sec-t">Ciencia</div><p>Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos, los elementos 119 a 126, las especies y la historia son ficción.</p></div><div><div class="sec-t">Tipografías y librerías</div><p>Yanone Kaffeesatz (Yanone, SIL OFL 1.1) · Alegreya Sans (Juan Pablo del Peral, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).</p><div class="sec-t">Apoyo</div><p>Todo se consigue jugando. Comprarlo o donar solo ayuda al equipo.</p></div></div><div class="row"><button class="btn pri" data-act="donate">☕ Apoyar</button><button class="btn gh" data-act="close">Cerrar</button></div>`);
 }
 const settings = t => DE.set.sheet(t);
 function importSave(f) { if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const o = D.sanitize(JSON.parse(rd.result)); if (!o.intro && !Object.keys(o.prog).length) throw 0; S = DE.eco.migrate(o); S.seen = S.seen || {}; S.look = DE.CH.setLook(S.look); if (DE.kids) DE.kids.apply(!!S.set.kids); save(true); closeModal(); hud(); renderTray(); setTab(TAB); DE.eco.apply(); DE.set.apply(); toast('Partida importada', 'ok'); } catch (x) { toast('Archivo inválido', 'bad'); } }; rd.readAsText(f); }
@@ -1173,7 +1175,7 @@ let last = 0, regen = 0;
 function tick(dt) {
   if (DE.school && DE.school.blocking()) return;
   if (MIS && MIS.ch) { CH.el += dt; updTimer(); }
-  else if (MIS) { MIS.t -= dt; if (MIS.t <= 0 && !MIS.late) { if (dOf(MIS.L).fail) failMission('Se acabó el tiempo.'); else { MIS.late = true; MIS.t = 0; toast('Sin prisa: sigue a tu ritmo (1 ★)'); } } updTimer(); }
+  else if (MIS && TAB === 'lab') { MIS.t -= dt; if (MIS.t <= 0 && !MIS.late) { if (dOf(MIS.L).fail) failMission('Se acabó el tiempo.'); else { MIS.late = true; MIS.t = 0; toast('Sin prisa: sigue a tu ritmo (1 ★)'); } } updTimer(); }
   if (SO) { SO.t -= dt; const e = $('#soT'); if (e) e.textContent = Math.max(0, Math.ceil(SO.t)); if (SO.t <= 0 && !SO.late) { if (dOf(SO.L).fail) { const s = SO; SO = null; $('#sortOv').hidden = true; lose(s.L, s.i, 'Se acabó el tiempo.', 'Deja siempre un tubo vacío para maniobrar.'); } else SO.late = true; } }
   if (BT) { BAT.step(BT.b, dt); battleUI(); }
   if (DE.genes) DE.genes.tick(dt);

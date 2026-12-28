@@ -5,8 +5,8 @@
      Las monedas o el dinero solo lo adelantan. Al terminar el nivel 100 se tiene absolutamente todo.
    - Un anuncio por nivel completado (la primera vez): 100 por jugador como máximo.
    - Canales (CFG.CANAL): 'web' = página oficial, gratis y con todo abierto, con anuncios y donación ·
-     'tienda' = Play Store / iOS, gratis y por etapas, con anuncios, objetos sueltos y versión completa (2,99 USD) ·
-     'premium' = Steam, Epic, Microsoft y Amazon (2,99 USD), sin anuncios y con todo abierto.
+     'tienda' = Play Store / iOS, gratis y por etapas, con anuncios, objetos sueltos y versión completa (5 USD) ·
+     'premium' = Steam, Epic, Microsoft y Amazon (5 USD), sin anuncios y con todo abierto.
    - Nunca se entrega una compra sin confirmación de la tienda, y antes de pagar o salir del juego hay un control de adulto.
    ============================================================ */
 'use strict';
@@ -111,7 +111,7 @@ let CATN = 'pet';
 function sheet(cat) {
   if (cat && CAT[cat]) CATN = cat; const s = S(), l = lvOf(s.xp), its = RAW.filter(r => r[0].startsWith(CATN + ':')).map(r => ITEM[r[0]]), tn = CANAL === 'tienda', all = full();
   K().modal(`<div class="shoph"><div><div class="pag">Camarote · ropero</div><h2 class="mega">Tienda</h2></div><span class="coin">🪙 ${s.co}</span><span class="coin lv">Nivel ${l}</span></div>
-   ${!all ? `<button class="fullb" data-act="shopFull"><b>Versión completa · 2,99 USD</b><small>Todo abierto para siempre y sin anuncios. O gratis: jugando se consigue exactamente lo mismo.</small></button>` : `<div class="fullb on"><b>${CANAL === 'web' ? 'Versión web: todo está abierto' : 'Versión completa'}</b><small>${CANAL === 'web' ? 'Gratis, de principio a fin. Si te gusta, puedes apoyar al equipo.' : 'Gracias por apoyar al equipo.'}</small></div>`}
+   ${!all ? `<button class="fullb" data-act="shopFull"><b>Versión completa · 5 USD</b><small>Todo abierto para siempre y sin anuncios. O gratis: jugando se consigue exactamente lo mismo.</small></button>` : `<div class="fullb on"><b>${CANAL === 'web' ? 'Versión web: todo está abierto' : 'Versión completa'}</b><small>${CANAL === 'web' ? 'Gratis, de principio a fin. Si te gusta, puedes apoyar al equipo.' : 'Gracias por apoyar al equipo.'}</small></div>`}
    <div class="stabs" id="shopB">${Object.keys(CAT).map(c => `<button class="${c === CATN ? 'on' : ''}" data-act="shop" data-arg="${c}">${CAT[c]}</button>`).join('')}</div>
    <div class="items">${its.map(it => { const o = owned(it.id), on = isOn(it); return `<div class="item${o ? ' own' : ''}${on ? ' on' : ''}"><canvas data-it="${it.id}" width="192" height="168"></canvas><b>${esc(it.n)}</b><p>${esc(it.lore)}</p>${o ? `<button class="btn sm ${on ? 'gh' : 'pri'}" data-act="wear" data-arg="${it.id}">${on ? 'Quitar' : 'Usar'}</button>` : `<small>Gratis en el nivel ${it.lv} de la historia</small><div class="row"><button class="btn sm pri" data-act="buyCo" data-arg="${it.id}">🪙 ${it.co}</button>${tn ? `<button class="btn sm gh" data-act="buyUSD" data-arg="${it.id}">${it.usd.toFixed(2).replace('.', ',')} USD</button>` : ''}</div>`}</div>`; }).join('')}</div>
    <div class="row" style="margin-top:12px"><button class="btn gh sm" data-act="custom">🪞 Espejo</button><button class="btn gh sm" data-act="donate">☕ Apoyar al equipo</button>${tn ? '<button class="btn gh sm" data-act="restore">↻ Restaurar compras</button>' : ''}</div>`);
@@ -121,7 +121,7 @@ function sheet(cat) {
 const adsOn = () => CFG.ADS && !S().set.kids && CANAL !== 'premium' && !S().full && !Q.has('test');
 async function admob() { const c = window.Capacitor, p = c && c.Plugins && c.Plugins.AdMob; if (!p || !CFG.ADMOB) return false;
   try { await p.initialize({ tagForChildDirectedTreatment: false, tagForUnderAgeOfConsent: true, maxAdContentRating: 'General' }); await p.prepareInterstitial({ adId: CFG.ADMOB, npa: true }); await p.showInterstitial(); return true; } catch (e) { return false; } }
-const HOUSE = [['¿Te gusta la Ouroboros?', 'La hace un equipo muy pequeño. Contarle a alguien del juego también es apoyar.'], ['Doc Element, sin anuncios', 'La versión completa cuesta 2,99 USD una sola vez y es para siempre.'], ['Haz una pausa', 'Mira algo que esté a más de seis metros durante 20 segundos. Tus ojos lo agradecen.'], ['Toma agua', 'Dos de hidrógeno, uno de oxígeno. Ya sabes hacerla; ahora bébela.']];
+const HOUSE = [['¿Te gusta la Ouroboros?', 'La hace un equipo muy pequeño. Contarle a alguien del juego también es apoyar.'], ['Doc Element, sin anuncios', 'La versión completa cuesta 5 USD una sola vez y es para siempre.'], ['Haz una pausa', 'Mira algo que esté a más de seis metros durante 20 segundos. Tus ojos lo agradecen.'], ['Toma agua', 'Dos de hidrógeno, uno de oxígeno. Ya sabes hacerla; ahora bébela.']];
 function inter(L, cb) {
   if (!adsOn() || S().seen['ad' + L]) return cb(); S().seen['ad' + L] = 1; K().save();
   admob().then(ok => { if (ok) return cb(); const h = HOUSE[L % HOUSE.length], d = document.createElement('div'); d.id = 'adOv'; d.innerHTML = `<div class="adb"><span class="pag">Publicidad · del propio equipo</span><h2 class="mega">${h[0]}</h2><p>${h[1]}</p><div class="tbar"><i id="adT"></i></div><button class="btn gh" id="adX" disabled>Continuar en 4</button></div>`; document.body.appendChild(d); let n = 4; const x = d.querySelector('#adX'), t = setInterval(() => { n--; x.textContent = n > 0 ? 'Continuar en ' + n : 'Continuar ▸'; if (n <= 0) { clearInterval(t); x.disabled = false; } }, 1000); x.onclick = () => { d.remove(); cb(); }; });
@@ -129,7 +129,7 @@ function inter(L, cb) {
 /* ---------- enlaces: descargas, tiendas y apoyo (solo la página oficial muestra descargas) ---------- */
 function links() {
   const st = CFG.STORES || {}, one = ([k, n, d]) => st[k] ? `<button class="btn" data-act="out" data-arg="${esc(st[k])}">${n}</button>` : `<span class="btn gh soon">${n}<small>${d}</small></span>`;
-  K().modal(`<div class="pag">Página oficial</div><h2 class="mega">Apoya y descarga</h2><p>Aquí el juego es gratis y completo. Si quieres apoyar al equipo, cómpralo en tu tienda favorita (2,99 USD, sin anuncios) o deja una donación.</p>
+  K().modal(`<div class="pag">Página oficial</div><h2 class="mega">Apoya y descarga</h2><p>Aquí el juego es gratis y completo. Si quieres apoyar al equipo, cómpralo en tu tienda favorita (5 USD, sin anuncios) o deja una donación.</p>
   <div class="sec-t">Tiendas</div><div class="row">${[['play', 'Google Play', 'pronto'], ['ios', 'App Store', 'pronto'], ['steam', 'Steam', 'pronto'], ['epic', 'Epic Games', 'pronto'], ['ms', 'Microsoft Store', 'pronto'], ['amazon', 'Amazon', 'pronto']].map(one).join('')}</div>
   ${CANAL === 'web' ? `<div class="sec-t">Descarga gratis</div><div class="row">${[['Windows', 'windows'], ['Mac', 'mac'], ['Linux', 'linux'], ['Android (APK)', 'android']].map(([n, k]) => `<button class="btn" data-act="out" data-arg="${CFG.URL}descargas/#${k}">⇩ ${n}</button>`).join('')}</div>` : ''}
   <div class="sec-t">Donación</div><div class="row"><button class="btn pri" data-act="donateGo">☕ Donar</button></div>`);

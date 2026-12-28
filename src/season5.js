@@ -25,7 +25,7 @@ REACTIONS.push(
  ['R_DAN','Pila de Daniell','@Zn+CuSO4=ZNSO4+@Cu',-217,'El zinc cede electrones al cobre a través de un cable: así fluye la corriente.'],
  ['R_LIAIR','Batería de litio-aire','4@Li+O2=2LI2O',-1196,'El litio «respira» oxígeno y libera mucha energía: una batería del futuro.'],
  ['R_SICL','Silicio a cloruro','@Si+2Cl2=SICL4',-657,'El silicio impuro se convierte en un líquido que se destila hasta quedar purísimo.'],
- ['R_SIEM','Proceso Siemens','SICL4+2H2=@Si+4HCl',240,'El hidrógeno devuelve el silicio, ahora con una impureza en mil millones.'],
+ ['R_SIEM','Proceso Siemens','SICL4+2H2=@Si+4HCl',291,'El hidrógeno devuelve el silicio, ahora con una impureza en mil millones.'],
  ['R_MEOH','Metanol desde CO₂','CO2+3H2=CH3OH+H2O',-49,'Un catalizador de cobre y zinc convierte CO₂ en combustible líquido.'],
  ['R_AGCL','Fotografía','2AGCL=2@Ag+Cl2',254,'La luz rompe el cloruro de plata: aparecen granos de plata oscura, la imagen.'],
  ['R_TIO2','Titanio en llamas','@Ti+O2=TIO2',-944,'El titanio arde con luz blanca muy brillante.'],
@@ -200,7 +200,7 @@ LEVELS.push(
    e('orb',{z:35,t:'Bromo',d:'Treinta y cinco electrones.',T:160}),
    e('esp',{mix:['H','He','Ca'],opts:['H','He','Ca','K','Sr','Li'],t:'Estrella lejana',d:'Tres elementos en su luz.',T:120}),
    {k:'b',mut:10,t:'El gato de Schrödinger',d:'Experimento mental: su debilidad cambia cada 10 s.',sc:'Superposición',w:'cuant2,luz1',h:'nrg1',hp:330,T:60,dps:1.6,ph2:{d:'Lo miraste y cambió',w:'cond2,shield1',h:'nrg1'}},
-   {k:'b',boss:1,mut:12,t:'Ruido cuántico',d:'El ordenador de la nave da respuestas al azar. Su debilidad cambia cada 12 s.',sc:'Bits que son 0 y 1 a la vez',w:'cuant2,cond1',h:'nrg1',hp:350,T:90,dps:1.6,ph2:{d:'Se entrelaza con ÉTER',w:'luz2,shield1',h:'nrg1'}}
+   {k:'b',boss:1,mut:12,t:'Ruido cuántico',d:'El computador de la nave da respuestas al azar. Su debilidad cambia cada 12 s.',sc:'Bits que son 0 y 1 a la vez',w:'cuant2,cond1',h:'nrg1',hp:350,T:90,dps:1.6,ph2:{d:'Se entrelaza con ÉTER',w:'luz2,shield1',h:'nrg1'}}
   ]},
 { n:50, t:'EL DEMONIO DE MAXWELL', s:'La defensa de la tesis', gift:[],
   talk:[['eter','enojado','Un demonio ordena moléculas sin gastar energía. Si lo logra, tu tesis no vale nada.'],['doc','sorpresa','Eso rompería la segunda ley.'],['eter','neutral','Exacto. Defiende tu tesis.']],

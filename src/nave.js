@@ -110,7 +110,7 @@ function recC(id) {
 }
 function recCGo(id) { goTo('lab', () => { K().setTab('lab'); K().setMode('mol'); if (K().MIS()) return K().toast('Termina o abandona la misión en curso', 'bad'); K().freeGhost(id); }); }
 /* ---------- recetario ---------- */
-const KID = c => S().set.kids && c.s2;
+const KID = c => S().set.kids && (c.s2 || DE.sombra.DARK.has(c.id));
 function bookList() {
   const f = FIND.toLowerCase(), hit = n => !f || n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(f.normalize('NFD').replace(/[\u0300-\u036f]/g, '')), s = S();
   if (BTAB === 'el') { let o = ''; for (let z = 1; z <= 126; z++) { const n = DE.rec.nameZ(z); if (hit(n)) o += `<button class="card el ${stOf(z) === 'off' ? 'off' : ''}" style="--c:${K().colOf(DE.elem(z).sym)}" data-act="rec" data-arg="${z}"><span class="k">${z}</span><span class="f">${symZ(z)}</span><span class="nm">${esc(n)}</span></button>`; } return o; }

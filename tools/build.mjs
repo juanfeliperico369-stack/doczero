@@ -30,7 +30,7 @@ const hash = s => "'sha256-" + createHash('sha256').update(s, 'utf8').digest('ba
 const js = bodies.map(b => `<script>${b}</script>`).join('\n');
 const CSP = ["default-src 'none'", 'script-src ' + bodies.map(hash).join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:",
   "connect-src 'self'", "media-src 'self' blob:", "worker-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'", "frame-src 'none'"].join('; ');
-const desc = 'Doc Element: despiertas en una nave a la deriva y aprendes a crear los 126 elementos, moléculas y vida. Aventura educativa de química real, gratis y sin internet.';
+const desc = 'Doc Element: despiertas en una nave a la deriva y aprendes a crear los elementos de la tabla periódica, moléculas y vida. Aventura educativa de química real, gratis y sin internet.';
 const pre = '';
 const icon = 'data:image/png;base64,' + r('assets/' + pre + 'favicon.png').toString('base64');
 const head = web => `<meta charset="utf-8">
