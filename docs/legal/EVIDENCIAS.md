@@ -63,6 +63,8 @@
 | `920e7f6` | 2026-12-28 13:47:49 | Lo nuevo traducido a siete idiomas; datos de la soya y del coral corregidos |
 | `40b501f` | 2026-12-28 19:08:02 | Doc Element 5.0.0: Biología y Gravedad, pantallas ajustadas y pruebas solo en el canal web |
 | `cfa56f4` | 2026-12-28 19:17:51 | Doc Element 5.0.1: mesa del Jardín en PC y todos los documentos al día |
+| `c72c57b` | 2026-12-28 19:17:52 | Evidencias de la 5.0.1 |
+| `57d9460` | 2026-12-28 22:36:53 | Doc Element 5.1.0: descarga por idioma, cuatro formas nuevas de pelear y ventanas del Jardín corregidas |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -92,6 +94,8 @@
 | `2a0dfd2` | 2026-12-25 18:20:26 | Publica Doc Element 4.3.0: diseño con sello propio |
 | `a3e08c1` | 2026-12-25 22:59:31 | Publica Doc Element 4.4.0: ocho idiomas completos |
 | `34d3d4c` | 2026-12-28 19:08:04 | Publica Doc Element 5.0.0: Biología y Gravedad |
+| `3d4b3c8` | 2026-12-28 19:17:53 | Publica Doc Element 5.0.1 |
+| `3373f8c` | 2026-12-28 22:35:17 | Publicar 5.1.0: descarga más liviana, batallas con cuatro formas nuevas y ventanas del Jardín corregidas |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -99,16 +103,16 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-GooglePlay-v5.0.1-prueba.apk | 8126 KB | `a6ebbfcd271f5f39de438f8a8970ecd70fb2defb2505f0444c458dc8ce86190c` |
+| DocElement-GooglePlay-v5.1.0-prueba.apk | 8131 KB | `32af84a9ab144c6317c8e0823b880e2121298b599f92d9078902ba176a0f4118` |
 | DocElement-musica.zip | 26405 KB | `e21b113d45143a9c30de760b96950dd6f0bcb0b6eb0a89c44c79697c9ebed645` |
-| DocElement-trailer-en-1080p.mp4 | 29777 KB | `4894168e6023e3a1a279d893aad94e66d9c06f120716c06ff27597fc0e5eb704` |
-| DocElement-trailer-es-1080p.mp4 | 30079 KB | `9e669c7db8f483eb37fae2f21beee889f95d881d1746e882c134dd54b2c7fb7c` |
-| DocElement-v5.0.1-Linux.zip | 103524 KB | `38c4a9e68defadbbdd8e5c4609fc290ddf01608916b3292ae1d2bcb0a2f39bdd` |
-| DocElement-v5.0.1-Mac-Apple.zip | 111943 KB | `5700ae2a95365ad19000723fca45e628d63c8e281bd129d874400f5fc3bb56f5` |
-| DocElement-v5.0.1-Mac-Intel.zip | 113692 KB | `d70babb8bcfb49d69168f08fb13b56cf230d3ec35457c081b361f43b1d3fe0ec` |
-| DocElement-v5.0.1-Windows.zip | 114047 KB | `7692978daaf1927f6658e28299bc16a9376583d868c3ab4b15816d507b5ce054` |
-| DocElement-v5.0.1-prueba.apk | 8136 KB | `f272bd41afdedb69638b0c1ae123cc76a285e4c5f448c095d37d6d2c9664231a` |
-| DocElement-v5.0.1.html | 2492 KB | `071397a5ea935f87f22786f8fca482567b22fe648ce94c5bddae978b164bf33d` |
+| DocElement-trailer-en-1080p.mp4 | 32427 KB | `e53b9a8ba3d4becb05370d4cd1567adbc89f37ec8104fc41b5b9e1d455f9028f` |
+| DocElement-trailer-es-1080p.mp4 | 32165 KB | `ea8b40d7af9789c93060929c54f1e591309dc55163d06c2369917ee243c5a796` |
+| DocElement-v5.1.0-Linux.zip | 103529 KB | `7908eff62bbf265134492bb1d6346638a15c7b3fc61047452aff397f058da069` |
+| DocElement-v5.1.0-Mac-Apple.zip | 111948 KB | `5d49088da8b434678dd5446d0b14f3799855ee940cf9a317badca35ebcd2c885` |
+| DocElement-v5.1.0-Mac-Intel.zip | 113697 KB | `9967bbfbbfcf128efebc78dc06da0505bcd2bdffa18209225e6f7e41953580b9` |
+| DocElement-v5.1.0-Windows.zip | 114052 KB | `c79721bda95f31e632d22c64a858d829191c2a2ab72f04523daf9c7968868756` |
+| DocElement-v5.1.0-prueba.apk | 8870 KB | `38eb3e33d52124362003a73ca0adb60aa73f634c6764b19871d3a39dbd73259b` |
+| DocElement-v5.1.0.html | 2477 KB | `7657ef10a9e7b4cf58983beb1885075898e178abd06962ed71a8b596d9332069` |
 
 ## 4. Certificados de firma de los APK
 
