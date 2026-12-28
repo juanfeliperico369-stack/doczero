@@ -367,7 +367,7 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0, adap: 1, izq: 0, shk: 1, tin: 1, f30: 0, dal: 0, cal: 0, vm: 7, vs: 7, vv: 8 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0, adap: 1, izq: 0, shk: 1, tin: 1, f30: 0, dal: 0, cal: 0, vm: 7, vs: 7, vv: 8 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, dlc: { v: { p: {}, k: { luca: 1 }, f: [], b: 0 }, g: { p: {}, b: 0 } }, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
 /* Valida una partida (de localStorage o importada de un archivo) campo por campo.
    Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
@@ -386,6 +386,9 @@ function sanitize(S) {
   for (const [k, v] of Object.entries(obj(S.own))) if (/^[a-z]{1,10}:[A-Za-z0-9_]{1,16}$/.test(k) && v) d.own[k] = 1;
   for (const [k, v] of Object.entries(obj(S.eq))) if (/^[a-z]{1,10}$/.test(k) && /^[a-z0-9]{0,16}$/i.test(v)) d.eq[k] = String(v);
   for (const [k, v] of Object.entries(obj(S.dec))) if (/^[A-Za-z0-9_]{1,20}$/.test(k) && ['com', 'sem', 'cas'].includes(v)) d.dec[k] = v;
+  { const X = obj(S.dlc); for (const m of ['v', 'g']) { const q = obj(X[m]), o = d.dlc[m]; o.b = int(q.b, 0, 99999, 0); for (const [k, v] of Object.entries(obj(q.p))) if (/^(10|[1-9])-(10|[1-9])$/.test(k) && [1, 2, 3].includes(v)) o.p[k] = v; if (m === 'g') continue;
+      for (const k of Object.keys(obj(q.k)).slice(0, 999)) if (/^(r_)?[a-z0-9]{2,8}$/.test(k)) o.k[k] = 1; const hx = c => /^#[0-9a-f]{6}$/.test(c);
+      if (Array.isArray(q.f)) q.f.slice(0, 24).forEach(f => { const s = f && f.s; if (s && Array.isArray(s.art) && hx(s.art[1]) && hx(s.art[2]) && Array.isArray(s.p) && s.p.length === 4) o.f.push({ n: txt(f.n, 20), s: { id: txt(f.n, 20), art: ['criatura', s.art[1], s.art[2]], p: s.p.map(x => int(x, 0, 2, 0)) } }); }); } }
   d.en = num(S.en, 0, CFG.MAX_ENERGY, d.en); d.sc = num(S.sc, 0, 1e9, 0); d.end = int(S.end, 0, 20, 0);
   for (const [k, v] of Object.entries(obj(S.prog))) { const m = /^(\d{1,3})-(\d)$/.exec(k), n = v | 0; if (m && +m[1] >= 1 && +m[1] <= LEVELS.length && n >= 1 && n <= 3) d.prog[k] = n; }
   for (const [k, v] of Object.entries(obj(S.el))) if ((SYM[k] || k === U126) && (v === 1 || v === 'det')) d.el[k] = v;

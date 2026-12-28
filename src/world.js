@@ -24,11 +24,13 @@ const ROOMS = {
   destil: { r: [1130, 970, 320, 300], f: '#36616d', w: '#55a3b3', a: '#47e0ff', st: [1290, 1120], door: 1290 },
   cryo: { r: [1520, 970, 420, 300], f: '#a4c2d6', w: '#d5e9f4', a: '#4fc3f7', st: [1730, 1130], door: 1730 },
   cult: { r: [2010, 970, 320, 300], f: '#4f6b43', w: '#79b062', a: '#b6f25c', st: [2170, 1140], door: 2170 },
-  camarote: { r: [2400, 970, 270, 270], f: '#8a5b43', w: '#cb966b', a: '#ffd9a0', st: [2500, 1120], door: 2460 }
+  camarote: { r: [2400, 970, 270, 270], f: '#8a5b43', w: '#cb966b', a: '#ffd9a0', st: [2500, 1120], door: 2460 },
+  jardin: { r: [2600, 200, 420, 280], f: '#4a6b3a', w: '#6fae7a', a: '#8ce08a', st: [2790, 400], hall: [2760, 470, 96, 100] },
+  grav: { r: [2740, 1030, 340, 270], f: '#3b3560', w: '#7a6ac0', a: '#ffc75a', st: [2908, 1180], hall: [2860, 930, 96, 110] }
 };
 const IDS = Object.keys(ROOMS), COR = [540, 690, 1980, 120], CF = '#77819d', CW = '#a3aecb';
 const HALL = [[COR, CF, CW], [[480, 700, 60, 100], CF, CW], [[2520, 700, 60, 100], CF, CW]];
-const DOORS = []; IDS.forEach(id => { const q = ROOMS[id]; if (q.door) { const top = q.r[1] < 600; HALL.push([top ? [q.door - 48, 520, 96, 180] : [q.door - 48, 800, 96, 180], CF, CW]); DOORS.push({ id, x: q.door, y: top ? 628 : 908, o: 0 }); } });
+const DOORS = []; IDS.forEach(id => { const q = ROOMS[id]; if (q.hall) HALL.push([q.hall, CF, CW]); if (q.door) { const top = q.r[1] < 600; HALL.push([top ? [q.door - 48, 520, 96, 180] : [q.door - 48, 800, 96, 180], CF, CW]); DOORS.push({ id, x: q.door, y: top ? 628 : 908, o: 0 }); } });
 const FLOORS = [...HALL, ...IDS.map(id => [ROOMS[id].r, ROOMS[id].f, ROOMS[id].w, id])];
 /* muebles: [tipo, x, y de la base, opciones] */
 const PROPS = [
@@ -45,6 +47,8 @@ const PROPS = [
   ['columna', 1146, 1090, { k: 0 }], ['columna', 1350, 1090, { k: 3 }], ['mesa', 1146, 1250], ['tubo', 1392, 1252, { k: 1 }],
   ['capsula', 1540, 1080], ['capsula', 1612, 1080], ['capsula', 1790, 1080], ['capsula', 1862, 1080], ['capsula', 1540, 1256], ['capsula', 1612, 1256], ['capsula', 1862, 1256], ['capsula', 1786, 1256, { open: 1 }],
   ['planta', 2024, 1050], ['planta', 2196, 1050, { k: 1 }], ['domo', 2028, 1230], ['planta', 2200, 1254, { k: 3 }],
+  ['ceiba', 2740, 330], ['planta', 2620, 270], ['planta', 2900, 270, { k: 2 }], ['planta', 2620, 460, { k: 3 }], ['maceta', 2975, 330], ['maceta', 2975, 460],
+  ['brujula', 2862, 1130], ['mapa', 2756, 1090], ['consola', 2752, 1284, { c: '#5a4f94', a: '#ffc75a' }], ['consola', 2965, 1284, { c: '#5a4f94', a: '#7af0ff' }], ['cajas', 3010, 1090, { t: '10' }],
   ['cama', 2412, 1226], ['ropero', 2562, 1004], ['maceta', 2628, 1226], ['maceta', 2408, 1006],
   ['maceta', 700, 716], ['maceta', 1660, 716], ['cajas', 2330, 806, { t: 'N₂' }], ['maceta', 1110, 806]
 ].map(([t, x, y, p]) => ({ t, x, y, p: p || {}, m: P[t] }));
@@ -86,8 +90,8 @@ function sky(x) {
   SKY.forEach(s => { const X1 = ((s[0] * VW * 1.2 - T * 14 * s[3] - cam.x * cam.z * s[3] * .3) % (VW + 20) + VW + 20) % (VW + 20) - 10, Y1 = ((s[1] * VH - cam.y * cam.z * s[3] * .3) % VH + VH) % VH; x.globalAlpha = s[4] > .85 ? .5 + .5 * Math.sin(T * 3 + s[0] * 40) : .75; x.fillStyle = s[4] > .7 ? '#a8e6ff' : s[4] < .12 ? '#ffc9a0' : '#fff'; x.fillRect(X1, Y1, s[2], s[2]); }); x.globalAlpha = 1;
 }
 /* ---------- nave fija (en caché por cuadros) ---------- */
-const HULLS = { titan: ['#8fa0c4', '#5d6c94', '#f0b435'], coral: ['#ff8b74', '#c2503f', '#fff0d8'], selva: ['#6fc08a', '#3d7f5a', '#ffe14f'], noche: ['#4a4f86', '#2b2f5a', '#47e0ff'], cafe: ['#c99a6b', '#8a5f3c', '#fff3dc'], oro: ['#ffd564', '#c98f1c', '#e24f5f'], eterna: ['#eef3ff', '#a9b6dc', '#b388ff'] };
-function hullPath(x, k) { x.beginPath(); x.moveTo(170 - k, 580 - k); x.quadraticCurveTo(180, 170 - k, 330, 140 - k); x.lineTo(2420, 140 - k); x.quadraticCurveTo(2560, 150 - k, 2660, 380 - k); x.quadraticCurveTo(3060, 420 - k, 3180 + k, 750); x.quadraticCurveTo(3060, 1080 + k, 2790, 1090 + k); x.quadraticCurveTo(2740, 1330 + k, 2600, 1340 + k); x.lineTo(330, 1350 + k); x.quadraticCurveTo(180, 1330 + k, 170 - k, 920 + k); x.closePath(); }
+const HULLS = { titan: ['#8fa0c4', '#5d6c94', '#f0b435'], coral: ['#ff8b74', '#c2503f', '#fff0d8'], selva: ['#6fc08a', '#3d7f5a', '#ffe14f'], noche: ['#4a4f86', '#2b2f5a', '#47e0ff'], cafe: ['#c99a6b', '#8a5f3c', '#fff3dc'], oro: ['#ffd564', '#c98f1c', '#e24f5f'], eterna: ['#eef3ff', '#a9b6dc', '#b388ff'], corteza: ['#a87c55', '#6a4a30', '#7ac95a'], nadir: ['#6a5ab0', '#3a2f70', '#7af0ff'] };
+function hullPath(x, k) { x.beginPath(); x.moveTo(170 - k, 580 - k); x.quadraticCurveTo(180, 170 - k, 330, 140 - k); x.lineTo(2440, 140 - k); x.quadraticCurveTo(2500, 88 - k, 2600, 86 - k); x.lineTo(2990, 86 - k); x.quadraticCurveTo(3100 + k, 100 - k, 3108 + k, 330); x.quadraticCurveTo(3120 + k, 470, 3190 + k, 750); x.quadraticCurveTo(3150 + k, 960, 3150 + k, 1100); x.lineTo(3146 + k, 1290); x.quadraticCurveTo(3130 + k, 1384 + k, 3030, 1386 + k); x.lineTo(2740, 1386 + k); x.quadraticCurveTo(2660, 1380 + k, 2600, 1345 + k); x.lineTo(330, 1350 + k); x.quadraticCurveTo(180, 1330 + k, 170 - k, 920 + k); x.closePath(); }
 function drawStatic(x, X, Y, Wd, Hd) {
   const vis = r => r[0] - 90 < X + Wd && r[0] + r[2] + 90 > X && r[1] - 150 < Y + Hd && r[1] + r[3] + 90 > Y, h = HULLS[eq().hull] || HULLS.titan;
   [[70, 620], [70, 800]].forEach(([a, b]) => { poly(x, [[a + 110, b - 20], [a, b - 46], [a, b + 106], [a + 110, b + 80]], '#5b6688', 6); poly(x, [[a + 28, b - 38], [a + 48, b - 34], [a + 48, b + 94], [a + 28, b + 98]], h[2], 4); });
@@ -95,7 +99,7 @@ function drawStatic(x, X, Y, Wd, Hd) {
   hullPath(x, 0); F.fs(x, h[0], 9); x.save(); hullPath(x, 0); x.clip();
   x.fillStyle = h[1]; x.fillRect(0, 1290, 3300, 90); x.globalAlpha = .4; x.fillStyle = '#fff'; x.fillRect(150, 140, 2400, 14); x.globalAlpha = .5; x.strokeStyle = h[1]; x.lineWidth = 3; for (let i = 260; i < 3200; i += 230) { x.beginPath(); x.moveTo(i, 100); x.lineTo(i, 1400); x.stroke(); } x.globalAlpha = 1;
   for (let i = 0; i < 11; i++) if (i !== 5) { circ(x, 430 + i * 200, 174, 5, h[1], 2.5); circ(x, 430 + i * 200, 1316, 5, h[2], 2.5); } x.restore();
-  txt(x, 'OUROBOROS', 2790, 480, 54, mix(h[1], -.2)); txt(x, 'N° 118', 2790, 1020, 34, h[1]);
+  txt(x, 'OUROBOROS', 1400, 1322, 46, h[0]); txt(x, 'N° 118', 1660, 1324, 28, h[2]);
   x.beginPath(); x.moveTo(3078, 610); x.quadraticCurveTo(3168, 700, 3168, 750); x.quadraticCurveTo(3168, 800, 3078, 890); x.closePath(); F.fs(x, '#a5dcd6', 7); line(x, [[3096, 660], [3130, 712]], '#fff', 9);
   const FL = FLOORS.filter(q => vis(q[0]));
   FL.forEach(([r]) => box(x, r[0] - 22, r[1] - WALL - 22, r[2] + 44, r[3] + WALL + 44, 14, INK, 0));
@@ -117,7 +121,7 @@ function wallArt(x, id, r) {
   const a = ROOMS[id].a, y = r[1] - WALL, nm = DE.i18n.t(DE.ship.ROOM[id].n).toUpperCase(); x.font = '25px Titulos,Signos,"Arial Narrow",sans-serif'; const w = x.measureText(nm).width + 26, q = ROOMS[id].door && r[1] > 900 ? r[0] + (ROOMS[id].door - r[0] > r[2] / 2 ? 18 : r[2] - w - 18) : r[0] + r[2] / 2 - w / 2;
   box(x, q, y + 14, w, 32, 6, INK, 0); box(x, q + 3, y + 17, w - 6, 26, 4, a, 0); txt(x, nm, q + w / 2, y + 31, 23, INK);
   const win = (X, W1) => { box(x, X, y + 11, W1, 36, 9, '#0d1438', 3.5); for (let i = 0; i < 7; i++) { x.fillStyle = '#fff'; x.fillRect(X + 8 + (i * 29) % (W1 - 16), y + 17 + (i * 11) % 24, 2.2, 2.2); } line(x, [[X + 9, y + 18], [X + 16, y + 18]], '#a5dcd6', 3); };
-  if (id === 'obs') { win(r[0] + 14, 66); win(r[0] + 226, 66); } if (id === 'puente') { win(r[0] + 20, 110); win(r[0] + 340, 110); } if (id === 'camarote') win(r[0] + 14, 56); if (id === 'antena') win(r[0] + 14, 60);
+  if (id === 'obs') { win(r[0] + 14, 66); win(r[0] + 226, 66); } if (id === 'puente') { win(r[0] + 20, 110); win(r[0] + 340, 110); } if (id === 'jardin') { win(r[0] + 14, 90); win(r[0] + 316, 90); } if (id === 'grav') win(r[0] + 240, 86); if (id === 'camarote') win(r[0] + 14, 56); if (id === 'antena') win(r[0] + 14, 60);
   if (id === 'lab') [[24, 'H₂O'], [386, 'CO₂']].forEach(([d, s]) => { box(x, r[0] + d, y + 14, 52, 30, 5, '#fff', 2.5); txt(x, s, r[0] + d + 26, y + 30, 17, '#2b6cb0'); });
   if (id === 'forge') [30, 316].forEach(d => { for (let i = 0; i < 4; i++) poly(x, [[r[0] + d + i * 14, y + 42], [r[0] + d + 8 + i * 14, y + 42], [r[0] + d + 16 + i * 14, y + 18], [r[0] + d + 8 + i * 14, y + 18]], i % 2 ? '#f0b435' : INK, 0); });
   if (id === 'gen') { txt(x, 'A·T', r[0] + 44, y + 31, 22, '#ffd0ee'); txt(x, 'G·C', r[0] + 268, y + 31, 22, '#c9f4ff'); }
@@ -127,6 +131,8 @@ function floorArt(x, id, r) {
   if (id === 'cryo') { x.save(); x.globalAlpha = .5; box(x, 1690, 1000, 80, 190, 10, '#7fb0cc', 0); x.restore(); }
   if (id === 'camarote') { ell(x, 2510, 1120, 96, 46, '#c2503f', 3); ell(x, 2510, 1120, 74, 33, null, 4, '#ffd9a0'); ell(x, sx, sy, 38, 19, null, 5, a); }
   if (id === 'eter') { x.save(); x.globalAlpha = .55; ell(x, 1430, 748, 116, 62, null, 4, a); for (let i = 0; i < 12; i++) { const q = i / 12 * TAU; circ(x, 1430 + 116 * Math.cos(q), 748 + 62 * Math.sin(q), 5, a, 0); } x.restore(); }
+  if (id === 'jardin') { x.save(); x.globalAlpha = .5; for (let i = 0; i < 26; i++) ell(x, r[0] + 20 + i * 97 % (r[2] - 40), r[1] + 24 + i * 61 % (r[3] - 40), 15, 5, i % 2 ? '#6fae4a' : '#3a5a2e', 0); x.restore(); }
+  if (id === 'grav') { x.save(); x.globalAlpha = .5; [70, 105, 140].forEach((q, i) => { ell(x, 2908, 1165, q, q * .5, null, 3, a); circ(x, 2908 + q * Math.cos(i * 2 + 1), 1165 + q * .5 * Math.sin(i * 2 + 1), 7, ['#e2703a', '#7af0ff', '#8ce08a'][i], 2); }); x.restore(); }
   if (id === 'puente') { x.save(); x.globalAlpha = .4; for (let i = 0; i < 5; i++) poly(x, [[2640 + i * 50, 690], [2660 + i * 50, 710], [2640 + i * 50, 730]], a, 0); x.restore(); }
 }
 const CH = 420, chunks = new Map(), sprites = new Map(); let KS = 1, KT = 0;
@@ -163,7 +169,7 @@ function stepInv(dt) {
   if (v.hp <= 0) return endInv(false); if (v.dead >= total) endInv(true);
 }
 const burst = (x, y, col, n) => { for (let i = 0; i < n && FXS.length < 260; i++) { const a = Math.random() * TAU, s = 40 + Math.random() * 170; FXS.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: .35 + Math.random() * .45, c: col, r: 2 + Math.random() * 4 }); } };
-const TRAIL = { chispas: ['#f0b435', '#ff8a4c'], burbujas: ['#a5dcd6', '#dff6ff'], hojas: ['#7bd34f', '#b6f25c'], electrones: ['#47e0ff', '#fff'], petalos: ['#ff8ad1', '#ffd0ee'], cosmos: ['#b388ff', '#47e0ff', '#ff5d8f', '#f0b435'] };
+const TRAIL = { polen: ['#ffe14f', '#ffc02e', '#fff6b0'], tiza: ['#ffffff', '#c9d8e8', '#ffd0d8'], chispas: ['#f0b435', '#ff8a4c'], burbujas: ['#a5dcd6', '#dff6ff'], hojas: ['#7bd34f', '#b6f25c'], electrones: ['#47e0ff', '#fff'], petalos: ['#ff8ad1', '#ffd0ee'], cosmos: ['#b388ff', '#47e0ff', '#ff5d8f', '#f0b435'] };
 /* ---------- entrada ---------- */
 const keys = new Set(), stick = { id: null, x: 0, y: 0, ox: 0, oy: 0, px: 0, py: 0, on: 0, t: 0 }, pts = new Map(); let pinch = 0, fire = false, padA = false;
 const s2w = (x, y) => [(x - VW / 2) / cam.z + cam.x, (y - VH / 2) / cam.z + cam.y];
@@ -239,7 +245,7 @@ function draw() {
 }
 /* minimapa: colores y letrero de cada cuarto; sirve también de mapa grande */
 function drawMini(cn, big) {
-  const w = cn.clientWidth || 180, h = cn.clientHeight || 84, d = Math.min(2, window.devicePixelRatio || 1); if (cn.width !== Math.round(w * d)) { cn.width = Math.round(w * d); cn.height = Math.round(h * d); } const x = cn.getContext('2d'), s = Math.min(w / 3200, h / 1300); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.translate((w - 3200 * s) / 2, (h - 1300 * s) / 2); x.scale(s, s); x.translate(-60, -100); const hu = HULLS[eq().hull] || HULLS.titan;
+  const w = cn.clientWidth || 180, h = cn.clientHeight || 84, d = Math.min(2, window.devicePixelRatio || 1); if (cn.width !== Math.round(w * d)) { cn.width = Math.round(w * d); cn.height = Math.round(h * d); } const x = cn.getContext('2d'), s = Math.min(w / 3200, h / 1400); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.translate((w - 3200 * s) / 2, (h - 1400 * s) / 2); x.scale(s, s); x.translate(-60, -40); const hu = HULLS[eq().hull] || HULLS.titan;
   hullPath(x, 0); F.fs(x, mix(hu[1], -.45), 5 / s, hu[0]); HALL.forEach(([r]) => { x.fillStyle = '#98a3c4'; x.fillRect(...r); });
   IDS.forEach(id => { const r = ROOMS[id].r, k = LOCK[id], nx = VM.next === id; x.fillStyle = k ? '#33385a' : nx && Math.sin(T * 6) > 0 ? '#fff' : ROOMS[id].a; F.rr(x, r[0], r[1] - 40, r[2], r[3] + 40, 24); x.fill(); if (big) { txt(x, DE.ship.ROOM[id].n, r[0] + r[2] / 2, r[1] + r[3] / 2 - 46, 62, k ? '#8f97c2' : INK); x.font = '40px Signos,Cuerpo,sans-serif'; x.fillText(k ? '🔒' : DE.ship.ROOM[id].ic, r[0] + r[2] / 2, r[1] + r[3] / 2 + 34); } else { x.font = '120px Signos,Cuerpo,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = k ? '#6a7099' : INK; x.fillText(k ? '·' : DE.ship.ROOM[id].ic, r[0] + r[2] / 2, r[1] + r[3] / 2 - 10); } });
   if (INV) INV.foes.forEach(f => circ(x, f.x, f.y, 34, '#ff3d55', 0)); circ(x, me.x, me.y, 7 / s, INK, 0); circ(x, me.x, me.y, 4.6 / s, '#ff3d7a', 0);

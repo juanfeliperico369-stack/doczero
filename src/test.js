@@ -171,6 +171,16 @@ function fight(U, S, out) { // batalla: munición primero; luego construir y lan
     U.synth(); out.launches++; U.tick(buildT(best));
   }
 }
+/* la expansión entera: 200 retos, las historias y los dos modos sin fin, con las mismas funciones que usa la persona */
+function dlc(bad) {
+  if (CFG.DLC === false) return 0; const U = D.ui; let n = 0; DE.VD.errors.forEach(e => bad.push('Jardín: ' + e)); DE.grav.check(25).forEach(e => bad.push('Caída: ' + e));
+  const s = U.state(), tale = () => { const o = document.querySelector('#story'); if (o) o.remove(); };
+  for (const m of ['v', 'g']) {
+    for (let c = 1; c <= 10; c++) { s.seen['d' + m + c] = 1; for (let i = 1; i <= 10; i++) { const tag = 'expansión ' + m + c + '-' + i; try { DE.dlc.go(m, c, i); if (i === 10) { DE.ACTX.dlcDec('0'); DE.ACTX.dlcFin(); } else (m === 'v' ? DE.vida : DE.grav).solve(); if (DE.dlc.st(m).p[c + '-' + i]) n++; else bad.push(tag + ' sin resolver'); } catch (e) { bad.push(tag + ': ' + e.message); } tale(); U.closeModal(); } }
+    DE.dlc.inf.start(m); for (let k = 0; k < 14; k++) { (m === 'v' ? DE.vida : DE.grav).solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).b < 14) bad.push('sin fin ' + m + ': ' + DE.dlc.st(m).b); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
+  }
+  const g = D.sanitize(JSON.parse(JSON.stringify(s))).dlc; if (JSON.stringify(g) !== JSON.stringify(s.dlc)) bad.push('la partida de la expansión no se conserva al guardar'); return n;
+}
 function solver() {
   const U = D.ui, keep = JSON.stringify(U.state()), out = { solved: 0, failed: [], farm: 0, guided: 0, launches: 0 };
   U.quiet(true);
@@ -218,6 +228,7 @@ function solver() {
       if (L.n < LEVELS.length && U.state().unl !== L.n + 1) out.failed.push('No se abrió el nivel ' + (L.n + 1));
     }
     out.eternio = !!U.state().eternio; out.stars = D.totalStars(U.state()); out.total = LEVELS.length * 10;
+    out.dlc = dlc(out.failed);
     // reto diario completo con la UI
     const d = new Date(); U.startChallenge('daily', d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
     for (let q = 0; q < 6 && U.CH(); q++) { U.clearLab(true); U.buildSmiles(DB.comp[U.MIS().p.id].smiles[0]); U.synth(); }
@@ -303,5 +314,5 @@ function monkey(n, seed) {
   finally { U.quiet(false); U.setState(JSON.parse(keep)); U.clearLab(true); U.closeModal(); }
   return { games: n, actions, errors };
 }
-DE.test = { selfTest, solver, monkey, simBattle, launchable, buildT };
+DE.test = { dlc, selfTest, solver, monkey, simBattle, launchable, buildT };
 })();

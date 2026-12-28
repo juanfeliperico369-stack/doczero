@@ -31,7 +31,7 @@ function save(now) { if (QUIET) return; clearTimeout(saveT); const f = () => { t
 /* ---------- sonido y música: src/audio.js ---------- */
 DE.audio.init(() => S.set, () => !TEST && !QUIET);
 const sfx = k => { if (!QUIET) { DE.audio.sfx(k); DE.tinta.pow(k); } };
-const scene = () => { if ($('#story')) return SLIDES === STORY.s10e ? 'final' : 'relato'; if ($('#cover')) return 'portada'; if (BT) return LEVELS[BT.L - 1].P[BT.i].boss ? 'jefe' : 'batalla'; if (DE.world.inv()) return 'batalla'; if (DE.retos.flying()) return 'vuelo'; if (SO) return 'destileria'; return TAB === 'lab' || document.querySelector('.fullov:not([hidden])') ? 'taller' : 'nave' + Math.ceil(S.cur / 10); };
+const scene = () => { if ($('#story')) return SLIDES === STORY.s10e ? 'final' : 'relato'; if ($('#cover')) return 'portada'; if (BT) return LEVELS[BT.L - 1].P[BT.i].boss ? 'jefe' : 'batalla'; if (DE.world.inv()) return 'batalla'; if (DE.retos.flying()) return 'vuelo'; if (SO) return 'destileria'; if (DE.dlc.active()) return DE.dlc.cur.m === 'v' ? 'jardin' : 'caida'; return TAB === 'lab' || document.querySelector('.fullov:not([hidden])') ? 'taller' : 'nave' + Math.ceil(S.cur / 10); };
 function vib(ms) { if (S.set.vib && !TEST && !QUIET && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
 
 /* ---------- toast / efectos / modal ---------- */
@@ -934,6 +934,13 @@ const ACH = [
   ['t10', '⑩', 'Disolución', 'Llega al final de la historia.', () => seasonDone(10)],
   ['tabla', '▦', 'Tabla completa', 'Consigue los 118 elementos.', () => Object.keys(S.el).filter(k => D.SYM[k]).length >= 118, () => [Object.keys(S.el).filter(k => D.SYM[k]).length, 118]],
   ['espejo', '☾', 'El Espejo', 'Mira de frente todo lo que hizo daño.', () => DE.sombra.ids.every(x => S.seen['esp_' + x]), () => [DE.sombra.ids.filter(x => S.seen['esp_' + x]).length, DE.sombra.ids.length]],
+  ...(CFG.DLC === false ? [] : [
+  ['brote', '❦', 'Primer brote', 'Crea 25 especies en El Jardín.', () => DE.vida.count() >= 25, () => [DE.vida.count(), 25]],
+  ['arca', '❀', 'El arca', 'Completa el herbario.', () => DE.vida.count() >= DE.VD.LIST.length, () => [DE.vida.count(), DE.VD.LIST.length]],
+  ['jardinero', '♣', 'Quien riega', 'Termina El Jardín.', () => DE.dlc.done('v', 10)],
+  ['calculo', '∠', 'Cuentas claras', 'Consigue 100 estrellas en La Caída.', () => DE.dlc.stars('g') >= 100, () => [DE.dlc.stars('g'), 100]],
+  ['orbita', '⊕', 'Caer sin chocar', 'Termina La Caída.', () => DE.dlc.done('g', 10)],
+  ['sinfin', '∞', 'Un poco más', 'Llega a 20 aciertos seguidos en un modo sin fin.', () => Math.max(DE.dlc.st('v').b, DE.dlc.st('g').b) >= 20, () => [Math.max(DE.dlc.st('v').b, DE.dlc.st('g').b), 20]]]),
   ['ente', '◉', 'Ente de la Creación', 'Llega al rango máximo.', () => rankN() >= 4]
 ];
 const orbDone = () => LEVELS.reduce((a, l) => a + l.P.filter((p, i) => p.k === 'e' && p.mode === 'orb' && S.prog[D.pk(l.n, i)]).length, 0);
@@ -960,7 +967,7 @@ const VOZ = {
 };
 const ROOM_OF = { m: 'lab', p: 'lab', r: 'react', f: 'forge', s: 'destil', g: 'gen', o: 'cult', b: 'puente', e: 'obs', v: 'puente', n: 'puente' };
 const TYPED = ['destil', 'gen', 'cult', 'obs'], roomOfP = p => p.room || (p.k === 'd' ? { quiz: 'eter', sim: 'antena', dil: 'camarote' }[p.mode] : ROOM_OF[p.k]) || 'lab';
-const ENTER = { lab: () => { setTab('lab'); setMode('mol'); }, react: () => { setTab('lab'); setMode('react'); }, forge: () => { setTab('lab'); setMode('forge'); }, bodega: () => setTab('fr'), puente: () => DE.nave.bridge(), tx: () => setTab('tx'), eter: () => DE.nave.eterSheet(), cryo: () => cryoSheet(), antena: () => antenaSheet(), camarote: () => DE.eco.sheet() };
+const ENTER = { lab: () => { setTab('lab'); setMode('mol'); }, react: () => { setTab('lab'); setMode('react'); }, forge: () => { setTab('lab'); setMode('forge'); }, bodega: () => setTab('fr'), puente: () => DE.nave.bridge(), tx: () => setTab('tx'), eter: () => DE.nave.eterSheet(), cryo: () => cryoSheet(), antena: () => antenaSheet(), camarote: () => DE.eco.sheet(), jardin: () => DE.dlc.home('v'), grav: () => DE.dlc.home('g') };
 const ROOM_INFO = { lab: 'Arrastra átomos al centro y únelos por sus manos. Cuando ninguna mano quede libre, pulsa CREAR.', react: 'Mezcla sustancias de tus frascos y balancea la receta: los átomos de los dos lados deben ser iguales.', forge: 'Une núcleos en el acelerador: los protones (Z) dicen qué elemento sale. Así nacen los elementos nuevos.', destil: 'Separa líquidos: vierte capa por capa hasta dejar un solo color por tubo.', gen: 'El ADN se escribe con A, T, G y C. Aquí lo copias, lo traduces y lo reparas.', cult: 'Estudia seres vivos sin tocarlos: partes de la célula, microbios, defensas y brotes.', obs: 'El techo de cristal de la nave: aquí ves los átomos por dentro (orbitales) y la luz de las estrellas (espectros).', camarote: 'Tu cuarto. Aquí te cambias, eliges mascota, pintas la nave y piensas con calma.', puente: 'Aquí se pilota la nave, se eligen misiones y se organiza la defensa.', bodega: 'Todo lo que has creado: elementos, compuestos, polímeros e híbridos.', tx: 'Los guiones de video que narra Doc, uno por nivel.', eter: 'La mente de la nave: guía, ajustes, créditos y más.', cryo: 'Aquí despertaste. Los demás durmientes siguen en sus cápsulas. En el espejo de tu cápsula puedes cambiar tu aspecto.', antena: 'Reto diario y duelos con amigos por LAN o Bluetooth.' };
 /* cada cuarto se abre en el nivel de la historia que lo usa por primera vez */
 const OPENAT = {}; ['forge', 'react', 'destil', 'gen', 'cult', 'obs', 'puente'].forEach(r => { const l = LEVELS.find(l => l.P.some(p => roomOfP(p) === r)); OPENAT[r] = l ? l.n : 1; }); OPENAT.tx = 2; OPENAT.antena = 2;
@@ -1071,8 +1078,8 @@ let SLIDES = null, SI = 0, AFTER = null;
 function slides(list, after) { SLIDES = list; SI = 0; AFTER = after; const o = $('#story'); if (o) o.remove(); const el = document.createElement('div'); el.className = 'cover tale'; el.id = 'story'; document.body.appendChild(el); slide(); }
 function slide() { // [quien, ánimo, título, texto] · decisión: ['dec', clave, título, pregunta, [[eje, opción, respuesta], …]]
   const el = $('#story'); if (!el) return; const q = SLIDES[SI], dec = q[0] === 'dec', cr = /^c\d$/.test(q[0]) && CREW[+q[0][1]], last = SI === SLIDES.length - 1;
-  const art = dec ? `<div class="full">${D.CH.full('neutral', rankN())}</div>` : cr ? `<div class="full">${D.CH.full(q[1], 0, cr.look)}</div>` : q[0] === 'doc' ? `<div class="full">${D.CH.full(q[1], rankN())}</div>` : `<div class="por huge">${D.CH.eter(q[1])}</div>`;
-  el.innerHTML = `<canvas class="pgc" aria-hidden="true"></canvas><div class="tl-b">${SLIDES.map((_, i) => `<i class="${i <= SI ? 'on' : ''}"></i>`).join('')}</div><div class="sgrid">${art}<div class="stext"><div class="pag">${dec ? 'Tú decides' : cr ? esc(cr.n) : q[0] === 'doc' ? esc(S.name || 'Doc') : 'ÉTER · la nave'}</div><h2 class="mega">${esc(tx(q[2]))}</h2><p class="tl-p">${esc(tx(q[3]))}</p>${dec ? `<div class="qzo" id="decO">${q[4].map((o, i) => `<button class="btn" data-act="sdec" data-arg="${i}">${esc(o[1])}</button>`).join('')}</div>` : `<div class="row"><button class="btn pri" data-act="snext">${last ? 'Continuar ▸' : 'Siguiente ▸'}</button><button class="btn gh" data-act="sskip">Saltar</button></div>`}</div></div>`;
+  const art = dec ? `<div class="full">${D.CH.full('neutral', rankN())}</div>` : cr ? `<div class="full">${D.CH.full(q[1], 0, cr.look)}</div>` : q[0] === 'doc' ? `<div class="full">${D.CH.full(q[1], rankN())}</div>` : `<div class="por huge">${DE.VOCES[q[0]] ? DE.VOCES[q[0]].svg(q[1]) : D.CH.eter(q[1])}</div>`;
+  el.innerHTML = `<canvas class="pgc" aria-hidden="true"></canvas><div class="tl-b">${SLIDES.map((_, i) => `<i class="${i <= SI ? 'on' : ''}"></i>`).join('')}</div><div class="sgrid">${art}<div class="stext"><div class="pag">${dec ? 'Tú decides' : cr ? esc(cr.n) : q[0] === 'doc' ? esc(S.name || 'Doc') : DE.VOCES[q[0]] ? esc(DE.VOCES[q[0]].n) : 'ÉTER · la nave'}</div><h2 class="mega">${esc(tx(q[2]))}</h2><p class="tl-p">${esc(tx(q[3]))}</p>${dec ? `<div class="qzo" id="decO">${q[4].map((o, i) => `<button class="btn" data-act="sdec" data-arg="${i}">${esc(o[1])}</button>`).join('')}</div>` : `<div class="row"><button class="btn pri" data-act="snext">${last ? 'Continuar ▸' : 'Siguiente ▸'}</button><button class="btn gh" data-act="sskip">Saltar</button></div>`}</div></div>`;
   const pg = DE.tinta.page(el.firstChild, SI, q[0]); el.className = 'cover tale pg' + pg + (q[0] === 'eter' ? ' ett' : '');
   VOZ.say(tx(q[3]), q[0]);
 }
@@ -1087,7 +1094,7 @@ function enterGame() {
   if (!S.intro) { S.intro = 1; save(); slides(STORY.intro, () => custom(() => { const go = () => firstSteps(); if (DE.school && !S.seen.school) DE.school.start(go); else go(); })); }
   else { levelTalk(S.cur); if (!TQ.length) say('win'); }
 }
-function menu() { modal(`<div class="pag">Ouroboros</div><h2 class="mega">Menú</h2><div class="mgrid">${[['mapa', '🗺', 'Mapa de la nave'], ['misiones', '☣', 'Niveles'], ['tabla', '▦', 'Tabla periódica'], ['recetas', '⚒', 'Recetario'], ['shop', '🎁', 'Tienda y ropero'], ['logros', '🏅', 'Logros'], ['custom', '🪞', 'Tu personaje'], ['espejo', '☾', 'El Espejo'], ['guide', '📖', 'Guía'], ['school', '⚗', 'Química desde cero'], ['labQuiz', '🧠', 'Repaso rápido'], ['daily', '🔥', 'Reto diario'], ['duel', '⚔', 'Duelo cercano'], ['labAbout', '🎓', 'Para docentes'], ['settings', '⚙', 'Ajustes'], ['links', '☕', DE.eco.CANAL === 'web' ? 'Apoyar y descargar' : 'Apoyar'], ['credits', '✦', 'Créditos'], ['tocover', '⌂', 'Portada']].map(([a, i, t]) => `<button data-act="${a}"><i>${i}</i><span>${t}</span></button>`).join('')}</div><p class="m sm">${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · fusiones ${S.st.fuse} · victorias ${S.st.win}</p>`); }
+function menu() { modal(`<div class="pag">Ouroboros</div><h2 class="mega">Menú</h2><div class="mgrid">${[['mapa', '🗺', 'Mapa de la nave'], ['misiones', '☣', 'Niveles'], ['tabla', '▦', 'Tabla periódica'], ['recetas', '⚒', 'Recetario'], ['jardin', '❦', 'El Jardín'], ['caida', '⊕', 'La Caída'], ['shop', '🎁', 'Tienda y ropero'], ['logros', '🏅', 'Logros'], ['custom', '🪞', 'Tu personaje'], ['espejo', '☾', 'El Espejo'], ['guide', '📖', 'Guía'], ['school', '⚗', 'Química desde cero'], ['labQuiz', '🧠', 'Repaso rápido'], ['daily', '🔥', 'Reto diario'], ['duel', '⚔', 'Duelo cercano'], ['labAbout', '🎓', 'Para docentes'], ['settings', '⚙', 'Ajustes'], ['links', '☕', DE.eco.CANAL === 'web' ? 'Apoyar y descargar' : 'Apoyar'], ['credits', '✦', 'Créditos'], ['tocover', '⌂', 'Portada']].map(([a, i, t]) => `<button data-act="${a}"><i>${i}</i><span>${t}</span></button>`).join('')}</div><p class="m sm">${esc(D.rankOf(S))} · ${D.totalStars(S)} ★ · síntesis ${S.st.synth} · fusiones ${S.st.fuse} · victorias ${S.st.win}</p>`); }
 function guide() { modal(`<div class="pag">Manual de ÉTER</div><h2 class="mega">Guía</h2><div class="gcols">` + GUIDE.map(([t, x]) => `<div><div class="sec-t">${esc(t)}</div><p>${esc(x)}</p></div>`).join('') + '</div>'); }
 function credits() {
   modal(`<div class="pag">Doc Element · v${CFG.VERSION} · 10 temporadas: ${SNAME.join(', ')}</div><h2 class="mega">Créditos</h2><div class="boxed" style="text-align:center"><div class="mega" style="font-size:42px">${esc(CFG.STUDIO)}</div><div class="spaced" style="font-size:12px;margin:6px 0">por</div><div class="mega" style="font-size:34px;color:var(--grn)">${esc(CFG.PUBLISHER)}</div></div>
@@ -1128,7 +1135,7 @@ function fullscreen() { const d = document.documentElement; try { const f = d.re
 const two = s => s.split(',').map(Number);
 const ACT = {
   close: () => closeModal(), noop() { }, tab: t => { closeModal(); setTab(t); }, mode: m => setMode(m),
-  nave: () => { if (BT) return toast('Termina la batalla o huye primero', 'bad'); closeModal(); setTab('nave'); }, room: id => openRoom(id), roomin: id => { closeModal(); const f = ENTER[id]; if (f) f(); }, travel: a => { const [L, i] = two(a); travel(L, i); }, misiones: () => { closeModal(); if (!BT) setTab('bt'); }, sdec: i => decide(i),
+  nave: () => { if (BT) return toast('Termina la batalla o huye primero', 'bad'); closeModal(); setTab('nave'); }, room: id => openRoom(id), roomin: id => { closeModal(); const f = ENTER[id]; if (f) f(); }, travel: a => { const [L, i] = two(a); travel(L, i); }, jardin: () => { if (BT) return toast('Termina la batalla o huye primero', 'bad'); DE.dlc.home('v'); }, caida: () => { if (BT) return toast('Termina la batalla o huye primero', 'bad'); DE.dlc.home('g'); }, misiones: () => { closeModal(); if (!BT) setTab('bt'); }, sdec: i => decide(i),
   resume: () => { closeModal(); if (!MIS) return setTab('nave'); setTab('lab'); setMode(MIS.ch ? 'mol' : { r: 'react', f: 'forge' }[MIS.p.k] || 'mol'); },
   look: a => { const i = a.indexOf(':'); lookSet(a.slice(0, i), a.slice(i + 1)); }, lookRand: () => { const O = DE.CH.OPT, o = {}; Object.keys(O).forEach(k => { const q = O[k], vs = (q.k || q.c).map((x, i) => q.k ? x : i).filter(v => !lookLocked(k, v)); o[k] = vs[Math.floor(Math.random() * vs.length)]; }); S.look = DE.CH.setLook(o); sfx('tap'); lookRender(); },
   lookReset: () => { S.look = DE.CH.setLook({}); sfx('tap'); lookRender(); }, lookDone: () => lookDone(), custom: () => custom(),
@@ -1181,7 +1188,7 @@ function tick(dt) {
   if (DE.genes) DE.genes.tick(dt);
   if (DE.org) DE.org.tick(dt);
   if (DE.obs) DE.obs.tick(dt);
-  DE.retos.tick(dt);
+  DE.retos.tick(dt); DE.vida.tick(dt); DE.grav.tick(dt);
   regen += dt; if (regen >= 2) { regen = 0; if (S.en < 100) { S.en++; hud(); } }
 }
 let anaT = 0, sceT = 0; let tinT = 0;

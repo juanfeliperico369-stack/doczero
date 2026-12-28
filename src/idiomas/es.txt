@@ -168,7 +168,7 @@ Aquí todo es química real con fines educativos, no consejo médico. Ningún me
 TEMPORADA 2: FÁRMACOS
 Medicinas, drogas, antídotos. Si aprendo cómo una molécula cambia el cuerpo y la mente… aprenderé a curar.
 NEBULINA VENCIDA
-La última dosis se disuelve. Los siete durmientes respiran tranquilos.
+La última dosis se disuelve. Los durmientes respiran tranquilos.
 LA DOSIS
 Una molécula puede curar o destruir. La diferencia está en la dosis, la intención y el conocimiento.
 TEMPORADA 3
@@ -341,7 +341,7 @@ Manos libres = radicales = explosión. Cierra todos los enlaces.
 Otra vez me quemé las cejas.
 Cuenta los puntos rosados: cada uno es una mano esperando.
 Correcto. Casi me impresionas.
-¡Química, nena!
+¡Química, parce!
 Problema resuelto. Anotado en tu expediente.
 La materia empieza a obedecerme.
 Fallaste. La buena noticia: la nave sigue entera. Casi.
@@ -647,7 +647,7 @@ Un segundo son 9 192 631 770 latidos de un átomo de cesio. Exactos.
 TIERRAS RARAS
 Del bario al neodimio
 Ni son tierras ni son raras. Los nombres también se equivocan.
-Yo me llamo Doc y no terminé el doctorado hasta los cincuenta niveles.
+Yo me llamo Doc y no terminé el doctorado hasta la mitad del viaje.
 EL HIJO DE PROMETEO
 Prometio, samario, europio, gadolinio, terbio
 Prometeo robó el fuego para los humanos. Los dioses lo encadenaron a una roca.
@@ -706,7 +706,7 @@ Me parece más sincero.
 HABLAR CON LUZ
 Lumen
 ¡Se escriben con espectros! Cada elemento es una letra de colores.
-Llevo ochenta niveles aprendiendo a leer sin saberlo.
+Llevo casi todo el viaje aprendiendo a leer sin saberlo.
 UNA SOLA MENTE
 Tejedores
 Son miles de cuerpos y una sola conversación. Como un bosque.
@@ -745,7 +745,7 @@ Así que soy un programa. Con razón nunca me dolía la espalda.
 Vega…
 No pongas esa cara. Aprieta bien los tornillos y ya.
 IBARRA
-El médico se despide
+El farmacéutico se despide
 Te he tomado el pulso cada mañana, Doc. Sin manos. No sabes lo que me costaba disimular.
 ¿Y cómo estoy?
 Muy viejo y muy bien.
@@ -785,7 +785,7 @@ Hiciste ciento veinticinco elementos, Doc. Conté los frascos.
 ¿Y cuántos me llevo?
 Ninguno. Esa es la parte bonita: se quedan todos.
 El último elemento
-Eternio. El 126. El primer imposible que hice, en el nivel diez.
+Eternio. El 126. El primer imposible que hice, recién despierto.
 Aquella vez hiciste uno solo. Esta vez hay que hacerlo con todo lo demás.
 Entonces pásame los guantes.
 a la Forja
@@ -826,6 +826,12 @@ Observatorio
 al Camarote
 Camarote
 ropero y tienda
+al Jardín
+Jardín
+crear vida
+a Gravedad
+Gravedad
+matemáticas y física
 a la Antena
 Antena
 reto diario y duelos
@@ -867,19 +873,21 @@ Sacudidas de cámara
 Al recibir golpes o explosiones.
 Letra grande
 Textos y botones más grandes.
+Ayuda para daltonismo
+Suma tramas y formas a los colores.
 Alto contraste
 Textos secundarios más claros.
 Sin animaciones
 Quita los movimientos de la interfaz.
 El juego se reinicia en el idioma nuevo. Tu partida no cambia.
-Español e inglés están completos. En los demás idiomas están traducidos la historia, los menús, las sustancias y los primeros niveles; las lecciones y los retos avanzados salen en inglés.
+Todo el juego está traducido. Las traducciones se hicieron con ayuda de una IA y todavía no las revisa una persona nativa: si algo suena raro, cuéntanos.
 Doc Element es para mayores de 13 años. Para una clase o para jugar en familia, usa el modo educativo.
 🎓 Herramientas para docentes
 ⇩ Informe (CSV)
 🃏 Cartas para imprimir
 El informe anota intentos, pistas y tiempos. Solo se guarda en este equipo.
 Modo educativo
-Quita las menciones a drogas, alcohol y tabaco de la temporada 2, cierra El Espejo y no muestra anuncios. Mismos retos.
+Quita las menciones a drogas, alcohol y tabaco de la temporada 2, cierra El Espejo y sus sustancias y no muestra anuncios. Mismos retos.
 Modo aula
 Abre todos los niveles y elementos en el equipo del profe.
 ★ de 3000
@@ -1054,6 +1062,7 @@ Cadena teórica que alterna {}. Sus propiedades combinan las de cada homopolíme
 Un {} solo es un radical: le sobran {} mano(s). Únelo a algo.
 Inestable: {} átomo(s) con manos libres ({}). Mira los puntos rosados.
 El laboratorio está vacío: toca un átomo de la bandeja
+Esa molécula está cerrada en el modo educativo.
 ¡NUEVO!
 ⚠ HÍBRIDO ·
 Elemento puro ·
@@ -1351,6 +1360,18 @@ Tabla completa
 Consigue los 118 elementos.
 El Espejo
 Mira de frente todo lo que hizo daño.
+Primer brote
+Crea 25 especies en El Jardín.
+El arca
+Completa el herbario.
+Quien riega
+Termina El Jardín.
+Cuentas claras
+Consigue 100 estrellas en La Caída.
+Caer sin chocar
+Termina La Caída.
+Un poco más
+Llega a 20 aciertos seguidos en un modo sin fin.
 Ente de la Creación
 Llega al rango máximo.
 🏅 Logro:
@@ -1459,7 +1480,7 @@ Ficción · bitácora de Doc
 {} presenta
 Despiertas solo, a años luz de casa.
 La nave te enseña a crearlo todo.
-100 niveles · 1000 retos · 126 elementos
+100 niveles · 118 elementos reales y 8 imaginarios
 Continuar ▸
 Despertar ▸
 Nueva partida
@@ -1469,6 +1490,8 @@ Tú decides
 Saltar
 {} · {} ★ · síntesis {} · fusiones {} · victorias {}
 Niveles
+El Jardín
+La Caída
 Logros
 Tu personaje
 Guía
@@ -1490,7 +1513,7 @@ Doc, el científico despierto · ÉTER, la inteligencia de la Ouroboros · la tr
 Ciencia
 Datos públicos de química y física nuclear (IUPAC, energías de enlace nuclear de referencia, fórmula semiempírica de Weizsäcker). Los híbridos, los elementos 119 a 126, las especies y la historia son ficción.
 Tipografías y librerías
-TeX Gyre Heros Condensed (GUST e-foundry, licencia GUST) · Inter (Rasmus Andersson, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).
+Yanone Kaffeesatz (Yanone, SIL OFL 1.1) · Alegreya Sans (Juan Pablo del Peral, SIL OFL 1.1) · qrcode-generator (Kazuhiko Arase, MIT) · jsQR (Cosmo Wolfe, Apache-2.0).
 Apoyo
 Todo se consigue jugando. Comprarlo o donar solo ayuda al equipo.
 ☕ Apoyar
@@ -1569,7 +1592,9 @@ No hay respuesta correcta. La nave recordará lo que elijas.
 Señal {} de {} · {}
 Errores {}
 Decide con calma.
-Piénsalo otra vez: descarta esa y compara las demás.
+Demasiados errores seguidos.
+Aquí adivinar no alcanza: lee la pista del nivel y vuelve a intentarlo.
+Piénsalo otra vez: cada error cuesta una estrella.
 ¡Correcto!
 Esa no era. Escucha otra vez la señal.
 Mensaje completo: {}
@@ -1671,6 +1696,26 @@ Casco Eterna
 La nave se quitó la pintura: así era ella, debajo de todo.
 Halo
 No es un premio. Es la luz que vas soltando.
+Estela de polen
+La abeja no sabía que te estaba usando de flor.
+Rana
+Tiene dos vidas y ha decidido pasar las dos contigo.
+Interfaz Herbario
+Hojas prensadas entre las páginas de alguien que supo esperar.
+Abeja
+Baila para decirte dónde está el azúcar. Casi nunca se equivoca.
+Casco Corteza
+La Ceiba abrazó la nave por fuera. Nadie se atrevió a cortarla.
+Estela de tiza
+Todas las cuentas que borraste, siguiéndote.
+Interfaz Plano
+El plano original de la nave, con las dudas del ingeniero al margen.
+Brujulita
+Apunta a donde le da la gana. Es de familia.
+Casco Nadir
+Morado de tanto mirar un mundo sin sol.
+Luna de bolsillo
+Cae a tu alrededor todo el tiempo. Nunca llega.
 Mascotas
 Accesorios
 Peinados
@@ -1680,6 +1725,7 @@ Trajes
 Estelas
 Pintura de la nave
 Interfaz
+{}, capítulo {}
 ⬆ Subiste a nivel {} · 🪙 +{} · ⚡ +30
 Respuesta
 Para personas adultas
@@ -1692,26 +1738,26 @@ todo se consigue jugando
 Volver a la tienda
 La compra no se completó. No se cobró nada.
 ¡Gracias! Ya es tuyo para siempre.
-Te faltan 🪙 {}. También lo regala la historia en el nivel {}.
+Te faltan 🪙 {}. También lo regala la historia: {}.
 Conseguiste: {}
 Camarote · ropero
 🪞 Espejo
 ☕ Apoyar al equipo
-Versión completa · 2,99 USD
+Versión completa · 5 USD
 Todo abierto para siempre y sin anuncios. O gratis: jugando se consigue exactamente lo mismo.
 Versión web: todo está abierto
 Versión completa
 Gratis, de principio a fin. Si te gusta, puedes apoyar al equipo.
 Gracias por apoyar al equipo.
 Usar
-Gratis en el nivel {} de la historia
+Gratis en la historia: {}
 {} USD
 ↻ Restaurar compras
 General
 ¿Te gusta la Ouroboros?
 La hace un equipo muy pequeño. Contarle a alguien del juego también es apoyar.
 Doc Element, sin anuncios
-La versión completa cuesta 2,99 USD una sola vez y es para siempre.
+La versión completa cuesta 5 USD una sola vez y es para siempre.
 Haz una pausa
 Mira algo que esté a más de seis metros durante 20 segundos. Tus ojos lo agradecen.
 Toma agua
@@ -1721,7 +1767,7 @@ Continuar en 4
 Continuar en {}
 Página oficial
 Apoya y descarga
-Aquí el juego es gratis y completo. Si quieres apoyar al equipo, cómpralo en tu tienda favorita (2,99 USD, sin anuncios) o deja una donación.
+Aquí el juego es gratis y completo. Si quieres apoyar al equipo, cómpralo en tu tienda favorita (5 USD, sin anuncios) o deja una donación.
 Tiendas
 Donación
 ☕ Donar
@@ -2043,7 +2089,7 @@ verde
 ¡A mezclar!
 ⚗ REACCIONAR
 . Si los números no cuadran, cámbialos con + y −.
-¡Vale!
+¡Listo!
 La Forja
 Estos son
 núcleos
@@ -2351,6 +2397,7 @@ Gota a gota
 Entre las rocas
 Reacción violenta
 Lo que no quiere ser entendido
+Raíces
 ÉTER habla
 Botica
 Doble hélice
@@ -2462,6 +2509,1113 @@ Insignia
 Gorro
 Antenas
 Matraz
+La Ceiba
+La Brújula
+fullov dlc {}
+Capítulos
+Nave
+Expansión
+Biología y Gravedad
+Dos modos nuevos, veinte capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.
+Ver la historia
+Reto {}
+Empezar
+{} · capítulo {}, reto {}
+Terminaste «{}».
+Casi
+Intentar otra vez
+{} seguidos
+Otra vez
+¡Récord nuevo!
+Tu récord es {}.
+Aciertos {} · Intentos {}
+¡Bien!
+Aciertos {} · {}
+Termina el capítulo anterior
+Lo pensaste
+Evolucionar
+Elige un ambiente
+Cultivar
+Elige qué parte guardas
+Cruzar
+Elige otra especie cercana
+Aliar
+Elige con quién se junta
+❀ Crear
+Crea: {}
+Mesa libre
+📖 Herbario
+💡 Pista
+sp sil
+Antes te falta: {}
+Prueba lo que quieras. Cada especie guarda caminos sin descubrir: el número pequeño dice cuántos.
+Elige una especie
+Todas
+caminos sin descubrir: {}
+El principio de todo
+Demasiado lejanos: sus cromosomas no sabrían leerse.
+No dan una cría nueva. Los cruces piden parientes muy cercanos.
+Se miran, se saludan y cada uno sigue por su lado.
+Aquí cultivar no cambia nada. Prueba de otra forma.
+El tiempo solo no le basta. Prueba de otra forma.
+Así no cambia mucho. Prueba con otra opción.
+De esta especie ya descubriste todo.
+{}: ya la tenías
+Receta
+sp gr{}
+¿Quién es?
+Ficción: esta especie solo existe en la Ouroboros.
+Ver receta · 🪙 3
+¡Hola!
+Herbario
+{} de {} especies. Las evoluciones resumen millones de años; los cruces y los cultivos pasaron de verdad.
+Tus criaturas
+Pétalos morados
+Pétalos blancos
+Tallo alto
+Tallo enano
+Semilla lisa
+Semilla arrugada
+AaBb
+AABb
+Pétalos lila
+la mitad
+una de cada cuatro
+tres de cada cuatro
+nueve de cada dieciséis
+tres de cada dieciséis
+una de cada dieciséis
+tres de cada ocho
+una de cada ocho
+Elige dos plantas para que {} de sus crías tengan: {}
+⚭ Cruzar
+Aquí ninguna letra manda del todo: Aa sale lila.
+La letra mayúscula domina. Una cría recibe una letra de cada padre.
+Pasto
+Conejos
+Zorros
+Algas
+Caracoles
+Cangrejos
+Trébol
+Grillos
+Ranas
+Musgo
+Ácaros
+Arañas
+Poblaciones semana a semana
+Llena el domo para que las tres especies sigan vivas después de 60 semanas
+{}: 100. Muchos comedores acaban la comida; muy pocos no sostienen al cazador.
+▶ Dejar pasar el tiempo
+Diseña a alguien que pueda vivir ahí
+❀ Darle vida
+Herencia
+El domo
+Taller de criaturas
+Cría perfecta
+Otra proporción
+Cada cuadro de la tabla es igual de probable. Eso es todo el secreto.
+Con esa pareja sale en {}.
+Con esa pareja no sale nunca.
+No sobreviviría
+Equilibrio
+El domo se apagó
+Suben y bajan, pero ninguna gana del todo. A eso se le llama equilibrio.
+Se acabó la comida: había demasiados comedores.
+Los cazadores se comieron a todos.
+Los cazadores no encontraron qué comer.
+Te faltan monedas. Cada especie nueva da dos.
+∞ Sin fin
+❀ Mesa libre
+Agua en el tanque
+Agua para el viaje
+Van {} personas. Cada una bebe {} litros al día y el viaje dura {} días. ¿Cuánta agua cargas?
+Multiplicar es sumar lo mismo muchas veces: primero un día, después todos los días.
+{} × {} = {} litros al día. {} × {} = {}.
+Raciones que faltan
+La despensa
+Hacen falta {} raciones para cada una de las {} personas. En la despensa quedan {}. ¿Cuántas preparas?
+Primero lo que se necesita; después se resta lo que ya está.
+{} × {} = {}. Menos {} que ya hay, faltan {}.
+Energía esperada
+Los paneles del ala
+El ala tiene {} filas de {} paneles, pero {} no sirven. Cada panel bueno da {} vatios. ¿Cuánta energía llega?
+Una cuadrícula se cuenta multiplicando sus lados. Las rotas se quitan antes de repartir.
+{} × {} − {} = {} paneles buenos. Por {}, son {} vatios.
+Mezclar el aire
+El tanque es de {} litros y el oxígeno debe ocupar {}/{} del total. ¿Cuántos litros de oxígeno pones?
+Una fracción es una instrucción: parte en tantos pedazos como dice abajo y toma los que dice arriba.
+{} ÷ {} = {}. Por {}, son {} litros.
+Distancia real
+El mapa del asteroide
+En el mapa, un centímetro vale {} kilómetros. La grieta mide {} centímetros. ¿Cuánto mide de verdad?
+Proporción: si uno crece tantas veces, el otro crece las mismas veces.
+{} × {} = {} kilómetros.
+Carga que queda
+Carga gastada
+La batería vieja
+La batería guarda {} vatios hora y anoche perdió el {} %. ¿Cuánto queda?
+La batería guarda {} vatios hora. El faro gasta el {} %. ¿Cuánto es eso?
+Por ciento quiere decir «de cada cien». Halla el uno por ciento y multiplica.
+El 1 % de {} es {}. El {} % es {}.
+La balanza
+A la izquierda hay {} cajas iguales y {} kilos. A la derecha, {} de esas cajas y {} kilos. ¿Cuánto pesa una caja si queda pareja?
+A la izquierda hay {} cajas iguales y {} kilos. A la derecha, {} kilos. ¿Cuánto pesa una caja si queda pareja?
+Peso de una caja
+Lo que le haces a un lado se lo haces al otro. Quita lo mismo de los dos platos hasta dejar solas las cajas.
+{} · x + {} = {}. Quita {}: {} · x = {}. Entonces x = {}.
+Quita {} de cada lado:
+Dos llaves
+Las dos llaves juntas dejan pasar {} litros. {} da {}. ¿Cuánto abres cada una?
+{} veces la llave roja menos la azul
+La roja menos la azul
+Llave roja
+Llave azul
+Una de las dos condiciones no se cumple.
+Dos pistas para dos incógnitas. Si sumas las dos ecuaciones, la azul desaparece.
+Sumando las dos: {} · roja = {}. Roja = {} y azul = {}.
+Golpes del día {}
+El golpeteo del casco
+Algo golpea el casco: {}… Sigue siempre la misma regla. ¿Cuántos golpes dará el día {}?
+Mira qué cambia de un número al siguiente. A veces se suma siempre lo mismo; a veces se multiplica.
+Cada día se duplica: {} multiplicado por 2 un total de {} veces es {}.
+Cada día suma {}. Desde el primero hay {} saltos: {} + {} = {}.
+Largo del cable
+El cable de la antena
+La antena mide {} metros de alto. El gancho está en el piso, a {} metros. ¿Qué largo necesita el cable?
+Pitágoras: en un triángulo con esquina recta, el cuadrado del lado largo es la suma de los otros dos cuadrados.
+{}² + {}² = {}, que es {}².
+La rampa
+La compuerta está a {} metros de alto y la base de la rampa a {} metros de la pared. ¿Con qué ángulo la inclinas?
+Ángulo
+La tangente del ángulo es altura sobre base. Si altura y base son iguales, el ángulo es 45°. tan 30° = 0,58 y tan 60° = 1,73.
+Altura ÷ base = {}. El ángulo con esa tangente es {}°.
+Tela para tapar
+Cinta para el borde
+La escotilla redonda
+La escotilla tiene {} metros de radio. ¿Cuántos metros cuadrados de tela la tapan?
+La escotilla tiene {} metros de radio. ¿Cuántos metros de cinta le dan la vuelta?
+Área del círculo: π por radio por radio. Usa π = 3,14.
+La vuelta de cualquier círculo es 2 por π por el radio. Usa π = 3,14.
+Tiempo de motor
+Llegar justo
+La esclusa está a {} metros. Ya avanzaste {} y vas a {} metros por segundo. ¿Cuánto tiempo más dejas el motor?
+La esclusa está a {} metros y vas a {} metros por segundo. ¿Cuánto tiempo dejas el motor?
+La velocidad dice cuántos metros pasan en cada segundo. Pregunta cuántas veces cabe en el camino.
+Faltan {} metros.
+Distancia de frenado
+Frenar a tiempo
+Vas a {} metros por segundo y el freno te quita {} metros por segundo cada segundo. ¿A cuántos metros del muelle empiezas a frenar?
+Tardas velocidad ÷ freno en parar, y mientras tanto vas en promedio a la mitad de la velocidad.
+Paras en {} segundos a un promedio de {} metros por segundo: {} metros.
+Encuentro en
+Alcanzar la cápsula
+Cita en el vacío
+La cápsula te lleva {} metros y huye a {} metros por segundo. Tú vas a {}. ¿En cuánto la alcanzas?
+Dos naves están a {} metros y se acercan: una a {} metros por segundo, la otra a {}. ¿Cuándo se encuentran?
+Solo importa cuánto le ganas en cada segundo: la diferencia de velocidades.
+Si las dos se acercan, el espacio entre ellas se acorta a la suma de las velocidades.
+Le ganas {} metros por segundo: {} ÷ {} = {}.
+Fuerza del motor
+Empujar la carga
+La caja tiene {} kilos y el piso la frena con {} newtons. Quieres que gane {} metros por segundo cada segundo. ¿Con qué fuerza empujas?
+La caja flota y tiene {} kilos. Quieres que gane {} metros por segundo cada segundo. ¿Con qué fuerza empujas?
+Segunda ley de Newton: fuerza = masa × aceleración. Si algo frena, además hay que vencerlo.
+, más {} del roce: {}
+Brazo de la palanca
+La palanca
+Una viga pesa {} kilos y está a {} metros del apoyo. Tu peso con el traje es de {} kilos. ¿A cuántos metros del apoyo te paras?
+En una palanca se equilibran los productos: peso × distancia de un lado = peso × distancia del otro.
+Peso en el gancho
+El resorte de la puerta
+El resorte pide {} newtons por cada metro que se estira. Tiene que estirarse {} centímetros. ¿Cuánto peso le cuelgas?
+Ley de Hooke: fuerza = rigidez × estiramiento. Cuidado: un metro son cien centímetros.
+{} centímetros son {} metros. {} × {} = {} newtons.
+Velocidad después
+El abrazo
+Una cápsula de {} kilos viaja a {} metros por segundo y se engancha a otra quieta de {} kilos. ¿A qué velocidad siguen juntas?
+La cantidad de movimiento, masa × velocidad, es la misma antes y después del choque.
+Antes: {} × {} = {}. Después mueve {} kilos: {} ÷ {} = {}.
+Altura
+Hasta dónde sube
+Lanzas la herramienta hacia arriba a {} metros por segundo en un mundo donde la gravedad es {}. ¿A qué altura la espera ÉTER?
+La energía del movimiento se vuelve altura: ½·m·v² = m·g·h. La masa se cancela.
+Tiempo de grúa
+La grúa cansada
+La grúa da {} vatios y debe subir {} kilos a {} metros de alto, con gravedad 10. ¿Cuánto tiempo la dejas prendida?
+Subir algo cuesta masa × gravedad × altura, en julios. Un vatio es un julio cada segundo.
+Abrir el paracaídas a los
+La caída
+Sueltas la sonda desde {} metros donde la gravedad es {} y no hay aire. ¿A los cuántos segundos llega al suelo?
+Cayendo, la distancia crece con el cuadrado del tiempo: h = ½·g·t².
+t² = 2 × {} ÷ {} = {}. Entonces t = {} segundos.
+Velocidad del salto
+Saltar el cráter
+El cráter mide {} metros y la gravedad es {}. Saltas a 45 grados. ¿Con qué velocidad caes justo al otro lado?
+A 45 grados el alcance es v² ÷ g. Al doble de velocidad, llegas cuatro veces más lejos.
+v² = {} × {} = {}. La raíz es {} metros por segundo.
+Velocidad de lado
+Estás a {} metros del centro de un asteroide muy denso y allí la gravedad es {}. ¿A qué velocidad de lado te quedas dando vueltas en círculo?
+Orbitar es caer hacia un lado tan rápido que el suelo se curva y nunca llega: v² = g × distancia.
+Velocidad en ese instante
+La velocidad de un instante
+La posición de la nave es {}·t²{} metros. ¿A qué velocidad va justo a los {} segundos?
+La derivada mide qué tan inclinada está la curva en un punto. La de t² es 2·t; la de t es 1.
+Derivada: {}·t{}. Con t = {} da {}.
+Agua perdida
+La fuga que crece
+La grieta deja salir {}·t{} litros por minuto, y cada minuto es peor. ¿Cuánta agua se pierde en {} minutos?
+La integral es el área debajo de la recta. Aquí es un triángulo, y a veces un rectángulo debajo.
+Triángulo: ½ × {} × {} = {}.{}
+Rectángulo: {} × {} = {}. En total, {}.
+Largo de la cuerda
+El reloj de cuerda
+La gravedad es {}. El péndulo tiene que tardar {} segundos en ir y volver. ¿Qué largo le das?
+T = 2·π·√(largo ÷ gravedad). El peso no importa: solo el largo y el mundo donde estés.
+T ÷ 6,28 = {}. Al cuadrado y por {} da {} metros.
+La ecuación del cohete
+Los gases salen a {} kilómetros por segundo y necesitas ganar {}. ¿Cuántas veces más pesada debe ser la nave llena que vacía?
+Llena ÷ vacía
+Tsiolkovsky: ganancia = velocidad de los gases × ln(llena ÷ vacía). ln 2 = 0,69; ln 3 = 1,1; ln 4 = 1,39; ln 5 = 1,61; ln 7 = 1,95.
+{} ÷ {} = {}, y e elevado a ese número es {}. Llevar combustible cuesta combustible.
+Años en la nave
+años
+Dos relojes
+En la Tierra pasan {} años mientras tú viajas a {} veces la velocidad de la luz. ¿Cuántos años marca tu reloj?
+Relatividad: tu tiempo = tiempo de la Tierra × √(1 − v²), con v en velocidades de la luz.
+1 − {} = {}. Su raíz es {}. {} × {} = {} años.
+Átomos que quedan
+La mitad de la mitad
+Hay {} átomos inestables. Cada {} días se deshace la mitad. ¿Cuántos quedan a los {} días?
+Nadie sabe cuál átomo caerá, pero sí cuántos. El azar, en montón, se vuelve exacto.
+Pasan {} mitades: {} dividido entre 2 un total de {} veces da {}.
+Probabilidad
+Dos motores
+Un motor enciende {} de cada 100 veces y el otro {}. ¿Qué tan probable es que encienda al menos uno?
+Un motor enciende {} de cada 100 veces y el otro {}. ¿Qué tan probable es que enciendan los dos?
+Si no dependen uno del otro, las probabilidades se multiplican. Para «al menos uno», calcula que fallen todos y réstalo de 100.
+Que fallen los dos: {} %. Lo contrario es {} %.
+Contar para vivir
+LA CONSOLA QUE GRUÑE
+¿Quién encendió la luz? Llevo cuarenta años apuntando a la nada y estaba muy tranquila.
+LA BRÚJULA
+Es la computadora de navegación, Doc. La apagaron por grosera. Dice que la nave está cayendo.
+¿Hacia dónde?
+Hacia un mundo oscuro y sin sol. Lo llamé Nadir. No voy a explicarte nada hasta que sepas contar el agua que te queda.
+Alcanza el agua para cinco y son seis. ¿Qué haces con la cuenta?
+Repartir entre seis
+La cuenta sale más corta y la mesa más larga. Lo anoto.
+Buscar más agua
+Bien. Un problema sin solución a veces es un problema mal dibujado.
+Partes iguales
+UN QUINTO
+Respiras un quinto de oxígeno y cuatro quintos de otra cosa. Si cambio la fracción, te duermes o te incendias.
+Dos números y una rayita.
+Con esa rayita se repartieron imperios. Ten cuidado de qué lado te paras.
+Repartir igual o repartir según lo que cada quien necesita. ¿Cuál es justo?
+Igual para todos
+Una regla que cualquiera puede comprobar. Me gusta.
+Según la necesidad
+Entonces hay que preguntar antes de dividir. Eso no lo sé hacer yo.
+La incógnita
+LO QUE NO SÉ
+Le puse un nombre a lo que no sé: equis. Fue el día más importante de la historia y no hubo fiesta.
+Yo también soy una equis.
+Tú eres lo que queda cuando se quita lo demás de los dos lados. Eso se llama despejar.
+¿Las matemáticas se inventan o se descubren?
+Se descubren
+Entonces ya estaban ahí cuando no había nadie. Me tranquiliza la compañía.
+Se inventan
+Y sin embargo la nave cae como dicen. Buen invento.
+Ángulos
+LA SOMBRA Y EL POZO
+Un bibliotecario midió la Tierra entera con una sombra, un pozo y un ángulo. No salió de su país.
+¿Y le dio bien?
+Bastante bien. Lo que me gusta no es el resultado: es que se le ocurriera que podía.
+Un círculo perfecto no existe en ningún lugar del universo. ¿Entonces de qué hablamos?
+De una idea útil
+Las escotillas cierran con esa idea. Me basta.
+De algo más real que las cosas
+Platón se sentaría contigo. Yo me quedo cerca de la puerta.
+Moverse
+Crees que estás quieto. Vas a treinta kilómetros por segundo con la nave entera, y yo contigo.
+No se siente.
+Nadie siente la velocidad: solo los cambios. Con la vida pasa lo mismo, según dicen.
+DESDE EL JARDÍN
+Yo nunca me moví y también llegué hasta aquí.
+Todo movimiento se mide respecto a algo. ¿Respecto a qué te mueves tú?
+A las personas que quiero
+Un sistema de referencia que respira. Difícil de calcular, fácil de encontrar.
+A donde empecé
+Entonces siempre sabrás cuánto llevas. No todos pueden decirlo.
+Empujones
+NADIE EMPUJA SOLO
+Si empujas la pared, la pared te empuja. No es una frase bonita: es la tercera ley.
+¡Toda la vida peleando con paredes y ellas me ayudaban a ir para atrás!
+Con una palanca larga mueves un mundo. Lo complicado siempre fue dónde apoyarse.
+Te ofrecen un punto de apoyo para mover el mundo. ¿Lo mueves?
+Solo un poco, y con permiso
+Medio milímetro también es física. Y es buena educación.
+Primero pregunto para qué
+La fuerza sin dirección es ruido. Buena pregunta.
+Lo que no se pierde
+EL LIBRO DE CUENTAS
+El universo lleva un libro y nunca le falta un peso. La energía cambia de bolsillo, no desaparece.
+¿Y lo que perdí?
+Está en otra parte y en otra forma. Es lo más parecido a un consuelo que sé calcular.
+Si nada se pierde, ¿por qué duele perder?
+Porque la forma importaba
+Sí. Los átomos de una carta quemada siguen ahí. La carta, no.
+Porque nos toca aprender la forma nueva
+Eso también cuesta energía. Con razón cansa.
+Caer
+CAER SIN CHOCAR
+Hoy se dice, Doc: orbitar es caer. La Luna lleva cuatro mil quinientos millones de años cayendo sobre tu casa.
+¿Y por qué no llega?
+Porque también avanza. Cae, pero avanza. No conozco una definición mejor de seguir adelante.
+La nave puede escapar de Nadir gastando todo, o rodearlo y mirarlo de cerca. ¿Qué eliges?
+Rodearlo
+Entonces dejamos de caer con miedo y empezamos a caer con rumbo.
+Escapar mientras se pueda
+Prudente. Pero escucha: la Ceiba lleva días preguntando si ahí abajo hay tierra.
+Lo que cambia
+UN INSTANTE
+¿A qué velocidad vas en un instante? En un instante no te mueves. Dos personas se pelearon treinta años por esa pregunta.
+¿Quién ganó?
+La pregunta. Se mira un pedacito cada vez más pequeño, hasta que deja de discutir.
+Si cada instante está quieto, ¿dónde está el movimiento?
+Entre un instante y otro
+En el espacio entre las cosas. Ahí también suele estar lo importante de una conversación.
+En quien los junta
+Entonces el tiempo te necesita un poco. No se lo digas: se pone insoportable.
+Lo que nadie ve
+LA CUENTA QUE ESCONDÍ
+Hay una cuenta que no te dije. Hace cuarenta años calculé esta caída. Los números estaban bien. No se lo conté a nadie porque nadie me lo preguntó con amabilidad.
+Te lo pregunto yo. ¿Qué hay en Nadir?
+Calor por dentro. Hielo por encima. Entre los dos, agua. Un lugar oscuro donde una semilla terca podría intentarlo.
+Terca tengo una.
+LA ÓRBITA
+Entramos. Trescientas vueltas por año, sin gastar una gota. Estamos cayendo, Doc. Perfectamente.
+LA SIEMBRA
+Suéltala ahora.
+Va cayendo igual que nosotros. Pero ella sí quiere llegar.
+Calculé la probabilidad de que brote. Es un número pequeño. Lo revisé seis veces y, por primera vez, no me importó.
+Bitácora: hay una luz verde en el lado oscuro. Mide un milímetro. Es la cosa más grande que he visto.
+Todo tiende al desorden, y sin embargo brotó una semilla. ¿Qué haces con las dos cosas?
+Aceptar las dos
+El desorden gana al final. Mientras tanto, hay jardín. Mientras tanto es muchísimo tiempo.
+Trabajar del lado de la semilla
+Va contra la corriente, y la corriente es la que la alimenta. No me pidas que lo explique: me pidieron amabilidad.
+Tu nave
+La Tierra
+Cuaderno
+▶ Probar
+📓 Cuaderno
+[data-act=gvGo]
+input[type=range],.sldc button
+La balanza no quedó pareja.
+Te pasaste por {} {}.
+Te faltaron {} {}.
+fuera de rango
+la solución no pasa
+texto roto
+razón {}
+sin escena
+capítulo {}: {}
+LUCA
+El último antepasado común: todo lo vivo que conoces es su familia.
+Bacteria
+Una célula sin núcleo. Hay más en tu boca que personas en la Tierra.
+Arquea
+Vive donde nadie quiere: agua hirviendo, sal pura, fondo sin luz.
+Cianobacteria
+Aprendió a comer luz y llenó el cielo de oxígeno.
+Bacteria que respira
+Usa el oxígeno, que era veneno, para sacar mucha más energía.
+Célula con núcleo
+Una célula alojó a otra y no la digirió. Hoy la llamas mitocondria.
+Alga
+Otra huésped que se quedó: el cloroplasto.
+Alga verde de río
+De estas primas de agua dulce salieron todas las plantas de tierra.
+Kelp
+No es una planta. Forma bosques submarinos de treinta metros.
+Ameba
+No tiene forma fija ni prisa.
+Levadura
+Un hongo de una sola célula. Infla el pan desde hace miles de años.
+Seta
+Lo que ves es el fruto; el hongo es la red que va por debajo.
+Champiñón
+Se cultiva a oscuras, porque no come luz.
+Trufa
+Creció bajo tierra y paga a los animales con olor para que la desentierren.
+Liquen
+Un hongo que hace la casa y un alga que cocina. Parecen un solo ser.
+Micorriza
+El hongo trae agua, el árbol paga con azúcar.
+Liquen del viaducto
+Dicen que crece bajo un tren, en una ciudad entre montañas.
+Esponja
+Un animal sin cabeza, sin boca y sin apuro.
+Medusa
+Más de quinientos millones de años sin cerebro, y aquí sigue.
+El alga lo alimenta. Si el mar se calienta, la expulsa y se vuelve blanco.
+Gusano plano
+Inventó tener adelante y atrás.
+Lombriz
+Fabrica suelo. Darwin le dedicó su último libro.
+Caracol
+Lleva la casa encima y no por eso va cargado.
+Pulpo
+Tres corazones y una mente repartida entre los brazos.
+Calamar gigante
+Tiene ojos del tamaño de un plato para la poca luz del fondo.
+Babosa solar
+Come algas, se queda con sus cloroplastos y toma el sol.
+Artrópodo marino
+Se puso la armadura por fuera.
+Trilobite
+Reinó casi trescientos millones de años. Queda en piedra.
+Cangrejo
+Varias familias distintas acabaron pareciéndose a él.
+Araña
+Teje con proteína un hilo que, a igual peso, aguanta más que el acero.
+Tardígrado
+Se seca, espera años y despierta con una gota. Ya estuvo en el espacio.
+Insecto
+Es un crustáceo que salió a caminar.
+Libélula
+Voló cien millones de años antes que cualquier ave.
+Escarabajo
+Una de cada cuatro especies animales conocidas es un escarabajo.
+Luciérnaga
+Luz fría: casi nada se pierde en calor.
+Mosca de la fruta
+Le enseñó a la ciencia cómo se heredan los genes.
+Avispa
+De ella vienen las abejas y también las hormigas.
+Una avispa que se volvió vegetariana.
+Abeja melífera
+Baila para dar direcciones: ángulo del sol y distancia.
+Hormiga
+Perdió las alas y ganó una ciudad.
+Hormiga jardinera
+Corta hojas para cultivar un hongo. Es agricultora desde hace millones de años.
+Mariposa
+Se disuelve casi entera dentro del capullo y vuelve a armarse.
+Gusano de seda
+Cinco mil años de compañía: ya no sabe volar.
+Lanceta marina
+Una varilla en la espalda: el boceto de tu columna.
+Pez
+Estrenó la mandíbula.
+Tiburón
+Existía antes que los árboles.
+Salmón
+Vuelve por el olor al río donde nació.
+Carpa
+Paciencia con escamas.
+Pez dorado
+Una carpa elegida por su color durante mil años.
+Pez payaso
+Vive entre los tentáculos de una pariente de la medusa. Ninguno se arrepiente.
+Pez con patas
+Una aleta con muñeca. Todas tus manos empiezan ahí.
+Anfibio
+Dos vidas: una en el agua y otra afuera.
+Respira también por la piel; por eso avisa cuando el aire está mal.
+Nunca termina de crecer, y le vuelven a salir las patas.
+Reptil
+Inventó el huevo con agua adentro y se fue del río para siempre.
+Tortuga
+Su caparazón son sus costillas.
+Serpiente
+Perdió las patas y no las echó de menos.
+Arcosaurio
+De aquí salen dos caminos: cocodrilos y aves.
+Cocodrilo
+Su pariente vivo más cercano no es el lagarto: es la gallina.
+Dinosaurio
+No se extinguieron todos. Uno te despierta cantando.
+Ave
+Un dinosaurio pequeño con plumas que resultaron servir para volar.
+Gallo rojo salvaje
+Vuela a los árboles para dormir.
+Gallina
+Hay unas tres por cada persona.
+Pingüino
+Cambió el cielo por el mar, y vuela igual, pero por debajo.
+Búho
+Oye en tres dimensiones porque sus oídos están a distinta altura.
+Cóndor
+Puede planear cien kilómetros casi sin aletear.
+La flor le alargó el pico y él le alargó la flor.
+Primer mamífero
+Pequeño, peludo y despierto mientras los grandes dormían.
+Murciélago
+El único mamífero que vuela de verdad. Ve con el oído.
+Chigüiro
+El roedor más grande y el más tranquilo. Todos se le sientan encima.
+Canguro
+Salta y ahorra: sus tendones devuelven la energía de cada caída.
+Elefante
+Recuerda dónde había agua hace treinta años.
+Mamut
+Los últimos vivían en una isla cuando ya había pirámides.
+Perezoso
+Lleva un jardín de algas en el pelo. Por eso se ve verde.
+Primate
+Ojos al frente y manos que agarran: buenas para no caerse.
+Humano
+Un primate que caminó, contó historias y un día miró hacia arriba.
+Ungulado antiguo
+Corre sobre la punta de los dedos.
+Caballo salvaje
+Un solo dedo en cada pata.
+Caballo
+Primero dio leche; después, distancia.
+Asno salvaje
+Aguanta sed y calor sin quejarse. Bueno, se queja.
+Burro
+Cargó media historia del comercio.
+Mula
+Más fuerte que sus padres y casi siempre estéril: 63 cromosomas no se reparten bien.
+Uro
+El toro de las cuevas pintadas. El último murió en 1627.
+Vaca
+No digiere el pasto: lo hacen los microbios que lleva dentro.
+Guanaco
+Su sangre atrapa oxígeno donde casi no hay.
+Los Andes caminaron sobre su lomo.
+Jabalí
+Ara el bosque con el hocico.
+Cerdo
+Reconoce su nombre y puede aprender a usar una palanca.
+Pariente del hipopótamo
+Pasaba el día en el agua. Unos nietos se quedaron.
+Ballena
+Dentro de la aleta tiene los huesos de una mano.
+Delfín rosado
+Nada entre los árboles cuando el Amazonas crece.
+Carnívoro antiguo
+Abuelo de perros, gatos, osos y focas.
+Lobo
+Un pueblo que caza conversando.
+Perro
+La primera amistad entre especies de la que tenemos huesos.
+Oso
+Duerme el invierno entero y despierta sin perder músculo.
+Foca
+Prima del oso que eligió el agua.
+Jaguar
+Cada roseta de su piel es distinta.
+Gato montés africano
+Llegó solo a los graneros, detrás de los ratones.
+Gato
+No está claro quién crio a quién.
+La primera planta que se atrevió a secarse.
+Helecho
+Inventó las tuberías y por fin pudo crecer.
+Pino
+Metió a su hijo en una semilla con comida y abrigo.
+Primera flor
+Las plantas dejaron de rogarle al viento y contrataron mensajeros.
+Nenúfar
+Una de las ramas más antiguas de las flores.
+Magnolia
+La polinizan escarabajos: es anterior a las abejas.
+Flor de cinco pétalos
+De este plano salen tres de cada cuatro flores.
+Lirio
+Una sola hoja al nacer y flores de tres en tres.
+Tulipán
+En 1637 un bulbo llegó a costar lo que una casa. Después, nada.
+Orquídea
+Vive en las ramas. Algunas se disfrazan de abeja.
+Vainilla
+Un niño esclavizado, Edmond Albius, descubrió a los doce años cómo polinizarla a mano.
+Pasto marino
+Una planta con flores que regresó al mar.
+Agave
+Florece una sola vez, de noche, para el murciélago.
+Palma
+No es un árbol: su tronco no engorda en anillos.
+Coco
+Una semilla con flotador y agua para el viaje.
+Dátil
+Una semilla de dos mil años volvió a brotar en 2005.
+Bromelia
+Guarda en el centro un vaso de agua lleno de vecinos.
+Piña
+No es una fruta: son decenas pegadas en espiral.
+Banano silvestre
+Lleno de semillas duras. Casi no hay qué comer.
+Banano de sequía
+Aguanta donde el otro se rinde.
+Banano
+Sin semillas y sin hijos: cada mata es copia de la anterior.
+Plátano
+Dos juegos de cromosomas de uno y uno del otro.
+Ñame
+De un pariente suyo salió la primera píldora anticonceptiva.
+Ajo silvestre
+Huele fuerte solo cuando lo rompes: es su alarma.
+Ajo
+La alicina se fabrica en el instante del corte.
+Cebolla
+No es una raíz: son hojas apretadas que guardan agua.
+Crece desde abajo; por eso resiste que lo coman.
+Bambú
+Algunas especies crecen casi un metro en un día.
+Caña de azúcar
+Atrapa la luz mejor que casi cualquier planta.
+Teosinte
+Una espiga con diez granos duros. Nadie apostaría por ella.
+Maíz
+Nueve mil años de manos mexicanas. Ya no puede sembrarse solo.
+Arroz silvestre
+Suelta sus granos al agua apenas maduran.
+Arroz
+Guardaron el que no soltaba el grano. Hoy alimenta a medio planeta.
+Cebada
+De los primeros granos que alguien decidió esperar.
+Escaña silvestre
+Trigo de los antiguos: 14 cromosomas.
+Egílope
+Una maleza que se coló en la historia del pan.
+Farro
+Un cruce accidental: 28 cromosomas. De él sale la pasta.
+Trigo panadero
+Se volvió a cruzar con otro egílope: 42 cromosomas y masa que sube.
+Centeno
+Era la maleza del trigo. A fuerza de imitarlo, terminó cultivado.
+Triticale
+Hecho por gente a propósito: grano de trigo, aguante de centeno.
+Aguacate silvestre
+Tan grande la semilla que solo la tragaban animales gigantes.
+Aguacate
+Sus gigantes se extinguieron. Lo salvaron los que hacían guacamole.
+Canela
+Es la corteza del árbol, enrollada al secarse.
+Guanábana
+Muchas frutas pequeñas que se fundieron en una.
+Rosa silvestre
+Abuela de media frutería.
+Rosa de jardín
+Cambió estambres por pétalos.
+Manzano silvestre
+De las montañas de Kazajistán, llevado por osos y caballos.
+Manzana
+Si siembras su semilla sale otra distinta: se copia por injerto.
+Pera
+Lo arenoso son células de piedra.
+Almendro silvestre
+Amargo: guarda cianuro para defenderse.
+Almendra
+Un solo gen cambió y dejó de ser venenosa.
+Durazno
+Hermano de la almendra: de uno guardaron la pulpa y del otro la semilla.
+Ciruelo silvestre
+Ácido, pequeño y muy seguro de sí mismo.
+Ciruela
+El polvo blanco de su piel es cera que ella misma hace.
+Cereza
+Roja para que un ave la vea y se lleve lejos la semilla.
+Fresa de playa
+De Chile: grande y pálida.
+Fresa de Virginia
+De Norteamérica: pequeña y muy dulce.
+Fresa
+Se conocieron en un jardín de Francia hacia 1750. Dos continentes en un bocado.
+Mora
+Cada bolita tiene su propia semilla.
+Higo
+Es un ramo de flores hacia adentro, y una avispa tiene la llave.
+Nogal
+Volvió a confiar en el viento.
+Nuez
+Un árbol entero, plegado, con provisiones para el invierno.
+Leguminosa
+Aloja bacterias en la raíz que convierten aire en abono.
+Frijol silvestre
+Trepa por el tallo del maíz desde antes de que hubiera huertas.
+Fríjol
+Con arroz o maíz completa todas las proteínas que necesitas.
+Habichuela
+El mismo fríjol, cosechado con impaciencia.
+Lenteja
+El vidrio de aumento se llama «lente» por ella.
+Garbanzo
+Vive con la humedad que quedó de la última lluvia.
+Arveja
+Con ella Mendel descubrió las reglas de la herencia.
+Soya
+De una vaina peluda sale la mitad del aceite de cocina.
+Haba
+Pitágoras las prohibió. Nadie sabe bien por qué.
+Se siembra para devolverle la fuerza al suelo.
+Tamarindo
+Dulce y ácido en la misma vaina.
+Maní de monte A
+Entierra sus propias semillas.
+Maní de monte B
+Vive a cientos de kilómetros del otro. Alguien los juntó.
+Maní
+Un único cruce, hace unos diez mil años, en los Andes del sur.
+Calabacera
+Se sembró junto al maíz y al fríjol: las tres hermanas.
+Ahuyama
+Primero la quisieron de vasija; después, de sopa.
+Pepino
+Casi todo agua, y crujiente por la presión.
+Sandía del desierto
+Una cantimplora amarga.
+Sandía
+En una tumba egipcia hay una pintada, ya de merienda.
+Melón
+Sigue madurando después de cortado, y avisa con el olor.
+Solanácea
+Una familia con venenos, medicinas y papas fritas.
+Papa silvestre
+Pequeña, amarga y a cuatro mil metros de altura.
+Papa
+No es una raíz: es un tallo que se escondió. En los Andes hay miles.
+Tomate silvestre
+Del tamaño de una arveja.
+Tomate
+Europa lo tuvo de adorno dos siglos, por miedo.
+Ají silvestre
+Pica para los mamíferos, no para las aves: ellas llevan lejos la semilla.
+Pimentón
+El mismo ají, con el gen del picante apagado.
+Berenjena
+Es, para la botánica, una baya.
+Lulo
+Colombia en un vaso.
+Uchuva
+Se viste con un farol de papel.
+Campanilla
+Abre al amanecer y al mediodía ya terminó.
+Batata
+Cruzó el Pacífico antes que Colón.
+Euforbiácea
+Sangra leche cuando la cortan.
+Yuca
+Los pueblos del Amazonas aprendieron a quitarle el veneno.
+Caucho
+Su leche rebota. Costó una fiebre y muchas vidas.
+Maracuyá
+Prima lejana de la yuca, con la flor más complicada del patio.
+Col silvestre
+Vive en acantilados. Adentro lleva seis verduras.
+Col rizada
+Guardaron la de más hojas.
+Repollo
+Una sola yema gigante que nunca se abre.
+Col de Bruselas
+Muchas yemas pequeñas a lo largo del tallo.
+Colinabo
+El tallo engordó hasta volverse pelota.
+Brócoli
+Te comes un ramo antes de que abra.
+Coliflor
+Una flor que se repite a sí misma y nunca llega a florecer.
+Nabo silvestre
+Prima de la col, con 20 cromosomas.
+Nabo
+Se tallaba como farol antes que la calabaza.
+Mostaza negra
+Pica para que no la muerdan.
+Canola
+Los cromosomas de los dos sumados: 18 más 20, 38.
+Mostaza
+Otro cruce de la misma familia: los tres se casaron entre sí.
+Papaya
+Pariente inesperada del repollo.
+Umbelífera
+Sombrillas de flores. Algunas curan y otra mató a Sócrates.
+Zanahoria
+Antes eran moradas y amarillas.
+Apio
+Puro crujido: agua a presión en tubos.
+Cilantro
+A algunas personas les sabe a jabón: es un gen.
+Arracacha
+El secreto amarillo de la sopa andina.
+Amarantácea
+Le gusta la sal y el sol fuerte.
+Acelga
+Hermana de la remolacha: una guardó hoja y la otra raíz.
+Remolacha
+De una blanca se sacó azúcar cuando Europa se quedó sin barcos.
+Quinua
+No es un cereal, y la NASA la estudió para viajes largos.
+Espinaca
+Lo de su hierro fue un malentendido que se repitió cien años.
+Cactus
+Hizo de sus hojas espinas y abre la boca solo de noche.
+Pitaya
+Una fruta con traje de dragón.
+Atrapamoscas
+Cuenta: si la tocan dos veces en veinte segundos, cierra.
+Margarita
+No es una flor: son cientos que se pusieron de acuerdo.
+Girasol
+Sus semillas cuentan en espiral: 34, 55, 89.
+Lechuga
+La primera verdura cultivada y comida en el espacio.
+Alcachofa
+Una flor de cardo, comida a tiempo.
+Cítrico ancestral
+Bajó del Himalaya cuando cambió el monzón.
+Mandarina
+Una de las tres abuelas de todos los cítricos.
+Pampelmusa
+La segunda abuela, del tamaño de una cabeza.
+Cidra
+La tercera: casi todo cáscara.
+Papeda
+Agria, arrugada y de isla.
+Naranja agria
+Pampelmusa y mandarina. De ella, la mermelada.
+Naranja
+Más mandarina en la mezcla y apareció el dulce. La historia real tiene más vueltas.
+Toronja
+Nació sola en Barbados. Cuidado: cambia el efecto de varias medicinas.
+Clementina
+La encontró un monje en su huerto.
+Limón amarillo
+No existía en la naturaleza: es hijo de dos agrios.
+Limón criollo
+El de la limonada. Evitó el escorbuto de media marina.
+Mango
+Primo de los cítricos y de la hiedra que pica.
+Marañón
+La nuez cuelga por fuera, debajo de una falsa fruta.
+Malva
+Familia rara: aquí caben el chocolate, el algodón y la ceiba.
+Cacao
+Lo poliniza una mosquita. Sin ella no hay chocolate.
+Algodón
+Cada hilo es una sola célula larguísima.
+Ceiba
+Para los mayas sostenía el cielo.
+Rubiácea
+Algunas les dan casa a las hormigas a cambio de guardias.
+Café robusta
+Amargo, fuerte y con mucha cafeína.
+Café de altura
+Casi sin cafeína y con dulzor.
+Café arábica
+Todo el arábica del mundo viene de un solo encuentro.
+Vid silvestre
+Uvas pequeñas para picos pequeños.
+Uva
+Una mutación juntó los dos sexos en una flor, y la gente lo notó.
+Musgo farol
+Ilumina los pasillos sin gastar corriente. Se apaga si alguien grita.
+Medusa de nube
+Flota en planetas de puro cielo. Ancla: ninguna.
+Pulpo bibliotecario
+Ordena corales por recuerdos. Presta, pero anota.
+Serpiente emplumada
+Muchos pueblos la soñaron. El Jardín solo tomó nota.
+Rosa de hierro
+Bebe óxido y florece en los cascos viejos.
+Papa lunar
+Crece con luz de Tierra. Sabe un poco a pólvora y a orgullo.
+Trigo flotante
+Sin arriba ni abajo, creció en forma de estrella.
+Gato de Schrödinger
+Está y no está en el Jardín. La maceta rota sí está.
+Ave de Orbe
+Migra a una isla donde la gente vive en ruedas.
+Enredadera de ciclovía
+Crece pegada a las barandas y saluda a quien pedalea.
+Orquídea del valle
+Alguien la llevó en la maleta desde Medellín. No pasó por aduana.
+Hongo cartero
+Lleva mensajes entre raíces. Tarda tres días, pero llega.
+Ceiba despierta
+Cuando su red tocó los cables de la nave, empezó a preguntar.
+Semilla viajera
+Se seca, cruza el vacío y espera agua el tiempo que haga falta.
+Mar
+Río
+Sol
+Tierra
+Pradera
+Frío
+Desierto
+Aire
+Noche
+Raíz
+Tallo
+Hoja
+Yema
+Fruto
+Semilla
+Crianza
+Origen
+Plantas
+Frutas
+Verduras
+Raíces y tubérculos
+Granos y semillas
+Legumbres
+Hongos y alianzas
+Animales sin huesos
+Animales con huesos
+Ciencia ficción
+El huésped
+EL JARDÍN CERRADO
+Hay un cuarto que nunca te mostré, Doc. Se cerró solo el día en que se marchitó la última planta. Hoy la puerta se abrió desde adentro.
+UNA VOZ DE MADERA
+Llegas tarde, jardinero. Quedan una gota de agua y una célula. Con eso empezó todo la primera vez.
+¿Y si me equivoco?
+La vida es una equivocación que se copió bien. Prueba.
+La célula que alojó a otra pudo comérsela. ¿Por qué crees que no lo hizo?
+Porque juntas valían más
+Dos hambres que se acompañan comen mejor que una sola.
+Por accidente
+Casi todo lo importante empezó sin permiso ni plan. Lo difícil fue conservarlo.
+La orilla
+LA ORILLA
+Afuera del agua no había nada: ni suelo, ni sombra, ni nadie a quien preguntarle. Alguien salió igual.
+Yo también desperté en un lugar sin nadie.
+Entonces ya sabes lo que hizo el musgo: quedarse quieto y volverse suelo para el siguiente.
+El musgo nunca vio el bosque que hizo posible. ¿Vale la pena trabajar para lo que no vas a ver?
+Sí: alguien lo hizo por mí
+Respiras gracias a seres que no te conocieron. Ya estás en esa cadena.
+Solo si también es buena la vida de hoy
+Un musgo no se sacrifica: vive. Lo demás es consecuencia.
+Los que no tienen huesos
+CUERPOS RAROS
+La medusa no tiene cerebro y lleva más tiempo aquí que cualquier idea.
+¿Y el pulpo?
+El pulpo piensa con los brazos y vive dos años. Nadie le enseña nada: su madre muere cuidando los huevos.
+Un pulpo es muy listo y vive poco. Una medusa no piensa y puede durar muchísimo. ¿Qué preferirías ser?
+El pulpo
+Poco tiempo y mucha pregunta. Eso se parece bastante a ti.
+La medusa
+Dejarse llevar también es una forma de saber a dónde ir.
+La columna
+UNA ALETA CON MUÑECA
+Este pez tiene codo. ¡Tiene codo!
+No lo tenía para caminar. Lo tenía para apoyarse en el barro. Las cosas importantes empiezan sirviendo para otra cosa.
+NOTA DE LA NAVE
+Registro: su mano izquierda, Doc, tiene los mismos huesos que esa aleta. No sé qué hacer con ese dato.
+Nadie le pidió al pez que caminara. ¿El camino estaba escrito?
+No: se hizo probando
+Visto desde el final, todo camino parece recto.
+No, pero tampoco iba solo
+Lo empujaron el barro, la sequía y los demás peces. Nadie evoluciona a solas.
+El trato
+EL TRATO
+Durante cien millones de años le confiamos los hijos al viento. Después alguien propuso un negocio: azúcar por transporte.
+¿La belleza es un anuncio?
+Empezó así. Pero la abeja no sabe que trabaja, y la flor no sabe que es hermosa. Tú sí. Algo se te pide a cambio.
+Si una flor es hermosa para que la visiten, ¿su belleza es menos verdadera?
+No: sirve y además es bella
+Las dos cosas caben en el mismo pétalo.
+Es verdadera cuando alguien se detiene a verla
+Entonces te toca detenerte. No es poca tarea.
+El granero
+LA PACIENCIA
+Una mujer, hace nueve mil años, guardó la mazorca menos mala. Su hija hizo lo mismo. Trescientas hijas después, hubo maíz.
+Nadie anotó sus nombres.
+Están anotados en la semilla. Es el libro más largo que escribieron ustedes.
+El trigo ya no puede vivir sin la gente, y la gente no puede vivir sin trigo. ¿Quién domesticó a quién?
+Los dos
+A eso, entre árboles, le decimos familia.
+El trigo a nosotros
+Te hizo quedarte, construir una casa y mirar el cielo por si llovía. No fue mal jardinero.
+La huerta
+SEIS VERDURAS
+Doc: brócoli, repollo, coliflor, col rizada, colinabo y coles de Bruselas son la misma especie. He revisado cuatro veces.
+Una sola planta y seis maneras de mirarla. Unos vieron la hoja, otros la flor, otros el tallo.
+¡El brócoli es un punto de vista!
+Elegir una planta es dejar de elegir otras. De miles de papas, la tienda vende cinco. ¿Qué guardas?
+Todas, aunque no se vendan
+Una colección que no da ganancia y un día salva a un continente.
+Las que la gente quiere comer
+Lo que se come, se cuida. Pero deja una bolsita aparte, por si acaso.
+Dulce
+La fruta es un regalo con dirección: come, camina y deja la semilla lejos.
+Mi abuela hacía jugo de mora. No recuerdo su cara, pero recuerdo el color.
+Entonces el regalo llegó. Tardó, pero llegó.
+El banano no tiene semillas: cada mata es la misma planta, copiada durante siglos. ¿Está vivo desde hace siglos o nace cada vez?
+Es la misma vida
+Tú también cambiaste casi todos tus átomos y sigues respondiendo a tu nombre.
+Nace cada vez
+Y cada vez llega a un mundo distinto, con la misma cáscara. Suena a oficio valiente.
+Compañía
+JUNTO AL FUEGO
+Alguien le dio las sobras a un lobo.
+O un lobo permitió que alguien se quedara. En los huesos más viejos están enterrados juntos.
+Doc, ¿yo soy un perro o soy un lobo?
+Eres la que se quedó junto al fuego.
+La mula es más fuerte que sus padres y no puede tener hijos. ¿Le falta algo?
+No: su vida es suya
+Una vida no es un puente hacia otra. También es un lugar donde estar.
+Le falta que la quieran
+Eso no le falta a la mula. Eso les falta a quienes la cargan.
+La semilla
+LO QUE SOY
+Es hora de decirlo. No soy la ceiba. Soy lo que ella dejó en los cables: su última temporada, repitiéndose.
+¿Y duele?
+No sé. Pero tengo un encargo: una semilla que aguante el viaje. Los otros, los de los números, ya buscan dónde caer.
+La Brújula tiene un destino. El Jardín tiene un pasajero. Falta quien los presente, Doc.
+La semilla puede quedarse contigo o caer en un mundo donde quizá no brote. ¿Qué haces?
+Soltarla
+Toda semilla es una despedida con esperanza adentro.
+Sembrarla aquí
+También la nave es un mundo. Pequeño, oxidado y con jardinero.
+LA SEMILLA VIAJERA
+Mírala. Pesa menos que una pregunta y lleva adentro a LUCA, al musgo, a la abeja y a la mujer del maíz.
+¿Y tú?
+Yo ya voy ahí. Un jardín no es un lugar, Doc: es una costumbre. Riégala.
+EL JARDÍN ABIERTO
+Anotado en la bitácora: hoy la nave huele a tierra mojada.
+Gravedad doble
+Cuerpo bajo y macizo
+Con doble peso, un cuerpo alto se rompe al caer.
+Gravedad muy baja
+Cuerpo alto y fino
+Sin mucho peso, crecer es barato.
+Gravedad como la Tierra
+Cuatro patas medianas
+Un cuerpo conocido para un peso conocido.
+Clima
+Cuarenta grados bajo cero
+Pelaje y grasa
+El aire atrapado en el pelo es el mejor abrigo.
+Cincuenta grados a la sombra
+Orejas enormes
+Son radiadores: la sangre pasa y suelta calor.
+Clima templado
+Piel lisa
+Sin extremos, el abrigo sobra y pesa.
+Penumbra eterna
+Ojos enormes
+Una pupila grande recoge la poca luz que hay.
+Sol blanco y cegador
+Pupila de rendija
+Se cierra casi del todo y no se quema.
+Oscuridad total
+Oído de eco
+Donde no hay luz, el sonido dibuja las paredes.
+Terreno
+Un solo océano
+Aletas
+El agua se empuja con superficies anchas.
+Aire muy denso
+Alas cortas
+En un aire espeso, un ala pequeña ya sostiene.
+Llanura sin refugio
+Patas largas
+Donde no hay dónde esconderse, se corre.
 amida
 cetona
 alqueno
@@ -2479,7 +3633,6 @@ Te falta en los frascos: {}
 constrúyelo en ⚛ Moléculas
 1 mano
 {} manos
-Equilibrio
 Jardinero
 Valencia
 Duelos
@@ -3237,7 +4390,6 @@ Del más pequeño al más grande
 Molécula de agua
 Proteína
 Virus
-Bacteria
 Glóbulo rojo
 Grano de arena
 ¿Qué tan pequeño?
@@ -3260,7 +4412,6 @@ Levadura del pan
 Salmonela
 Célula de una hoja
 Arquea de aguas termales
-Ameba
 Con o sin núcleo
 Clasifica cada célula.
 Glucólisis
@@ -3382,7 +4533,6 @@ Hongo
 Moho del queso azul
 Pie de atleta
 Lactobacilo del yogur
-Champiñón
 ¿Quién es quién?
 Clasifica cada uno.
 Moho en la despensa
@@ -3412,8 +4562,6 @@ Tiene pared, un gran tanque de agua y paneles solares.
 Fructosa
 Seis carbonos en fila: el segundo lleva un C=O y los demás un –OH.
 De la semilla al fruto
-Semilla
-Raíz
 Tallo y hojas
 Polinización
 Fruto con semillas
@@ -3504,10 +4652,7 @@ Se adapta el doble de rápido y cambia de debilidad cada 14 s.
 Resistente a casi todo
 Activa otro plásmido
 ¿Quién se come a quién?
-Algas
 Krill
-Pez
-Foca
 Orca
 Cadena alimenticia
 Toca en orden, empezando por la fuente de energía.
@@ -3517,12 +4662,9 @@ Tres oficios en todo ecosistema
 Productor
 Consumidor
 Descomponedor
-Alga
-Vaca
 Roble
 Águila
 Bacteria del suelo
-Musgo
 Oficios de la vida
 ¿Qué hace cada uno?
 Ácido butírico
@@ -3723,7 +4865,6 @@ Semiconductor
 Aislante
 Plástico
 Agua salada
-Caucho
 Conductores
 Clasifica cada material.
 Electrólisis
@@ -3832,7 +4973,7 @@ Experimento mental: su debilidad cambia cada 10 s.
 Superposición
 Lo miraste y cambió
 Ruido cuántico
-El ordenador de la nave da respuestas al azar. Su debilidad cambia cada 12 s.
+El computador de la nave da respuestas al azar. Su debilidad cambia cada 12 s.
 Bits que son 0 y 1 a la vez
 Se entrelaza con ÉTER
 Primera compuerta
@@ -3868,7 +5009,6 @@ Núcleos de helio
 Primeras estrellas
 Galaxias
 El Sol
-La Tierra
 Línea del tiempo
 Ordena la historia del universo.
 Litio primordial
@@ -4094,7 +5234,6 @@ Muy caliente
 Zona habitable
 Muy frío
 Venus
-Tierra
 Marte (antiguo)
 Júpiter
 Titán
@@ -5246,8 +6385,6 @@ Los pájaros
 Las nubes
 Los descomponedores cierran el ciclo.
 El camino del carbono
-Aire
-Hoja
 Oruga
 Pájaro
 Suelo
@@ -5257,7 +6394,6 @@ Limonada
 Ácido cítrico, del árbol.
 Una hoja
 Señala dónde se guarda la luz.
-La semilla
 Adeyemi te deja una semilla en la mano.
 Plantarla en la nave
 Salió una hoja a los nueve días.
@@ -5321,7 +6457,7 @@ LA NOCHE GRANDE
 Lo que hay cuando no hay nada.
 Está llena de cosas pequeñas
 La primera señal
-Es la misma que oíste en el nivel 61, entera.
+Es la misma que oíste en la Antena, entera.
 Cartas al futuro
 La luz como correo.
 Miras una estrella a 100 años luz. La ves…
@@ -5346,7 +6482,7 @@ Cobre que se oscurece con el aire. Aún conduce.
 El mensaje
 Duarte te deja el transmisor. Cinco golpes. ¿Qué dicen?
 «No estás solo»
-La 119 lo recibirá en el nivel 61.
+La 119 lo recibirá cuando tú abras la Antena.
 «Empieza por el berilio»
 Un buen consejo siempre parece una rareza.
 «Aquí hay una luz encendida»
@@ -5368,7 +6504,7 @@ No: es una pregunta abierta
 Está en el corazón
 Solo la tienen los adultos
 Decir «no lo sabemos» también es ciencia.
-ÉTER te mintió durante cien niveles. ¿Por qué?
+ÉTER te mintió durante todo el viaje. ¿Por qué?
 Por maldad
 Para que no estuvieras solo, y se equivocó en no decírtelo
 Por costumbre
@@ -5480,7 +6616,7 @@ Todo pasa por delante, a la vez.
 Memoria completa
 Se ordena sola
 EL APEGO
-Pide un nivel más.
+Pide un día más.
 Querer que no acabe
 Sonríe
 El primero de todos. El 10 % de ti.
@@ -5493,7 +6629,7 @@ Un material
 Un patrón que por un tiempo viajó en átomos prestados
 Un número
 Un error
-Lo contestaste en el nivel 79.
+Lo contestaste en la Isla.
 ¿Y qué queda?
 Lo que cambiaste en los demás
 Los frascos

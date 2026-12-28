@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module'; import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright'), i = process.argv.indexOf('--wav'), dir = i > 0 ? process.argv[i + 1] : '';
 const src = readFileSync(new URL('../src/audio.js', import.meta.url), 'utf8'), b = await chromium.launch(); if (dir) mkdirSync(dir, { recursive: true });
-const names = ['portada', 'taller', 'destileria', 'vuelo', 'batalla', 'jefe', 'relato', 'final', ...Array.from({ length: 10 }, (_, n) => 'nave' + (n + 1))]; let bad = 0;
+const names = ['portada', 'taller', 'destileria', 'vuelo', 'batalla', 'jefe', 'relato', 'final', 'jardin', 'caida', ...Array.from({ length: 10 }, (_, n) => 'nave' + (n + 1))]; let bad = 0;
 const one = async n => {
   const p = await b.newPage(); await p.setContent('<p>'); await p.addScriptTag({ content: src });
   const r = await p.evaluate(async ([n, wav]) => {
