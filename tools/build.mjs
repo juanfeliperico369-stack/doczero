@@ -25,7 +25,8 @@ const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'i18n.js', 'data.js
 const keys = r('src/idiomas/es.txt').toString().split('\n'), z = s => deflateRawSync(Buffer.from(s), { level: 9 }).toString('base64');
 const langs = readdirSync(U('src/idiomas')).filter(f => f.endsWith('.json')).map(f => { const d = JSON.parse(r('src/idiomas/' + f)); return [f.slice(0, -5), z(keys.map(k => d[k] || '').join('\n'))]; });
 const packs = langs.length ? 'window.DE_IDIOMAS=' + JSON.stringify(Object.fromEntries([['es', z(keys.join('\n'))], ...langs])) + ';' : 'window.DE_IDIOMAS={};';
-const bodies = [packs, ...files.map(f => f === 'data.js' ? mini(data, 'js') : f.startsWith('vendor/') ? r('src/' + f).toString() : mini(r('src/' + f).toString(), 'js'))].map(s => '\n' + s + '\n');
+/* las pruebas solo viajan en el canal web, donde corren con ?test */
+const bodies = [packs, ...files.filter(f => f !== 'test.js' || CANAL === 'web').map(f => f === 'data.js' ? mini(data, 'js') : f.startsWith('vendor/') ? r('src/' + f).toString() : mini(r('src/' + f).toString(), 'js'))].map(s => '\n' + s + '\n');
 const hash = s => "'sha256-" + createHash('sha256').update(s, 'utf8').digest('base64') + "'";
 const js = bodies.map(b => `<script>${b}</script>`).join('\n');
 const CSP = ["default-src 'none'", 'script-src ' + bodies.map(hash).join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:",

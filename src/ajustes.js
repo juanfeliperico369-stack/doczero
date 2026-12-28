@@ -23,7 +23,7 @@ const PG = {
    <div class="row"><button class="btn gh sm" data-act="labAbout">🎓 Herramientas para docentes</button><button class="btn gh sm" data-act="report">⇩ Informe (CSV)</button><button class="btn gh sm" data-act="cards">🃏 Cartas para imprimir</button></div><p class="m sm">El informe anota intentos, pistas y tiempos. Solo se guarda en este equipo.</p>`,
   par: () => `<div class="pst"><span><b>${DE.totalStars(S())}</b> ★ de 3000</span><span><b>${Object.keys(S().prog).length}</b> retos resueltos</span><span><b>${Object.keys(S().el).length}</b> elementos</span></div><p class="m sm">Tu partida es tuya y vive en este equipo. Guárdala en un archivo para pasarla a otro.</p>
    <div class="row"><button class="btn sm" data-act="export">⇩ Guardar en archivo</button><label class="btn sm">⇧ Cargar archivo<input type="file" accept=".json,application/json" id="impF" hidden></label><button class="btn gh sm" data-act="labBak">💾 Copias automáticas</button></div>
-   <div class="row"><button class="btn gh sm" data-act="diag">🤖 Diagnóstico</button><button class="btn gh sm danger" data-act="reset">Borrar partida</button></div>`
+   <div class="row">${DE.test ? '<button class="btn gh sm" data-act="diag">🤖 Diagnóstico</button>' : ''}<button class="btn gh sm danger" data-act="reset">Borrar partida</button></div>`
 };
 function sheet(t) {
   if (t && PG[t]) TAB = t; const same = !!$('#setB'), y = same ? $('#setB').scrollTop : 0;
