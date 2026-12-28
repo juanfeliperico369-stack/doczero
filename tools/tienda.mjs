@@ -27,6 +27,7 @@ const smiles = (p, id) => p.evaluate(id => { DE.ui.clearLab(true); DE.ui.buildSm
 const FIGHT = () => { const W = DE.world, v = W.inv(), m = W.me; if (!v) return; const f = v.foes.map(q => [Math.hypot(q.x - m.x, q.y - m.y), q]).sort((a, b) => a[0] - b[0])[0]; if (!f || f[0] > 330) return; const i = W.AMMO.findIndex(a => a[0] === DE.fig.FOE[f[1].k].by); if (v.am !== i) W.ammo(i); W.shoot(); };
 /* ---------- capturas ---------- */
 const W = (p, ms) => p.waitForTimeout(ms);
+const abre = p => p.evaluate(() => { DE.VD.LIST.slice(0, 120).forEach(s => { DE.dlc.st('v').k[s.id] = 1; }); for (const m of 'vg') for (let c = 1; c <= 10; c++) { for (let i = 1; i <= 10; i++) DE.dlc.st(m).p[c + '-' + i] = 3; DE.k.S().seen['d' + m + c] = 1; } });
 const SHOTS = [
   ['01-laboratorio', ['Arma moléculas átomo por átomo', 'Build molecules atom by atom'], async p => { await save(p, 15); await act(p, 'go', '15,1'); await W(p, 700); await smiles(p, 'DOPA'); await W(p, 900); }],
   ['02-comic', ['Una novela gráfica que se juega', 'A graphic novel you can play'], async p => { await save(p, 51); await act(p, 'story', 's6i'); await W(p, 1500); }],
@@ -37,7 +38,9 @@ const SHOTS = [
   ['07-defensa', ['Defiende tu hogar', 'Defend your home'], async p => { await save(p, 78); await act(p, 'go', '77,4'); await W(p, 500); await p.evaluate(() => DE.world.setZoom(.95)); for (let i = 0; i < 40; i++) { await W(p, 400); if (await p.evaluate(() => { const v = DE.world.inv(), m = DE.world.me; return v && v.foes.filter(f => Math.hypot(f.x - m.x, f.y - m.y) < 230).length > 1; })) break; } await p.evaluate(FIGHT); await W(p, 330); }],
   ['08-decision', ['Tus decisiones cambian la historia', 'Your choices change the story'], async p => { await save(p, 70); await act(p, 'story', 's7e'); await act(p, 'snext'); await act(p, 'snext'); await W(p, 1500); }],
   ['09-genetica', ['Escribe el código de la vida', 'Write the code of life'], async p => { await save(p, 60); await act(p, 'go', '60,5'); await W(p, 400); await p.evaluate(() => { for (let i = 0; i < 9; i++) { const g = DE.genes.state(); DE.genes.tap(g.tgt[g.pos]); } }); await W(p, 900); }],
-  ['10-vuelo', ['Sal a buscar lo que falta', 'Go out and find what is missing'], async p => { await save(p, 87); await act(p, 'go', '87,6'); await W(p, 4200); }]
+  ['10-vuelo', ['Sal a buscar lo que falta', 'Go out and find what is missing'], async p => { await save(p, 87); await act(p, 'go', '87,6'); await W(p, 4200); }],
+  ['11-jardin', ['Recrea la vida, desde la primera célula', 'Rebuild life from the very first cell'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'v,8,2'); await W(p, 500); await act(p, 'vdOp', '*'); await act(p, 'vdPick', 'pomel'); await W(p, 900); }],
+  ['12-gravedad', ['Calcula la caída y mírala pasar', 'Work out the fall and watch it happen'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'g,8,3'); await W(p, 500); await p.evaluate(() => DE.grav.solve()); await W(p, 1500); }]
 ];
 const CSS = `position:fixed;inset:0;z-index:99999;background:#f0b435;overflow:hidden`;
 async function capturas(lang) {

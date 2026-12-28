@@ -1,6 +1,6 @@
 # Plan de lanzamiento de Doc Element
 
-**Desde el 26 de diciembre de 2026.** Las fechas suponen que trabajas solo y a ratos. Cada paso empieza cuando el anterior quedó bien; si algo se atrasa, se corre todo lo que sigue.
+**Actualizado para la 5.0. Desde el 26 de diciembre de 2026.** Las fechas suponen que trabajas solo y a ratos. Cada paso empieza cuando el anterior quedó bien; si algo se atrasa, se corre todo lo que sigue.
 
 ## 1. Calendario
 
@@ -13,8 +13,9 @@
 | **Febrero** · Página de Steam | Abrir «Próximamente» con tráiler y 8 capturas, en español e inglés | La página se ve y suma listas de deseos |
 | **Marzo a mayo** · Colegios | 10 visitas, 3 pilotos gratis de un mes, después licencia | 2 colegios pagan |
 | **Marzo a junio** · Demo | Niveles 1 a 10 gratis en Steam e itch.io, y un festival de demos de Steam si las fechas dan | 2.000 listas de deseos |
-| **Junio o julio** · Salida en Steam | 2,99 USD con 10 a 15 % de descuento la primera semana. Epic, Microsoft Store e itch.io ese mismo mes | 10 reseñas la primera semana |
-| **Agosto en adelante** | Anuncios y compras en Play, lecciones en chino, ruso y portugués, y iPhone si las cuentas dan | Los ingresos cubren los 99 USD de Apple |
+| **Junio o julio** · Salida en Steam | 5 USD con 10 a 15 % de descuento la primera semana. Epic y Microsoft Store ese mismo mes; GOG se postula con las primeras reseñas |
+| **Septiembre u octubre** · Expansión en PC | «Biología y Gravedad» a 3 USD, con un paquete de 7 USD. En Google Play y en la web ya viene incluida | 6 de cada 100 compradores la compran | 10 reseñas la primera semana |
+| **Agosto en adelante** | Anuncios y compras en Play, italiano e hindi, y iPhone si las cuentas dan | Los ingresos cubren los 99 USD de Apple |
 
 ## 2. La semana de salida en Google Play
 
@@ -62,3 +63,11 @@ Regla de oro: **nunca mostrar los niveles 91 a 100**.
 | Listas de deseos por semana | 50 o más | Menos de 15 |
 
 El juego no envía datos. Estos números salen de Google Play y de Steam, y del informe que cada quien puede exportar en Ajustes → Partida.
+
+## 7. Comunidad
+
+Todo el plan, desde cero, está en [Comunidad](COMUNIDAD.md).
+
+## 8. El cierre de la primera etapa
+
+El lanzamiento termina a los 90 días de Google Play. Ese día se mira la tabla «Metas y cuándo cambiar de rumbo» del [plan de negocios](PLAN_DE_NEGOCIO.md) y se decide una de tres: seguir, centrarse en colegios o dejar el juego como obra de portafolio.

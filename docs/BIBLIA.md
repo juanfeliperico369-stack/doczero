@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 4.4.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 5.0.1 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -89,6 +89,8 @@ Ciencia rigurosa con humor seco. ÉTER es sarcástico, pero nunca cruel. Doc es 
 | **Astrónoma Ríos** | Despierta al terminar la temporada 5 | Rizos, visor y órbitas | Consejos de luz y orbitales |
 | **Cosmólogo Quispe** | Despierta al terminar la temporada 6 | Pelo corto y visor | Consejos de cosmología |
 | **Radista Duarte** | Despierta al terminar la temporada 7 | Audífonos y traje nebulosa | Señales y contacto |
+| **La Ceiba** | Voz de El Jardín: la última temporada de un árbol, guardada en los cables | Tronco con cara y copa redonda | Lenta, tierna, habla de generaciones |
+| **La Brújula** | Voz de La Caída: computadora de navegación apagada por grosera | Brújula de latón con ceño | Seca, exacta, se ablanda con amabilidad |
 
 Todos son diseños **originales**, dibujados en SVG por código (`src/chars.js`). Regla: nunca imitar a personajes de otras obras.
 
@@ -99,7 +101,7 @@ Todos son diseños **originales**, dibujados en SVG por código (`src/chars.js`)
 Desde la 4.0 la nave **se camina** (`src/world.js`, dibujo en `src/figuras.js`). Vista panorámica desde arriba, cámara que sigue a Doc y se ajusta con 🔍 (o la rueda y el pellizco); alrededor se ven el casco, el espacio y las estrellas. Con 🔍 lejos se ve la nave entera.
 
 - **Moverse:** palanca en pantalla o tocar el suelo; en PC, flechas o WASD. ✦ o Espacio usa lo que hay cerca.
-- **14 cuartos,** que se abren al avanzar: Forja, Reactor, Laboratorio, Genética, Puente, Bodega, Destilería, ÉTER, Criogenia, Cultivo, Transmisiones, Observatorio, Antena y Camarote.
+- **16 cuartos** (con El Jardín y La Caída), que se abren al avanzar: Forja, Reactor, Laboratorio, Genética, Puente, Bodega, Destilería, ÉTER, Criogenia, Cultivo, Transmisiones, Observatorio, Antena y Camarote.
 - **Tripulantes** despiertos en sus cuartos; se conversa con ellos.
 - **En pantalla:** nivel, monedas, energía, minimapa (al tocarlo, el mapa completo), los botones Tabla, Recetas, Tienda, Zoom y Menú, y la tarjeta de la misión siguiente.
 - **Invasiones:** algunas especies atacan. Se defiende la nave desde dentro con cuatro reactivos: base contra ácido, ácido contra base, oxidante contra reductor y al revés.
@@ -171,7 +173,26 @@ La **tabla completa** muestra los 118 elementos, el Eternio y los siete imposibl
 
 En la Ouroboros **todo se puede crear, también lo oscuro** (`src/sombra.js`, pedido del autor). Al crear una sustancia que ha hecho daño, la historia muestra lo que le hizo a la gente, deja una pregunta y cuenta qué lo repara. No premia ni castiga. El límite está en §9.
 
-### 5.12 Modos adicionales
+### 5.12 El Jardín: biología (5.0)
+
+Cuarto con **la Ceiba**. Se parte de LUCA y se llega a **264 especies** con cuatro verbos (`src/vida_datos.js`, `src/vida.js`):
+
+| Verbo | Qué hace | Ejemplo |
+|---|---|---|
+| Evolucionar | Una especie en un ambiente, durante muchísimo tiempo | Alga verde + Tierra |
+| Cultivar | Elegir una parte y repetir por generaciones | Col silvestre + Flor = brócoli |
+| Cruzar | Dos especies cercanas | Yegua y burro = mula |
+| Aliar | Dos seres que se ayudan | Hongo + alga = liquen |
+
+Cada capítulo tiene 6 recetas, un cuadro de herencia, un terrario que debe durar 60 semanas, una criatura diseñada para su mundo y un dilema. Lo de ciencia ficción está rotulado.
+
+### 5.13 La Caída: matemáticas y física (5.0)
+
+Cuarto con **la Brújula**. Treinta problemas (`src/gravedad.js`), de sumar agua a la relatividad. Se mueve un control y la escena muestra el resultado. Los números son nuevos en cada partida y la solución se comprueba al crearlos. El cuaderno enseña la idea; tras dos fallos, también la cuenta.
+
+Los dos modos tienen versión sin fin. La ficha completa está en [`CONTENIDO-DLC.md`](biblia/CONTENIDO-DLC.md) y la historia en [`HISTORIA-BIOLOGIA-Y-GRAVEDAD.md`](historia/HISTORIA-BIOLOGIA-Y-GRAVEDAD.md).
+
+### 5.14 Modos adicionales
 
 Escuela de ÉTER, reto diario, contrarreloj, expedición, simulacro de defensa, repaso, retos del profe con código, duelo LAN por QR, duelo por código, cartas imprimibles, voz e informe CSV para docentes.
 
@@ -246,7 +267,7 @@ En el Espejo del camarote se cambian nombre, piel, peinado, pelo, ojos, traje, a
 
 ## 8. Audio
 
-Música procedural (Web Audio): 18 temas con parte A y B e instrumentos calculados por el juego, uno por temporada y por situación; sube con el peligro en batalla; con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
+Música procedural (Web Audio): 20 temas con parte A y B e instrumentos calculados por el juego, uno por temporada y por situación; sube con el peligro en batalla; con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
 
 ## 9. Reglas de contenido y seguridad (obligatorias)
 
@@ -269,14 +290,14 @@ La edición Lab se integró en el juego en la 4.0. `/doczero/lab/` redirige y la
 
 | Canal | Dónde | Precio | Qué trae |
 |---|---|---|---|
-| `web` | Página oficial | Gratis | Todo abierto, un anuncio por nivel, donación, descargas y enlaces a tiendas |
+| `web` | Página oficial | Gratis | Todo abierto, expansión incluida, un anuncio por nivel (máximo 100), donación, descargas y enlaces a tiendas |
 | `pc` | Descarga gratis para Windows, Mac y Linux | Gratis | Igual que la web |
-| `tienda` | Google Play e iOS | Gratis | Se abre por etapas, un anuncio por nivel, objetos sueltos y **versión completa por 2,99 USD** |
-| `premium` | Steam, Epic, Microsoft Store e itch.io | 2,99 USD | Sin anuncios y todo abierto |
+| `tienda` | Google Play e iOS | Gratis | Se abre por etapas, un anuncio por nivel, objetos sueltos y **todo abierto y sin anuncios por 5 USD** |
+| `premium` | Steam, Epic, Microsoft Store y GOG | 5 USD; la expansión, 3 USD | Sin anuncios y todo abierto. La expansión se compila con `--dlc` |
 
 ## 12. Hoja de ruta
 
-El contenido está completo (100 niveles). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`PLAN_DE_LANZAMIENTO.md`](estrategia/PLAN_DE_LANZAMIENTO.md).
+El contenido está completo (100 niveles y la expansión). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`PLAN_DE_LANZAMIENTO.md`](estrategia/PLAN_DE_LANZAMIENTO.md).
 
 ## 13. Glosario
 

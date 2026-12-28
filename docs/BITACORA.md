@@ -1,5 +1,15 @@
 # Bitácora de Doc Element
 
+## v5.0.1 — Biología y Gravedad (2026-12-28)
+Pedido del autor: dos modos nuevos, biología y matemáticas con física, precios nuevos y todos los documentos al día.
+1. **El Jardín:** 264 especies con receta, herencia, terrario, taller de criaturas y la Ceiba.
+2. **La Caída:** 30 problemas con escena, de sumar agua a la relatividad, y la Brújula.
+3. **Los dos:** 20 capítulos, 200 retos, 20 dilemas, modo sin fin, diez premios, dos temas de música y dos cuartos.
+4. **Ocho idiomas:** 1146 textos nuevos en cada uno. **Auditoría:** energías, modo educativo, botones y textos corregidos antes de esto.
+5. **Negocio:** todo por 5 USD, máximo 100 anuncios, GOG en la lista y simulación con supuestos prudentes: lo más probable es no recuperar todos los gastos opcionales.
+6. **La 5.0.1** corrige la mesa del Jardín en PC: se cortaba la última columna. **Publicado** en la web, con APK de prueba y paquetes de PC compilados. Bot 1000/1000 y 200/200; seguridad en 0.
+7. **Pendiente:** teléfonos y personas reales, revisión nativa, cuentas de tiendas, italiano e hindi, auditoría final.
+
 ## Prompt de auditoría (2026-12-26)
 Pedido del autor: un prompt para que otra IA audite todo el proyecto, deje sus notas en el repositorio y diga con crudeza qué le espera.
 1. **`docs/PROMPT-AUDITORIA.md`:** once fases (juego, código, rendimiento, ciencia, historia, idiomas, arte, negocio y reflexión), formato de hallazgos, notas e informe final. El auditor no arregla nada: solo escribe en `docs/auditoria/`.

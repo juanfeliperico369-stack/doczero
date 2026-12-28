@@ -19,9 +19,8 @@
 - Géneros: educativo, puzzle, arcade, aventura, ciencia ficción, mazmorras (mapa de nodos), exploración, laboratorio, cartas (mazo de batalla), estrategia, construcción, sandbox.
 
 ## 2. Negocio (decidido por el autor)
-- Normal: todo desbloqueado + anuncios (Play Store, Página Oficial, iOS). PRO: sin anuncios, 3 USD (Steam, Play Store, Epic, Microsoft Store, Amazon Games, iOS). Donaciones solo en la Página Oficial. Futuro: juego de cartas físico. También Facebook Games y descargas directas (Windows, Mac, Linux). Lanzamiento escalonado.
-- Interruptor en código: `CFG.EDITION = 'free' | 'pro'` (data.js). `CFG.DONATE_URL` y `CFG.CHANNEL_URL` vacíos = "próximamente".
-- Anuncios: marcadores offline. Vallas laterales verticales (PC ≥1180 px), franja inferior en móvil, e intersticial de 3 s tras cada fallo. Adaptador `ADS` en ui.js (`rails()`, `inter(cb)`): ahí se conecta AdSense/AdMob.
+- **Vigente desde la 5.0:** celular gratis con un anuncio por nivel (máximo 100), objetos sueltos y todo abierto por 5 USD; tiendas de PC a 5 USD sin anuncios y expansión aparte; página oficial gratis con anuncios y donación. Detalle en la Biblia § 11.
+- En código: `CFG.CANAL`, `CFG.DLC`, `CFG.ADS`, `CFG.IAP` y `CFG.ADMOB` (`src/data.js`) y `src/eco.js`. Sin cuentas conectadas, el anuncio es una cortinilla propia y las compras dicen «Muy pronto».
 - Cada nivel tiene 1 guion de video (pestaña TRANSMISIÓN: teoría, dato curioso y ficción, narrado por Doc). La meta es 100 videos, 1 por nivel.
 
 ## 3. Estética y personajes
@@ -275,6 +274,15 @@ Adelantos de la temporada 2 ya incluidos como descubrimientos ocultos: cafeína 
 - Lab: `DE.lab.sprint()` usa `startChallenge('sprint', semilla, {onEnd})`; récord en `localStorage['docelement.lab.sprint']`.
 - Seguridad: `node tools/seguridad.mjs`; las huellas de las librerías están en `docs/legal/huellas-vendor.json` (si actualizas una librería, revísala y actualiza la huella).
 - Brotes nuevos: `node tools/epi-solver.cjs` (ya lee hasta la temporada 6).
+
+## 7o. v5.0: Biología y Gravedad
+- `src/vida_datos.js` (`DE.VD`): especies en `RAW`, una por línea: `id|nombre|grupo|dibujo|receta|nota`. Operadores: `>` evolucionar en un ambiente, `!` cultivar una parte, `*` cruzar, `&` aliar. `errors` trae las recetas rotas o repetidas (debe estar vacío).
+- `src/vida_arte.js` (`DE.VA`): el dibujo de cada especie. `src/vida.js`: mesa, herencia, terrario y criaturas.
+- `src/gravedad.js` (`DE.grav`): `P` son los generadores (`(azar, dificultad)` → problema), `SC` las escenas y `check()` comprueba rangos y soluciones.
+- `src/dlc.js` (`DE.dlc`): lo común a los dos modos: capítulos, estrellas, historia, dilemas y premios. Los cuartos están en `world.js`.
+- Los nombres de especies pasan por `T.t` al cargar: dos cosas con el mismo nombre en español comparten traducción (por eso «Coral de arrecife»).
+- `src/test.js` solo viaja en el canal `web`.
+- Después de cambiar datos: `node tools/historia-dlc.mjs`.
 
 ## 8. Cómo agregar contenido
 - **Compuesto:** fila en `COMPOUNDS`: `[id, fórmula, nombre, SMILES (alternativas separadas por espacio), 'etiq3,etiq1', descripción, 'M' si es monómero]`. El bot verifica que el SMILES dé la fórmula y que la clave no se repita.

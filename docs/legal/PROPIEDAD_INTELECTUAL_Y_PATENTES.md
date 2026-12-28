@@ -36,6 +36,8 @@ Para cada idea: qué es, qué la haría nueva y técnica, y qué tan probable es
 | 3 | **Enlace P2P sin servidor por QR** | Descripción de sesión WebRTC comprimida a unos 127 caracteres, que se intercambia por código QR, sin servidor de señalización | Proyectos de «serverless WebRTC» desde 2013 | Programa como tal | ⚠️ Baja: novedad dudosa |
 | 4 | **Verificación automática de que cada nivel educativo tiene solución** | Simulador determinista que comprueba que cada problema puede resolverse con los recursos que el jugador tiene en ese momento y ajusta la dificultad (bajando la vida de la amenaza) hasta que es resoluble | Herramientas de pruebas automáticas y de balance de juegos | Programa o método de juego | ⚠️ Baja |
 | 5 | **Ayuda adaptativa por problema** (edición Lab) | Sube el nivel de guía y quita la presión de tiempo solo en el problema que el jugador falló | Sistemas de dificultad adaptativa y tutores inteligentes | Método para actividades intelectuales | ❌ Muy baja |
+| 5b | **Generador de problemas de física con solución comprobada** (5.0) | Cada problema nace de una semilla, ajusta sus números a la rejilla del control y se rechaza si no se resuelve dentro de la tolerancia | Generación por plantillas, publicada desde hace años ([ejemplo](https://journal.seriousgamessociety.org/index.php/IJSG/article/download/396/421)) | Método matemático y de juego | ❌ Muy baja |
+| 5c | **Árbol de 264 recetas de la vida con cuatro verbos** (5.0) | Selección y orden de especies, ambientes y notas | Juegos de combinar | Regla de juego | ✅ La selección y los textos, por **derecho de autor**; la mecánica, no |
 | 6 | **Interfaz diegética de nave como menú** | Las salas dibujadas en corte son los botones de navegación | Juegos de gestión de naves y bases | Derecho de autor (arte) o diseño | ✅ Protegible como **diseño o derecho de autor**, no como invención |
 | 7 | **Personajes, nave e íconos** | Arte original | — | — | ✅ Derecho de autor + marca |
 
@@ -64,7 +66,7 @@ Pasos y costos aproximados (orientativos):
 | 2 | **Marca «Doc Element»** en la SIC (clases 9 y 41) | Alrededor de COP 2.000.000 por las dos clases | Antes de publicar en tiendas |
 | 3 | **Llaves de firma guardadas** fuera de línea, en dos copias | Gratis | Ya |
 | 4 | **Licencia propietaria clara** en el repositorio (`LICENSE`) | Gratis | ✅ Hecho |
-| 5 | **Secretos comerciales:** contenido de la temporada 6, llaves y planes de precios **fuera** del repositorio público | Gratis | Continuo |
+| 5 | **Secretos comerciales:** las llaves ya están fuera. El contenido y los planes de precios **sí han sido públicos**; pasan al repositorio privado cuando exista | Gratis | Pendiente |
 | 6 | **Nombres de dominio y redes** (doc-element, docelement): reservar antes de anunciar | Unos USD 15 al año | Antes del lanzamiento |
 | 7 | **Patente de diseño de la interfaz o los íconos en EE. UU.** | Entre USD 1.500 y 3.000 con agente | Solo si hay tracción |
 

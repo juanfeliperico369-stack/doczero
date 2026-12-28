@@ -10,7 +10,7 @@ Todo sale del propio juego con `node tools/tienda.mjs`. No hay dibujos ajenos ni
 |---|---|---|
 | Ícono | `google-play/icono-512.png` | 512 × 512 |
 | Gráfico de funciones | `google-play/portada-1024x500.jpg` | 1024 × 500, sin transparencia |
-| Capturas de teléfono (máximo 8) | `capturas/es/con-frase/` 01 a 08 | 1920 × 1080 |
+| Capturas de teléfono (máximo 8) | `capturas/es/con-frase/` 01 a 06, 11 y 12 | 1920 × 1080 |
 | Capturas de tableta | `capturas/es/limpias/` 01 a 08 | 1920 × 1080 |
 | Video | Enlace de YouTube con `trailer/DocElement-trailer-es-1080p.mp4` | 1920 × 1080 |
 
@@ -52,7 +52,9 @@ Doc Element
 - **Español:** Despiertas solo en una nave a la deriva y no recuerdas tu nombre. Forja elementos como una estrella, arma moléculas átomo por átomo y lánzalas contra lo que amenaza tu hogar. Una novela gráfica con química real, 100 niveles y decisiones que cambian la historia.
 - **Inglés:** You wake up alone on a drifting ship and can't remember your name. Forge elements like a star does, build molecules atom by atom, and fire them at whatever threatens your home. A graphic novel with real chemistry, 100 levels and choices that change the story.
 
-### Descripción larga (Google Play, máximo 4000; sirve también en Steam)
+### Descripción larga (Google Play, máximo 4000)
+
+**En Steam, Epic, Microsoft Store y GOG quita el bloque «Biología y Gravedad»** de la ficha del juego: allí se vende aparte, y anunciarlo dentro sería engañar.
 
 **Español**
 
@@ -72,6 +74,10 @@ Doc Element
 > DECIDE
 > • Una novela gráfica de 10 temporadas en la que el dibujo y la música cambian contigo
 > • Tus respuestas cambian los diálogos y el final
+>
+> BIOLOGÍA Y GRAVEDAD
+> • Recrea la vida: 264 especies con su receta, de la primera célula al cacao, al perro y a criaturas de otros mundos
+> • Calcula la caída de la nave con problemas que cambian cada vez y se ven en la pantalla
 >
 > ADEMÁS
 > • 100 niveles y 1000 retos de química, genética y física
@@ -102,6 +108,10 @@ Doc Element
 > • A 10-season graphic novel whose art and music change with you
 > • Your answers change the dialogue and the ending
 >
+> BIOLOGY AND GRAVITY
+> • Rebuild life: 264 species, each with its recipe, from the first cell to cocoa, dogs and creatures from other worlds
+> • Work out the ship's fall with problems that change every time and play out on screen
+>
 > ALSO
 > • 100 levels and 1000 chemistry, genetics and physics challenges
 > • Works offline and asks for no personal data
@@ -111,6 +121,12 @@ Doc Element
 > The chemistry is real. The ship, the elements beyond 118 and what lives outside are fiction, and the game tells you which is which.
 >
 > For ages 13 and up.
+
+### Expansión · ficha para tiendas de PC (3 USD)
+- **Nombre:** Doc Element: Biología y Gravedad · *Doc Element: Biology & Gravity*
+- **Español:** Dos cuartos que la nave te ocultó. En uno, un árbol te pide rehacer la vida entera, receta por receta. En el otro, una brújula malhumorada sabe hacia dónde caen. 264 especies, 30 problemas que nunca se repiten igual y 20 capítulos.
+- **Inglés:** Two rooms the ship kept from you. In one, a tree asks you to rebuild all of life, recipe by recipe. In the other, a bad-tempered compass knows where you are falling. 264 species, 30 ever-changing problems and 20 chapters.
+- **Capturas:** `11-jardin` y `12-gravedad`. Requiere el juego base.
 
 ### YouTube
 - **Título en español:** Doc Element · Tráiler oficial
