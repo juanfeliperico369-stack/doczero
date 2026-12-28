@@ -29,7 +29,7 @@ mico|Micorriza|hon|raices:#c99a6b:#fff0c9|pino&seta|El hongo trae agua, el árbo
 liqm|Liquen del viaducto|hon|coral:#6cc0c4:#d9fbff|liquen>noche|Dicen que crece bajo un tren, en una ciudad entre montañas.
 espon|Esponja|inv|coral:#ffc75a:#fff1c4|euca>mar|Un animal sin cabeza, sin boca y sin apuro.
 medusa|Medusa|inv|medusa:#c9a6ff:#f3e8ff|espon>mar|Más de quinientos millones de años sin cerebro, y aquí sigue.
-coral|Coral|inv|coral:#ff7a8a:#ffd0d5|medusa&alga|El alga lo alimenta. Si el mar se calienta, la expulsa y se vuelve blanco.
+coral|Coral de arrecife|inv|coral:#ff7a8a:#ffd0d5|medusa&alga|El alga lo alimenta. Si el mar se calienta, la expulsa y se vuelve blanco.
 gusano|Gusano plano|inv|gusano:#e8a0a0:#ffd9d9|medusa>noche|Inventó tener adelante y atrás.
 lomb|Lombriz|inv|gusano:#c9705a:#f0b0a0|gusano>tierra|Fabrica suelo. Darwin le dedicó su último libro.
 carac|Caracol|inv|concha:#d9a066:#ffe0b0|gusano>rio|Lleva la casa encima y no por eso va cargado.
@@ -178,7 +178,7 @@ habic|Habichuela|hor|vaina:#5ab04a:#c0f0a0|frijo!fruto|El mismo fríjol, cosecha
 lente|Lenteja|leg|vaina:#a08a4a:#e8dcae|legum!semilla|El vidrio de aumento se llama «lente» por ella.
 garba|Garbanzo|leg|vaina:#e0c080:#fff0d0|legum>desierto|Vive con la humedad que quedó de la última lluvia.
 arvej|Arveja|leg|vaina:#6fd04a:#dfffb0|legum>frio|Con ella Mendel descubrió las reglas de la herencia.
-soya|Soya|leg|vaina:#b0a060:#f0e8b8|legum>rio|De una vaina peluda sale la mitad del aceite de cocina.
+soya|Soya|leg|vaina:#b0a060:#f0e8b8|legum>rio|De una vaina peluda sale buena parte del aceite de cocina.
 haba|Haba|leg|vaina:#4f9a4a:#c0e8a0|legum!fruto|Pitágoras las prohibió. Nadie sabe bien por qué.
 trebo|Trébol|ver|trebol:#3fa04a:#a8f09a|legum!hoja|Se siembra para devolverle la fuerza al suelo.
 tamar|Tamarindo|fru|vaina:#8a5a34:#e0a870|legum>pradera|Dulce y ácido en la misma vaina.

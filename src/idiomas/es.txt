@@ -2511,7 +2511,6 @@ Antenas
 Matraz
 La Ceiba
 La Brújula
-fullov dlc {}
 Capítulos
 Nave
 Expansión
@@ -2546,7 +2545,6 @@ Crea: {}
 Mesa libre
 📖 Herbario
 💡 Pista
-sp sil
 Antes te falta: {}
 Prueba lo que quieras. Cada especie guarda caminos sin descubrir: el número pequeño dice cuántos.
 Elige una especie
@@ -2562,7 +2560,6 @@ Así no cambia mucho. Prueba con otra opción.
 De esta especie ya descubriste todo.
 {}: ya la tenías
 Receta
-sp gr{}
 ¿Quién es?
 Ficción: esta especie solo existe en la Ouroboros.
 Ver receta · 🪙 3
@@ -2576,8 +2573,6 @@ Tallo alto
 Tallo enano
 Semilla lisa
 Semilla arrugada
-AaBb
-AABb
 Pétalos lila
 la mitad
 una de cada cuatro
@@ -2911,17 +2906,9 @@ La Tierra
 Cuaderno
 ▶ Probar
 📓 Cuaderno
-[data-act=gvGo]
-input[type=range],.sldc button
 La balanza no quedó pareja.
 Te pasaste por {} {}.
 Te faltaron {} {}.
-fuera de rango
-la solución no pasa
-texto roto
-razón {}
-sin escena
-capítulo {}: {}
 LUCA
 El último antepasado común: todo lo vivo que conoces es su familia.
 Bacteria
@@ -2960,6 +2947,7 @@ Esponja
 Un animal sin cabeza, sin boca y sin apuro.
 Medusa
 Más de quinientos millones de años sin cerebro, y aquí sigue.
+Coral de arrecife
 El alga lo alimenta. Si el mar se calienta, la expulsa y se vuelve blanco.
 Gusano plano
 Inventó tener adelante y atrás.
@@ -3251,7 +3239,7 @@ Vive con la humedad que quedó de la última lluvia.
 Arveja
 Con ella Mendel descubrió las reglas de la herencia.
 Soya
-De una vaina peluda sale la mitad del aceite de cocina.
+De una vaina peluda sale buena parte del aceite de cocina.
 Haba
 Pitágoras las prohibió. Nadie sabe bien por qué.
 Se siembra para devolverle la fuerza al suelo.
