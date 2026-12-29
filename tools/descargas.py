@@ -7,6 +7,9 @@ def row(p, label):
     return f'<tr><td><a href="{html.escape(p)}" download>{html.escape(label)}</a></td><td>{kb:,} KB</td><td><code>{h}</code></td></tr>'.replace(',', '.')
 def have(items): return [(p, l) for p, l in items if os.path.exists(os.path.join(G, p))]
 R = 'https://github.com/juanfeliperico369-stack/doczero/releases'
+import os as _o, sys as _s
+_p = _o.path.join(_s.argv[1], '..', 'index.html')
+if _o.path.exists(_p) and sum(1 for _ in open(_p, encoding='utf8')) > 3000: _s.exit('✕ La página no está reducida: compila con DEV_MODULES justo antes de publicar (las pruebas la recompilan sin reducir).')
 V = '7.0.0'
 W = f'DocElement-v{V}.html'
 PC = lambda pid, n, pasos: f'<section id="{pid}"><h2>{n}</h2><p><a class="b" href="{W}" download>Descargar el juego (1 archivo)</a></p><p>{pasos}</p><p class="s">También hay un programa con ventana propia (unos 105 MB) en <a href="{R}">la página de versiones</a> cuando el autor lo publica.</p></section>'
