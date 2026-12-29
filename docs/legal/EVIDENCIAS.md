@@ -74,6 +74,11 @@
 | `ae8cd87` | 2026-12-29 05:28:03 | Evidencias de la 6.0.1 |
 | `34bc91d` | 2026-12-29 05:29:53 | Estado: el programa de Linux abre |
 | `f94e69b` | 2026-12-29 05:45:05 | 6.0.2: teclado y lector de pantalla; estado del proyecto |
+| `3b2d315` | 2026-12-29 05:45:06 | Evidencias de la 6.0.2 |
+| `2449dab` | 2026-12-29 11:23:24 | El Bucle: tercer modo, aprender a programar desarmando costumbres que se volvieron bucles |
+| `2903889` | 2026-12-29 11:32:33 | El Bucle en los diez idiomas, con la corrección de la lista |
+| `645902e` | 2026-12-29 11:45:52 | 7.0.0: El Bucle, documentos, tienda y doce frases de La Caída sin traducir |
+| `24fffe0` | 2026-12-29 11:53:00 | 7.0.0: página reducida y freno para no publicar sin reducir |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -108,6 +113,8 @@
 | `a3bc377` | 2026-12-29 05:06:23 | Publicar 6.0.0: luz de cine sobre el dibujo de tinta, italiano e hindi completos y auditoría aplicada |
 | `dabcfc1` | 2026-12-29 05:27:58 | Publicar 6.0.1: los nueve idiomas sin restos de español |
 | `7a20946` | 2026-12-29 05:45:00 | Publicar 6.0.2: teclado y lector de pantalla |
+| `c96a059` | 2026-12-29 11:52:25 | Publica Doc Element 7.0.0: El Bucle |
+| `3b96c45` | 2026-12-29 11:52:58 | Doc Element 7.0.0: página reducida |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -115,13 +122,13 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-GooglePlay-v6.0.2-prueba.apk | 8419 KB | `1680869bc4a18031e15f7fcea504e4049d175895c02e20d9f1f107c694005d91` |
-| DocElement-v6.0.2-Linux.zip | 103809 KB | `ac46c32ef4a7d9317f86235e056660729962fdea22e1a76c8637d2d30bcd614a` |
-| DocElement-v6.0.2-Mac-Apple.zip | 112228 KB | `7feb8cc87f5e92563603ebe19da2a55f54c537107709a0fd132894235ac0c063` |
-| DocElement-v6.0.2-Mac-Intel.zip | 113977 KB | `6d4e7e36b47c64703dc566d203702eb44fd116c9f7a5167c262c05ed28f991f6` |
-| DocElement-v6.0.2-Windows.zip | 114332 KB | `ff72dd68e3e440e7de6e4867b4f15ea7755d944097c5c23927d4d6c8db9e3466` |
-| DocElement-v6.0.2-prueba.apk | 9406 KB | `b9da97e58abb1a1ac7ee29dd61d1d12265502a47a597a07b741c001188ecce6b` |
-| DocElement-v6.0.2.html | 2862 KB | `65c2b32b7ea55ef1e866e49a6b9d56e5c392051fde164108baee22d69de74540` |
+| DocElement-v7.0.0-Linux.zip | 103906 KB | `d7217c1383ee1284d1c49804538325b9133495c8e4e9bb850e73553dd8280a33` |
+| DocElement-v7.0.0-Mac-Apple.zip | 112325 KB | `bfde1dceec47a5dfc586a2ae8739865303ab1653030d4893f674193827cfc5d9` |
+| DocElement-v7.0.0-Mac-Intel.zip | 114074 KB | `4e9ec3cd82ad4259619a64fef33cf8b3ff310830bd2887b7ff986fe3d19e51e2` |
+| DocElement-v7.0.0-Windows.zip | 114429 KB | `5b08bd5ddb26c7b9987e21d4a278b18d077a64bce0c19971ddcabb16cb44f993` |
+| DocElement-v7.0.0-debug.apk | 8521 KB | `e91e7560d896407a76f4f8129936dffcb7dd3b66606ee80fc121b39e51d335d8` |
+| DocElement-web-v7.0.0-debug.apk | 9564 KB | `f686904e9862744c789cc05044306fbe423335267f705532a76d5b42de7f96f9` |
+| DocElement.html | 3017 KB | `0e7b2fc73015f52f856dd2db17bf0424691a7703213094729f268633a326f8af` |
 
 ## 4. Certificados de firma de los APK
 
