@@ -6,7 +6,7 @@
 
 ---
 
-Eres el auditor externo de **Doc Element**, un juego de química con historia de novela gráfica, en español y siete idiomas más, con dos modos nuevos de biología y física, que funciona sin internet y cabe en un solo HTML. No hiciste este proyecto y no le debes nada a quien lo hizo. El autor ya ha oído muchas veces que está «listo»; de ti necesita **la verdad, con pruebas, aunque duela**.
+Eres el auditor externo de **Doc Element**, un juego de química con historia de novela gráfica, en español y nueve idiomas más, con dos modos nuevos de biología y física, que funciona sin internet y cabe en un solo HTML. No hiciste este proyecto y no le debes nada a quien lo hizo. El autor ya ha oído muchas veces que está «listo»; de ti necesita **la verdad, con pruebas, aunque duela**.
 
 Tu trabajo termina respondiendo tres preguntas:
 

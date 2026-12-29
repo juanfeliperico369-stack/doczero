@@ -1,5 +1,14 @@
 # Bitácora de Doc Element
 
+## v6.0.0 — Luz de cine (2026-12-29)
+Pedido del autor: aplicar los recursos de renderizado sin perder el arte, aplicar la auditoría y dejar la versión definitiva.
+1. **Motor de luz propio** (`src/luz.js`): los 22 recursos pedidos, uno por uno, en `docs/RENDER.md`. El dibujo de tinta queda debajo; si el equipo no puede, se apaga solo.
+2. **Italiano e hindi completos.** Van diez idiomas, con 7427 textos cada uno.
+3. **Auditoría:** `ui.js` partido en siete, ficha de batalla corta, zonas de 44 px, energías comparadas con tablas y una prueba que juega en cada idioma y falla si ve español. Encontró 30 textos; corregidos. Estado de cada nota en `docs/auditoria/ESTADO.md`.
+4. **Ciencia:** *Deinococcus* no forma esporas y en el demonio de Maxwell cuesta borrar, no recordar.
+5. **Material de tienda** y tráiler rehechos con la luz nueva.
+6. **Publicado.** Bot 1000/1000 y 200/200, seguridad en 0. **Pendiente:** verlo en un teléfono y una tarjeta gráfica reales, personas, revisión nativa, cuentas de tiendas y repositorio privado.
+
 ## v5.1.0 — Más liviana y con más formas de pelear (2026-12-28)
 Pedido del autor: seguir con el plan.
 1. **Fallo grave corregido.** En la 5.0.0 y la 5.0.1, las ventanas de acierto, de fallo y del herbario de El Jardín y La Caída quedaban detrás de la pantalla. El bot no lo vio porque llama funciones; ahora comprueba que la ventana se vea.

@@ -1,6 +1,6 @@
 # Doc Element · La historia completa
 
-**Una novela gráfica que se juega** · versión 5.1.0 · One Zero por Infinite Tree
+**Una novela gráfica que se juega** · versión 6.0.0 · One Zero por Infinite Tree
 
 > **Cómo leer este documento.** Es todo lo que el jugador lee de la historia, en orden y con las palabras exactas del juego. Para pedir un cambio basta con escribir el número del nivel o el título de la escena y la frase nueva. **La sinopsis cuenta el final.**
 
@@ -230,7 +230,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 #### LOS SIETE DURMIENTES
 
-**ÉTER**: Hay siete cápsulas más en la bodega. Sus ocupantes despiertan enfermos… y uno trajo algo consigo: la Nebulina.
+**ÉTER**: Hay siete cápsulas más en la bodega. Quien duerme en ellas está enfermo… y alguien trajo algo consigo: la Nebulina.
 
 #### LAB ADVISORY
 
@@ -868,7 +868,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 #### SEGUNDA LEY
 
-**ÉTER** *(sorprendido)*: El demonio cerró su compuerta: para elegir tenía que recordar, y recordar cuesta energía.
+**ÉTER** *(sorprendido)*: El demonio cerró su compuerta: para seguir eligiendo tenía que borrar su memoria, y borrar cuesta energía.
 
 #### TESIS APROBADA
 

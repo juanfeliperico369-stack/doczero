@@ -6,7 +6,7 @@
 
 ## 1. En corto
 
-- **Qué es.** Un juego de ciencia con historia de novela gráfica, para mayores de 13 años: 100 niveles de química y dos modos nuevos, biología y gravedad. 1200 retos, ocho idiomas, sin internet.
+- **Qué es.** Un juego de ciencia con historia de novela gráfica, para mayores de 13 años: 100 niveles de química y dos modos nuevos, biología y gravedad. 1200 retos, diez idiomas, sin internet.
 - **Cómo gana dinero.** Gratis con anuncios en el celular, 5 USD por abrirlo todo, 5 USD en PC más una expansión de 3 USD, licencias para colegios y donaciones.
 - **Qué esperar.** En el caso del medio, el plan completo ingresa unos **2.610 USD en 24 meses** y cuesta unos 3.960. **Lo más probable es no recuperar lo gastado:** solo pasa en 3 de cada 10 escenarios.
 - **Cómo perder poco.** El camino barato cuesta entre 25 y 150 USD: Google Play, después Steam, sin publicidad y sin empresa hasta que haya señales claras.

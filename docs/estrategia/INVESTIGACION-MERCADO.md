@@ -23,7 +23,7 @@
 |---|---|---|---|---|
 | **Little Alchemy 2** (Recloak) | Combinar elementos para descubrir objetos | Gratis + extras | Multilenguaje · todas las edades | Doc Element es química **real** (valencias, reacciones, núcleos), no combinaciones libres |
 | **Toca Lab: Elements** (Toca Boca) | Laboratorio de juguete con los elementos | Pago, sin compras dentro | Preescolar y primaria | Doc Element llega hasta el bachillerato y tiene progresión y retos |
-| **ChemCaper** | Juego de rol de química | Pago | Inglés · 10 a 14 años | Doc Element está en ocho idiomas, se empieza gratis, funciona sin internet y tiene 10 temporadas |
+| **ChemCaper** | Juego de rol de química | Pago | Inglés · 10 a 14 años | Doc Element está en diez idiomas, se empieza gratis, funciona sin internet y tiene 10 temporadas |
 | **PhET** (U. de Colorado) | Simulaciones | Gratis | Multilenguaje | Doc Element es un **juego** con historia, no un simulador |
 | **Labster** | Laboratorios virtuales para universidad | Licencia institucional | Inglés · universidad | Doc Element es para colegio, pesa poco y no necesita internet |
 | **Prodigy, Kahoot!** | Matemáticas y cuestionarios | Gratis + membresía o licencias | Inglés sobre todo | Modelo de negocio a imitar; otra materia |
@@ -35,7 +35,7 @@
 | **Fortalezas** | **Debilidades** |
 |---|---|
 | 1000 problemas validados automáticamente; química real | Sin pruebas con jugadores reales todavía |
-| Funciona sin internet, en teléfonos modestos y en un solo archivo | Las traducciones a siete idiomas aún no las ha revisado una persona nativa |
+| Funciona sin internet, en teléfonos modestos y en un solo archivo | Las traducciones a nueve idiomas aún no las ha revisado una persona nativa |
 | Estética propia: novela gráfica cambiante | La dificultad no está medida con personas |
 | Sin datos personales; el modo educativo no tiene anuncios | Sin presencia en tiendas ni comunidad |
 | Modo educativo y herramientas para docentes | El APK no está probado en teléfonos reales |

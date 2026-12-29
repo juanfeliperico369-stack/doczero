@@ -147,7 +147,7 @@
 | Cilantro | Cultivar: Umbelífera + Hoja | A algunas personas les sabe a jabón: es un gen. |
 | Acelga | Cultivar: Amarantácea + Hoja | Hermana de la remolacha: una guardó hoja y la otra raíz. |
 | Espinaca | Evolucionar: Amarantácea + Tierra | Lo de su hierro fue un malentendido que se repitió cien años. |
-| Lechuga | Cultivar: Margarita + Hoja | La primera verdura cultivada y comida en el espacio. |
+| Lechuga | Cultivar: Margarita + Hoja | En 2015 unos astronautas cenaron la que habían sembrado en órbita. |
 | Alcachofa | Cultivar: Margarita + Primera flor | Una flor de cardo, comida a tiempo. |
 
 ### Raíces y tubérculos (9)

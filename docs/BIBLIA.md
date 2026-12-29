@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 5.1.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 6.0.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -51,7 +51,7 @@ La historia trata de la soledad, la compañía y lo que dejamos. Los secretos (n
 - Doc se llama Elías Aurelio Mar y es muy viejo. Al final su tiempo se cumple y se vuelve uno con la nave y el cosmos, en partículas.
 - El final es un paso natural, **nunca** una decisión de morir. El cierre le recuerda al jugador que hablar con alguien de confianza ayuda.
 
-**Las decisiones** suman a uno de tres ejes: **sembrar**, **compañía** o **casa** (`S.dec`, `axis()` en `ui.js`). El eje cambia diálogos y el epílogo.
+**Las decisiones** suman a uno de tres ejes: **sembrar**, **compañía** o **casa** (`S.dec`, `axis()` en `src/ui/`). El eje cambia diálogos y el epílogo.
 
 ### 2.2 Arco por temporadas
 

@@ -37,7 +37,8 @@ src/engine.js  sin DOM: SMILES propio, grafos, hash WL, grupos funcionales (incl
 src/chars.js   retratos SVG de Doc y ÉTER; Doc de cuerpo entero (body/full)
 src/ship.js    la nave Ouroboros en corte: salas-botón, interiores, Doc, ÉTER y durmientes
 src/lab.js     extras de la edición Lab (solo con CFG.ED === 'lab'): ayuda adaptativa, accesibilidad, repaso, copias, modo aula
-src/ui.js      DOM: portada, historia con retratos, laboratorio guiado, reactor, forja, destilación, frascos, mapa, batalla, panel lateral, menú
+src/luz.js     motor de luz WebGL2 sobre el dibujo (docs/RENDER.md)
+src/ui/*.js    un solo script en siete partes que se pegan en orden. DOM: portada, historia con retratos, laboratorio guiado, reactor, forja, destilación, frascos, mapa, batalla, panel lateral, menú
 src/test.js    bot: selfTest(), solver() (sigue la guía en niveles guiados), monkey(n)
 tools/build.mjs → index.html (≈300 KB)   tools/bot.mjs → Playwright: móvil horizontal 740×360, PC 1366×768 y móvil vertical
 ```

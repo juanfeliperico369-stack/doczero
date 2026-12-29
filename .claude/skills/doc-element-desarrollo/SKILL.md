@@ -22,6 +22,8 @@ description: Trabajar en el código y el contenido de Doc Element (juego educati
 
 **Desde la 5.1**
 - En la página web cada idioma va en `idiomas/xx-huella.js` y lo pide `src/elige.js`; el HTML único y los demás canales los llevan adentro.
-- Las formas de pelear están en `BAT.MODOS` (`src/engine.js`) y sus textos en `MODO` (`src/ui.js`).
+- Las formas de pelear están en `BAT.MODOS` (`src/engine.js`) y sus textos en `MODO` (`src/ui/`).
+- La luz está en `src/luz.js` (`docs/RENDER.md`). Nunca reemplaza el dibujo: si falla o el equipo es lento, queda el 2D. Un cuarto nuevo necesita su valor en `ROUGH`.
+- Textos nuevos: tradúcelos a los nueve idiomas y corre `node tools/idiomas-vivo.mjs <idioma>`: debe decir «sin traducir 0».
 - Las pruebas que llaman funciones no ven lo que queda tapado: comprueba también con toques reales.
 - Tras tocar `src/`, compila los cuatro canales antes de empaquetar PC (`PC_SIN_COMPILAR=1` usa lo que haya en `dist/`).
