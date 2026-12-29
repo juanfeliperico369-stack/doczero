@@ -1,7 +1,7 @@
 /* ============================================================
    DOC ELEMENT · EL JARDÍN (modo de biología)
    Mesa: una especie + (ambiente | parte cultivada | otra especie) = una especie nueva. Datos en vida_datos.js, dibujo en vida_arte.js.
-   Retos por capítulo: 1–6 crear, 7 herencia (Punnett), 8 terrario (poblaciones), 9 criatura (adaptación), 10 dilema.
+   Retos por capítulo: 1–6 crear, 7 a 9 tres de seis clases (herencia, domo, criatura y las de dlc_mas.js: letra, familia y cadena), 10 dilema.
    ============================================================ */
 'use strict';
 DE.vida = (function () {
@@ -74,26 +74,28 @@ const criS = g => ({ id: g.n, art: ['criatura', g.c[0], g.c[1]], p: g.v.map(x =>
 function criUI() { const g = G; return `<h2 class="qzt">Diseña a alguien que pueda vivir ahí</h2><div class="cr"><div class="cr-p"><canvas id="crC" class="sp gr"></canvas><b class="mega" translate="no">${esc(g.n)}</b></div><div class="cr-o">${V.ADA.map((a, i) => `<div><p><b>${a.n}:</b> ${esc(a.o[g.w[i]][0])}</p><div class="row">${g.ord[i].map(j => `<button class="btn sm${g.v[i] === j ? ' pri' : ' gh'}${g.bad && g.bad[i] === j ? ' no' : ''}" data-act="vdAda" data-arg="${i},${j}">${esc(a.o[j][1])}</button>`).join('')}</div></div>`).join('')}</div><button class="btn pri" data-act="vdChk" ${g.v.every(x => x != null) ? '' : 'disabled'}>❀ Darle vida</button></div>`; }
 /* ---------- controles compartidos ---------- */
 const sld = (k, n, a, b, s, v, u) => `<label class="sldr"><span><b>${n}</b><output id="o_${k}">${String(v).replace('.', ',')} ${u}</output></span><span class="sldc"><button data-act="dlStep" data-arg="${k},-1" aria-label="menos">−</button><input type="range" id="s_${k}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${n}"><button data-act="dlStep" data-arg="${k},1" aria-label="más">+</button></span></label>`;
-function ui() { const u = { pun: punUI, ter: terUI, cri: criUI }[G.k](), t = { pun: 'Herencia', ter: 'El domo', cri: 'Taller de criaturas' }[G.k]; D.show(D.top(t, D.inf.bar()) + `<div class="gbody dl-g">${u}</div>`, 'jardin'); if (G.k === 'cri') DE.VA.draw($('#crC'), criS(G)); if (G.k === 'ter') terDraw(); }
+const KX = {}, TIT = { pun: 'Herencia', ter: 'El domo', cri: 'Taller de criaturas' }, KIN = ['pun-cad-cri', 'arb-ter-cri', 'adn-pun-ter', 'arb-pun-cri', 'pun-cad-ter', 'adn-pun-cad', 'pun-adn-arb', 'cad-pun-cri', 'arb-ter-cri', 'adn-pun-ter', 'adn-pun-arb', 'arb-cad-cri'].map(x => x.split('-'));
+const haz = (k, r, d) => { G = k === 'pun' ? punnett(r, d) : k === 'ter' ? terr(r, d) : k === 'cri' ? cria(r) : { k, err: 0, ...KX[k].mk(r, d) }; };
+function ui() { const X = KX[G.k], u = X ? X.ui(G) : { pun: punUI, ter: terUI, cri: criUI }[G.k](), t = TIT[G.k] || X.t; D.show(D.top(t, D.inf.bar()) + `<div class="gbody dl-g">${u}</div>`, 'jardin'); if (G.k === 'cri') DE.VA.draw($('#crC'), criS(G)); if (G.k === 'ter') terDraw(); if (X) paint($('#dlcOv')); }
 function res(ok, msg, note) {
   if (ok) { const n = G.err === 0 ? 3 : G.err === 1 ? 2 : 1, g = G; if (g.k === 'cri') { const f = D.st('v').f; f.unshift({ n: g.n, s: criS(g) }); f.length = Math.min(f.length, 24); } G = null; return D.inf.on ? D.inf.hit(true, note) : D.win(n, msg, note); }
-  G.err++; if (D.inf.on) { G = null; return D.inf.hit(false, note); } K().sfx('bad'); if (G.err > 3) { G = null; return D.lose(msg, note); } K().toast(esc(note || msg), 'bad'); return ui();
+  G.err++; if (D.inf.on && !(KX[G.k] && G.err < 2)) { G = null; return D.inf.hit(false, note); } K().sfx('bad'); if (G.err > 3) { G = null; return D.lose(msg, note); } K().toast(esc(note || msg), 'bad'); return ui();
 }
 function chk() {
-  const g = G; if (!g) return;
+  const g = G; if (!g) return; if (KX[g.k]) return KX[g.k].go(g, res);
   if (g.k === 'pun') { if (g.sel.length < 2 || g.wait) return; const h = cross(g.ps[g.sel[0]], g.ps[g.sel[1]]).map(q => fen(q, g.inc)), f = h.filter(x => x === g.tgt).length / h.length, ok = f === g.fr; g.done = 1; g.wait = 1; ui(); const fin = () => { if (G !== g) return; g.wait = 0; res(ok, ok ? 'Cría perfecta' : 'Otra proporción', ok ? 'Cada cuadro de la tabla es igual de probable. Eso es todo el secreto.' : f ? `Con esa pareja sale en ${frac(f)}.` : 'Con esa pareja no sale nunca.'); if (!ok && G) { g.sel = []; g.done = 0; ui(); } }; return K().quiet() ? fin() : setTimeout(fin, 1300); }
   if (g.k === 'ter') { if (g.run) return; g.h = simT(g.e, g.c, g.z); g.t = 0; g.run = 1; if (K().quiet()) { g.t = 60; tick(0); } return; }
   const bad = g.v.map((x, i) => x === g.w[i] ? null : x), i = bad.findIndex(x => x != null); if (i < 0) return res(true, g.n, V.ADA.map((a, j) => a.o[g.w[j]][2]).join(' ')); g.bad = bad; res(false, 'No sobreviviría', V.ADA[i].n + ': ' + V.ADA[i].o[g.w[i]][2]);
 }
 function tick(dt) { const g = G; if (!g || g.k !== 'ter' || !g.run) return; g.t += dt * 30; terDraw(); if (g.t < 60) return; g.run = 0; g.t = 60; terDraw(); const e = g.h[60], ok = alive(g.h), j = e.findIndex(x => x <= .8); res(ok, ok ? 'Equilibrio' : 'El domo se apagó', ok ? 'Suben y bajan, pero ninguna gana del todo. A eso se le llama equilibrio.' : ['Se acabó la comida: había demasiados comedores.', 'Los cazadores se comieron a todos.', 'Los cazadores no encontraron qué comer.'][j]); if (G) terDraw(); }
 function start(c, i) {
-  if (i <= 6) return mesa(V.CAP[c - 1].q[i - 1]); T = null; const r = DE.mulberry(c * 977 + i * 31 + D.st('v').b * 0 + (Date.now() & 255)), d = c < 4 ? 1 : c < 8 ? 2 : 3; G = i === 7 ? punnett(r, d) : i === 8 ? terr(r, d) : cria(r); ui();
+  if (i <= 6) return mesa(V.CAP[c - 1].q[i - 1]); T = null; const r = DE.mulberry(c * 977 + i * 31 + D.st('v').b * 0 + (Date.now() & 255)), d = c < 4 ? 1 : c < 8 ? 2 : 3; haz(KIN[c - 1][i - 7], r, d); ui();
 }
-function inf(n) { T = null; const r = DE.mulberry(Date.now() & 0xffffff), d = n < 4 ? 1 : n < 9 ? 2 : 3; G = [punnett, terr, cria][n % 3](r, d); ui(); }
+function inf(n, o = {}) { T = null; const r = o.r || DE.mulberry(Date.now() & 0xffffff), d = n < 4 ? 1 : n < 9 ? 2 : 3, A = ['pun', 'cad', 'ter', 'adn', 'cri', 'arb']; haz(o.f || (o.r ? A[r() * 6 | 0] : A[n % 6]), r, d); ui(); }
 /* la prueba automática juega con las mismas funciones que la persona */
 function solve() {
   if (T) { const q = T.q; for (const id of V.pathTo(q || T.a, have())) { const s = SP[id]; T.op = s.op; T.a = s.a; T.b = s.b; make(); K().closeModal(); } return; }
-  const g = G; if (!g) return; if (g.k === 'pun') g.sel = g.sol.slice(); else if (g.k === 'ter') { g.c = g.sol[0]; g.z = g.sol[1]; } else g.v = g.w.slice(); chk();
+  const g = G; if (!g) return; if (KX[g.k]) return KX[g.k].solve(g, res); if (g.k === 'pun') g.sel = g.sol.slice(); else if (g.k === 'ter') { g.c = g.sol[0]; g.z = g.sol[1]; } else g.v = g.w.slice(); chk();
 }
 Object.assign(DE.ACTX = DE.ACTX || {}, {
   vdOp: o => { if (T && OPS.some(x => x[0] === o)) keep(() => { T.op = o; T.b = null; }); }, vdB: k => { if (T) keep(() => { T.b = k; }); K().sfx('tap'); }, vdPick: id => pick(id), vdClr: k => { if (T) keep(() => { T[k] = null; }); }, vdMake: () => make(), vdF: g => { if (T) { T.g = g; draw(); } },
@@ -103,6 +105,6 @@ Object.assign(DE.ACTX = DE.ACTX || {}, {
   dlStep: a => { const [k, d] = a.split(','), e = $('#s_' + k); if (!e || e.disabled) return; const n = DE.clamp(Math.round((+e.value + d * +e.step) * 1e6) / 1e6, +e.min, +e.max); e.value = n; e.dispatchEvent(new Event('input', { bubbles: true })); }
 });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (!k || !G || !(k in G) || G.k !== 'ter') return; G[k] = +e.target.value; $('#o_' + k).textContent = G[k]; });
-D.modo('v', { n: 'El Jardín', voz: 'ceiba', cap: c => V.CAP[c - 1], icon: (c, i) => i <= 6 ? '❀' : ['⚭', '◠', '✎', '⚖'][i - 7], start, inf, stop: () => { T = G = null; }, extra: () => '<button class="btn" data-act="dlcInf" data-arg="v">∞ Sin fin</button><button class="btn" data-act="vdFree">❀ Mesa libre</button><button class="btn gh" data-act="vdBook">📖 Herbario</button>' });
-return { start, tick, solve, make, pick, sld, mesa: () => T, reto: () => G, punnett, terr, cria, count: N, simT, alive };
+D.modo('v', { n: 'El Jardín', voz: 'ceiba', cap: c => V.CAP[c - 1], tipos: () => ['pun', 'ter', 'cri', 'adn', 'arb', 'cad'].map(k => [k, TIT[k] || KX[k].t, 1 + KIN.findIndex(a => a.includes(k))]), icon: (c, i) => i <= 6 ? '❀' : i === 10 ? '⚖' : ({ pun: '⚭', ter: '◠', cri: '✎' })[KIN[c - 1][i - 7]] || KX[KIN[c - 1][i - 7]].ic, start, inf, stop: () => { T = G = null; }, extra: () => '<button class="btn" data-act="dlcInf" data-arg="v">∞ Sin fin</button><button class="btn" data-act="vdFree">❀ Mesa libre</button><button class="btn gh" data-act="vdBook">📖 Herbario</button>' });
+return { KX, ui, cv, res, start, tick, solve, make, pick, sld, mesa: () => T, reto: () => G, punnett, terr, cria, count: N, simT, alive };
 })();

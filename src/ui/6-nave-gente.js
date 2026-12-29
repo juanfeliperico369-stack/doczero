@@ -45,10 +45,15 @@ const ACH = [
   ...(CFG.DLC === false ? [] : [
   ['brote', '❦', 'Primer brote', 'Crea 25 especies en El Jardín.', () => DE.vida.count() >= 25, () => [DE.vida.count(), 25]],
   ['arca', '❀', 'El arca', 'Completa el herbario.', () => DE.vida.count() >= DE.VD.LIST.length, () => [DE.vida.count(), DE.VD.LIST.length]],
-  ['jardinero', '♣', 'Quien riega', 'Termina El Jardín.', () => DE.dlc.done('v', 10)],
+  ['jardinero', '♣', 'Quien riega', 'Termina los diez primeros capítulos de El Jardín.', () => DE.dlc.done('v', 10)],
   ['calculo', '∠', 'Cuentas claras', 'Consigue 100 estrellas en La Caída.', () => DE.dlc.stars('g') >= 100, () => [DE.dlc.stars('g'), 100]],
-  ['orbita', '⊕', 'Caer sin chocar', 'Termina La Caída.', () => DE.dlc.done('g', 10)],
-  ['puerta', '⇥', 'La puerta', 'Termina El Bucle.', () => DE.dlc.done('h', 10)],
+  ['orbita', '⊕', 'Caer sin chocar', 'Termina los diez primeros capítulos de La Caída.', () => DE.dlc.done('g', 10)],
+  ['puerta', '⇥', 'La puerta', 'Termina los diez primeros capítulos de El Bucle.', () => DE.dlc.done('h', 10)],
+  ['familia', 'Y', 'Todos primos', 'Termina los doce capítulos de El Jardín.', () => DE.dlc.done('v', 12)],
+  ['vigia', '☼', 'Quien se quedó mirando', 'Termina los doce capítulos de La Caída.', () => DE.dlc.done('g', 12)],
+  ['cartero', '✉', 'Hoy no conté', 'Termina los doce capítulos de El Bucle.', () => DE.dlc.done('h', 12)],
+  ['ocho', '∞', 'Tres que bailan', 'Mira las tres lunas que bailan en ocho, en el Patio de órbitas.', () => !!S.seen.ocho],
+  ['tejedor', '⌗', 'Red propia', 'Dibuja una red en el Taller y resuélvela.', () => !!S.seen.redm],
   ['programa', '⚙', 'Primero piensa, después corre', 'Consigue 100 estrellas en El Bucle.', () => DE.dlc.stars('h') >= 100, () => [DE.dlc.stars('h'), 100]],
   ['sinfin', '∞', 'Un poco más', 'Llega a 20 aciertos seguidos en un modo sin fin.', () => SF() >= 20, () => [SF(), 20]]]),
   ['ente', '◉', 'Ente de la Creación', 'Llega al rango máximo.', () => rankN() >= 4]

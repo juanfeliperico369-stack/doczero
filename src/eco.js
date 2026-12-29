@@ -61,16 +61,22 @@ const DRAW = [
  ['theme:herbario', 'Interfaz Herbario', 'v6', 260, .49, 'Hojas prensadas entre las páginas de alguien que supo esperar.'],
  ['pet:abejita', 'Abeja', 'v8', 520, .99, 'Baila para decirte dónde está el azúcar. Casi nunca se equivoca.'],
  ['hull:corteza', 'Casco Corteza', 'v10', 780, 1.49, 'La Ceiba abrazó la nave por fuera. Nadie se atrevió a cortarla.'],
+ ['trail:letras', 'Estela de letras', 'v11', 320, .49, 'A, T, G y C. Con cuatro te escribieron.'],
+ ['hull:primas', 'Casco Primas', 'v12', 820, 1.49, 'Verde hoja y rojo sangre: dos maneras de decir lo mismo.'],
  ['trail:tiza', 'Estela de tiza', 'g2', 220, .49, 'Todas las cuentas que borraste, siguiéndote.'],
  ['theme:plano', 'Interfaz Plano', 'g4', 260, .49, 'El plano original de la nave, con las dudas del ingeniero al margen.'],
  ['pet:brujulita', 'Brujulita', 'g6', 520, .99, 'Apunta a donde le da la gana. Es de familia.'],
  ['hull:nadir', 'Casco Nadir', 'g8', 620, .99, 'Morado de tanto mirar un mundo sin sol.'],
  ['pet:luna', 'Luna de bolsillo', 'g10', 780, 1.49, 'Cae a tu alrededor todo el tiempo. Nunca llega.'],
+ ['trail:espuma', 'Estela de espuma', 'g11', 320, .49, 'Sube sola. Es lo que hacen las cosas cuando pesan menos que su duda.'],
+ ['hull:faro', 'Casco Faro', 'g12', 820, 1.49, 'Para que alguien, allá abajo, sepa que hay alguien aquí arriba.'],
  ['trail:hebra', 'Estela de hebra', 'h2', 220, .49, 'Para que siempre sepas por dónde viniste.'],
  ['pet:carrete', 'Carrete', 'h4', 520, .99, 'Se desenrolla cuando corre. Hay que esperarlo un poquito.'],
  ['theme:telar', 'Interfaz Telar', 'h6', 260, .49, 'Tejida a mano por una máquina que tenía tiempo.'],
  ['hull:remiendo', 'Casco Remiendo', 'h8', 620, .99, 'Se nota dónde se rompió. Ahí es donde más aguanta.'],
- ['pet:puertita', 'Puertita', 'h10', 780, 1.49, 'Va contigo a todas partes y siempre está abierta.']
+ ['pet:puertita', 'Puertita', 'h10', 780, 1.49, 'Va contigo a todas partes y siempre está abierta.'],
+ ['trail:tinta', 'Estela de tinta', 'h11', 320, .49, 'De todas las cartas que alguien por fin se animó a mandar.'],
+ ['hull:manana', 'Casco Mañana', 'h12', 820, 1.49, 'Color de las seis de la mañana de un día cualquiera. De los buenos.']
 ];
 const CAT = { pet: 'Mascotas', acc: 'Accesorios', hair: 'Peinados', hc: 'Color de pelo', eyes: 'Ojos', suit: 'Trajes', trail: 'Estelas', hull: 'Pintura de la nave', theme: 'Interfaz' };
 const ITEM = {}; RAW.forEach(r => { ITEM[r[0]] = { id: r[0], cat: r[0].split(':')[0], v: r[0].split(':')[1], n: r[1], lv: r[2], co: r[3], usd: r[4], lore: r[5] }; });

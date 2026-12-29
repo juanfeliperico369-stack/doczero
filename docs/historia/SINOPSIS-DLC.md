@@ -10,7 +10,9 @@ En **El Jardín** espera **la Ceiba**, un árbol que ya no está vivo del todo: 
 
 En **La Caída** despierta **la Brújula**, la computadora de navegación. Hace cuarenta años calculó que la nave cae hacia **Nadir**, un mundo sin sol, y no se lo contó a nadie porque nadie se lo preguntó con amabilidad. Doc aprende a contar, a despejar, a medir y a empujar para entender esa caída. La respuesta no es escapar: orbitar es caer sin chocar.
 
-Las dos historias se encuentran al final. La Brújula tiene un destino y el Jardín tiene un pasajero.
+Las dos historias se encuentran en el capítulo 10. La Brújula tiene un destino y el Jardín tiene un pasajero.
+
+**Después de la semilla (capítulos 11 y 12).** La Ceiba enseña a leer las cuatro letras y pone una mesa donde caben todos los parientes. La Brújula baja una sonda bajo el hielo de Nadir y encuentra una luz que late cada once horas. No es un mensaje: es la hoja de la semilla, que se abre y se cierra. Los dos finales cambian según lo que más elegiste.
 
 ## Las ideas de fondo
 
@@ -25,7 +27,7 @@ Las dos historias se encuentran al final. La Brújula tiene un destino y el Jard
 
 ## Cómo se une con la historia grande
 
-- Las veinte decisiones suman a los mismos tres caminos: **sembrar, compañía y casa**.
+- Las veinticuatro decisiones suman a los mismos tres caminos: **sembrar, compañía y casa**.
 - La Ceiba y la Brújula no son tripulantes. Son máquinas y memoria, como ÉTER, y eso no contradice lo que se descubre en la temporada 10.
 - Guiños a otros juegos del autor: el liquen que crece bajo un tren en una ciudad entre montañas.
 

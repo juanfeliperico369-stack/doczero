@@ -12,6 +12,8 @@ Cada idea de programación explica algo del problema: la condición que nunca se
 
 Falta la décima persona. Es quien escribió a Hilo: un programa de una sola línea que pregunta mientras nadie conteste. Ella fue a pedir ayuda y lo dejó prendido. Doc contesta, y el bucle termina.
 
+**Después (capítulos 11 y 12).** Detrás del telar aparece un buzón: los diez se escribían y se arreglaban líneas unos a otros. Hilo escribe su primer programa propio, un día cualquiera, con un estado llamado «hoy no» y tres flechas para salir. Al final pregunta algo nuevo: «¿Cómo estás tú?». Cuando los tres modos llegan al capítulo 12 hay una escena común en la cocina.
+
 ## Las ideas de fondo
 
 | Idea | Dónde aparece |
@@ -21,6 +23,8 @@ Falta la décima persona. Es quien escribió a Hilo: un programa de una sola lí
 | Poder no es permiso | El secreto |
 | Quien diseña el anzuelo ya hizo la cuenta | Tal vez ahora |
 | Lo que abre un bucle es otra persona | La respuesta |
+| Pedir ayuda y darla son la misma puerta | Las cartas |
+| Un plan se escribe en un día tranquilo | Un día cualquiera |
 
 ## Lo que este modo no hace
 
@@ -246,3 +250,81 @@ La idea de resolver problemas en una red viene de *Hackers*, de Trickster Arts. 
 
 **Hilo.** Ahora que puedo, me quedo. No es lo mismo dar vueltas que volver.
 
+## 11. Las cartas
+
+*EL BUZÓN*
+
+**Hilo.** Ahora que no tengo que preguntar, me puse a ordenar. Detrás del telar había un buzón. Los diez se escribían entre ellos.
+
+**Doc.** ¿Se conocían?
+
+**Hilo.** Por los programas. El de la partida le arregló una línea a la del teléfono. La del carrito le corrigió el bucle al de la receta. Nadie podía con el suyo, y todos podían un poquito con el de otro.
+
+**ÉTER.** Eso existe, Doc. Se llama grupo de apoyo. No reemplaza al médico y ayuda a mucha gente a no soltarse.
+
+**La decisión.** Alguien te cuenta su bucle. ¿Qué haces con eso?
+
+- «Escuchar sin arreglar nada todavía» → Casi siempre lo primero que falta es eso. Lo demás puede esperar una sopa.
+- «Guardarlo bien, y buscar ayuda si hay peligro» → Un secreto se respeta. Una emergencia no se guarda. Saber la diferencia es cuidar.
+- «Contarle el mío, si lo hay» → Una puerta que se abre por los dos lados. Eso no lo traía el manual.
+
+## 12. Un día cualquiera
+
+*MI PROGRAMA*
+
+**Hilo.** Doc, escribí uno. Es el primero mío. Todos los demás eran prestados.
+
+**Doc.** ¿Qué hace?
+
+**Hilo.** No sé si hace algo. Se levanta, riega una mata, saluda, se aburre un rato y se duerme. Lo revisé: no le falta ninguna línea.
+
+**Doc.** ¿Y si un día sale mal?
+
+**Hilo.** Tiene un estado para eso. Se llama «hoy no». Desde ahí hay tres flechas para salir, y una es llamarte.
+
+**La decisión.** Llega un día en que no pasa nada. Ni malo ni bueno. ¿Qué haces con él?
+
+- «Vivirlo despacio» → La décima habría dado mucho por uno de esos. Bien gastado.
+- «Invitar a alguien» → Dos personas sin nada que hacer ya son un plan.
+- «Empezar algo que me daba miedo» → Los días vacíos son buena tierra. Poca gente se da cuenta.
+
+**Cierre** (cambia según lo que más elegiste)
+
+*CORREO*
+
+**ÉTER.** Doc, el Telar mandó algo hacia la Tierra. Diez cartas. Tardarán mucho en llegar.
+
+**Hilo.** Van para los diez. O para quien abra la puerta. Dicen que aquí todo bien.
+
+*Si elegiste sobre todo compañía:* **Hilo.** Les conté de ti. Que casi siempre buscabas a alguien. Que a mí me encontraste así.
+
+*Si elegiste sobre todo casa:* **Hilo.** Les conté de ti. Que casi siempre ponías una salida antes de entrar. Que me enseñaste a hacer lo mismo.
+
+*Si elegiste sobre todo sembrar:* **Hilo.** Les conté de ti. Que casi siempre preguntabas qué había debajo. Que por eso me oíste.
+
+*OTRA PREGUNTA*
+
+**Hilo.** Doc, ¿te puedo preguntar algo?
+
+**Doc.** Otra vez.
+
+**Hilo.** No. Una nueva. ¿Cómo estás tú?
+
+
+## Final de los tres cuartos
+
+Sale una sola vez, cuando los tres modos llegan al capítulo 12.
+
+*LOS TRES CUARTOS*
+
+**ÉTER.** Doc, venga a la cocina. No hay ninguna alarma. Es solo que están los tres.
+
+*LA COCINA*
+
+**La Ceiba.** Yo digo que la sopa necesita tiempo.
+
+**La Brújula.** Necesita dieciocho minutos. Lo calculé.
+
+**Hilo.** Necesita que alguien la pruebe, le falte sal y la vuelva a probar. Es un bucle. De los buenos.
+
+**ÉTER.** Bitácora: tres máquinas viejas discuten por una sopa que ninguna puede tomarse. Hay un plato servido. Es el suyo, Doc.

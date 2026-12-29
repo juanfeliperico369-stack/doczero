@@ -98,8 +98,9 @@ Cierra con una tabla de amenazas: qué puede pasar, qué tan probable es, daño 
 
 ### Los tres modos nuevos (parte de las fases 3, 5 y 6)
 - **El Jardín** (`src/vida*.js`): ¿las 264 recetas tienen sentido biológico? Contrasta al menos 60, y **todos los cultivos**, con una fuente. La ciencia ficción debe estar rotulada.
-- **La Caída** (`src/gravedad.js`): resuelve a mano los 30 problemas en las tres dificultades. ¿Enunciado, unidades, tolerancia y explicación son correctos? ¿Se gana moviendo el control al azar?
-- **El Bucle** (`src/bucle.js`): ¿un principiante aprende de verdad cada idea? ¿Los datos sobre adicción son correctos y el trato es digno? ¿Algo da vergüenza, enseña a consumir o a atacar un equipo? `DE.bucle.check(40)` debe dar una lista vacía.
+- **La Caída** (`src/gravedad.js`): resuelve a mano los 36 problemas en las tres dificultades. ¿Enunciado, unidades, tolerancia y explicación son correctos? ¿Se gana moviendo el control al azar?
+- **El Bucle** (`src/bucle.js`): ¿un principiante aprende de verdad cada idea? ¿Los datos sobre adicción son correctos y el trato es digno? ¿Algo da vergüenza, enseña a consumir o a atacar un equipo? `DE.bucle.check(40)`, `DE.taller.check()` y `DE.patio.check()` deben dar una lista vacía.
+- **Lo nuevo de la 7.1** (`src/dlc_mas.js`): ¿el árbol de familia es correcto y tiene una sola respuesta? ¿La tabla de codones? ¿El Patio de órbitas y el Taller de redes dan ganas de volver?
 - ¿Los tres se sienten parte de la misma historia o pegados al lado? ¿El modo sin fin aburre? ¿A los cuántos minutos?
 - Cuadros por segundo en las escenas de órbita, terrario y herencia.
 

@@ -12,6 +12,8 @@ Cada idea de programación explica algo del problema: la condición que nunca se
 
 Falta la décima persona. Es quien escribió a Hilo: un programa de una sola línea que pregunta mientras nadie conteste. Ella fue a pedir ayuda y lo dejó prendido. Doc contesta, y el bucle termina.
 
+**Después (capítulos 11 y 12).** Detrás del telar aparece un buzón: los diez se escribían y se arreglaban líneas unos a otros. Hilo escribe su primer programa propio, un día cualquiera, con un estado llamado «hoy no» y tres flechas para salir. Al final pregunta algo nuevo: «¿Cómo estás tú?». Cuando los tres modos llegan al capítulo 12 hay una escena común en la cocina.
+
 ## Las ideas de fondo
 
 | Idea | Dónde aparece |
@@ -21,6 +23,8 @@ Falta la décima persona. Es quien escribió a Hilo: un programa de una sola lí
 | Poder no es permiso | El secreto |
 | Quien diseña el anzuelo ya hizo la cuenta | Tal vez ahora |
 | Lo que abre un bucle es otra persona | La respuesta |
+| Pedir ayuda y darla son la misma puerta | Las cartas |
+| Un plan se escribe en un día tranquilo | Un día cualquiera |
 
 ## Lo que este modo no hace
 

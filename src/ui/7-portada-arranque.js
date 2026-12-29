@@ -180,7 +180,7 @@ function tick(dt) {
   if (DE.genes) DE.genes.tick(dt);
   if (DE.org) DE.org.tick(dt);
   if (DE.obs) DE.obs.tick(dt);
-  DE.retos.tick(dt); DE.vida.tick(dt); DE.grav.tick(dt); DE.bucle.tick(dt);
+  DE.retos.tick(dt); DE.vida.tick(dt); DE.grav.tick(dt); DE.bucle.tick(dt); DE.patio.tick(dt);
   regen += dt; if (regen >= 2) { regen = 0; if (S.en < 100) { S.en++; hud(); } }
 }
 let anaT = 0, sceT = 0; let tinT = 0;

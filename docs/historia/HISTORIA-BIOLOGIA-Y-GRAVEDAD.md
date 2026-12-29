@@ -10,7 +10,9 @@ En **El Jardín** espera **la Ceiba**, un árbol que ya no está vivo del todo: 
 
 En **La Caída** despierta **la Brújula**, la computadora de navegación. Hace cuarenta años calculó que la nave cae hacia **Nadir**, un mundo sin sol, y no se lo contó a nadie porque nadie se lo preguntó con amabilidad. Doc aprende a contar, a despejar, a medir y a empujar para entender esa caída. La respuesta no es escapar: orbitar es caer sin chocar.
 
-Las dos historias se encuentran al final. La Brújula tiene un destino y el Jardín tiene un pasajero.
+Las dos historias se encuentran en el capítulo 10. La Brújula tiene un destino y el Jardín tiene un pasajero.
+
+**Después de la semilla (capítulos 11 y 12).** La Ceiba enseña a leer las cuatro letras y pone una mesa donde caben todos los parientes. La Brújula baja una sonda bajo el hielo de Nadir y encuentra una luz que late cada once horas. No es un mensaje: es la hoja de la semilla, que se abre y se cierra. Los dos finales cambian según lo que más elegiste.
 
 ## Las ideas de fondo
 
@@ -25,7 +27,7 @@ Las dos historias se encuentran al final. La Brújula tiene un destino y el Jard
 
 ## Cómo se une con la historia grande
 
-- Las veinte decisiones suman a los mismos tres caminos: **sembrar, compañía y casa**.
+- Las veinticuatro decisiones suman a los mismos tres caminos: **sembrar, compañía y casa**.
 - La Ceiba y la Brújula no son tripulantes. Son máquinas y memoria, como ÉTER, y eso no contradice lo que se descubre en la temporada 10.
 - Guiños a otros juegos del autor: el liquen que crece bajo un tren en una ciudad entre montañas.
 
@@ -216,6 +218,68 @@ Las dos historias se encuentran al final. La Brújula tiene un destino y el Jard
 
 **ÉTER.** Anotado en la bitácora: hoy la nave huele a tierra mojada.
 
+## 11. La letra
+
+*CUATRO LETRAS*
+
+**La Ceiba.** Has criado bosques enteros y todavía no me has preguntado en qué idioma están escritos.
+
+**Doc.** ¿Están escritos?
+
+**La Ceiba.** Con cuatro letras. Se leen de a tres. La levadura, la ceiba y tú usan el mismo diccionario, y nadie lo ha traducido porque nunca hizo falta.
+
+*NOTA DE LA NAVE*
+
+**ÉTER.** He leído el suyo, Doc. Tiene tres mil millones de letras y muchísimas repetidas. Se nota que nadie lo corrigió: fueron dejando lo que servía.
+
+**La decisión.** Puedes leer tus letras y saber de qué podrías enfermar. ¿Las lees?
+
+- «Sí, si hay algo que pueda hacer» → Una noticia con una puerta al lado se carga mejor.
+- «Solo acompañado» → Tus letras son también las de tu familia. Es buena idea no abrirlas a solas.
+- «Prefiero no saber» → También es un derecho. Un pronóstico no es una sentencia, y una vida no es un pronóstico.
+
+## 12. Todos primos
+
+*LA MESA LARGA*
+
+**La Ceiba.** Hoy se pone la mesa larga. Vienen todos.
+
+**Doc.** ¿Quiénes son todos?
+
+**La Ceiba.** Haz la cuenta hacia atrás. La abuela de tu abuela. La que bajó del árbol. La que salió del agua. En cada paso se sienta más gente, y al final no queda nadie por fuera.
+
+*UNA SILLA*
+
+**ÉTER.** ¿Y yo, Ceiba? No tengo letras. ¿Hay silla para mí?
+
+**La Ceiba.** A ti te hicieron manos que hizo un pez. Siéntate.
+
+**La decisión.** Si todo lo vivo es familia, ¿qué le debes a un desconocido?
+
+- «Un lugar en la mesa» → Es poco y alcanza. Las mesas largas se hacen con tablas sueltas.
+- «No hacerle daño» → Parece lo mínimo. Si todos llegaran hasta ahí, esto ya sería un jardín.
+- «Dejarle el mundo como quisiera encontrarlo» → A ese desconocido no lo verás nunca. Él va a comer mangos y no sabrá tu nombre. Perfecto.
+
+**Cierre** (cambia según lo que más elegiste)
+
+*DESPUÉS DE LA CENA*
+
+**La Ceiba.** Ya recogimos los platos. Queda decirte una cosa que vi mientras elegías.
+
+*Si elegiste sobre todo compañía:* **La Ceiba.** Casi siempre buscaste al otro. El musgo con el suelo, la flor con la abeja, tú con quien estuviera cerca. Así se hace un bosque: nadie se sabe solo.
+
+*Si elegiste sobre todo casa:* **La Ceiba.** Casi siempre cuidaste lo que ya estaba. No prometiste selvas: regaste la mata que tenías enfrente. Así dura un bosque.
+
+*Si elegiste sobre todo sembrar:* **La Ceiba.** Casi siempre pensaste en lo que viene. Guardaste semillas que nadie te pidió. Así empieza un bosque.
+
+*UNA HOJA*
+
+**Doc.** Ceiba. En los cables hay una hoja. De verdad. Se puede tocar.
+
+**La Ceiba.** ¿Mía?
+
+**Doc.** Tuya. O de una prima.
+
 # La Caída
 
 ## 1. Contar para vivir
@@ -397,4 +461,68 @@ Las dos historias se encuentran al final. La Brújula tiene un destino y el Jard
 **La Brújula.** Calculé la probabilidad de que brote. Es un número pequeño. Lo revisé seis veces y, por primera vez, no me importó.
 
 **ÉTER.** Bitácora: hay una luz verde en el lado oscuro. Mide un milímetro. Es la cosa más grande que he visto.
+
+## 11. Bajo el agua
+
+*EL TECHO DE HIELO*
+
+**La Brújula.** Debajo del hielo de Nadir hay un mar. Llevo días mirándolo y no se me ocurre nada grosero que decirle.
+
+**Doc.** ¿Bajamos?
+
+**La Brújula.** Tú no. Una sonda. El agua pesa, y cada diez metros se te sienta alguien encima. Primero la cuenta, después el valor.
+
+*LA SONDA*
+
+**ÉTER.** Ya tiene nombre, Doc. La Brújula lo pintó de noche y dice que no fue ella. Se llama Terca.
+
+**La decisión.** La sonda puede bajar un poco más y ver más, o subir entera. ¿Qué haces?
+
+- «Bajar un poco más» → Todo lo que sabemos lo trajo alguien que bajó un poco más. También de ahí vienen los naufragios. Con cuidado.
+- «Subirla entera» → Una sonda que vuelve puede bajar mañana. Es la forma más larga de llegar lejos.
+- «Preguntarles a los demás» → Decidir entre varios es lento y pesa menos. Lo segundo lo dice la física de los hombros.
+
+## 12. La señal
+
+*UN PULSO*
+
+**La Brújula.** Doc. Allá abajo hay una luz que se prende y se apaga. Cada once horas. Exactas. Es una señal.
+
+**ÉTER.** Lleva tres noches sin dormir, Doc. Las computadoras no dormimos, pero a ella se le nota.
+
+**La Brújula.** Cuarenta años apuntando a la nada, y la nada me hace señas. Ayúdame a oírla bien. Si me equivoco, que sea con decimales.
+
+**Doc.** ¿Y si no es para nosotros?
+
+**La Brújula.** Déjame no pensar en eso hasta el reto nueve.
+
+**La decisión.** Oyes algo en la oscuridad y no sabes si te habla a ti. ¿Respondes?
+
+- «Sí: que sepa que hay alguien» → La respuesta llegará tarde y será torpe. Casi todas las importantes lo son.
+- «Primero escucho bien» → Así se empieza a respetar a alguien: sin interrumpirlo.
+- «Sí, aunque la lea otro, dentro de mil años» → Una carta al futuro. No ocupa espacio y calienta la casa.
+
+**Cierre** (cambia según lo que más elegiste)
+
+*LO QUE DECÍA*
+
+**La Brújula.** Ya la descifré. No dice nada. Es una hoja que se abre y se cierra. Es la semilla, Doc: respira.
+
+**Doc.** ¿Te da tristeza que no fuera un mensaje?
+
+**La Brújula.** Creí que me iba a dar. No era para nosotros. Era alguien viviendo. No sabía que eso se podía ver desde aquí.
+
+*Si elegiste sobre todo compañía:* **La Brújula.** Revisé tus respuestas. Casi todas llevaban a alguien más en la cuenta. Yo siempre lo dejé como margen de error. Corregido.
+
+*Si elegiste sobre todo casa:* **La Brújula.** Revisé tus respuestas. Casi todas eran prudentes y ninguna cobarde. No sabía que eso era una zona. Ya la marqué en el mapa.
+
+*Si elegiste sobre todo sembrar:* **La Brújula.** Revisé tus respuestas. Casi todas preguntaban un poco más lejos. Me hiciste gastar mucho lápiz. Gracias.
+
+*LA GUARDIA*
+
+**La Brújula.** Puedes apagarme, si quieres. Ya llegamos.
+
+**Doc.** ¿Quieres que te apague?
+
+**La Brújula.** No. Alguien tiene que contar cada once horas. Y hoy me toca a mí.
 

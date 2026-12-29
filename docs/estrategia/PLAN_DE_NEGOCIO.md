@@ -6,7 +6,7 @@
 
 ## 1. En corto
 
-- **Qué es.** Un juego de ciencia con historia de novela gráfica, para mayores de 13 años: 100 niveles de química y tres modos nuevos: biología, gravedad y programación. 1300 retos, diez idiomas, sin internet.
+- **Qué es.** Un juego de ciencia con historia de novela gráfica, para mayores de 13 años: 100 niveles de química y tres modos nuevos: biología, gravedad y programación. 1360 retos, diez idiomas, sin internet.
 - **Cómo gana dinero.** Gratis con anuncios en el celular, 5 USD por abrirlo todo, 5 USD en PC más dos expansiones de 3 USD, licencias para colegios y donaciones.
 - **Qué esperar.** En el caso del medio, el plan completo ingresa unos **2.610 USD en 24 meses** y cuesta unos 3.960. **Lo más probable es no recuperar lo gastado:** solo pasa en 3 de cada 10 escenarios.
 - **Cómo perder poco.** El camino barato cuesta entre 25 y 150 USD: Google Play, después Steam, sin publicidad y sin empresa hasta que haya señales claras.
@@ -21,7 +21,7 @@
 | Google Play y, más adelante, iPhone | Gratis. Un anuncio por nivel terminado, máximo 100 en todo el juego. Objetos de 0,49 a 1,49 USD. **Abrir todo y quitar anuncios: 5 USD** | La historia entera, con la expansión incluida. Todo se gana jugando; pagar solo ahorra camino |
 | Steam, Epic, Microsoft Store, GOG | **5 USD** una vez | Todo abierto, sin anuncios |
 | Expansión «Biología y Gravedad» en esas tiendas | **3 USD** (propuesta) | El Jardín y La Caída |
-| Expansión «El Bucle» en esas tiendas | **3 USD** (propuesta) | Aprender a programar, 10 capítulos. No está en la simulación: sumaría aún menos que la primera |
+| Expansión «El Bucle» en esas tiendas | **3 USD** (propuesta) | Aprender a programar, 12 capítulos. No está en la simulación: sumaría aún menos que la primera |
 | Página oficial | Gratis, con anuncios y donación voluntaria | Todo abierto, con descargas y enlaces a las tiendas |
 | Colegios | Unos 50 a 400 USD al año | Modo educativo, sin anuncios y con informe de avance |
 

@@ -1390,13 +1390,23 @@ Crea 25 especies en El Jardín.
 El arca
 Completa el herbario.
 Quien riega
-Termina El Jardín.
+Termina los diez primeros capítulos de El Jardín.
 Cuentas claras
 Consigue 100 estrellas en La Caída.
 Caer sin chocar
-Termina La Caída.
+Termina los diez primeros capítulos de La Caída.
 La puerta
-Termina El Bucle.
+Termina los diez primeros capítulos de El Bucle.
+Todos primos
+Termina los doce capítulos de El Jardín.
+Quien se quedó mirando
+Termina los doce capítulos de La Caída.
+Hoy no conté
+Termina los doce capítulos de El Bucle.
+Tres que bailan
+Mira las tres lunas que bailan en ocho, en el Patio de órbitas.
+Red propia
+Dibuja una red en el Taller y resuélvela.
 Primero piensa, después corre
 Consigue 100 estrellas en El Bucle.
 Un poco más
@@ -1735,6 +1745,10 @@ Abeja
 Baila para decirte dónde está el azúcar. Casi nunca se equivoca.
 Casco Corteza
 La Ceiba abrazó la nave por fuera. Nadie se atrevió a cortarla.
+Estela de letras
+A, T, G y C. Con cuatro te escribieron.
+Casco Primas
+Verde hoja y rojo sangre: dos maneras de decir lo mismo.
 Estela de tiza
 Todas las cuentas que borraste, siguiéndote.
 Interfaz Plano
@@ -1745,6 +1759,10 @@ Casco Nadir
 Morado de tanto mirar un mundo sin sol.
 Luna de bolsillo
 Cae a tu alrededor todo el tiempo. Nunca llega.
+Estela de espuma
+Sube sola. Es lo que hacen las cosas cuando pesan menos que su duda.
+Casco Faro
+Para que alguien, allá abajo, sepa que hay alguien aquí arriba.
 Estela de hebra
 Para que siempre sepas por dónde viniste.
 Carrete
@@ -1755,6 +1773,10 @@ Casco Remiendo
 Se nota dónde se rompió. Ahí es donde más aguanta.
 Puertita
 Va contigo a todas partes y siempre está abierta.
+Estela de tinta
+De todas las cartas que alguien por fin se animó a mandar.
+Casco Mañana
+Color de las seis de la mañana de un día cualquiera. De los buenos.
 Mascotas
 Accesorios
 Peinados
@@ -2554,22 +2576,37 @@ La Brújula
 Capítulos
 Nave
 Expansión
-Aprende a programar desarmando costumbres que se volvieron bucles. Diez capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.
+Aprende a programar desarmando costumbres que se volvieron bucles. Doce capítulos, un taller para inventar redes y retos sin fin. Se consigue como expansión en esta misma tienda.
 Biología y Gravedad
-Dos modos nuevos, veinte capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.
+Dos modos nuevos, veinticuatro capítulos, un patio de órbitas y retos sin fin. Se consigue como expansión en esta misma tienda.
 Ver la historia
+☀ Reto de hoy{}
+Practicar un tema
+Lo que elegiste
 Reto {}
 Empezar
 {} · capítulo {}, reto {}
 Terminaste «{}».
 Casi
 Intentar otra vez
+Elige una sola cosa y repítela con números nuevos. Aquí nadie cuenta los fallos.
+Nuevo
+Capítulo {}
+Puedes repetir un dilema y cambiar de opinión. El final del capítulo 12 tiene en cuenta estas respuestas.
+Todavía no has llegado a ningún dilema. Hay uno al final de cada capítulo.
+Resueltos de este tema: {}
+Otro parecido ▸
+¡Bien!
 {} seguidos
 ¡Récord nuevo!
 Tu récord es {}.
 Aciertos {} · Intentos {}
-¡Bien!
+Reto de hoy · {} / 3
+Práctica
 Aciertos {} · {}
+Reto de hoy
+{} de 3
+Mañana hay otros tres. Si no vienes, no pierdes nada.
 Termina el capítulo anterior
 Lo pensaste
 Evolucionar
@@ -2949,6 +2986,7 @@ Cuaderno
 La balanza no quedó pareja.
 Te pasaste por {} {}.
 Te faltaron {} {}.
+◎ Patio de órbitas
 Avanzar
 Izquierda
 Derecha
@@ -3262,6 +3300,10 @@ Cifrado
 Clave
 Mensaje
 ▶ Abrir
+✎ Dibujar la red
+Taller de redes
+Esta red es tuya. Escribe un programa que la resuelva; después intenta otro más corto.
+Empieza paso a paso. Cuando funcione, busca lo que se repite.
 No caben más bloques. Quita uno o usa un bucle.
 La Rutina no puede llamarse a sí misma aquí
 El hilo se salió del camino.
@@ -3281,6 +3323,316 @@ Una adicción no es falta de voluntad ni un castigo. Es algo que le pasa al cere
 Si algo de aquí se parece a tu vida o a la de alguien que quieres, cuéntaselo a una persona de confianza: alguien de tu familia, una profe, un amigo. También sirve un centro de salud o la línea de ayuda de tu país.
 Si alguien está en peligro ahora mismo, llama al número de emergencias.
 Este modo enseña a programar. No diagnostica ni reemplaza a un profesional. Nadie debería dejar un medicamento o el alcohol de golpe sin hablarlo antes con uno.
+⌗ Taller de redes
+Leer la letra
+❀ Armar la proteína
+Lee de a tres letras y escribe la cadena, en orden
+Esto es ADN. Pásalo a ARN con la cabeza y escribe la cadena
+Pásalo a ARN y escribe la cadena hasta donde se deba leer
+Para copiar a ARN:
+UAA, UAG y UGA mandan parar: lo que sigue ya no se lee.
+Bien leído
+Tres letras, una pieza. La misma tabla le sirve a una bacteria, a una ceiba y a ti.
+No es esa cadena
+Te pasaste: ahí ya había una orden de parar.
+Revisa el grupo número {}.
+Todo lo vivo: el mismo código
+Células con núcleo
+Hongos y animales: más parientes entre sí que de las plantas
+Hongos
+Animales
+Animales con dos lados iguales
+Patas articuladas
+Insectos y crustáceos
+Insectos: seis patas
+Moluscos: cuerpo blando
+Vertebrados: tienen columna
+Esqueleto de hueso
+Descienden del pez con patas
+Anfibios: piel húmeda
+Llevan su propia agua en el huevo
+Reptiles y aves
+Tortugas, cocodrilos y aves
+Cocodrilos y aves
+Aves: plumas
+Mamíferos: pelo y leche
+Mamíferos con placenta
+Primates y roedores
+Carnívoros
+La rama de perros, osos y focas
+Felinos
+Pezuñas pares: vacas y también ballenas
+Ballenas y delfines
+Plantas
+Plantas con tuberías
+Plantas con semilla
+Plantas con flor
+Una sola hoja al nacer
+Pastos y cereales
+Dos hojas al nacer
+La familia de la rosa
+La familia del tomate
+Árbol de familia
+Une primero a los parientes más cercanos, hasta que quede una sola familia
+Toca dos. No mires quién se parece: piensa quiénes compartieron abuela hace menos tiempo.
+Todavía no
+Uno de esos dos tiene un pariente más cercano en la mesa.
+Una sola familia
+{}. Mientras más adentro del árbol, más reciente la abuela que comparten.
+Quién se come a quién
+Un año desaparece: {}. ¿Qué le pasa primero a esta especie: {}?
+Aumenta
+Disminuye
+Se quedó sin comida. Quitar una pieza mueve toda la cadena.
+Se quedó sin quien la comiera. Quitar una pieza mueve toda la cadena.
+De un paso al siguiente queda más o menos una de cada diez partes de la energía. Si la planta guarda 100 000, ¿cuánto llega al final: {}?
+100 000{}. Por eso hay muchas hojas y pocos búhos.
+Ordena la cadena: empieza por quien come luz y termina por quien nadie se come
+✕ Quitar el último
+Así no comen
+Hasta el puesto {} va bien. Piensa quién se come a esa especie.
+Empieza por la que fabrica su comida con luz.
+La cadena
+La planta atrapa la luz y los demás se la van pasando. Comer es heredar sol.
+Piénsalo otra vez
+Mira la flecha: apunta hacia quien se come al otro.
+Profundidad
+Lo que aguanta el casco
+La sonda soporta {} atmósferas. Arriba el aire ya pesa 1, y cada 10 metros de agua suman otra. ¿Hasta dónde puede bajar?
+Descuenta primero la atmósfera del aire. Lo que sobra lo pone el agua.
+Lastre
+Ni sube ni se hunde
+La sonda ocupa {} litros y pesa {} kilos. Un litro de agua pesa un kilo. ¿Cuánto lastre le pones para que se quede quieta a media agua?
+El agua empuja hacia arriba con el peso del agua que la sonda aparta. Iguala los dos pesos.
+Aparta {} kilos de agua. {} − {} = {} kilos de lastre.
+Temperatura
+Agua tibia
+Juntas {} litros de agua a {} grados con {} litros a {}. ¿A qué temperatura queda todo?
+El calor se reparte: multiplica litros por grados en cada jarra, suma y divide por todos los litros.
+Distancia al fondo
+Preguntar con un sonido
+En el agua el sonido recorre 1500 metros por segundo. El eco del fondo vuelve a los {} segundos. ¿A qué distancia está?
+En ese tiempo el sonido fue y también volvió. El fondo está a la mitad del recorrido.
+1500 × {} = {} metros de ida y vuelta. La mitad: {}.
+Velocidad
+Contar olas
+Cada ola mide {} metros de cresta a cresta y pasan {} por segundo. ¿A qué velocidad viajan?
+En un segundo pasan varias olas, una detrás de otra. Pon esas olas en fila y mide.
+Olas por segundo
+Las olas viajan a {} metros por segundo y miden {} metros de cresta a cresta. ¿Cuántas pasan en un segundo?
+En un segundo pasa una fila de agua tan larga como la velocidad. ¿Cuántas olas caben?
+{} ÷ {} = {} por segundo.
+Luz que llega
+La luz de lejos
+A {} metros de la lámpara se miden {} lux. ¿Cuántos llegan a {} metros?
+La misma luz se reparte en un cuadro más grande. Al doble de distancia el cuadro crece por dos a lo ancho y por dos a lo alto.
+{} ÷ {} = {} veces más lejos. {} ÷ ({} × {}) = {} lux.
+Empezar de cero
+Pon un planeta y lánzale una luna. Cambia la velocidad y mira en qué se convierte la caída.
+Una luna
+Avanza justo lo que cae. Bájale un poco la velocidad a la próxima y verás una elipse.
+Dos soles
+Ninguno manda: los dos giran alrededor de un punto vacío.
+Tres en ocho
+Tres cuerpos iguales persiguiéndose en un ocho. Es una solución de verdad: se halló en 1993 y se demostró en 2000.
+Patio de órbitas
+Toca el cielo para ponerla.
+＋ Lanzar
+Luna
+Planeta
+Dirección
+Masa
+▶ Seguir
+⏸ Pausa
+Ya hay doce cuerpos. Empieza de cero para poner más.
+Ordena las líneas para que sume toda la lista y muestre el total.
+La caja se vacía antes de empezar, no en cada vuelta.
+Ordena las líneas para que cuente {} y al final diga «listo».
+mostrar «listo»
+Primero muestra, después resta. Al revés, el primer número se perdería.
+Ordena las líneas para que encuentre el número más grande y lo muestre.
+La caja m guarda el mejor hasta ahora. Solo cambia cuando aparece uno mayor.
+Ordena las líneas para que enseñe una función a multiplicar y sumar, la use una vez y muestre lo que devolvió.
+devolver x + {}
+mostrar y
+Una función se escribe antes de llamarla, y devolver es lo último que hace.
+Ordena las líneas para que cuente cuántos días pasaron de {} y pida ayuda si fueron más de 2.
+llamar a alguien
+Primero cuenta todo. La decisión va fuera del bucle, cuando ya hay algo que decidir.
+Ordena las líneas para que parta el número a la mitad y muestre cada resultado hasta llegar a 1. Al final, que diga «listo».
+Si muestras antes de partir, el primer número que sale es el entero.
+Un programa desarmado
+Las mismas líneas en otro orden hacen otra vida. Casi nunca falta nada: está mal puesto.
+✕ Quitar la última
+Va bien, pero faltan líneas.
+Las que quedaron están en su sitio. La siguiente era otra.
+Empieza por lo que hay que preparar antes de todo.
+Quieto
+Girando
+Trabado
+Tirar
+Soltar
+Esperar
+Si está…
+Tu máquina termina en:
+Alguna prueba termina en otro estado. Síguela con el dedo, casilla por casilla.
+La máquina de estados
+La máquina siempre empieza en Quieto. Cambia las casillas abiertas hasta que cada prueba termine donde debe.
+Un estado es cómo está la máquina ahora. Lo que pasa después depende de dos cosas: cómo está y qué le ocurre.
+La misma señal no lleva siempre al mismo sitio: depende de cómo estabas. Cambiar una casilla cambia el camino.
+poner {} en p
+quitar el de arriba
+mostrar el de arriba
+La torre de platos
+Una pila es una torre: se pone y se quita solo por arriba. ¿Qué muestra este programa?
+Dibuja la torre. Lo último que entró es lo primero que sale, como en el botón de deshacer.
+Quien ayuda también pide ayuda
+Esta función se llama a sí misma con un problema más pequeño. ¿Qué muestra?
+función f(n):
+si n = 0:
+Baja hasta el caso más pequeño, el que se responde solo. Después vuelve sumando.
+Baja hasta el caso más pequeño, el que se responde solo. Después vuelve multiplicando.
+Un plan para cualquier día
+Tres días distintos y una sola rutina. Escribe en la Rutina cómo se cruza un tramo sin saber cuánto mide ni qué trae.
+La Rutina: mientras haya camino, si hay anzuelo, corta; después avanza. El programa solo decide las vueltas.
+Un plan escrito en un día tranquilo sirve para el día que no lo es.
+Camino
+Anzuelo
+Puerta
+Dibuja tu propia red: un carrete, una puerta y un camino que los una. Luego escribe el programa que la resuelve.
+↻ Girar el carrete
+Código de tu red, para compartirla
+Abrir este código
+Red vacía
+▶ Programarla
+Borrar
+Ese código no es de una red
+Falta el carrete o la puerta
+No hay camino entre el carrete y la puerta
+Tu red se abrió
+Con {} bloques. ¿Se podrá con menos?
+Hacerlo más corto
+Cambiar la red
+La letra
+CUATRO LETRAS
+Has criado bosques enteros y todavía no me has preguntado en qué idioma están escritos.
+¿Están escritos?
+Con cuatro letras. Se leen de a tres. La levadura, la ceiba y tú usan el mismo diccionario, y nadie lo ha traducido porque nunca hizo falta.
+NOTA DE LA NAVE
+He leído el suyo, Doc. Tiene tres mil millones de letras y muchísimas repetidas. Se nota que nadie lo corrigió: fueron dejando lo que servía.
+Puedes leer tus letras y saber de qué podrías enfermar. ¿Las lees?
+Sí, si hay algo que pueda hacer
+Una noticia con una puerta al lado se carga mejor.
+Solo acompañado
+Tus letras son también las de tu familia. Es buena idea no abrirlas a solas.
+Prefiero no saber
+También es un derecho. Un pronóstico no es una sentencia, y una vida no es un pronóstico.
+LA MESA LARGA
+Hoy se pone la mesa larga. Vienen todos.
+¿Quiénes son todos?
+Haz la cuenta hacia atrás. La abuela de tu abuela. La que bajó del árbol. La que salió del agua. En cada paso se sienta más gente, y al final no queda nadie por fuera.
+UNA SILLA
+¿Y yo, Ceiba? No tengo letras. ¿Hay silla para mí?
+A ti te hicieron manos que hizo un pez. Siéntate.
+DESPUÉS DE LA CENA
+Ya recogimos los platos. Queda decirte una cosa que vi mientras elegías.
+LO QUE ELEGISTE
+Casi siempre buscaste al otro. El musgo con el suelo, la flor con la abeja, tú con quien estuviera cerca. Así se hace un bosque: nadie se sabe solo.
+Casi siempre cuidaste lo que ya estaba. No prometiste selvas: regaste la mata que tenías enfrente. Así dura un bosque.
+Casi siempre pensaste en lo que viene. Guardaste semillas que nadie te pidió. Así empieza un bosque.
+UNA HOJA
+Ceiba. En los cables hay una hoja. De verdad. Se puede tocar.
+¿Mía?
+Tuya. O de una prima.
+Si todo lo vivo es familia, ¿qué le debes a un desconocido?
+Un lugar en la mesa
+Es poco y alcanza. Las mesas largas se hacen con tablas sueltas.
+No hacerle daño
+Parece lo mínimo. Si todos llegaran hasta ahí, esto ya sería un jardín.
+Dejarle el mundo como quisiera encontrarlo
+A ese desconocido no lo verás nunca. Él va a comer mangos y no sabrá tu nombre. Perfecto.
+Bajo el agua
+EL TECHO DE HIELO
+Debajo del hielo de Nadir hay un mar. Llevo días mirándolo y no se me ocurre nada grosero que decirle.
+¿Bajamos?
+Tú no. Una sonda. El agua pesa, y cada diez metros se te sienta alguien encima. Primero la cuenta, después el valor.
+LA SONDA
+Ya tiene nombre, Doc. La Brújula lo pintó de noche y dice que no fue ella. Se llama Terca.
+La sonda puede bajar un poco más y ver más, o subir entera. ¿Qué haces?
+Bajar un poco más
+Todo lo que sabemos lo trajo alguien que bajó un poco más. También de ahí vienen los naufragios. Con cuidado.
+Subirla entera
+Una sonda que vuelve puede bajar mañana. Es la forma más larga de llegar lejos.
+Preguntarles a los demás
+Decidir entre varios es lento y pesa menos. Lo segundo lo dice la física de los hombros.
+La señal
+UN PULSO
+Doc. Allá abajo hay una luz que se prende y se apaga. Cada once horas. Exactas. Es una señal.
+Lleva tres noches sin dormir, Doc. Las computadoras no dormimos, pero a ella se le nota.
+Cuarenta años apuntando a la nada, y la nada me hace señas. Ayúdame a oírla bien. Si me equivoco, que sea con decimales.
+¿Y si no es para nosotros?
+Déjame no pensar en eso hasta el reto nueve.
+LO QUE DECÍA
+Ya la descifré. No dice nada. Es una hoja que se abre y se cierra. Es la semilla, Doc: respira.
+¿Te da tristeza que no fuera un mensaje?
+Creí que me iba a dar. No era para nosotros. Era alguien viviendo. No sabía que eso se podía ver desde aquí.
+Revisé tus respuestas. Casi todas llevaban a alguien más en la cuenta. Yo siempre lo dejé como margen de error. Corregido.
+Revisé tus respuestas. Casi todas eran prudentes y ninguna cobarde. No sabía que eso era una zona. Ya la marqué en el mapa.
+Revisé tus respuestas. Casi todas preguntaban un poco más lejos. Me hiciste gastar mucho lápiz. Gracias.
+LA GUARDIA
+Puedes apagarme, si quieres. Ya llegamos.
+¿Quieres que te apague?
+No. Alguien tiene que contar cada once horas. Y hoy me toca a mí.
+Oyes algo en la oscuridad y no sabes si te habla a ti. ¿Respondes?
+Sí: que sepa que hay alguien
+La respuesta llegará tarde y será torpe. Casi todas las importantes lo son.
+Primero escucho bien
+Así se empieza a respetar a alguien: sin interrumpirlo.
+Sí, aunque la lea otro, dentro de mil años
+Una carta al futuro. No ocupa espacio y calienta la casa.
+Las cartas
+EL BUZÓN
+Ahora que no tengo que preguntar, me puse a ordenar. Detrás del telar había un buzón. Los diez se escribían entre ellos.
+¿Se conocían?
+Por los programas. El de la partida le arregló una línea a la del teléfono. La del carrito le corrigió el bucle al de la receta. Nadie podía con el suyo, y todos podían un poquito con el de otro.
+Eso existe, Doc. Se llama grupo de apoyo. No reemplaza al médico y ayuda a mucha gente a no soltarse.
+Alguien te cuenta su bucle. ¿Qué haces con eso?
+Escuchar sin arreglar nada todavía
+Casi siempre lo primero que falta es eso. Lo demás puede esperar una sopa.
+Guardarlo bien, y buscar ayuda si hay peligro
+Un secreto se respeta. Una emergencia no se guarda. Saber la diferencia es cuidar.
+Contarle el mío, si lo hay
+Una puerta que se abre por los dos lados. Eso no lo traía el manual.
+Un día cualquiera
+MI PROGRAMA
+Doc, escribí uno. Es el primero mío. Todos los demás eran prestados.
+¿Qué hace?
+No sé si hace algo. Se levanta, riega una mata, saluda, se aburre un rato y se duerme. Lo revisé: no le falta ninguna línea.
+¿Y si un día sale mal?
+Tiene un estado para eso. Se llama «hoy no». Desde ahí hay tres flechas para salir, y una es llamarte.
+Doc, el Telar mandó algo hacia la Tierra. Diez cartas. Tardarán mucho en llegar.
+Van para los diez. O para quien abra la puerta. Dicen que aquí todo bien.
+Les conté de ti. Que casi siempre buscabas a alguien. Que a mí me encontraste así.
+Les conté de ti. Que casi siempre ponías una salida antes de entrar. Que me enseñaste a hacer lo mismo.
+Les conté de ti. Que casi siempre preguntabas qué había debajo. Que por eso me oíste.
+OTRA PREGUNTA
+Doc, ¿te puedo preguntar algo?
+Otra vez.
+No. Una nueva. ¿Cómo estás tú?
+Llega un día en que no pasa nada. Ni malo ni bueno. ¿Qué haces con él?
+Vivirlo despacio
+La décima habría dado mucho por uno de esos. Bien gastado.
+Invitar a alguien
+Dos personas sin nada que hacer ya son un plan.
+Empezar algo que me daba miedo
+Los días vacíos son buena tierra. Poca gente se da cuenta.
+LOS TRES CUARTOS
+Doc, venga a la cocina. No hay ninguna alarma. Es solo que están los tres.
+LA COCINA
+Yo digo que la sopa necesita tiempo.
+Necesita dieciocho minutos. Lo calculé.
+Necesita que alguien la pruebe, le falte sal y la vuelva a probar. Es un bucle. De los buenos.
+Bitácora: tres máquinas viejas discuten por una sopa que ninguna puede tomarse. Hay un plato servido. Es el suyo, Doc.
 LUCA
 El último antepasado común: todo lo vivo que conoces es su familia.
 Bacteria
@@ -3818,7 +4170,6 @@ Fruto
 Semilla
 Crianza
 Origen
-Plantas
 Frutas
 Verduras
 Raíces y tubérculos
@@ -3864,7 +4215,6 @@ La columna
 UNA ALETA CON MUÑECA
 Este pez tiene codo. ¡Tiene codo!
 No lo tenía para caminar. Lo tenía para apoyarse en el barro. Las cosas importantes empiezan sirviendo para otra cosa.
-NOTA DE LA NAVE
 Registro: su mano izquierda, Doc, tiene los mismos huesos que esa aleta. No sé qué hacer con ese dato.
 Nadie le pidió al pez que caminara. ¿El camino estaba escrito?
 No: se hizo probando
@@ -3985,6 +4335,11 @@ haluro
 alcohol
 amina
 anillo
+CORREO
+NADIR
+TRIPLE
+devolver {}
+{} − 1 = {}. {} × 10 = {} metros.
 mostrar m
 El 1 % de {} es {}. El {} % es {}, y quedan {}.
 Quita {} de cada lado: {} · x + {} = {}. Quita {}: {} · x = {}. Entonces x = {}.
@@ -5619,7 +5974,6 @@ Ahora se encierra en una burbuja
 Del más antiguo al más reciente
 Primeras células (LUCA)
 Bacterias que hacen fotosíntesis
-Células con núcleo
 Seres de muchas células
 Peces
 Plantas en tierra firme

@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 7.0.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 7.1.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -190,17 +190,17 @@ Cuarto con **la Ceiba**. Se parte de LUCA y se llega a **264 especies** con cuat
 | Cruzar | Dos especies cercanas | Yegua y burro = mula |
 | Aliar | Dos seres que se ayudan | Hongo + alga = liquen |
 
-Cada capítulo tiene 6 recetas, un cuadro de herencia, un terrario que debe durar 60 semanas, una criatura diseñada para su mundo y un dilema. Lo de ciencia ficción está rotulado.
+Cada capítulo tiene 6 recetas, un cuadro de herencia, un terrario que debe durar 60 semanas, una criatura diseñada para su mundo y un dilema. Desde la 7.1 los capítulos mezclan tres minijuegos más: leer la letra (de ADN a proteína), árbol de familia (unir parientes más cercanos) y quién se come a quién (cadenas, efectos y energía). Lo de ciencia ficción está rotulado.
 
 ### 5.13 La Caída: matemáticas y física (5.0)
 
-Cuarto con **la Brújula**. Treinta problemas (`src/gravedad.js`), de sumar agua a la relatividad. Se mueve un control y la escena muestra el resultado. Los números son nuevos en cada partida y la solución se comprueba al crearlos. El cuaderno enseña la idea; tras dos fallos, también la cuenta.
+Cuarto con **la Brújula**. Treinta y seis problemas (`src/gravedad.js` y `src/dlc_mas.js`), de sumar agua a la relatividad. Se mueve un control y la escena muestra el resultado. Los números son nuevos en cada partida y la solución se comprueba al crearlos. El cuaderno enseña la idea; tras dos fallos, también la cuenta. El **Patio de órbitas** es libre: se ponen planetas y lunas y todos se atraen con todos; trae el ocho de tres cuerpos, una solución real.
 
-Los tres modos tienen versión sin fin. La ficha completa está en [`CONTENIDO-DLC.md`](biblia/CONTENIDO-DLC.md) y la historia en [`HISTORIA-BIOLOGIA-Y-GRAVEDAD.md`](historia/HISTORIA-BIOLOGIA-Y-GRAVEDAD.md).
+Los tres modos tienen versión sin fin, práctica de un tema suelto, reto de hoy (sin castigo por no venir) y «Lo que elegiste». El capítulo 12 cierra distinto según hayas elegido más compañía, casa o sembrar, y al terminar los tres sale una escena común. La ficha completa está en [`CONTENIDO-DLC.md`](biblia/CONTENIDO-DLC.md) y la historia en [`HISTORIA-BIOLOGIA-Y-GRAVEDAD.md`](historia/HISTORIA-BIOLOGIA-Y-GRAVEDAD.md).
 
 ### 5.13b El Bucle: programación (7.0)
 
-Módulo acoplado por fuera, con un telar e **Hilo**. Se aprende a programar con diez costumbres que se volvieron bucles (`src/bucle.js`). Hay 28 clases de reto, con números y caminos nuevos en cada partida:
+Módulo acoplado por fuera, con un telar e **Hilo**. Se aprende a programar con diez costumbres que se volvieron bucles (`src/bucle.js`). Hay 34 clases de reto, con números y caminos nuevos en cada partida:
 
 | Clase | Qué se hace |
 |---|---|
@@ -208,6 +208,9 @@ Módulo acoplado por fuera, con un telar e **Hilo**. Se aprende a programar con 
 | Lectura | Decir qué muestra un programa: cajas, bucles, condiciones, funciones, listas, búsqueda |
 | Regla | Ajustar una condición con «y», «o» y «no» hasta que cumpla una tabla |
 | Clave | Abrir un mensaje cifrado con XOR |
+| Ordenar | Poner en su sitio las líneas de un programa desarmado |
+| Estados | Completar la tabla de una máquina hasta que cada prueba termine bien |
+| Taller de redes | Dibujar una red propia, programarla y compartirla con un código corto |
 
 Orden: secuencia, repetición, variables, condiciones, «mientras», funciones, listas, depurar, cifrar y permiso, y un programa que sirve para cualquier red. Cada programa de bloques se puede ver en Python. Los caminos salen de un programa que los resuelve, así que siempre tienen solución.
 

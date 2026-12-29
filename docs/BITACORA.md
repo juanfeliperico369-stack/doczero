@@ -1,5 +1,15 @@
 # Bitácora de Doc Element
 
+## v7.1.0 — Expansiones más completas (2026-12-29)
+Pedido del autor: «Mejora los DLC, hazlos más completos». Faltaba variedad en El Jardín, un taller libre en La Caída y El Bucle, practicar un tema suelto y que la nave recordara las decisiones.
+1. **`src/dlc_mas.js`:** capítulos 11 y 12 en los tres modos (60 retos más, van 360) y 15 clases de reto: 3 minijuegos en El Jardín, 6 problemas en La Caída y 6 en El Bucle.
+2. **El Jardín:** los minijuegos nuevos entran en los doce capítulos, así ya no se repiten los mismos tres.
+3. **Talleres libres:** Patio de órbitas (gravedad real de todos con todos) y Taller de redes (se dibuja, se programa y se comparte con un código).
+4. **En los tres:** practicar un tema, reto de hoy, «Lo que elegiste», finales que cambian según las decisiones y una escena común al terminar los tres.
+5. Seis objetos y cinco logros nuevos. Los logros viejos siguen pidiendo diez capítulos: nadie pierde nada.
+6. **Idiomas:** 359 textos nuevos en los nueve; van 8198. `tools/idiomas-vivo.mjs` recorre también lo nuevo.
+7. **Falta:** que el autor lo juegue; que un profesional de salud mental lea también los capítulos 11 y 12 de El Bucle.
+
 ## v7.0.0 — El Bucle (2026-12-29)
 Pedido del autor: otra expansión sobre adicciones, resolviendo problemas al estilo *hacking* y aprendiendo a programar.
 1. **Tercer modo, `src/bucle.js`:** lenguaje de bloques propio, 28 clases de reto, 10 capítulos, 100 retos, 10 dilemas, modo sin fin y vista en Python.

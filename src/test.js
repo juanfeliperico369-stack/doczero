@@ -175,15 +175,17 @@ function fight(U, S, out) { // batalla: munición primero; luego construir y lan
     U.synth(); out.launches++; U.tick(buildT(best));
   }
 }
-/* la expansión entera: 200 retos, las historias y los dos modos sin fin, con las mismas funciones que usa la persona */
+/* la expansión entera: 360 retos, practicar, el reto de hoy, los talleres, las historias y los dos modos sin fin, con las mismas funciones que usa la persona */
 function dlc(bad) {
   if (CFG.DLC === false) return 0; const U = D.ui; let n = 0; DE.VD.errors.forEach(e => bad.push('Jardín: ' + e)); DE.grav.check(25).forEach(e => bad.push('Caída: ' + e)); DE.bucle.check(25).forEach(e => bad.push('Bucle: ' + e));
   const s = U.state(), tale = () => { const o = document.querySelector('#story'); if (o) o.remove(); };
   const SV = { v: DE.vida, g: DE.grav, h: DE.bucle };
   for (const m of ['v', 'g', 'h']) {
-    for (let c = 1; c <= 10; c++) { s.seen['d' + m + c] = 1; for (let i = 1; i <= 10; i++) { const tag = 'expansión ' + m + c + '-' + i; try { DE.dlc.go(m, c, i); if (i === 10) { DE.ACTX.dlcDec('0'); DE.ACTX.dlcFin(); } else SV[m].solve(); if (DE.dlc.st(m).p[c + '-' + i]) n++; else bad.push(tag + ' sin resolver'); const o = document.querySelector('#ov'), e = !o.hidden && document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (e && e.closest('.fullov')) bad.push(tag + ': la ventana del resultado queda tapada'); } catch (e) { bad.push(tag + ': ' + e.message); } tale(); U.closeModal(); } }
+    for (let c = 1; c <= 12; c++) { s.seen['d' + m + c] = 1; for (let i = 1; i <= 10; i++) { const tag = 'expansión ' + m + c + '-' + i; try { DE.dlc.go(m, c, i); if (i === 10) { DE.ACTX.dlcDec('0'); DE.ACTX.dlcFin(); } else SV[m].solve(); if (DE.dlc.st(m).p[c + '-' + i]) n++; else bad.push(tag + ' sin resolver'); const o = document.querySelector('#ov'), e = !o.hidden && document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (e && e.closest('.fullov')) bad.push(tag + ': la ventana del resultado queda tapada'); } catch (e) { bad.push(tag + ': ' + e.message); } tale(); U.closeModal(); } }
     DE.dlc.inf.start(m); for (let k = 0; k < 14; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).b < 14) bad.push('sin fin ' + m + ': ' + DE.dlc.st(m).b); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
+    for (const [id] of DE.dlc.M[m].tipos()) { DE.ACTX.dlcTema(m + ',' + id); for (let k = 0; k < 2; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).m[id] !== 2) bad.push('practicar ' + m + ' ' + id + ': ' + DE.dlc.st(m).m[id]); } DE.dlc.back(); DE.ACTX.dlcHoy(m); for (let k = 0; k < 3; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (!DE.dlc.st(m).h) bad.push('reto de hoy ' + m); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
   }
+  DE.taller.check().concat(DE.patio.check()).forEach(e => bad.push(e)); DE.dlc.hide(); U.closeModal();
   const g = D.sanitize(JSON.parse(JSON.stringify(s))).dlc; if (JSON.stringify(g) !== JSON.stringify(s.dlc)) bad.push('la partida de la expansión no se conserva al guardar'); return n;
 }
 function solver() {

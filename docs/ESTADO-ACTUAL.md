@@ -1,25 +1,26 @@
 # Estado actual · 29 de diciembre de 2026
 
-**Versión publicada: 7.0.0.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
+**Versión publicada: 7.1.0.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
 
 ## Qué hay
 
 | Parte | Cantidad |
 |---|---|
 | Historia principal | 100 niveles, 1000 problemas, 10 temporadas, tres epílogos |
-| El Jardín | 264 especies con receta, 10 capítulos, 100 retos, modo sin fin |
-| La Caída | 30 problemas que cambian de números, 10 capítulos, 100 retos, modo sin fin |
-| El Bucle | 28 clases de reto de programación, 10 capítulos, 100 retos, modo sin fin |
+| El Jardín | 264 especies con receta, 6 minijuegos, 12 capítulos, 120 retos, mesa libre y modo sin fin |
+| La Caída | 36 problemas que cambian de números, 12 capítulos, 120 retos, Patio de órbitas y modo sin fin |
+| El Bucle | 34 clases de reto de programación, 12 capítulos, 120 retos, Taller de redes y modo sin fin |
+| En los tres | Practicar un tema suelto, reto de hoy, «Lo que elegiste» y un final que cambia con tus decisiones |
 | Nave | 17 cuartos, 7 tripulantes y tres voces nuevas |
 | Música | 21 temas creados por código |
 | Imagen | Dibujo de tinta con motor de luz propio ([detalle](RENDER.md)) |
-| Idiomas | 10 completos: 7844 textos cada uno |
+| Idiomas | 10 completos: 8198 textos cada uno |
 
 ## Qué se comprobó y qué no
 
 | Prueba | Resultado |
 |---|---|
-| 1000 retos de la historia y 300 de las expansiones, resueltos por un programa | ✅ Sin errores |
+| 1000 retos de la historia y 360 de las expansiones, resueltos por un programa | ✅ Sin errores |
 | Seguridad del repositorio y del juego | ✅ 0 problemas, 0 avisos |
 | Página publicada: carga, instala y abre sin conexión | ✅ Correcto |
 | Pantallas en vertical y horizontal; las de italiano e hindi, nuevas en esta versión | ✅ Revisadas por programa; corregido lo que se salía |

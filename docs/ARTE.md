@@ -44,4 +44,4 @@ Cada temporada tiene su papel, su trama y su trazo (`src/tinta.js`): unas tiembl
 
 ## Música
 
-Veinte temas calculados por el juego, con dos partes cada uno. «Raíces» acompaña el Jardín y «Caer sin chocar» la Caída. En batalla suben con el peligro.
+Veintiún temas calculados por el juego, con dos partes cada uno. «Raíces» acompaña el Jardín y «Caer sin chocar» la Caída. En batalla suben con el peligro.
