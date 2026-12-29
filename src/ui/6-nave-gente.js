@@ -118,7 +118,17 @@ function cryoSheet() {
   modal(`<div class="res"><div class="por big">${D.CH.doc('triste', rankN())}</div><div><div class="pag">Ouroboros · cubierta B</div><h2 class="mega">❄ Criogenia</h2><p>${esc(ROOM_INFO.cryo)}</p><div class="row"><button class="btn pri" data-act="school">⚗ Química desde cero (1 min)</button><button class="btn" data-act="custom">🪞 Espejo: tu personaje</button></div>${S.seen.s10i ? '<p class="m">Las siete cápsulas están vacías. Siempre lo estuvieron.</p>' : ''}</div></div>
     <div class="sec-t">Recuerdos · la historia hasta ahora</div><div class="row">${eps.map(e => `<button class="btn sm" data-act="story" data-arg="${e[0]}">▶ ${esc(e[1])}</button>`).join('')}</div>`);
 }
+/* Lo que Duarte oye de lejos: ecos de las otras historias del autor. No cambian nada ni hacen falta para entender esta (docs/PUENTE.md) */
+const LEJOS = [
+  [62, 'Cada once minutos, una máquina muy vieja pregunta si ya puede soltar. No nos pregunta a nosotros. Ojalá alguien le conteste.'],
+  [66, 'Alguien cuenta con nudos: dos, tres, cinco, siete, once. Le mandé trece. Lo que tarde.'],
+  [72, 'Una voz sola, sin antena: «¿Quién anda ahí?». Lleva repitiéndose desde antes de que existiera la radio.'],
+  [78, 'Dos orillas gritan a la vez y nadie oye a la otra. Debajo hay un ruido constante, de piedra: algo las está sosteniendo.'],
+  [84, 'Una mujer mayor lee nombres en voz baja. Después de cada uno hace una pausa, por si alguien responde.'],
+  [90, 'Agua. Solo agua, y algo pequeño que se mueve cuando bajo el volumen. No subí más la ganancia.']
+];
 function antenaSheet() {
+  const oye = LEJOS.filter(e => D.levelDone(S, e[0]));
   const ready = D.levelDone(S, 1);
-  modal(`<div class="pag">Ouroboros · techo</div><h2 class="mega">📡 Antena</h2><p>${esc(ROOM_INFO.antena)}</p><div class="row"><button class="btn pri" data-act="daily" ${ready ? '' : 'disabled'}>🔥 Reto diario${S.daily.streak ? ' · racha ' + S.daily.streak : ''}</button><button class="btn" data-act="duel" ${ready ? '' : 'disabled'}>⚔ Duelo LAN / Bluetooth</button></div>${ready ? '' : '<p class="m sm">Se activa al completar el nivel 1.</p>'}`);
+  modal(`<div class="pag">Ouroboros · techo</div><h2 class="mega">📡 Antena</h2><p>${esc(ROOM_INFO.antena)}</p><div class="row"><button class="btn pri" data-act="daily" ${ready ? '' : 'disabled'}>🔥 Reto diario${S.daily.streak ? ' · racha ' + S.daily.streak : ''}</button><button class="btn" data-act="duel" ${ready ? '' : 'disabled'}>⚔ Duelo LAN / Bluetooth</button></div>${ready ? '' : '<p class="m sm">Se activa al completar el nivel 1.</p>'}${oye.length ? `<div class="sec-t">Otras frecuencias</div><p class="m">No todo lo que oigo es para nosotros. Lo anoto igual, por si algún día alguien pregunta quién estaba escuchando.</p>${oye.map(e => `<p>${esc(e[1])}</p>`).join('')}` : ''}`);
 }
