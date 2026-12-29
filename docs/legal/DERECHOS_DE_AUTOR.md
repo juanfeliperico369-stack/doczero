@@ -17,7 +17,7 @@
 | Lenguajes | JavaScript, HTML y CSS (Android: Capacitor 7) |
 | Fecha de creación | Desde el 3 de noviembre de 2026 (primer commit `c0fb195`) |
 | Primera publicación | **4 de noviembre de 2026**, en `https://juanfeliperico369-stack.github.io/doczero/` (commit `077173d` de la rama `gh-pages`, 02:35 UTC) |
-| Versión que se registra | 6.0.1, diciembre de 2026 (las anteriores quedan en el historial) |
+| Versión que se registra | 6.0.2, diciembre de 2026 (las anteriores quedan en el historial) |
 | País de origen | [PAÍS] |
 | Seudónimo y marca del autor | **One Zero** (estudio) · **Infinite Tree** (sello editor) |
 | Autor (persona natural) | [NOMBRE LEGAL COMPLETO] · [TIPO Y NÚMERO DE DOCUMENTO] · [CIUDAD] |
@@ -80,7 +80,7 @@ El derecho de autor **nace con la creación**: el registro no es obligatorio, pe
 
 - **Dónde:** registro en línea en el sitio oficial de la DNDA (`derechodeautor.gov.co`). La DNDA tiene registro en línea desde 2006 (Resolución 303 de 2010).
 - **Qué registrar (tres solicitudes):**
-  1. **Soporte lógico (software):** Doc Element 6.0.1.
+  1. **Soporte lógico (software):** Doc Element 6.0.2.
   2. **Obra literaria:** la historia y la biblia del juego. Puede adjuntarse `BIBLIA.md` en PDF.
   3. **Obra artística:** los personajes y la nave. Se adjuntan capturas o los SVG.
 - **Datos que pide el registro de software** (Decreto 1360 de 1989, arts. 5 y 6):

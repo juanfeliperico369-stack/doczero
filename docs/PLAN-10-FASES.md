@@ -1,12 +1,12 @@
 # Plan de 10 fases · Biología y Gravedad
 
-**Actualizado el 29 de diciembre de 2026 · juego en la 6.0.1.** El plan cambia: cada fase puede devolver trabajo a las anteriores.
+**Actualizado el 29 de diciembre de 2026 · juego en la 6.0.2.** El plan cambia: cada fase puede devolver trabajo a las anteriores.
 
 | # | Fase | Qué se hizo | Qué falta | Estado |
 |---|---|---|---|---|
 | 1 | Investigación | Juegos de genética, física y matemáticas; estudios de aprendizaje; precio de expansiones ([documento](estrategia/INVESTIGACION-DLC.md)) | Es continua | ✅ Completado |
 | 2 | Desarrollo principal | El Jardín (264 especies con receta) y La Caída (30 problemas con simulación). 20 capítulos, 200 retos, dos cuartos y modo sin fin | — | ✅ Completado |
-| 3 | Accesibilidad | Botones de 44 px, teclas − y + en cada control, sin límite de tiempo, letra grande, sin animaciones y dibujos que no dependen solo del color | Lector de pantalla y pruebas con personas | 🔄 En proceso |
+| 3 | Accesibilidad | Botones de 44 px, teclas − y + en cada control, sin límite de tiempo, letra grande, sin animaciones y dibujos que no dependen solo del color. Todo botón tiene nombre, y cada ventana se anuncia y recibe el foco del teclado | Pruebas con personas que usen lector de pantalla; el laboratorio y la nave son dibujos y aún no se describen | 🔄 En proceso |
 | 4 | Segundo desarrollo | Herencia, terrario, taller de criaturas, herbario, diez objetos nuevos y dos temas de música | — | ✅ Completado |
 | 5 | Errores | 1200 retos resueltos por el programa de pruebas, sin errores. Dos nombres repetidos y un dato falso de la soya corregidos | — | ✅ Completado |
 | 6 | Tercer desarrollo | Diez idiomas completos, con italiano e hindi | Revisión de personas nativas | ✅ Completado |

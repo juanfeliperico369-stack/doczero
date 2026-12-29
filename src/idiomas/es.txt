@@ -1100,6 +1100,7 @@ más
 ¿? nuevo
 Toca sustancias de tus frascos (abajo)
 átomos izq|der:
+Vaciar
 ⚗ Reaccionar
 Tus frascos · toca para añadir · toca un reactivo para quitarlo
 Ruta {}/{}: {}
@@ -1586,7 +1587,6 @@ Alejar
 Centrar
 Deshacer
 Quitar
-Vaciar
 Crear la molécula
 Escuchar en voz alta
 ☾ El Espejo

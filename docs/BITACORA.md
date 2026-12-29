@@ -1,5 +1,11 @@
 # Bitácora de Doc Element
 
+## v6.0.2 — Teclado y lector de pantalla (2026-12-29)
+1. `src/lector.js`: cada ventana se anuncia con su título, recibe el foco, no lo deja salir y lo devuelve al cerrar. Lo de atrás queda quieto.
+2. Nombre para el lienzo del laboratorio y el botón de vaciar del reactor.
+3. No se bloquea nunca la ficha de resultados (`#ov`): al probarlo, tapaba el botón de seguir por un instante. El bot lo atrapó antes de publicar.
+4. **Falta:** describir con palabras el laboratorio y la nave, y probarlo con alguien que use lector de pantalla.
+
 ## v6.0.1 — Sin restos de español (2026-12-29)
 1. En los otros idiomas quedaban en español el reto de las partes de la célula, dos letreros de la defensa y algunas palabras sueltas («premio», «Fórmula», «escucha…»). Son 54 textos nuevos, traducidos a los nueve idiomas: van 7481.
 2. `tools/idiomas-vivo.mjs` ahora juega también ese reto y detecta frases traducidas a medias. Da cero en los nueve.

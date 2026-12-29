@@ -1,6 +1,6 @@
 # Estado actual · 29 de diciembre de 2026
 
-**Versión publicada: 6.0.1.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
+**Versión publicada: 6.0.2.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
 
 ## Qué hay
 
@@ -24,6 +24,8 @@
 | Pantallas en vertical y horizontal; las de italiano e hindi, nuevas en esta versión | ✅ Revisadas por programa; corregido lo que se salía |
 | Ningún texto en español al jugar en otro idioma | ✅ Revisado por programa en los nueve |
 | Luz de cine en una tarjeta gráfica o un teléfono | ⏳ Solo se vio calculada por procesador |
+| Teclado: el foco entra en cada ventana, no se escapa y vuelve | ✅ Revisado en portada, menú y retos |
+| Lector de pantalla con una persona | ⏳ Nadie lo ha probado |
 | Programa de Linux | ✅ Abre y carga |
 | Programas de Windows y Mac | ⏳ Compilados, sin abrir en un equipo |
 | APK en un teléfono real | ⏳ Nadie lo ha hecho |
@@ -31,6 +33,21 @@
 | Traducciones revisadas por personas nativas | ⏳ Ninguna |
 | Origen de los cultivos con una fuente | 🔄 Los cruces y los casos más citados, sí; faltan las selecciones menos conocidas |
 | Cobros y anuncios reales | ⏳ Apagados: faltan tus cuentas |
+
+## Avance por parte
+
+| Parte | Estado |
+|---|---|
+| Juego, historia, expansión y arte | ✅ Completado |
+| Motor de luz | ✅ Completado; falta medirlo en equipos reales |
+| Idiomas | ✅ Completado; falta revisión nativa |
+| Notas de la auditoría | ✅ Las de código; 🔄 las que piden personas o equipos |
+| Web y descargas | ✅ Publicadas |
+| Documentos, tráileres y material de tiendas | ✅ Completado |
+| Cobros y anuncios | 🔄 Preparados y apagados; faltan cuentas |
+| Repositorio privado | ⏳ Lo crea el autor |
+| Tiendas | ⏳ Faltan cuentas, firma y revisión de cada tienda |
+| Pruebas con personas | ⏳ No empezadas |
 
 ## Lo que más pesa ahora
 

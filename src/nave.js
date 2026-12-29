@@ -11,7 +11,7 @@ let PEND = null, INVK = '', HK = '', SEL = 8, BTAB = 'mol', FIND = '';
 /* ---------- tablero ---------- */
 const html = () => `<div id="hub"><canvas id="wcv" tabindex="0" aria-label="La nave Ouroboros vista desde arriba. Muévete con las flechas; tecla E para usar el cuarto."></canvas></div>
 <div id="hubTop"><button class="lvb" data-act="shop" aria-label="Nivel de Doc y ropero"><b id="nLv">1</b><span class="xp"><i id="nXp"></i></span></button><span class="pill" title="Monedas">🪙 <b id="nCo">0</b></span><span class="pill en" title="Energía">⚡ <b id="nEn">0</b></span></div>
-<button id="hubMap" data-act="mapa" aria-label="Abrir el mapa de la nave"><canvas id="mini"></canvas><span id="nRoom">Criogenia</span></button>
+<button id="hubMap" data-act="mapa" aria-label="Abrir el mapa de la nave"><canvas id="mini" aria-hidden="true"></canvas><span id="nRoom">Criogenia</span></button>
 <div id="hubR"><button data-act="tabla" class="hbt" aria-label="Tabla periódica"><i>▦</i><span>Tabla</span></button><button data-act="recetas" class="hbt" aria-label="Recetario"><i>⚒</i><span>Recetas</span></button><button data-act="shop" class="hbt" aria-label="Tienda y ropero"><i>🎁</i><span>Tienda</span></button><button data-act="zoomNav" class="hbt" aria-label="Acercar o alejar la cámara"><i>⌕</i><span>Zoom</span></button><button data-act="menu" class="hbt" aria-label="Menú"><i>☰</i><span>Menú</span></button></div>
 <div id="hubCom"></div><div id="hubTip" hidden></div><div id="hubGo"></div>
 <button id="useB" data-act="useNav" hidden></button><div id="hubInv" hidden></div><div id="hubList" hidden></div>`;
