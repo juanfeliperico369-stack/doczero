@@ -1,5 +1,14 @@
 # Bitácora de Doc Element
 
+## v7.0.0 — El Bucle (2026-12-29)
+Pedido del autor: otra expansión sobre adicciones, resolviendo problemas al estilo *hacking* y aprendiendo a programar.
+1. **Tercer modo, `src/bucle.js`:** lenguaje de bloques propio, 28 clases de reto, 10 capítulos, 100 retos, 10 dilemas, modo sin fin y vista en Python.
+2. **Historia:** un telar acoplado por fuera, Hilo y diez personas que escribieron sus costumbres. Con cuarto, tema de música, dos mascotas, tema, casco y estela.
+3. **Trato del tema:** sin vergüenza, sin cantidades ni ataques reales, y con ayuda en pantalla. Datos y fuentes en `historia/SINOPSIS-EL-BUCLE.md`.
+4. **Idiomas:** 363 textos nuevos en los nueve; van 7844.
+5. **Fallo viejo corregido:** en La Caída, doce explicaciones salían en español en los otros idiomas. `tools/idiomas-vivo.mjs` ahora recorre los tres modos y las habría visto.
+6. Se vende aparte: `--dlc2`. **Falta:** que lo lean un profesional de salud mental y alguien que haya vivido una adicción.
+
 ## v6.0.2 — Teclado y lector de pantalla (2026-12-29)
 1. `src/lector.js`: cada ventana se anuncia con su título, recibe el foco, no lo deja salir y lo devuelve al cerrar. Lo de atrás queda quieto.
 2. Nombre para el lienzo del laboratorio y el botón de vaciar del reactor.

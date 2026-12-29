@@ -3986,6 +3986,18 @@ alcohol
 amina
 anillo
 mostrar m
+El 1 % de {} es {}. El {} % es {}, y quedan {}.
+Quita {} de cada lado: {} · x + {} = {}. Quita {}: {} · x = {}. Entonces x = {}.
+{} ÷ {} = {} segundos.
+Faltan {} metros. {} ÷ {} = {} segundos.
+{} + {} = {}. {} ÷ {} = {} segundos.
+{} × {} = {} newtons.
+{} × {} = {} newtons, más {} del roce: {}.
+{} × {} = {}. {} ÷ {} = {} metros.
+h = v² ÷ (2·g) = {} ÷ {} = {} metros.
+{} × 10 × {} = {} julios. {} ÷ {} = {} segundos.
+✕ mostrar b → ✓ mostrar n
+✕ mientras n < 0: → ✓ mientras n > 0:
 repetir {} veces:
 o bien
 escucha…

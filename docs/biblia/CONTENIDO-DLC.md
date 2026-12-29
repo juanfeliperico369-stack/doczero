@@ -1,4 +1,4 @@
-# Anexo de contenido · Biología y Gravedad
+# Anexo de contenido · Biología y Gravedad, y El Bucle
 
 > Generado con `node tools/historia-dlc.mjs`. No editar a mano.
 
@@ -359,3 +359,40 @@ Cada problema cambia sus números en cada partida. Este es un ejemplo de dificul
 | 10. Lo que nadie ve | La ecuación del cohete | Los gases salen a 3 kilómetros por segundo y necesitas ganar 2,75. ¿Cuántas veces más pesada debe ser la nave llena que vacía? | Tsiolkovsky: ganancia = velocidad de los gases × ln(llena ÷ vacía). ln 2 = 0,69; ln 3 = 1,1; ln 4 = 1,39; ln 5 = 1,61; ln 7 = 1,95. | 2,75 ÷ 3 = 0,92, y e elevado a ese número es 2,5. Llevar combustible cuesta combustible. |
 | 10. Lo que nadie ve | Dos relojes | En la Tierra pasan 10 años mientras tú viajas a 0,8 veces la velocidad de la luz. ¿Cuántos años marca tu reloj? | Relatividad: tu tiempo = tiempo de la Tierra × √(1 − v²), con v en velocidades de la luz. | 1 − 0,64 = 0,36. Su raíz es 0,6. 10 × 0,6 = 6 años. |
 | 10. Lo que nadie ve | La mitad de la mitad | Hay 24 átomos inestables. Cada 7 días se deshace la mitad. ¿Cuántos quedan a los 21 días? | Nadie sabe cuál átomo caerá, pero sí cuántos. El azar, en montón, se vuelve exacto. | Pasan 3 mitades: 24 dividido entre 2 un total de 3 veces da 3. |
+
+## 3. Los retos de El Bucle
+
+También cambian en cada partida. En los de camino hay que escribir el programa; en los de leer, decir qué muestra.
+
+| Capítulo | Reto | Qué pide | Idea | Cuánto cabe |
+|---|---|---|---|---|
+| 1. Una cosa después de otra | Una orden a la vez | Lleva el hilo desde el carrete hasta la puerta. La máquina hace exactamente lo que escribes, en ese orden, y nada más. | Un programa es una lista de órdenes. Izquierda y derecha giran al hilo sin moverlo: mira hacia dónde apunta antes de avanzar. | 9 bloques |
+| 1. Una cosa después de otra | Los anzuelos | Hay anzuelos en el camino, con su carnada brillante. Córtalos antes de pisarlos. | Cortar quita el anzuelo que está justo adelante. Si no hay ninguno, la tijera se traba. El orden importa: cortar y luego avanzar. | 14 bloques |
+| 1. Una cosa después de otra | Quién guarda a quién | Una caja con nombre guarda un número. ¿Qué muestra este programa? | Las líneas se leen de arriba abajo. «b = a» copia el número de ese momento: si a cambia después, b no se entera. | Leer |
+| 2. Una más | Otra vez, pero corta | El camino es largo y hay pocos bloques. Busca el pedazo que se repite y escríbelo una sola vez. | Repetir ejecuta varias veces lo que lleva adentro. Toca el bloque y cambia el número con − y +. | 5 bloques |
+| 2. Una más | Una más | Los anzuelos siguen un ritmo. Encuéntralo y mételo en un solo bucle. | Escribe a mano la primera vuelta. Si la segunda es idéntica, ya tienes lo que va dentro de Repetir. | 7 bloques |
+| 2. Una más | Cuánto suma | «Una partida más» suma minutos. ¿Qué muestra este programa? | Lo que está corrido a la derecha queda dentro del bucle y se repite. Lo demás ocurre una vez. | Leer |
+| 3. Cada vez más | Cada vez más | La caja n empieza en 1. Cada tramo es un paso más largo que el anterior: haz que n crezca dentro del bucle. | «Avanzar n» da tantos pasos como diga la caja. Si sumas 1 a n en cada vuelta, el siguiente tramo sale más largo. | 4 bloques |
+| 3. Cada vez más | Poco a poco | La espiral al revés. Mira cuánto vale n al empezar y haz que cada tramo sea un paso más corto. | El mismo bucle, con la resta en lugar de la suma. El orden importa: primero avanza, después resta. | 4 bloques |
+| 3. Cada vez más | La taza que rinde menos | La caja n es cuánto despierta cada bebida. La caja u, cuántas hacen falta. ¿Qué muestra este programa? | Son dos cajas que cambian a la vez. Haz una tabla: una columna para n, otra para u. | Leer |
+| 4. Tal vez ahora | Nadie sabe dónde | El mismo programa debe servir en las tres redes. Los anzuelos cambian de sitio: no los adivines, pregúntale a la máquina. | «Si hay anzuelo» mira adelante y solo entonces ejecuta lo que lleva adentro. Ponlo antes de cada paso. | 9 bloques |
+| 4. Tal vez ahora | La caja sorpresa | Tienes 100 monedas. Abres 30 cajas a 2 cada una, y 6 traen premio de 8. ¿Con cuánto terminas? | Quien vende las cajas ya hizo esta cuenta. Hazla tú también: lo que sale menos lo que entra. | Leer |
+| 4. Tal vez ahora | Si no | Solo uno de los dos caminos se ejecuta. ¿Qué muestra este programa? | Primero responde la pregunta con sí o no. Después sigue una sola rama y tacha la otra. | Leer |
+| 5. Hasta cuándo | Hasta que se acabe | Los tramos miden distinto en cada red. No cuentes pasos: escribe cuándo hay que parar. | «Mientras haya camino» revisa antes de cada vuelta. Cuando la respuesta es no, sigue con lo que está después. | 8 bloques |
+| 5. Hasta cuándo | La noche larga | No sabes cuánto mide el camino ni dónde están los anzuelos. Una pregunta va dentro de la otra. | Mientras haya camino, pregunta si hay anzuelo. Luego avanza. Tres ideas, tres bloques. | 7 bloques |
+| 5. Hasta cuándo | La condición de salida | Un bucle sin salida no se cansa. ¿Qué muestra este programa? | Haz una vuelta a la vez y vuelve a hacer la pregunta. Fíjate si n se acerca a la salida o se aleja. | Leer |
+| 6. La rutina | Ponerle nombre | Un mismo movimiento aparece varias veces. Escríbelo una vez en la Rutina y llámala desde el programa. | Una función es un pedazo de programa con nombre. Toca el recuadro de la Rutina para escribir adentro. | 9 bloques |
+| 6. La rutina | Cambiar la rutina | El programa principal está cerrado: la señal y la hora no se pueden borrar. Lo único tuyo es lo que haces en medio. | Mira qué hace el programa entre una llamada y otra. La Rutina debe servir igual en todas. | 4 bloques |
+| 6. La rutina | Entra y sale | Una función recibe algo, lo cambia y lo devuelve. ¿Qué muestra este programa? | Empieza por el paréntesis de más adentro. Lo que sale de ahí es lo que entra en el siguiente. | Leer |
+| 7. Lo que falta | La lista | Cada red trae su propia lista de números: lo que mide cada tramo. El mismo programa debe leer las dos. | «Sacar n de la lista» toma el primer número y lo guarda en n. La próxima vez tomará el siguiente. | 4 bloques |
+| 7. Lo que falta | Lo que era necesario | De lo que hay en el carrito, el programa cuenta solo lo que cumple la regla. ¿Qué muestra? | Tacha primero los números que no cumplen. Suma los que quedan. | Leer |
+| 7. Lo que falta | Ordenar de a dos | El programa recorre la lista una sola vez y compara vecinos. ¿Cómo queda? | Empieza por la izquierda. Compara dos, cámbialos si hace falta y avanza un puesto. El más grande viaja hasta el final. | Leer |
+| 8. Volver a caer | Un bloque torcido | Este programa casi funciona. Pruébalo, mira dónde se rompe y cambia solo lo necesario. | Un error no es un fracaso: es un lugar exacto. Toca el bloque torcido, quítalo y pon otro, o cambia su número. | 7 bloques |
+| 8. Volver a caer | La línea que falla | Debe empezar en 9, bajar de a 3 y mostrar el 0 al terminar. ¿En qué línea está el error? | Compara cada línea con lo que el programa debería hacer. Una sola no cumple. | Leer |
+| 8. Volver a caer | Funciona a veces | En una red sale bien y en otra no. Busca el bloque que falla y arréglalo para las tres. | Un error no es un fracaso: es un lugar exacto. Toca el bloque torcido, quítalo y pon otro, o cambia su número. | 7 bloques |
+| 9. El secreto | Escribir la regla | La tabla dice qué debe pasar en cada caso. Ajusta la regla hasta que todos salgan bien. | Con «y también» se necesitan las dos cosas. Con «o bien» basta una. Negar le da la vuelta a la respuesta. | Regla |
+| 9. El secreto | La clave | Arriba, el mensaje cifrado. Abajo, lo que debe decir. Enciende en la clave los puestos que hay que voltear. | Se llama XOR: un 1 en la clave voltea el bit y un 0 lo deja igual. La misma clave que cierra es la que abre. | Clave |
+| 9. El secreto | Escribir la regla | La tabla dice qué debe pasar en cada caso. Ajusta la regla hasta que todos salgan bien. | Con «y también» se necesitan las dos cosas. Con «o bien» basta una. Negar le da la vuelta a la respuesta. | Regla |
+| 10. La puerta | Cualquier red | Tres caminos que no se parecen y un solo programa. No escribas el camino: escribe cómo encontrarlo. | Hasta llegar: avanza y mira a los lados. Si hay camino a la izquierda, gira. Si lo hay a la derecha, también. | 6 bloques |
+| 10. La puerta | Todo junto | Caminos distintos y anzuelos donde nadie avisó. Un programa corto para lo que venga. | Es el programa de «Cualquier red» con una pregunta más al principio: ¿hay anzuelo? | 8 bloques |
+| 10. La puerta | Por mitades | Hay 16 páginas en orden y buscas una. Cada vez abres por el centro y descartas la mitad. ¿Cuántas veces, como mucho? | Se llama búsqueda binaria. Divide a la mitad hasta que quede una y cuenta las veces. | Leer |

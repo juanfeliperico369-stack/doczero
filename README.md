@@ -17,7 +17,7 @@ Lo que construyes es tu arma contra los problemas de la nave.
 | Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ |
 | Android, Windows, Mac, Linux y HTML | https://juanfeliperico369-stack.github.io/doczero/descargas/ |
 
-**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 16 cuartos y 7 tripulantes. Incluye **Biología y Gravedad**: 264 especies con receta y 30 problemas de física y matemáticas. Diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: diez idiomas, dibujo de novela gráfica con luz de cine, modo educativo, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
+**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 17 cuartos y 7 tripulantes. Incluye **Biología y Gravedad**: 264 especies con receta y 30 problemas de física y matemáticas; y **El Bucle**: aprender a programar desarmando costumbres que se volvieron bucles. Diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: diez idiomas, dibujo de novela gráfica con luz de cine, modo educativo, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
 
 ## Para desarrolladores
 

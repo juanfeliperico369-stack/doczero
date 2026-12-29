@@ -38,9 +38,13 @@ Además hay que instalar y probar los complementos de anuncios y compras. **Hoy 
 - Los ingresos se declaran a la DIAN. Habla con un contador antes de cobrar la primera licencia a un colegio, porque te pedirán factura o cuenta de cobro.
 
 **De la edad y los menores**
-- El juego es para **mayores de 13 años**. En el cuestionario de edad contesta que sí hay referencias a drogas, alcohol y violencia de fantasía. La tienda decide el número final.
+- El juego es para **mayores de 13 años**. En el cuestionario de edad contesta que sí hay referencias a drogas, alcohol, tabaco y apuestas, y violencia de fantasía. La tienda decide el número final.
 - El modo educativo quita las drogas (tampoco se pueden crear), El Espejo y los anuncios. Es el que debe usarse en clase.
 - El juego no recoge datos. Si activas anuncios, eso cambia: hay que declararlo en la ficha de Google y actualizar la política de privacidad.
+
+**De El Bucle**
+- Habla de adicciones reales. Antes de venderlo, pídele a un profesional de salud mental y a alguien que haya vivido una adicción que lean `historia/HISTORIA-EL-BUCLE.md`.
+- Se inspira en la idea general de *Hackers*, de Trickster Arts. No uses ese nombre en la publicidad.
 
 **De los derechos**
 - Las ideas y las reglas de juego no se protegen; sí el código, el dibujo, la música, el texto y el nombre.

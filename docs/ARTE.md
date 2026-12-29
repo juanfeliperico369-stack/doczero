@@ -29,6 +29,7 @@ Cada temporada tiene su papel, su trama y su trazo (`src/tinta.js`): unas tiembl
 |---|---|---|
 | El Jardín | Verde petróleo, tierra y hojas; madera con cara | Tierna y paciente |
 | La Caída | Azul noche, latón y papel cuadriculado | Seca y exacta |
+| El Bucle | Petróleo, coral y madera clara; hebras y casillas de tela | Corta y repetida |
 
 ## Las criaturas y las plantas
 

@@ -1,6 +1,6 @@
 # Estado actual · 29 de diciembre de 2026
 
-**Versión publicada: 6.0.2.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
+**Versión publicada: 7.0.0.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
 
 ## Qué hay
 
@@ -9,20 +9,22 @@
 | Historia principal | 100 niveles, 1000 problemas, 10 temporadas, tres epílogos |
 | El Jardín | 264 especies con receta, 10 capítulos, 100 retos, modo sin fin |
 | La Caída | 30 problemas que cambian de números, 10 capítulos, 100 retos, modo sin fin |
-| Nave | 16 cuartos, 7 tripulantes y dos voces nuevas |
-| Música | 20 temas creados por código |
+| El Bucle | 28 clases de reto de programación, 10 capítulos, 100 retos, modo sin fin |
+| Nave | 17 cuartos, 7 tripulantes y tres voces nuevas |
+| Música | 21 temas creados por código |
 | Imagen | Dibujo de tinta con motor de luz propio ([detalle](RENDER.md)) |
-| Idiomas | 10 completos: 7481 textos cada uno |
+| Idiomas | 10 completos: 7844 textos cada uno |
 
 ## Qué se comprobó y qué no
 
 | Prueba | Resultado |
 |---|---|
-| 1000 retos de la historia y 200 de la expansión, resueltos por un programa | ✅ Sin errores |
+| 1000 retos de la historia y 300 de las expansiones, resueltos por un programa | ✅ Sin errores |
 | Seguridad del repositorio y del juego | ✅ 0 problemas, 0 avisos |
 | Página publicada: carga, instala y abre sin conexión | ✅ Correcto |
 | Pantallas en vertical y horizontal; las de italiano e hindi, nuevas en esta versión | ✅ Revisadas por programa; corregido lo que se salía |
 | Ningún texto en español al jugar en otro idioma | ✅ Revisado por programa en los nueve |
+| El Bucle leído por un profesional de salud mental | ⏳ Nadie lo ha hecho |
 | Luz de cine en una tarjeta gráfica o un teléfono | ⏳ Solo se vio calculada por procesador |
 | Teclado: el foco entra en cada ventana, no se escapa y vuelve | ✅ Revisado en portada, menú y retos |
 | Lector de pantalla con una persona | ⏳ Nadie lo ha probado |
@@ -38,7 +40,7 @@
 
 | Parte | Estado |
 |---|---|
-| Juego, historia, expansión y arte | ✅ Completado |
+| Juego, historia, tres modos de expansión y arte | ✅ Completado |
 | Motor de luz | ✅ Completado; falta medirlo en equipos reales |
 | Idiomas | ✅ Completado; falta revisión nativa |
 | Notas de la auditoría | ✅ Las de código; 🔄 las que piden personas o equipos |
@@ -53,4 +55,5 @@
 
 1. **Que alguien lo juegue.** Todo lo demás son suposiciones.
 2. Ver la luz de cine en un teléfono modesto: ahí se sabe si va fluida.
-3. Repetir la auditoría sobre esta versión.
+3. Que un profesional de salud mental lea El Bucle antes de venderlo.
+4. Repetir la auditoría sobre esta versión.

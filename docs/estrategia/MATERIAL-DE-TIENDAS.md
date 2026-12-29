@@ -54,7 +54,7 @@ Doc Element
 
 ### Descripción larga (Google Play, máximo 4000)
 
-**En Steam, Epic, Microsoft Store y GOG quita el bloque «Biología y Gravedad»** de la ficha del juego: allí se vende aparte, y anunciarlo dentro sería engañar.
+**En Steam, Epic, Microsoft Store y GOG quita los bloques «Biología y Gravedad» y «El Bucle»** de la ficha del juego: allí se venden aparte, y anunciarlos dentro sería engañar.
 
 **Español**
 
@@ -79,11 +79,14 @@ Doc Element
 > • Recrea la vida: 264 especies con su receta, de la primera célula al cacao, al perro y a criaturas de otros mundos
 > • Calcula la caída de la nave con problemas que cambian cada vez y se ven en la pantalla
 >
+> EL BUCLE
+> • Aprende a programar desarmando costumbres que se volvieron bucles: órdenes, condiciones, funciones, listas y claves
+>
 > ADEMÁS
 > • 100 niveles y 1000 retos de química, genética y física
 > • Funciona sin internet y no pide datos personales
 > • Modo educativo para la clase
-> • Ocho idiomas: español, inglés, portugués, francés, alemán, ruso, chino y japonés
+> • Diez idiomas: español, inglés, portugués, francés, alemán, italiano, ruso, hindi, chino y japonés
 >
 > La química es real. La nave, los elementos más allá del 118 y lo que vive afuera son ficción, y el juego te dice cuál es cuál.
 >
@@ -112,11 +115,14 @@ Doc Element
 > • Rebuild life: 264 species, each with its recipe, from the first cell to cocoa, dogs and creatures from other worlds
 > • Work out the ship's fall with problems that change every time and play out on screen
 >
+> THE LOOP
+> • Learn to code by taking apart habits that turned into loops: orders, conditions, functions, lists and keys
+>
 > ALSO
 > • 100 levels and 1000 chemistry, genetics and physics challenges
 > • Works offline and asks for no personal data
 > • Educational mode for the classroom
-> • Eight languages: English, Spanish, Portuguese, French, German, Russian, Chinese and Japanese
+> • Ten languages: English, Spanish, Portuguese, French, German, Italian, Russian, Hindi, Chinese and Japanese
 >
 > The chemistry is real. The ship, the elements beyond 118 and what lives outside are fiction, and the game tells you which is which.
 >
@@ -127,6 +133,13 @@ Doc Element
 - **Español:** Dos cuartos que la nave te ocultó. En uno, un árbol te pide rehacer la vida entera, receta por receta. En el otro, una brújula malhumorada sabe hacia dónde caen. 264 especies, 30 problemas que nunca se repiten igual y 20 capítulos.
 - **Inglés:** Two rooms the ship kept from you. In one, a tree asks you to rebuild all of life, recipe by recipe. In the other, a bad-tempered compass knows where you are falling. 264 species, 30 ever-changing problems and 20 chapters.
 - **Capturas:** `11-jardin` y `12-gravedad`. Requiere el juego base.
+
+### Segunda expansión · El Bucle (3 USD)
+- **Nombre:** Doc Element: El Bucle · *Doc Element: The Loop*
+- **Español:** Un módulo viejo se acopla a la nave. Adentro, una voz lleva cuarenta años preguntando lo mismo. Diez personas escribieron sus costumbres como programas; tú aprendes a programar para entenderlas. Diez capítulos, 28 clases de reto que cambian siempre y un modo sin fin. No hace falta saber programar.
+- **Inglés:** An old module docks with the ship. Inside, a voice has been asking the same question for forty years. Ten people wrote their habits down as programs; you learn to code to understand them. Ten chapters, 28 kinds of ever-changing challenge and an endless mode. No coding experience needed.
+- **Advertencia para la ficha:** habla de adicciones (alcohol, nicotina, medicamentos, apuestas y compras) sin mostrar consumo. No es un tratamiento.
+- **Capturas:** `13-bucle`. Requiere el juego base.
 
 ### YouTube
 - **Título en español:** Doc Element · Tráiler oficial
@@ -141,8 +154,8 @@ Doc Element
 | Categoría en Google Play | Juego → Aventura. Etiquetas: puzle, educativo, historia |
 | Público objetivo en Google Play | 13 a 15, 16 a 17 y 18 o más. **No marques edades menores** |
 | Seguridad de los datos | No recoge ni comparte datos. **Cambia si activas anuncios o compras** |
-| Cuestionario de edad | Sí a violencia de fantasía y a referencias a drogas y alcohol. No a sangre, sexo, apuestas y chat |
-| Idiomas en Steam | Marca los ocho en «interfaz» y «subtítulos»; en «audio completo», ninguno. Falta que personas nativas revisen las traducciones |
+| Cuestionario de edad | Sí a violencia de fantasía y a referencias a drogas, alcohol, tabaco y **apuestas** (El Bucle las menciona y hace una cuenta sobre cajas sorpresa; no se apuesta nada). No a sangre, sexo, azar jugable y chat |
+| Idiomas en Steam | Marca los diez en «interfaz» y «subtítulos»; en «audio completo», ninguno. Falta que personas nativas revisen las traducciones |
 | Contenido hecho con IA en Steam | Sí, prehecho. No hay IA funcionando mientras se juega |
 
 Texto para la pregunta de IA en Steam:

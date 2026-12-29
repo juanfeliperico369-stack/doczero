@@ -15,6 +15,7 @@
 | **Marzo a junio** · Demo | Niveles 1 a 10 gratis en Steam e itch.io, y un festival de demos de Steam si las fechas dan | 2.000 listas de deseos |
 | **Junio o julio** · Salida en Steam | 5 USD con 10 a 15 % de descuento la primera semana. Epic y Microsoft Store ese mismo mes; GOG se postula con las primeras reseñas |
 | **Septiembre u octubre** · Expansión en PC | «Biología y Gravedad» a 3 USD, con un paquete de 7 USD. En Google Play y en la web ya viene incluida | 6 de cada 100 compradores la compran | 10 reseñas la primera semana |
+| **Dos meses después** · Segunda expansión en PC | «El Bucle» a 3 USD, **solo si** la leyó un profesional de salud mental. En Google Play y en la web ya viene incluida | Ninguna queja por el trato del tema |
 | **Agosto en adelante** | Anuncios y compras en Play, italiano e hindi, y iPhone si las cuentas dan | Los ingresos cubren los 99 USD de Apple |
 
 ## 2. La semana de salida en Google Play

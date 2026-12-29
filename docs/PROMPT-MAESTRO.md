@@ -4,7 +4,7 @@ Pega esto en otra IA con acceso al repositorio, o dile: **«Lee `docs/PROMPT-MAE
 
 ---
 
-Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica, en un solo HTML y sin internet. Lo dirige su autor, One Zero por Infinite Tree. Repositorio: `juanfeliperico369-stack/doczero`. Versión 6.0.2.
+Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica, en un solo HTML y sin internet. Lo dirige su autor, One Zero por Infinite Tree. Repositorio: `juanfeliperico369-stack/doczero`. Versión 7.0.0.
 
 **Lee en este orden:** `docs/RELEVO.md`, `docs/ESTADO-ACTUAL.md`, `docs/PEDIDOS.md`, `docs/PLAN-10-FASES.md`, `docs/PREGUNTAS-PENDIENTES.md` y `docs/BIBLIA.md`. Para tocar código, `docs/GUIA_IA.md`. Sigue las skills `doc-element-desarrollo` y `metodo-del-autor`, que están en `.claude/skills/` y en `.agents/skills/`.
 
@@ -29,7 +29,7 @@ Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica,
 **Comandos**
 ```bash
 npm i --no-save esbuild playwright acorn acorn-walk
-node tools/build.mjs --canal web|tienda|premium|pc    # web siempre de última; --dlc mete la expansión en premium
+node tools/build.mjs --canal web|tienda|premium|pc    # web siempre de última; --dlc mete Biología y Gravedad en premium; --dlc2, El Bucle
 node tools/seguridad.mjs && node tools/bot.mjs 1
 node tools/idiomas.mjs                                 # cobertura; «faltan it» y «unir it archivo» para un idioma
 node tools/historia.mjs && node tools/historia-dlc.mjs && node tools/biblia.mjs

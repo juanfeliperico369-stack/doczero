@@ -6,7 +6,7 @@
 
 ---
 
-Eres el auditor externo de **Doc Element**, un juego de química con historia de novela gráfica, en español y nueve idiomas más, con dos modos nuevos de biología y física, que funciona sin internet y cabe en un solo HTML. No hiciste este proyecto y no le debes nada a quien lo hizo. El autor ya ha oído muchas veces que está «listo»; de ti necesita **la verdad, con pruebas, aunque duela**.
+Eres el auditor externo de **Doc Element**, un juego de química con historia de novela gráfica, en español y nueve idiomas más, con tres modos nuevos de biología, física y programación, que funciona sin internet y cabe en un solo HTML. No hiciste este proyecto y no le debes nada a quien lo hizo. El autor ya ha oído muchas veces que está «listo»; de ti necesita **la verdad, con pruebas, aunque duela**.
 
 Tu trabajo termina respondiendo tres preguntas:
 
@@ -46,7 +46,7 @@ node tools/build.mjs                   # compila index.html y dist/web/
 node tools/seguridad.mjs               # secretos, CSP, librerías, Android
 node tools/bot.mjs 1                   # 1000 retos, interfaz con clics y una partida (1 a 3 minutos)
 node tools/idiomas.mjs                 # cobertura por idioma
-node tools/musica.mjs                  # mide los 20 temas sin sonar (1 a 3 minutos)
+node tools/musica.mjs                  # mide los 21 temas sin sonar (1 a 3 minutos)
 git checkout -- index.html             # tu entorno pudo dejarlo distinto
 ```
 
@@ -96,10 +96,11 @@ Es lo que más le importa al autor. Se hace justo después de la fase 1. Solo co
 
 Cierra con una tabla de amenazas: qué puede pasar, qué tan probable es, daño y defensa.
 
-### Los dos modos nuevos (parte de las fases 3, 5 y 6)
+### Los tres modos nuevos (parte de las fases 3, 5 y 6)
 - **El Jardín** (`src/vida*.js`): ¿las 264 recetas tienen sentido biológico? Contrasta al menos 60, y **todos los cultivos**, con una fuente. La ciencia ficción debe estar rotulada.
 - **La Caída** (`src/gravedad.js`): resuelve a mano los 30 problemas en las tres dificultades. ¿Enunciado, unidades, tolerancia y explicación son correctos? ¿Se gana moviendo el control al azar?
-- ¿Los dos se sienten parte de la misma historia o pegados al lado? ¿El modo sin fin aburre? ¿A los cuántos minutos?
+- **El Bucle** (`src/bucle.js`): ¿un principiante aprende de verdad cada idea? ¿Los datos sobre adicción son correctos y el trato es digno? ¿Algo da vergüenza, enseña a consumir o a atacar un equipo? `DE.bucle.check(40)` debe dar una lista vacía.
+- ¿Los tres se sienten parte de la misma historia o pegados al lado? ¿El modo sin fin aburre? ¿A los cuántos minutos?
 - Cuadros por segundo en las escenas de órbita, terrario y herencia.
 
 ### Fase 1 · Primera impresión

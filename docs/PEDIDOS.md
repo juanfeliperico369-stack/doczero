@@ -15,10 +15,11 @@
 | Recursos de renderizado sin perder el arte | ✅ | Los 22, uno por uno, en `RENDER.md` |
 | Modo de biología con recetas | ✅ | 264 especies |
 | Modo de matemáticas y física | ✅ | 30 problemas |
-| Contenido sin fin | ✅ | En los dos modos |
+| Modo de programación sobre adicciones, con resolución de problemas al estilo *hacking* | ✅ | El Bucle: 28 clases de reto y 10 capítulos. Falta que lo revise un profesional |
+| Contenido sin fin | ✅ | En los tres modos |
 | Personalización ligada a la historia | ✅ | 10 objetos nuevos |
 | Todo por 5 USD, máximo 100 anuncios, sin anuncio por problema | ✅ | Falta conectar tus cuentas |
-| Expansión separada para tiendas de pago | ✅ | `--canal premium`, y con `--dlc` para incluirla |
+| Expansión separada para tiendas de pago | ✅ | `--canal premium`; `--dlc` y `--dlc2` para incluirlas |
 | Italiano e hindi | ✅ | Sin revisión nativa |
 | Plan de 10 fases | 🔄 | Siete de diez cerradas; las otras piden personas y equipos reales |
 | Documentos de la entrega | ✅ | |
