@@ -24,7 +24,7 @@
 | Pantallas en vertical y horizontal; las de italiano e hindi, nuevas en esta versión | ✅ Revisadas por programa; corregido lo que se salía |
 | Ningún texto en español al jugar en otro idioma | ✅ Revisado por programa en los nueve |
 | Luz de cine en una tarjeta gráfica o un teléfono | ⏳ Solo se vio calculada por procesador |
-| Programa de Linux | 🔄 El de la 5.1 abrió; el de la 6.0 solo se compiló |
+| Programa de Linux | ✅ Abre y carga |
 | Programas de Windows y Mac | ⏳ Compilados, sin abrir en un equipo |
 | APK en un teléfono real | ⏳ Nadie lo ha hecho |
 | Personas ajenas jugando | ⏳ Ninguna |
