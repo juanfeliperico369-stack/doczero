@@ -1,0 +1,16 @@
+// Idiomas en vivo: recorre pantallas, retos, historia y fichas en un idioma y falla si queda español sin traducir.
+// Uso: node tools/idiomas-vivo.mjs en   (después de compilar; un idioma por llamada, unos 30 s)
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const b=await chromium.launch(); const p=await b.newPage({viewport:{width:915,height:412}}); const err=[]; p.on('pageerror',e=>err.push(e.message)); p.on('dialog',d=>{console.log('DIALOGO',d.message());d.dismiss()});
+await p.goto(new URL('../index.html', import.meta.url).href+'?lang='+(process.argv[2]||'en')); await p.waitForSelector('#cover .btn');
+await p.evaluate(()=>{const S=DE.k.S();S.intro=1;S.unl=100;S.cur=12;S.seen.school=1;for(let i=1;i<=118;i++)S.el[DE.SYM[i]]=1;document.querySelector('#cover')?.remove();document.body.classList.remove('oncover')});
+const r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),click=(a,g)=>{const x=document.createElement('button');x.dataset.act=a;if(g!=null)x.dataset.arg=g;document.body.append(x);try{x.click()}catch(e){}x.remove()};
+const acts=[['menu'],['tabla'],['recetas'],['shop'],['shop','theme'],['logros'],['custom'],['mirror'],['espejo'],['guide'],['school'],['daily'],['duel'],['labAbout'],['labBak'],['diagX'],['credits'],['links'],['crew'],['settings','son'],['settings','jue'],['settings','pan'],['settings','idi'],['settings','edu'],['settings','par'],['donate']];
+for(let i=0;i<8;i++)acts.push(['crew',i]);
+for(const [a,g] of acts){click(a,g);await W(60)} DE.k.closeModal&&DE.k.closeModal();
+const tabs=['nave','lab','bt','gen','cul','obs','col','niv','forja','esp','sch','tablero'];for(const t of tabs){click('tab',t);await W(80)}
+for(const L of [...Array(100).keys()].map(i=>i+1)){click('lvl',L);await W(3);for(let i=0;i<10;i+=(L%3?3:1)){click('open',L+','+i);await W(2);if(L%2==i%2||i==9){click('go',L+','+i);await W(2);DE.k.closeModal();for(const q of ['abandon','flee','squit','gnQuit','ogQuit','obQuit','rtQuit'])click(q);await W(2)}}} for(const k of ['intro','ending'].concat([...Array(9).keys()].flatMap(i=>['s'+(i+2)+'i','s'+(i+2)+'e']))){click('story',k);for(let i=0;i<14&&document.querySelector('#story');i++){click('snext');await W(1)}} for(const c of [...Array(90).keys()].map(i=>'@'+DE.SYM[i+1]).concat(Object.keys(DE.DB.comp).slice(0,60))){click('det',c);} click('espejo');await W(50);
+const pn=/^[A-Z]?[a-z]?[₀-₉0-9]*$/;return [...DE.i18n.miss].filter(x=>!pn.test(x)&&!/^[\w()]{1,8}$/.test(x)||/[áéíóúñ]/.test(x))});
+/* solo cuenta lo que tiene una palabra que existe en español y no en las traducciones (lo ya traducido vuelve a pasar por el traductor y no es una falta) */
+import { readFileSync } from 'node:fs'; const d=JSON.parse(readFileSync(new URL('../src/idiomas/'+(process.argv[2]||'en')+'.json',import.meta.url))),pal=a=>new Set(a.join(' ').toLowerCase().match(/[a-záéíóúñü]{3,}/g)),ES=pal(Object.keys(d)),TR=pal(Object.values(d));
+const f=r.filter(x=>(x.toLowerCase().match(/[a-záéíóúñü]{3,}/g)||[]).some(w=>ES.has(w)&&!TR.has(w)));r.length=0;r.push(...f);console.log(r.join('\n')); console.log(process.argv[2]||'en','· sin traducir', r.length, '· errores', err.length, err.slice(0,5)); await b.close(); process.exit(r.length||err.length?1:0);

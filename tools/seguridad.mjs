@@ -41,7 +41,7 @@ for (const f of tracked) {
 OK.push('Sin secretos en el texto de ' + scanned + ' archivos');
 
 /* 3. El código del juego no usa funciones peligrosas ni habla con servidores */
-const SRC = tracked.filter(f => /^src\/[^/]+\.js$/.test(f));
+const SRC = tracked.filter(f => /^src\/(ui\/)?[^/]+\.js$/.test(f));
 for (const f of SRC) {
   const t = rd(f);
   if (/\beval\s*\(|new\s+Function\s*\(|setTimeout\s*\(\s*['"`]/.test(t)) E.push('Código dinámico (eval/Function) en ' + f);

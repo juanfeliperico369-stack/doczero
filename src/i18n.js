@@ -9,7 +9,7 @@
 'use strict';
 window.DE = window.DE || {};
 DE.i18n = (function () {
-const LANGS = [['es', 'Español', 'es-CO'], ['en', 'English', 'en-US'], ['pt', 'Português', 'pt-BR'], ['fr', 'Français', 'fr-FR'], ['de', 'Deutsch', 'de-DE'], ['it', 'Italiano', 'it-IT'], ['ru', 'Русский', 'ru-RU'], ['zh', '简体中文', 'zh-CN'], ['ja', '日本語', 'ja-JP'], ['ko', '한국어', 'ko-KR']];
+const LANGS = [['es', 'Español', 'es-CO'], ['en', 'English', 'en-US'], ['pt', 'Português', 'pt-BR'], ['fr', 'Français', 'fr-FR'], ['de', 'Deutsch', 'de-DE'], ['it', 'Italiano', 'it-IT'], ['hi', 'हिन्दी', 'hi-IN'], ['ru', 'Русский', 'ru-RU'], ['zh', '简体中文', 'zh-CN'], ['ja', '日本語', 'ja-JP'], ['ko', '한국어', 'ko-KR']];
 const KEY = 'docelement.idioma', PACK = window.DE_IDIOMAS || {}, has = l => l === 'es' || !!PACK[l], here = l => !!PACK[l] && !/\.js$/.test(PACK[l]);
 const LIST = LANGS.filter(l => has(l[0]));
 const lang = DE.leng.l !== 'es' && here(DE.leng.l) ? DE.leng.l : 'es'; // si el archivo del idioma no llegó (sin internet la primera vez), en español
@@ -35,10 +35,10 @@ const load = l => inflate(Uint8Array.from(atob(PACK[l]), c => c.charCodeAt(0))).
 const nz = s => s.replace(/\s+/g, ' ').trim();
 if (lang !== 'es') {
   const K0 = load('es'), T = load(lang), E = lang !== 'en' && here('en') && T.includes('') ? load('en') : T; // el inglés solo se abre si falta algo
-  K0.forEach((k, i) => { const v = T[i] || E[i]; if (!v) return; if (k.includes('{}')) { const q = k.split('{}'); PT.push([q[0].slice(0, 3), new RegExp('^' + q.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)').replace(/\(\.\*\?\) de \(\.\*\?\)/g, '(\\d+) de (\\d+)') + '$', 's'), v, q[0].length + q.join('').length]); } else M.set(k, v); });
+  K0.forEach((k, i) => { const v = T[i] || E[i]; if (!v) return; if (k.includes('{}')) { const q = k.split('{}'); PT.push([q[0].slice(0, 3), new RegExp('^' + q.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)').replace(/\(\.\*\?\) de \(\.\*\?\)/g, '(\\d+) de (\\d+[spdf]?)') + '$', 's'), v, q[0].length + q.join('').length]); } else M.set(k, v); });
   PT.sort((a, b) => b[3] - a[3]); // primero las más específicas
 }
-const SUF = /^(ru|zh|ja|ko|de)$/.test(lang);
+const SUF = /^(ru|zh|ja|ko|de|hi|it)$/.test(lang);
 const CJK = /^(zh|ja)$/.test(lang);
 const LET = /[a-záéíóúñü]{2}/i;
 /* traduce un texto; conserva los espacios de los lados */
@@ -50,7 +50,7 @@ function t(s, deep = 0) {
     if (v === undefined && k.length > 3 && k === k.toUpperCase()) { const l = k.toLowerCase(), c = M.get(l[0].toUpperCase() + l.slice(1)) || M.get(l); if (c) v = c.toUpperCase(); } // «CRIOGENIA» por «Criogenia»
     if (v === undefined && deep < 2) { const q = /^([^a-záéíóúñ]{1,3} )(.+)$/i.exec(k), w = q && !/ · /.test(k) ? null : k.split(/(: |, | · )/); // «⚛ Laboratorio», «Ojos: Visor»
       if (!w) { const c = t(q[2], deep + 1); if (c !== q[2]) v = q[1] + c; } else if (w.length > 1 && w.length < 12) { const c = w.map((x, i) => { if (i % 2) return x; let c = t(x, 2); if (c === x) { const d = t('· ' + x, 2); if (d !== '· ' + x) c = d.replace(/^· /, ''); else { const e = /^([^a-záéíóúñ]{1,3} )(.+)$/i.exec(x); if (e) c = e[1] + t(e[2], 2); } } return c; }).join(''); if (c !== k) v = c; }
-      for (let i = k.search(/[.!] /); v === undefined && i > 0; i = k.slice(i + 1).search(/[.!] /) < 0 ? -1 : i + 1 + k.slice(i + 1).search(/[.!] /)) { const A1 = k.slice(0, i + 1), B1 = k.slice(i + 2), a1 = t(A1, 2), b1 = t(B1, 2); if (a1 !== A1 && (b1 !== B1 || k[i] === '!') || out.has(A1) && b1 !== B1) v = a1 + ' ' + b1; } }
+      for (let i = k.search(/[.!。！।] /); v === undefined && i >= 0; i = k.slice(i + 1).search(/[.!。！।] /) < 0 ? -1 : i + 1 + k.slice(i + 1).search(/[.!。！।] /)) { const A1 = k.slice(0, i + 1), B1 = k.slice(i + 2), a1 = t(A1, 2), b1 = t(B1, 2); if (a1 !== A1 && (b1 !== B1 || k[i] === '!') || (out.has(A1) || !LET.test(A1)) && b1 !== B1) v = a1 + ' ' + b1; } }
     if (v === undefined) { if (!deep && !out.has(k)) miss.add(k); v = null; } if (memo.size > 4000) memo.clear(); memo.set(k, v); } }
   if (v == null) return s; if (!deep && out.size < 20000) out.add(nz(v)); return (/^[,.;:!?、。，；：！？)]/.test(v) || CJK && !/^[\w⚡🪙]/.test(v) ? '' : pre) + v + (CJK && !/[\w]$/.test(v) ? '' : post);
 }

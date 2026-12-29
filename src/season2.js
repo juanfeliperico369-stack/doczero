@@ -72,7 +72,7 @@ DIFF.push(
 STORY.s2i = [
   ['eter','sorpresa','DESPUÉS DEL ETERNIO','El Eternio no te hizo inmortal: te hizo consciente. Y la consciencia duele.'],
   ['doc','triste','LA DEUDA QUÍMICA','Me late la cabeza, no duermo y tiemblo. Años de criogenia cobran su precio.'],
-  ['eter','neutral','LOS SIETE DURMIENTES','Hay siete cápsulas más en la bodega. Sus ocupantes despiertan enfermos… y uno trajo algo consigo: la Nebulina.'],
+  ['eter','neutral','LOS SIETE DURMIENTES','Hay siete cápsulas más en la bodega. Quien duerme en ellas está enfermo… y alguien trajo algo consigo: la Nebulina.'],
   ['eter','enojado','LAB ADVISORY','Aquí todo es química real con fines educativos, no consejo médico. Ningún medicamento se toma sin un profesional de la salud.'],
   ['doc','loco','TEMPORADA 2: FÁRMACOS','Medicinas, drogas, antídotos. Si aprendo cómo una molécula cambia el cuerpo y la mente… aprenderé a curar.']
 ];

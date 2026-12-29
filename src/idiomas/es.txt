@@ -162,7 +162,7 @@ El Eternio no te hizo inmortal: te hizo consciente. Y la consciencia duele.
 LA DEUDA QUÍMICA
 Me late la cabeza, no duermo y tiemblo. Años de criogenia cobran su precio.
 LOS SIETE DURMIENTES
-Hay siete cápsulas más en la bodega. Sus ocupantes despiertan enfermos… y uno trajo algo consigo: la Nebulina.
+Hay siete cápsulas más en la bodega. Quien duerme en ellas está enfermo… y alguien trajo algo consigo: la Nebulina.
 LAB ADVISORY
 Aquí todo es química real con fines educativos, no consejo médico. Ningún medicamento se toma sin un profesional de la salud.
 TEMPORADA 2: FÁRMACOS
@@ -210,7 +210,7 @@ Abrí el observatorio del techo. Allí verás los átomos por dentro y la luz de
 TEMPORADA 5: TESIS
 Orbitales, espectros, estrellas, energía, electricidad… y un demonio que no respeta las leyes.
 SEGUNDA LEY
-El demonio cerró su compuerta: para elegir tenía que recordar, y recordar cuesta energía.
+El demonio cerró su compuerta: para seguir eligiendo tenía que borrar su memoria, y borrar cuesta energía.
 TESIS APROBADA
 No dominé la realidad. Aprendí sus reglas, que es casi mejor.
 FASE DIOS
@@ -865,6 +865,8 @@ Ahorro
 Media
 Alta
 Auto baja el detalle si el equipo va lento.
+Luz de cine
+Sombras, reflejos, niebla y cielo con volumen sobre el dibujo. Se apaga sola si el equipo no puede.
 Ahorrar batería
 Dibuja a 30 cuadros por segundo.
 Tinta viva
@@ -1145,7 +1147,8 @@ Solo sobre el mismo líquido o en un tubo vacío con espacio
 Resuelve primero el problema anterior
 Receta posible: {}
 Ecuación: {}
-Fórmula: {}. Cuenta las manos de cada átomo.
+Fórmula: {}.
+Cuenta las manos de cada átomo.
 Necesitas ⚡{}
 Crear
 Reto diario: cinco moléculas, todos los elementos comunes. El reloj corre.
@@ -1178,6 +1181,7 @@ Reintentar ▸
 HÍBR
 Consejo: en la batalla aparecerá el plano de una molécula útil. Constrúyela y pulsa ⚗ LANZAR.
 Nivel {} · Problema {} / 10 · {} · síntesis bajo presión
+Más datos
 Escáner: {}
 Amenaza {} · {} s · drena {} %/s{}
 Durante la batalla construyes moléculas en vivo y las LANZAS (×5 de daño, más si son complejas). Repetir la misma sustancia crea resistencia. Estas cartas son munición preparada: 2 tiros cada una.
@@ -7386,7 +7390,7 @@ Cuando algo se abandona, la vida lo ocupa: es la sucesión ecológica. Primero l
 Barcos hundidos a propósito se han convertido en arrecifes llenos de peces en menos de diez años.
 En la pared de su camarote hay rayas: una por día. Dejó de contar en la 9861. La última raya es más larga, como si hubiera sonreído.
 La panspermia es la idea de que la vida, o sus ingredientes, pueden viajar entre mundos en meteoritos o cometas. En asteroides como Ryugu y Bennu, visitados por sondas, se han encontrado aminoácidos y bases del ADN y el ARN. No está probado que la vida haya viajado; sí, que sus piezas viajan.
-Las esporas de Deinococcus aguantaron tres años fuera de la Estación Espacial Internacional.
+Las bacterias Deinococcus aguantaron tres años fuera de la Estación Espacial Internacional.
 Un Umbrío joven me preguntó qué era yo de él. Busqué la palabra en todos los idiomas. «Abuelo», dijo Duarte, y nadie se rió.
 En 1977 las sondas Voyager salieron con un disco de oro: saludos en 55 idiomas, el sonido de la lluvia, un latido, una canción de cuna. Quizás nadie lo encuentre jamás. Quienes lo hicieron lo sabían, y lo hicieron con el mismo cuidado.
 El latido y las ondas cerebrales del disco son de Ann Druyan, grabados cuando acababa de enamorarse de Carl Sagan.

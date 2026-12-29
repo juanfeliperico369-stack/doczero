@@ -54,7 +54,7 @@ DE.kids = (function () {
   };
   const RX = { R_ETOX: 'Una enzima del hígado convierte el etanol en acetaldehído.', R_ETHER: 'En 1540 Cordus calentó etanol con ácido sulfúrico y obtuvo éter, el primer anestésico.', R_FERM: 'Las levaduras convierten azúcar en burbujas de gas: así sube el pan.', R_VIN: 'Bacterias acéticas convierten el etanol en vinagre.' };
   const STO = {
-    s2i: { 2: ['eter', 'neutral', 'LOS SIETE DURMIENTES', 'Hay siete cápsulas más en la bodega. Sus ocupantes despiertan enfermos… y uno trajo algo consigo: la Nebulina.'],
+    s2i: { 2: ['eter', 'neutral', 'LOS SIETE DURMIENTES', 'Hay siete cápsulas más en la bodega. Quien duerme en ellas está enfermo… y alguien trajo algo consigo: la Nebulina.'],
            4: ['doc', 'loco', 'TEMPORADA 2: FÁRMACOS', 'Medicinas, vitaminas, antídotos. Si aprendo cómo una molécula cambia el cuerpo… aprenderé a curar.'] },
     ending: { 2: ['eter', 'feliz', 'TEMPORADA 2', 'Ya dominas los núcleos. Ahora toca el cuerpo: medicinas, vitaminas y las moléculas que lo cuidan. Niveles 11–20.'] }
   };

@@ -42,7 +42,7 @@ STORY.s5i = [
   ['doc','sorpresa','TEMPORADA 5: TESIS','Orbitales, espectros, estrellas, energía, electricidad… y un demonio que no respeta las leyes.']
 ];
 STORY.s5e = [
-  ['eter','sorpresa','SEGUNDA LEY','El demonio cerró su compuerta: para elegir tenía que recordar, y recordar cuesta energía.'],
+  ['eter','sorpresa','SEGUNDA LEY','El demonio cerró su compuerta: para seguir eligiendo tenía que borrar su memoria, y borrar cuesta energía.'],
   ['doc','feliz','TESIS APROBADA','No dominé la realidad. Aprendí sus reglas, que es casi mejor.'],
   ['eter','neutral','FASE DIOS','Ahora quieres crear especies, elementos y universos. Niveles 51–100… cuidado con lo que deseas, Doc.']
 ];

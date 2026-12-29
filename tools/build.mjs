@@ -15,12 +15,14 @@ const r = p => readFileSync(U(p));
 const CANAL = process.argv.includes('--canal') ? process.argv[process.argv.indexOf('--canal') + 1] : 'web';
 if (!['web', 'tienda', 'premium', 'pc'].includes(CANAL)) throw new Error('Canal desconocido: ' + CANAL);
 let esb = null; try { esb = createRequire(process.env.DEV_MODULES ? process.env.DEV_MODULES + '/x.js' : import.meta.url)('esbuild'); } catch (e) { } if (process.argv.includes('--legible')) esb = null;
+/* ui.js va en partes (src/ui/1-…7-…): se pegan en orden y son un solo script */
+const partes = d => readdirSync(U(d)).filter(f => f.endsWith('.js')).sort().map(f => r(d + '/' + f).toString()).join('');
 const mini = (s, loader) => esb ? esb.transformSync(s, { loader, minify: true, charset: 'utf8', legalComments: 'none', target: 'es2020' }).code : s;
 const data = r('src/data.js').toString().replace("CANAL: 'web'", "CANAL: '" + (CANAL === 'pc' ? 'web' : CANAL) + "'").replace('DLC: true', 'DLC: ' + (CANAL !== 'premium' || process.argv.includes('--dlc')));
 const VERSION = data.match(/VERSION: '([^']+)'/)[1], URL0 = data.match(/URL: '([^']+)'/)[1];
 const NAME = 'Doc Element';
 const css = mini((r('src/style.css').toString() + r('src/arcade.css').toString() + r('src/tinta.css').toString()).replace(/__(TITULOS|TEXTO500|TEXTO800|SIGNOS)__/g, (_, n) => r('src/fonts/' + n.toLowerCase() + '.woff2').toString('base64')), 'css');
-const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'elige.js', 'i18n.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'season6.js', 'season7.js', 'season8.js', 'season9.js', 'season10.js', 'sombra.js', 'engine.js', 'audio.js', 'recetas.js', 'chars.js', 'ship.js', 'figuras.js', 'tinta.js', 'world.js', 'nave.js', 'ajustes.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'retos.js', 'eco.js', 'vida_datos.js', 'vida_arte.js', 'dlc.js', 'vida.js', 'gravedad.js', 'school.js', 'kids.js', 'lab.js', 'test.js'];
+const files = ['vendor/qrcode.min.js', 'vendor/jsQR.min.js', 'elige.js', 'i18n.js', 'data.js', 'season2.js', 'season3.js', 'season4.js', 'season5.js', 'season6.js', 'season7.js', 'season8.js', 'season9.js', 'season10.js', 'sombra.js', 'engine.js', 'audio.js', 'recetas.js', 'chars.js', 'ship.js', 'figuras.js', 'tinta.js', 'luz.js', 'world.js', 'nave.js', 'ajustes.js', 'ui.js', 'online.js', 'genes.js', 'cultivo.js', 'obs.js', 'retos.js', 'eco.js', 'vida_datos.js', 'vida_arte.js', 'dlc.js', 'vida.js', 'gravedad.js', 'school.js', 'kids.js', 'lab.js', 'test.js'];
 /* idiomas: es.txt son las claves; cada idioma va comprimido, alineado línea por línea con ellas (src/i18n.js los abre) */
 const keys = r('src/idiomas/es.txt').toString().split('\n'), z = s => deflateRawSync(Buffer.from(s), { level: 9 }).toString('base64');
 const langs = readdirSync(U('src/idiomas')).filter(f => f.endsWith('.json')).map(f => { const d = JSON.parse(r('src/idiomas/' + f)); return [f.slice(0, -5), z(keys.map(k => d[k] || '').join('\n'))]; });
@@ -29,7 +31,7 @@ const zk = z(keys.join('\n')), packs = 'window.DE_IDIOMAS=' + JSON.stringify(lan
 const sueltos = langs.map(([l, t]) => { const js = `Object.assign(window.DE_IDIOMAS,${JSON.stringify({ es: zk, [l]: t })});\n`; return { l, js, f: l + '-' + createHash('sha256').update(js).digest('hex').slice(0, 12) + '.js' }; });
 const packsWeb = 'window.DE_IDIOMAS=' + JSON.stringify(Object.fromEntries(sueltos.map(q => [q.l, q.f]))) + ';';
 /* las pruebas solo viajan en el canal web, donde corren con ?test */
-const cuerpos = p => [p, ...files.filter(f => f !== 'test.js' || CANAL === 'web').map(f => f === 'data.js' ? mini(data, 'js') : f.startsWith('vendor/') ? r('src/' + f).toString() : mini(r('src/' + f).toString(), 'js'))].map(s => '\n' + s + '\n'), bodies = cuerpos(packs), bodiesWeb = CANAL === 'web' ? cuerpos(packsWeb) : bodies;
+const cuerpos = p => [p, ...files.filter(f => f !== 'test.js' || CANAL === 'web').map(f => f === 'data.js' ? mini(data, 'js') : f.startsWith('vendor/') ? r('src/' + f).toString() : mini(f === 'ui.js' ? partes('src/ui') : r('src/' + f).toString(), 'js'))].map(s => '\n' + s + '\n'), bodies = cuerpos(packs), bodiesWeb = CANAL === 'web' ? cuerpos(packsWeb) : bodies;
 const hash = s => "'sha256-" + createHash('sha256').update(s, 'utf8').digest('base64') + "'";
 const CSP = web => ["default-src 'none'", 'script-src ' + (web && CANAL === 'web' ? "'self' " : '') + (web ? bodiesWeb : bodies).map(hash).join(' '), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:",
   "connect-src 'self'", "media-src 'self' blob:", "worker-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'", "frame-src 'none'"].join('; ');

@@ -7,12 +7,12 @@ import { mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url)), OUT = root + 'dist/tienda/', arg = process.argv.slice(2), li = arg.indexOf('--lang'), LANGS = (li >= 0 ? arg[li + 1] : 'es,en').split(','), want = k => !arg.some(a => /^(arte|capturas|trailer)$/.test(a)) || arg.includes(k), errs = [];
-const b = await chromium.launch(), dir = d => { mkdirSync(OUT + d, { recursive: true }); return OUT + d + '/'; };
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), /* la luz de cine, calculada por el procesador: tarda más, sale igual */ dir = d => { mkdirSync(OUT + d, { recursive: true }); return OUT + d + '/'; };
 
 const open = async (lang, o = {}) => {
   const p = await b.newPage({ viewport: { width: o.w || 960, height: o.h || 540 }, deviceScaleFactor: o.d || 2 }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   if (o.clock) await p.clock.install({ time: new Date('2027-01-15T10:00:00') }); // para el tráiler: el tiempo avanza cuadro a cuadro
-  await p.goto('file://' + root + 'index.html?lang=' + lang); await p.waitForSelector('#cover .btn'); await p.evaluate(() => document.fonts.ready); return p;
+  await p.goto('file://' + root + 'index.html?lang=' + lang); await p.waitForSelector('#cover .btn'); await p.evaluate(() => { DE.k.S().set.cal = 3; DE.luz.reset(); DE.luz.fijar(.42); return document.fonts.ready; }); return p;
 };
 /* partida de muestra: alguien que ya va por el nivel «cur» */
 const save = (p, cur, extra) => p.evaluate(([cur, extra]) => {

@@ -217,7 +217,7 @@ function step(dt) {
 /* ---------- dibujo ---------- */
 function door(x, d) { const L = LOCK[d.id], o = d.o, y = d.y; x.save(); x.beginPath(); x.rect(d.x - 48, y - 66, 96, 74); x.clip(); [-1, 1].forEach(s => { const X = d.x + (s < 0 ? -48 : 0) + s * o * 46; box(x, X, y - 60, 48, 64, 4, L ? '#56607e' : '#dfe6f4', 3.5); box(x, X + (s < 0 ? 33 : 5), y - 40, 10, 24, 3, L ? '#ff5d6e' : ROOMS[d.id].a, 2.5); }); x.restore(); box(x, d.x - 54, y - 74, 108, 14, 5, mix(CW, -.35), 3.5); circ(x, d.x, y - 67, 4.5, L ? '#ff5d6e' : '#5ef2a2', 2); if (L) { box(x, d.x - 17, y - 42, 34, 28, 6, '#f0b435', 3.5); x.beginPath(); x.arc(d.x, y - 43, 10, Math.PI, 0); x.lineWidth = 5; x.strokeStyle = INK; x.stroke(); circ(x, d.x, y - 29, 4, INK, 0); } }
 function draw() {
-  const x = c; Z.live(T); x.setTransform(DPR, 0, 0, DPR, 0, 0); sky(x); const sh = SHAKE > 0 && DE.k.S().set.shk ? SHAKE * 14 : 0; x.translate(VW / 2 + (Math.random() - .5) * sh, VH / 2 + (Math.random() - .5) * sh); x.scale(cam.z, cam.z); x.translate(-cam.x, -cam.y);
+  const x = c, LZ = !plano && DE.luz.nivel() > 0; Z.live(T); x.setTransform(DPR, 0, 0, DPR, 0, 0); if (LZ) x.clearRect(0, 0, VW, VH); else sky(x); const sh = SHAKE > 0 && DE.k.S().set.shk ? SHAKE * 14 : 0; x.translate(VW / 2 + (Math.random() - .5) * sh, VH / 2 + (Math.random() - .5) * sh); x.scale(cam.z, cam.z); x.translate(-cam.x, -cam.y);
   const X0 = cam.x - VW / 2 / cam.z, Y0 = cam.y - VH / 2 / cam.z, X1 = X0 + VW / cam.z, Y1 = Y0 + VH / cam.z, on = (a, b, m) => a > X0 - m && a < X1 + m && b > Y0 - m && b < Y1 + m * 1.6;
   if (X0 < 120) [650, 830].forEach((y, i) => { const f = 1 + Math.sin(T * 30 + i) * .12; glow(x, 30, y, 150, '#47b6ff', .5); poly(x, [[72, y - 52], [-120 * f, y], [72, y + 52]], '#3d8bff', 0); poly(x, [[72, y - 34], [-60 * f, y], [72, y + 34]], '#a5dcd6', 0); poly(x, [[72, y - 16], [-10 * f, y], [72, y + 16]], '#fff', 0); });
   budget = 3; for (let j = Math.max(0, Math.floor(Y0 / CH)); j <= Math.min(3, Math.floor(Y1 / CH)); j++) for (let i = Math.max(0, Math.floor(X0 / CH)); i <= Math.min(7, Math.floor(X1 / CH)); i++) { const q = chunk(i, j); x.drawImage(q.cn, i * CH - 1, j * CH - 1, CH + 2, CH + 2); }
@@ -242,6 +242,14 @@ function draw() {
   const arrow = (wx, wy, col) => { const a = (wx - cam.x) * cam.z + VW / 2, b = (wy - 30 - cam.y) * cam.z + VH / 2; if (a > 30 && a < VW - 30 && b > 40 && b < VH - 40) return; const g = Math.atan2(b - VH / 2, a - VW / 2), R = Math.min(VW / 2 - 60, 230), Q = Math.min(VH / 2 - 60, 170); x.save(); x.translate(VW / 2 + Math.cos(g) * R, VH / 2 + Math.sin(g) * Q); x.rotate(g); poly(x, [[-9, -13], [15, 0], [-9, 13], [-4, 0]], col, 3.5); x.restore(); };
   if (n && !INV) arrow(n.st[0], n.st[1], '#ffd23f'); if (INV) { INV.foes.forEach(f => arrow(f.x, f.y, FOE[f.k].c)); const a = .16 + .1 * Math.sin(T * 5), g = x.createRadialGradient(VW / 2, VH / 2, VH * .35, VW / 2, VH / 2, VW * .62); g.addColorStop(0, 'rgba(255,60,80,0)'); g.addColorStop(1, `rgba(255,60,80,${a})`); x.fillStyle = g; x.fillRect(0, 0, VW, VH); }
   if (stick.on) { x.globalAlpha = .55; circ(x, stick.ox, stick.oy, 52, 'rgba(255,255,255,.12)', 3, '#fff'); circ(x, stick.px, stick.py, 24, '#fff', 0); x.globalAlpha = 1; }
+  if (LZ && !luzNave(on)) { plano = 1; draw(); plano = 0; }
+}
+/* lo que la luz necesita saber del cuadro: quién está de pie y qué alumbra */
+let plano = 0;
+function luzNave(on) {
+  const g = [[me.x, me.y, 24]]; if (eq().pet) g.push([pet.x, pet.y, 14]); CREW().forEach(q => on(q.x, q.y, 100) && g.push([q.x, q.y, 24])); if (INV) INV.foes.forEach(f => on(f.x, f.y, 60) && g.push([f.x, f.y, f.boss ? 40 : 22]));
+  const l = INV ? INV.shots.map(s => [s.x, s.y, s.c, 1.5]) : []; l.push([me.x, me.y - 30, '#ffd9a0', .34]); ORBS.forEach(o => T >= o.w && on(o.x, o.y, 60) && l.push([o.x, o.y - 14, o.c, .7]));
+  return DE.luz.nave(cv, { W, H, WALL, FLOORS, PROPS, ROOMS, sprite, mix }, { cx: cam.x, cy: cam.y, z: cam.z, dpr: DPR, T, gente: g, luces: l, rojo: !!INV });
 }
 /* minimapa: colores y letrero de cada cuarto; sirve también de mapa grande */
 function drawMini(cn, big) {
@@ -255,7 +263,7 @@ function size() { if (!cv) return; const r = cv.parentNode.getBoundingClientRect
 let first = 1;
 DE.world = {
   ROOMS, AMMO, HULLS, TRAIL, IDS,
-  mount(el, a) { cv = el; c = cv.getContext('2d', { alpha: false }); acts = a; bind(); size(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flush); },
+  mount(el, a) { cv = el; c = cv.getContext('2d'); acts = a; bind(); size(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flush); },
   set(vm) { VM = vm; LOCK = vm.locks || {}; }, flush, size, go, use, walk, ammo, shoot, zoomNext, setZoom, defend, endInv, burst, me, cam,
   fire: v => { fire = v; }, inv: () => INV, near: () => NEAR, room: () => roomAt(me.x, me.y), path, free, tele: id => { const s = ROOMS[id].st; me.x = s[0]; me.y = s[1]; cam.x = me.x; cam.y = me.y; me.path = null; me.then = null; }, step, drawMini,
   frame(dt) { if (!cv || !document.body.classList.contains('hub')) return; size(); if (running()) step(dt); else { keys.clear(); fire = false; } if (document.getElementById('story')) return; if (document.getElementById('cover')) { T += dt; draw(); return; } draw(); mt -= dt; const m = document.getElementById('mini'); if (mt <= 0 && m) { mt = .12; drawMini(m); } }
