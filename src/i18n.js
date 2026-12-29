@@ -66,5 +66,5 @@ function node(n) {
 }
 if (lang !== 'es') { document.documentElement.lang = LANGS.find(l => l[0] === lang)[2]; document.documentElement.classList.add('l-' + lang); new MutationObserver(ms => ms.forEach(m => { if (m.type === 'childList') m.addedNodes.forEach(node); else if (m.type === 'characterData') node(m.target); else { const s = m.target.getAttribute(m.attributeName), v = s && t(s); if (v && v !== s && done.get(m.target) !== v) { done.set(m.target, v); m.target.setAttribute(m.attributeName, v); } } })).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATT }); }
 function change(l) { if (!has(l) || l === lang) return; try { localStorage.setItem(KEY, l); } catch (e) { } DE.k.save(true); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); }
-return { LANGS: LIST, lang, speech: LANGS.find(l => l[0] === lang)[2], t, data, change, miss, get size() { return M.size + PT.length; } };
+return { LANGS: LIST, lang, speech: LANGS.find(l => l[0] === lang)[2], t, data, change, miss, out, get size() { return M.size + PT.length; } };
 })();

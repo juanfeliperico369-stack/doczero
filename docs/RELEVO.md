@@ -1,4 +1,4 @@
-# Reporte de relevo · Doc Element 6.0.0
+# Reporte de relevo · Doc Element 6.0.1
 
 **Para la persona o la IA que continúe el proyecto** · 28 de diciembre de 2026
 
@@ -55,7 +55,7 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 | Ediciones | Una sola. Canales `web`, `pc`, `tienda` y `premium` (Biblia §11) |
 | Pruebas | `node tools/bot.mjs 1`: 1000/1000 y 200/200, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/`; descargas en `…/descargas/`; `…/lab/` redirige |
-| Android | APK 6.0.0 con firma de prueba. **No se ha probado en un teléfono físico** |
+| Android | APK 6.0.1 con firma de prueba. **No se ha probado en un teléfono físico** |
 | PC | Zip de Windows, Mac y Linux (`tools/pc.mjs`). Linux abre y carga; **Windows y Mac no se han probado en un equipo real**. Sin firma comercial |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |

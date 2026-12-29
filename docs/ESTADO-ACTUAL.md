@@ -1,6 +1,6 @@
 # Estado actual · 29 de diciembre de 2026
 
-**Versión publicada: 6.0.0.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
+**Versión publicada: 6.0.1.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
 
 ## Qué hay
 
@@ -12,7 +12,7 @@
 | Nave | 16 cuartos, 7 tripulantes y dos voces nuevas |
 | Música | 20 temas creados por código |
 | Imagen | Dibujo de tinta con motor de luz propio ([detalle](RENDER.md)) |
-| Idiomas | 10 completos: 7427 textos cada uno |
+| Idiomas | 10 completos: 7481 textos cada uno |
 
 ## Qué se comprobó y qué no
 

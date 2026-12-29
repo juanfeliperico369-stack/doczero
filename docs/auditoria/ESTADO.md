@@ -46,7 +46,7 @@
 | C‑03 | Partida editable | Aceptado: sin servidor es normal |
 | C‑08 | Créditos de letras | ✅ Corregidos |
 | C‑09 | Pruebas dentro del juego | ✅ Fuera de tiendas y PC |
-| C‑10, I‑03 | Pruebas ciegas a energías y textos | ✅ Tabla de energías y `tools/idiomas-vivo.mjs`, que falla si queda español en pantalla. Encontró 30 textos y se corrigieron |
+| C‑10, I‑03 | Pruebas ciegas a energías y textos | ✅ Tabla de energías y `tools/idiomas-vivo.mjs`, que falla si queda español en pantalla. Encontró unos 80 textos y se corrigieron |
 | C‑11 | Números sin redondear | ✅ Corregido |
 | R‑01, R‑02 | Peso y arranque | ✅ Cada quien baja solo su idioma |
 | R‑03 | Medir en un teléfono barato | ⏳ Necesita un teléfono |

@@ -1,6 +1,6 @@
 # Plan de 10 fases · Biología y Gravedad
 
-**Actualizado el 29 de diciembre de 2026 · juego en la 6.0.0.** El plan cambia: cada fase puede devolver trabajo a las anteriores.
+**Actualizado el 29 de diciembre de 2026 · juego en la 6.0.1.** El plan cambia: cada fase puede devolver trabajo a las anteriores.
 
 | # | Fase | Qué se hizo | Qué falta | Estado |
 |---|---|---|---|---|

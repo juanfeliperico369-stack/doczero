@@ -1147,8 +1147,8 @@ Solo sobre el mismo líquido o en un tubo vacío con espacio
 Resuelve primero el problema anterior
 Receta posible: {}
 Ecuación: {}
-Fórmula: {}.
 Cuenta las manos de cada átomo.
+Fórmula: {}.
 Necesitas ⚡{}
 Crear
 Reto diario: cinco moléculas, todos los elementos comunes. El reloj corre.
@@ -3635,6 +3635,9 @@ haluro
 alcohol
 amina
 anillo
+escucha…
+repite: {}
+premio: {}
 Iniciar ▸
 en la bandeja: irá a la pieza punteada que brilla.
 Preparar mazo ▸
@@ -3674,6 +3677,60 @@ Alanina
 Glicina
 Doc
 Ouroboros
+Membrana
+la piel de la célula: decide qué entra y qué sale
+¿Qué parte decide qué entra y qué sale?
+Pared celular
+una armadura rígida por fuera de la membrana
+¿Cuál es la armadura rígida de afuera?
+el manual de instrucciones, suelto y sin núcleo
+¿Dónde están las instrucciones?
+Plásmido
+un anillo pequeño de ADN que las bacterias se pasan entre sí
+¿Cuál es el anillito de ADN que se comparten?
+Ribosomas
+las fábricas de proteínas
+¿Quién fabrica las proteínas?
+Flagelo
+una cola que gira como hélice para nadar
+¿Con qué nada?
+la caja fuerte que guarda el ADN
+¿Dónde se guarda el ADN?
+Mitocondria
+la central de energía: quema azúcar con oxígeno
+¿Quién produce la energía?
+Aparato de Golgi
+el correo: empaqueta y envía las proteínas
+¿Quién empaqueta y envía las proteínas?
+Lisosoma
+el centro de reciclaje: digiere lo que sobra
+¿Quién recicla la basura?
+Cloroplasto
+el panel solar: fabrica azúcar con luz
+Vacuola
+el tanque de agua y reservas
+¿Cuál es el tanque de agua?
+Cápside
+la caja de proteínas que protege sus genes
+¿Cuál es la caja que protege sus genes?
+Espículas
+las llaves con las que se pega a una célula
+¿Con qué se pega a la célula?
+Material genético
+ADN o ARN: solo instrucciones para copiarse
+Envoltura
+una capa de grasa: el jabón la rompe
+¿Qué parte rompe el jabón?
+un brote: así se reproduce la levadura
+¿Por dónde se reproduce?
+Célula animal
+Célula vegetal
+Virus
+Levadura (hongo)
+Ácido + base → sal + agua
+Base + ácido → sal + agua
+El reductor le entrega electrones
+El oxidante le quita electrones
 LA IDEA
 Los átomos son piezas con MANOS (los puntos rosados). Cada mano se une a la mano de otro átomo. Una molécula es estable cuando no queda ninguna mano libre. Con eso resuelves 100 problemas del universo.
 Toca un átomo de la bandeja: aparece en el plano punteado y se une solo a sus vecinos. Para unir dos átomos: arrástralo sobre otro, o toca uno y luego el otro. Toca un ENLACE para hacerlo doble o triple (y una vez más para borrarlo). ⚡H llena las manos libres con hidrógeno. ⚗ CREAR identifica tu molécula.
@@ -4399,7 +4456,6 @@ Del más pequeño al más grande
 Átomo
 Molécula de agua
 Proteína
-Virus
 Glóbulo rojo
 Grano de arena
 ¿Qué tan pequeño?
@@ -4409,7 +4465,6 @@ Las seis partes de una bacteria.
 Agua contaminada
 El tanque de agua se llenó de bacterias.
 Bacterias en el agua · turbidez
-Célula animal
 Tus células guardan el ADN en un núcleo.
 Ácido pirúvico
 Tres carbonos: un metilo, un C=O y un ácido –COOH.
@@ -4566,7 +4621,6 @@ El micelio
 Una red de hilos de hongo se extiende por los ductos.
 Micelio en los ductos · esporas
 Suelta esporas
-Célula vegetal
 Tiene pared, un gran tanque de agua y paneles solares.
 6 CO₂ + 6 H₂O → glucosa + 6 O₂. Balancea.
 Fructosa

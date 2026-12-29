@@ -1,5 +1,10 @@
 # Bitácora de Doc Element
 
+## v6.0.1 — Sin restos de español (2026-12-29)
+1. En los otros idiomas quedaban en español el reto de las partes de la célula, dos letreros de la defensa y algunas palabras sueltas («premio», «Fórmula», «escucha…»). Son 54 textos nuevos, traducidos a los nueve idiomas: van 7481.
+2. `tools/idiomas-vivo.mjs` ahora juega también ese reto y detecta frases traducidas a medias. Da cero en los nueve.
+3. **Ojo:** después de `unir`, corre `node tools/idiomas.mjs` sin argumentos antes de compilar. Es lo que actualiza las claves.
+
 ## v6.0.0 — Luz de cine (2026-12-29)
 Pedido del autor: aplicar los recursos de renderizado sin perder el arte, aplicar la auditoría y dejar la versión definitiva.
 1. **Motor de luz propio** (`src/luz.js`): los 22 recursos pedidos, uno por uno, en `docs/RENDER.md`. El dibujo de tinta queda debajo; si el equipo no puede, se apaga solo.
