@@ -79,6 +79,9 @@
 | `2903889` | 2026-12-29 11:32:33 | El Bucle en los diez idiomas, con la corrección de la lista |
 | `645902e` | 2026-12-29 11:45:52 | 7.0.0: El Bucle, documentos, tienda y doce frases de La Caída sin traducir |
 | `24fffe0` | 2026-12-29 11:53:00 | 7.0.0: página reducida y freno para no publicar sin reducir |
+| `402eadb` | 2026-12-29 11:53:47 | Evidencias de la 7.0.0 |
+| `a4f2923` | 2026-12-29 12:30:05 | Tienda: El Bucle se ve en la captura y en el tráiler |
+| `85a63a7` | 2026-12-29 17:45:34 | Doc Element 7.1.0: expansiones más completas |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -122,13 +125,13 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-v7.0.0-Linux.zip | 103906 KB | `d7217c1383ee1284d1c49804538325b9133495c8e4e9bb850e73553dd8280a33` |
-| DocElement-v7.0.0-Mac-Apple.zip | 112325 KB | `bfde1dceec47a5dfc586a2ae8739865303ab1653030d4893f674193827cfc5d9` |
-| DocElement-v7.0.0-Mac-Intel.zip | 114074 KB | `4e9ec3cd82ad4259619a64fef33cf8b3ff310830bd2887b7ff986fe3d19e51e2` |
-| DocElement-v7.0.0-Windows.zip | 114429 KB | `5b08bd5ddb26c7b9987e21d4a278b18d077a64bce0c19971ddcabb16cb44f993` |
-| DocElement-v7.0.0-debug.apk | 8521 KB | `e91e7560d896407a76f4f8129936dffcb7dd3b66606ee80fc121b39e51d335d8` |
-| DocElement-web-v7.0.0-debug.apk | 9564 KB | `f686904e9862744c789cc05044306fbe423335267f705532a76d5b42de7f96f9` |
-| DocElement.html | 3017 KB | `0e7b2fc73015f52f856dd2db17bf0424691a7703213094729f268633a326f8af` |
+| DocElement-v7.1.0-Linux.zip | 103993 KB | `a739c924705dd6f108532dffc9058a038cc55032b4a7bca07f939dc15e7d695f` |
+| DocElement-v7.1.0-Mac-Apple.zip | 112412 KB | `726b606a8da3b1db2dc658de6aef816c06d3226895bc33d737db12b1e65d8da9` |
+| DocElement-v7.1.0-Mac-Intel.zip | 114161 KB | `f3a076c1ac83eab353b1b666c426e3183dc9a817c29bb653efd676650c130207` |
+| DocElement-v7.1.0-Windows.zip | 114516 KB | `57f120389e71aac0fce693c73867661c420d7267b5fae18ee00acc096178ce0d` |
+| DocElement-v7.1.0-debug.apk | 8611 KB | `5fa2a712957c8fc34a79cb374d23dc197144e0e4b31d844cc4867ae634af625c` |
+| DocElement-web-v7.1.0-debug.apk | 9704 KB | `30f735a24f65a6f3214d968823ef240e4970ccce7e2a5f8cccf9ba4f2587297a` |
+| DocElement.html | 3157 KB | `8a57b5d54f96d82e0285aa9e7348fa4d2fcabd49e593a1974e0893a0f039cf9d` |
 
 ## 4. Certificados de firma de los APK
 
