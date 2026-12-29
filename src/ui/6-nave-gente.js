@@ -48,7 +48,9 @@ const ACH = [
   ['jardinero', '♣', 'Quien riega', 'Termina El Jardín.', () => DE.dlc.done('v', 10)],
   ['calculo', '∠', 'Cuentas claras', 'Consigue 100 estrellas en La Caída.', () => DE.dlc.stars('g') >= 100, () => [DE.dlc.stars('g'), 100]],
   ['orbita', '⊕', 'Caer sin chocar', 'Termina La Caída.', () => DE.dlc.done('g', 10)],
-  ['sinfin', '∞', 'Un poco más', 'Llega a 20 aciertos seguidos en un modo sin fin.', () => Math.max(DE.dlc.st('v').b, DE.dlc.st('g').b) >= 20, () => [Math.max(DE.dlc.st('v').b, DE.dlc.st('g').b), 20]]]),
+  ['puerta', '⇥', 'La puerta', 'Termina El Bucle.', () => DE.dlc.done('h', 10)],
+  ['programa', '⚙', 'Primero piensa, después corre', 'Consigue 100 estrellas en El Bucle.', () => DE.dlc.stars('h') >= 100, () => [DE.dlc.stars('h'), 100]],
+  ['sinfin', '∞', 'Un poco más', 'Llega a 20 aciertos seguidos en un modo sin fin.', () => SF() >= 20, () => [SF(), 20]]]),
   ['ente', '◉', 'Ente de la Creación', 'Llega al rango máximo.', () => rankN() >= 4]
 ];
 const orbDone = () => LEVELS.reduce((a, l) => a + l.P.filter((p, i) => p.k === 'e' && p.mode === 'orb' && S.prog[D.pk(l.n, i)]).length, 0);
@@ -75,7 +77,8 @@ const VOZ = {
 };
 const ROOM_OF = { m: 'lab', p: 'lab', r: 'react', f: 'forge', s: 'destil', g: 'gen', o: 'cult', b: 'puente', e: 'obs', v: 'puente', n: 'puente' };
 const TYPED = ['destil', 'gen', 'cult', 'obs'], roomOfP = p => p.room || (p.k === 'd' ? { quiz: 'eter', sim: 'antena', dil: 'camarote' }[p.mode] : ROOM_OF[p.k]) || 'lab';
-const ENTER = { lab: () => { setTab('lab'); setMode('mol'); }, react: () => { setTab('lab'); setMode('react'); }, forge: () => { setTab('lab'); setMode('forge'); }, bodega: () => setTab('fr'), puente: () => DE.nave.bridge(), tx: () => setTab('tx'), eter: () => DE.nave.eterSheet(), cryo: () => cryoSheet(), antena: () => antenaSheet(), camarote: () => DE.eco.sheet(), jardin: () => DE.dlc.home('v'), grav: () => DE.dlc.home('g') };
+const SF = () => Math.max(...['v', 'g', 'h'].map(m => DE.dlc.st(m).b || 0));
+const ENTER = { lab: () => { setTab('lab'); setMode('mol'); }, react: () => { setTab('lab'); setMode('react'); }, forge: () => { setTab('lab'); setMode('forge'); }, bodega: () => setTab('fr'), puente: () => DE.nave.bridge(), tx: () => setTab('tx'), eter: () => DE.nave.eterSheet(), cryo: () => cryoSheet(), antena: () => antenaSheet(), camarote: () => DE.eco.sheet(), jardin: () => DE.dlc.home('v'), grav: () => DE.dlc.home('g'), telar: () => DE.dlc.home('h') };
 const ROOM_INFO = { lab: 'Arrastra átomos al centro y únelos por sus manos. Cuando ninguna mano quede libre, pulsa CREAR.', react: 'Mezcla sustancias de tus frascos y balancea la receta: los átomos de los dos lados deben ser iguales.', forge: 'Une núcleos en el acelerador: los protones (Z) dicen qué elemento sale. Así nacen los elementos nuevos.', destil: 'Separa líquidos: vierte capa por capa hasta dejar un solo color por tubo.', gen: 'El ADN se escribe con A, T, G y C. Aquí lo copias, lo traduces y lo reparas.', cult: 'Estudia seres vivos sin tocarlos: partes de la célula, microbios, defensas y brotes.', obs: 'El techo de cristal de la nave: aquí ves los átomos por dentro (orbitales) y la luz de las estrellas (espectros).', camarote: 'Tu cuarto. Aquí te cambias, eliges mascota, pintas la nave y piensas con calma.', puente: 'Aquí se pilota la nave, se eligen misiones y se organiza la defensa.', bodega: 'Todo lo que has creado: elementos, compuestos, polímeros e híbridos.', tx: 'Los guiones de video que narra Doc, uno por nivel.', eter: 'La mente de la nave: guía, ajustes, créditos y más.', cryo: 'Aquí despertaste. Los demás durmientes siguen en sus cápsulas. En el espejo de tu cápsula puedes cambiar tu aspecto.', antena: 'Reto diario y duelos con amigos por LAN o Bluetooth.' };
 /* cada cuarto se abre en el nivel de la historia que lo usa por primera vez */
 const OPENAT = {}; ['forge', 'react', 'destil', 'gen', 'cult', 'obs', 'puente'].forEach(r => { const l = LEVELS.find(l => l.P.some(p => roomOfP(p) === r)); OPENAT[r] = l ? l.n : 1; }); OPENAT.tx = 2; OPENAT.antena = 2;

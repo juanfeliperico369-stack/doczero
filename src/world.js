@@ -26,7 +26,8 @@ const ROOMS = {
   cult: { r: [2010, 970, 320, 300], f: '#4f6b43', w: '#79b062', a: '#b6f25c', st: [2170, 1140], door: 2170 },
   camarote: { r: [2400, 970, 270, 270], f: '#8a5b43', w: '#cb966b', a: '#ffd9a0', st: [2500, 1120], door: 2460 },
   jardin: { r: [2600, 200, 420, 280], f: '#4a6b3a', w: '#6fae7a', a: '#8ce08a', st: [2790, 400], hall: [2760, 470, 96, 100] },
-  grav: { r: [2740, 1030, 340, 270], f: '#3b3560', w: '#7a6ac0', a: '#ffc75a', st: [2908, 1180], hall: [2860, 930, 96, 110] }
+  grav: { r: [2740, 1030, 340, 270], f: '#3b3560', w: '#7a6ac0', a: '#ffc75a', st: [2908, 1180], hall: [2860, 930, 96, 110] },
+  telar: { r: [52, 1010, 226, 236], f: '#4b3350', w: '#a5606a', a: '#ff9a7a', st: [165, 1178], hall: [196, 870, 76, 150] }
 };
 const IDS = Object.keys(ROOMS), COR = [540, 690, 1980, 120], CF = '#77819d', CW = '#a3aecb';
 const HALL = [[COR, CF, CW], [[480, 700, 60, 100], CF, CW], [[2520, 700, 60, 100], CF, CW]];
@@ -49,6 +50,7 @@ const PROPS = [
   ['planta', 2024, 1050], ['planta', 2196, 1050, { k: 1 }], ['domo', 2028, 1230], ['planta', 2200, 1254, { k: 3 }],
   ['ceiba', 2740, 330], ['planta', 2620, 270], ['planta', 2900, 270, { k: 2 }], ['planta', 2620, 460, { k: 3 }], ['maceta', 2975, 330], ['maceta', 2975, 460],
   ['brujula', 2862, 1130], ['mapa', 2756, 1090], ['consola', 2752, 1284, { c: '#5a4f94', a: '#ffc75a' }], ['consola', 2965, 1284, { c: '#5a4f94', a: '#7af0ff' }], ['cajas', 3010, 1090, { t: '10' }],
+  ['telar', 58, 1118], ['consola', 62, 1236, { c: '#7a4a5a', a: '#ff9a7a' }], ['cajas', 226, 1236, { t: 'n+1' }],
   ['cama', 2412, 1226], ['ropero', 2562, 1004], ['maceta', 2628, 1226], ['maceta', 2408, 1006],
   ['maceta', 700, 716], ['maceta', 1660, 716], ['cajas', 2330, 806, { t: 'N₂' }], ['maceta', 1110, 806]
 ].map(([t, x, y, p]) => ({ t, x, y, p: p || {}, m: P[t] }));
@@ -90,12 +92,13 @@ function sky(x) {
   SKY.forEach(s => { const X1 = ((s[0] * VW * 1.2 - T * 14 * s[3] - cam.x * cam.z * s[3] * .3) % (VW + 20) + VW + 20) % (VW + 20) - 10, Y1 = ((s[1] * VH - cam.y * cam.z * s[3] * .3) % VH + VH) % VH; x.globalAlpha = s[4] > .85 ? .5 + .5 * Math.sin(T * 3 + s[0] * 40) : .75; x.fillStyle = s[4] > .7 ? '#a8e6ff' : s[4] < .12 ? '#ffc9a0' : '#fff'; x.fillRect(X1, Y1, s[2], s[2]); }); x.globalAlpha = 1;
 }
 /* ---------- nave fija (en caché por cuadros) ---------- */
-const HULLS = { titan: ['#8fa0c4', '#5d6c94', '#f0b435'], coral: ['#ff8b74', '#c2503f', '#fff0d8'], selva: ['#6fc08a', '#3d7f5a', '#ffe14f'], noche: ['#4a4f86', '#2b2f5a', '#47e0ff'], cafe: ['#c99a6b', '#8a5f3c', '#fff3dc'], oro: ['#ffd564', '#c98f1c', '#e24f5f'], eterna: ['#eef3ff', '#a9b6dc', '#b388ff'], corteza: ['#a87c55', '#6a4a30', '#7ac95a'], nadir: ['#6a5ab0', '#3a2f70', '#7af0ff'] };
+const HULLS = { titan: ['#8fa0c4', '#5d6c94', '#f0b435'], coral: ['#ff8b74', '#c2503f', '#fff0d8'], selva: ['#6fc08a', '#3d7f5a', '#ffe14f'], noche: ['#4a4f86', '#2b2f5a', '#47e0ff'], cafe: ['#c99a6b', '#8a5f3c', '#fff3dc'], oro: ['#ffd564', '#c98f1c', '#e24f5f'], eterna: ['#eef3ff', '#a9b6dc', '#b388ff'], corteza: ['#a87c55', '#6a4a30', '#7ac95a'], nadir: ['#6a5ab0', '#3a2f70', '#7af0ff'], remiendo: ['#d98a72', '#8a4a4a', '#ffe0a8'] };
 function hullPath(x, k) { x.beginPath(); x.moveTo(170 - k, 580 - k); x.quadraticCurveTo(180, 170 - k, 330, 140 - k); x.lineTo(2440, 140 - k); x.quadraticCurveTo(2500, 88 - k, 2600, 86 - k); x.lineTo(2990, 86 - k); x.quadraticCurveTo(3100 + k, 100 - k, 3108 + k, 330); x.quadraticCurveTo(3120 + k, 470, 3190 + k, 750); x.quadraticCurveTo(3150 + k, 960, 3150 + k, 1100); x.lineTo(3146 + k, 1290); x.quadraticCurveTo(3130 + k, 1384 + k, 3030, 1386 + k); x.lineTo(2740, 1386 + k); x.quadraticCurveTo(2660, 1380 + k, 2600, 1345 + k); x.lineTo(330, 1350 + k); x.quadraticCurveTo(180, 1330 + k, 170 - k, 920 + k); x.closePath(); }
 function drawStatic(x, X, Y, Wd, Hd) {
   const vis = r => r[0] - 90 < X + Wd && r[0] + r[2] + 90 > X && r[1] - 150 < Y + Hd && r[1] + r[3] + 90 > Y, h = HULLS[eq().hull] || HULLS.titan;
   [[70, 620], [70, 800]].forEach(([a, b]) => { poly(x, [[a + 110, b - 20], [a, b - 46], [a, b + 106], [a + 110, b + 80]], '#5b6688', 6); poly(x, [[a + 28, b - 38], [a + 48, b - 34], [a + 48, b + 94], [a + 28, b + 98]], h[2], 4); });
   [[1, 150], [-1, 1342]].forEach(([s, b]) => { poly(x, [[420, b], [560, b - 92 * s], [980, b - 92 * s], [1150, b]], h[1], 7); poly(x, [[600, b - 74 * s], [940, b - 74 * s], [985, b - 50 * s], [565, b - 50 * s]], h[2], 4); });
+  box(x, 20, 900, 300, 384, 34, h[1], 9); line(x, [[34, 960], [34, 1230]], h[2], 8); [930, 1262].forEach(b => circ(x, 48, b, 5, h[2], 2.5)); // el Telar va acoplado por fuera
   hullPath(x, 0); F.fs(x, h[0], 9); x.save(); hullPath(x, 0); x.clip();
   x.fillStyle = h[1]; x.fillRect(0, 1290, 3300, 90); x.globalAlpha = .4; x.fillStyle = '#fff'; x.fillRect(150, 140, 2400, 14); x.globalAlpha = .5; x.strokeStyle = h[1]; x.lineWidth = 3; for (let i = 260; i < 3200; i += 230) { x.beginPath(); x.moveTo(i, 100); x.lineTo(i, 1400); x.stroke(); } x.globalAlpha = 1;
   for (let i = 0; i < 11; i++) if (i !== 5) { circ(x, 430 + i * 200, 174, 5, h[1], 2.5); circ(x, 430 + i * 200, 1316, 5, h[2], 2.5); } x.restore();
@@ -169,7 +172,7 @@ function stepInv(dt) {
   if (v.hp <= 0) return endInv(false); if (v.dead >= total) endInv(true);
 }
 const burst = (x, y, col, n) => { for (let i = 0; i < n && FXS.length < 260; i++) { const a = Math.random() * TAU, s = 40 + Math.random() * 170; FXS.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: .35 + Math.random() * .45, c: col, r: 2 + Math.random() * 4 }); } };
-const TRAIL = { polen: ['#ffe14f', '#ffc02e', '#fff6b0'], tiza: ['#ffffff', '#c9d8e8', '#ffd0d8'], chispas: ['#f0b435', '#ff8a4c'], burbujas: ['#a5dcd6', '#dff6ff'], hojas: ['#7bd34f', '#b6f25c'], electrones: ['#47e0ff', '#fff'], petalos: ['#ff8ad1', '#ffd0ee'], cosmos: ['#b388ff', '#47e0ff', '#ff5d8f', '#f0b435'] };
+const TRAIL = { hebra: ['#ff7f6b', '#ffb09a', '#ffd6a8'], polen: ['#ffe14f', '#ffc02e', '#fff6b0'], tiza: ['#ffffff', '#c9d8e8', '#ffd0d8'], chispas: ['#f0b435', '#ff8a4c'], burbujas: ['#a5dcd6', '#dff6ff'], hojas: ['#7bd34f', '#b6f25c'], electrones: ['#47e0ff', '#fff'], petalos: ['#ff8ad1', '#ffd0ee'], cosmos: ['#b388ff', '#47e0ff', '#ff5d8f', '#f0b435'] };
 /* ---------- entrada ---------- */
 const keys = new Set(), stick = { id: null, x: 0, y: 0, ox: 0, oy: 0, px: 0, py: 0, on: 0, t: 0 }, pts = new Map(); let pinch = 0, fire = false, padA = false;
 const s2w = (x, y) => [(x - VW / 2) / cam.z + cam.x, (y - VH / 2) / cam.z + cam.y];

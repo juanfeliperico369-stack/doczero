@@ -2,12 +2,12 @@
    DOC ELEMENT · BIOLOGÍA Y GRAVEDAD (la expansión)
    Lo común de los dos modos: cuarto de entrada, capítulos, historia, estrellas, monedas, premios y voces nuevas.
    S.dlc = { v: { p: {'1-1': 3}, k: {especie: 1}, f: [criaturas], b: récord }, g: { p: {}, b: récord } }
-   Los modos se registran con DE.dlc.modo(id, …): src/vida.js (v) y src/gravedad.js (g).
+   Los modos se registran con DE.dlc.modo(id, …): src/vida.js (v), src/gravedad.js (g) y src/bucle.js (h).
    ============================================================ */
 'use strict';
 DE.dlc = (function () {
 const K = () => DE.k, S = () => K().S(), esc = DE.esc, $ = s => document.querySelector(s), M = {};
-const has = () => CFG.DLC !== false;
+const has = m => (m === 'h' ? CFG.DLC2 : CFG.DLC) !== false;
 /* ---------- voces nuevas (las usan el cómic y los globos) ---------- */
 const FACE = { feliz: ['M38 58 Q50 70 62 58', 1], triste: ['M39 64 Q50 55 61 64', .6], sorpresa: ['M46 61 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0', 1.25], neutral: ['M40 61 L60 61', 1], loco: ['M36 57 Q50 74 64 57 Z', 1.2], enojado: ['M39 64 Q50 57 61 64', .8] };
 DE.VOCES = {
@@ -28,7 +28,7 @@ const show = (html, cls) => { const o = box(); o.hidden = false; o.className = '
 const hide = () => { const o = $('#dlcOv'); if (o) { o.hidden = true; o.innerHTML = ''; } CUR = null; };
 const top = (t, right) => `<div class="bt-top"><button class="btn gh sm" data-act="dlcBack">◂ ${CUR && CUR.i ? 'Capítulos' : 'Nave'}</button><span class="mega">${esc(t)}</span>${right || ''}</div>`;
 function home(m, c) {
-  if (!has()) return K().modal(`<div class="pag">Expansión</div><h2 class="mega">Biología y Gravedad</h2><p>Dos modos nuevos, veinte capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.</p><div class="row"><button class="btn gh" data-act="close">Volver a la nave</button></div>`);
+  if (!has(m)) return K().modal(`<div class="pag">Expansión</div>${m === 'h' ? '<h2 class="mega">El Bucle</h2><p>Aprende a programar desarmando costumbres que se volvieron bucles. Diez capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.</p>' : '<h2 class="mega">Biología y Gravedad</h2><p>Dos modos nuevos, veinte capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.</p>'}<div class="row"><button class="btn gh" data-act="close">Volver a la nave</button></div>`);
   const X = M[m], n = next(m); if (X.stop) X.stop(); CUR = { m, i: 0, c: c || (CUR && CUR.m === m && CUR.c) || (n ? n[0] : 1) }; if (!openC(m, CUR.c)) CUR.c = n ? n[0] : 1; K().closeModal();
   const q = CUR.c, C = X.cap(q), p = st(m).p;
   show(top(X.n, `<span class="m">★ ${stars(m)} / 300</span>`) + `<div class="dl-h"><nav class="dl-c" aria-label="Capítulos">${Array.from({ length: 10 }, (_, i) => i + 1).map(i => { const l = !openC(m, i); return `<button class="${i === q ? 'on' : ''}${l ? ' lock' : ''}${done(m, i) ? ' done' : ''}" data-act="dlcCap" data-arg="${m},${i}" ${l ? 'aria-disabled="true"' : ''}><b>${l ? '🔒' : i}</b><span>${esc(X.cap(i).t)}</span></button>`; }).join('')}</nav>
@@ -38,7 +38,7 @@ function home(m, c) {
 }
 function story(m, c, cb) { DE.ui.slides(M[m].cap(c).s, cb || (() => { })); }
 function go(m, c, i) {
-  if (!has()) return home(m); if (!openP(m, c, i)) return K().toast('Resuelve primero el reto anterior', 'bad');
+  if (!has(m)) return home(m); if (!openP(m, c, i)) return K().toast('Resuelve primero el reto anterior', 'bad');
   K().closeModal(); const s = S(), key = 'd' + m + c, start = () => { CUR = { m, c, i }; if (i === 10) return dilema(m, c); M[m].start(c, i); };
   if (i === 1 && !s.seen[key]) { s.seen[key] = 1; K().save(); return story(m, c, start); } start();
 }

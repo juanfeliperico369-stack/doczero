@@ -41,6 +41,7 @@ const TH = {
   jefe: { n: 'Lo que no quiere ser entendido', bpm: 146, k: 50, p: 'guerra', pad: 'coro', pv: 1.15, arp: 'motor', bass: 'galope', lead: 'sinte', con: 'cuerdaSola', dr: 'doble', rv: .24, vol: 0.80, plan: ['Apbd', 'Apabdm', 'Bpabdmc', 'Apabdmc', 'Bpbdc', 'Apabdmc'] },
   jardin: { n: 'Raíces', bpm: 70, k: 55, p: 'suena', pad: 'cuerdas', pv: .7, arp: 'guitarra', bass: 'larga', lead: 'flauta', con: 'chelo', dr: 'cepillo', rv: .42, sw: .08, vol: 1.12, plan: ['Aa', 'Apam', 'Apabdm', 'Bpabc', 'Apabdmc', 'Bpbdc', 'Aam', 'Bpabd'] },
   caida: { n: 'Caer sin chocar', bpm: 84, k: 62, p: 'dorica', pad: 'coro', pv: .6, arp: 'marimba', bass: 'paso', lead: 'electrico', con: 'cuerdaSola', dr: 'lofi', rv: .36, vol: 1.02, plan: ['Aa', 'Aabd', 'Apabdm', 'Bpabdc', 'Apabm', 'Bpabdmc', 'Apac', 'Bpabd'] },
+  bucle: { n: 'Otra vez', bpm: 92, k: 58, p: 'suena', pad: 'cuerdas', pv: .5, arp: 'motor', bass: 'paso', lead: 'campana', con: 'electrico', dr: 'lofi', rv: .3, sw: .12, vol: .95, plan: ['Aa', 'Aabd', 'Aabdm', 'Aabdm', 'Apabdmc', 'Bpabd', 'Bpabdmc', 'Aam', 'Apabdc', 'Bpam'] },
   relato: { n: 'ÉTER habla', bpm: 58, k: 55, p: 'honda', pad: 'coro', pv: .85, arp: 'lento', bass: 'larga', lead: 'piano', con: 'chelo', rv: .6, vol: 1.48, plan: ['Ap', 'Apm', 'Bpac', 'Apamc', 'Bpambc', 'Apbc'] },
   final: { n: 'Disolución', bpm: 54, k: 62, p: 'mayor', pad: 'coro', pv: 1, arp: 'lento', bass: 'larga', lead: 'piano', con: 'chelo', rv: .7, vol: 1.32, plan: ['Am', 'Apm', 'Bpac', 'Apambc', 'Bpambc', 'Apamc', 'Bpc', 'Am'] }
 };

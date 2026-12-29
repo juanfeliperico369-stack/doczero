@@ -31,7 +31,7 @@ function save(now) { if (QUIET) return; clearTimeout(saveT); const f = () => { t
 /* ---------- sonido y música: src/audio.js ---------- */
 DE.audio.init(() => S.set, () => !TEST && !QUIET);
 const sfx = k => { if (!QUIET) { DE.audio.sfx(k); DE.tinta.pow(k); } };
-const scene = () => { if ($('#story')) return SLIDES === STORY.s10e ? 'final' : 'relato'; if ($('#cover')) return 'portada'; if (BT) return LEVELS[BT.L - 1].P[BT.i].boss ? 'jefe' : 'batalla'; if (DE.world.inv()) return 'batalla'; if (DE.retos.flying()) return 'vuelo'; if (SO) return 'destileria'; if (DE.dlc.active()) return DE.dlc.cur.m === 'v' ? 'jardin' : 'caida'; return TAB === 'lab' || document.querySelector('.fullov:not([hidden])') ? 'taller' : 'nave' + Math.ceil(S.cur / 10); };
+const scene = () => { if ($('#story')) return SLIDES === STORY.s10e ? 'final' : 'relato'; if ($('#cover')) return 'portada'; if (BT) return LEVELS[BT.L - 1].P[BT.i].boss ? 'jefe' : 'batalla'; if (DE.world.inv()) return 'batalla'; if (DE.retos.flying()) return 'vuelo'; if (SO) return 'destileria'; if (DE.dlc.active()) return { v: 'jardin', g: 'caida', h: 'bucle' }[DE.dlc.cur.m]; return TAB === 'lab' || document.querySelector('.fullov:not([hidden])') ? 'taller' : 'nave' + Math.ceil(S.cur / 10); };
 function vib(ms) { if (S.set.vib && !TEST && !QUIET && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
 
 /* ---------- toast / efectos / modal ---------- */

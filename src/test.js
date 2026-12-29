@@ -177,11 +177,12 @@ function fight(U, S, out) { // batalla: munición primero; luego construir y lan
 }
 /* la expansión entera: 200 retos, las historias y los dos modos sin fin, con las mismas funciones que usa la persona */
 function dlc(bad) {
-  if (CFG.DLC === false) return 0; const U = D.ui; let n = 0; DE.VD.errors.forEach(e => bad.push('Jardín: ' + e)); DE.grav.check(25).forEach(e => bad.push('Caída: ' + e));
+  if (CFG.DLC === false) return 0; const U = D.ui; let n = 0; DE.VD.errors.forEach(e => bad.push('Jardín: ' + e)); DE.grav.check(25).forEach(e => bad.push('Caída: ' + e)); DE.bucle.check(25).forEach(e => bad.push('Bucle: ' + e));
   const s = U.state(), tale = () => { const o = document.querySelector('#story'); if (o) o.remove(); };
-  for (const m of ['v', 'g']) {
-    for (let c = 1; c <= 10; c++) { s.seen['d' + m + c] = 1; for (let i = 1; i <= 10; i++) { const tag = 'expansión ' + m + c + '-' + i; try { DE.dlc.go(m, c, i); if (i === 10) { DE.ACTX.dlcDec('0'); DE.ACTX.dlcFin(); } else (m === 'v' ? DE.vida : DE.grav).solve(); if (DE.dlc.st(m).p[c + '-' + i]) n++; else bad.push(tag + ' sin resolver'); const o = document.querySelector('#ov'), e = !o.hidden && document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (e && e.closest('.fullov')) bad.push(tag + ': la ventana del resultado queda tapada'); } catch (e) { bad.push(tag + ': ' + e.message); } tale(); U.closeModal(); } }
-    DE.dlc.inf.start(m); for (let k = 0; k < 14; k++) { (m === 'v' ? DE.vida : DE.grav).solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).b < 14) bad.push('sin fin ' + m + ': ' + DE.dlc.st(m).b); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
+  const SV = { v: DE.vida, g: DE.grav, h: DE.bucle };
+  for (const m of ['v', 'g', 'h']) {
+    for (let c = 1; c <= 10; c++) { s.seen['d' + m + c] = 1; for (let i = 1; i <= 10; i++) { const tag = 'expansión ' + m + c + '-' + i; try { DE.dlc.go(m, c, i); if (i === 10) { DE.ACTX.dlcDec('0'); DE.ACTX.dlcFin(); } else SV[m].solve(); if (DE.dlc.st(m).p[c + '-' + i]) n++; else bad.push(tag + ' sin resolver'); const o = document.querySelector('#ov'), e = !o.hidden && document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (e && e.closest('.fullov')) bad.push(tag + ': la ventana del resultado queda tapada'); } catch (e) { bad.push(tag + ': ' + e.message); } tale(); U.closeModal(); } }
+    DE.dlc.inf.start(m); for (let k = 0; k < 14; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).b < 14) bad.push('sin fin ' + m + ': ' + DE.dlc.st(m).b); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
   }
   const g = D.sanitize(JSON.parse(JSON.stringify(s))).dlc; if (JSON.stringify(g) !== JSON.stringify(s.dlc)) bad.push('la partida de la expansión no se conserva al guardar'); return n;
 }

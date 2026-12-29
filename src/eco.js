@@ -65,12 +65,17 @@ const DRAW = [
  ['theme:plano', 'Interfaz Plano', 'g4', 260, .49, 'El plano original de la nave, con las dudas del ingeniero al margen.'],
  ['pet:brujulita', 'Brujulita', 'g6', 520, .99, 'Apunta a donde le da la gana. Es de familia.'],
  ['hull:nadir', 'Casco Nadir', 'g8', 620, .99, 'Morado de tanto mirar un mundo sin sol.'],
- ['pet:luna', 'Luna de bolsillo', 'g10', 780, 1.49, 'Cae a tu alrededor todo el tiempo. Nunca llega.']
+ ['pet:luna', 'Luna de bolsillo', 'g10', 780, 1.49, 'Cae a tu alrededor todo el tiempo. Nunca llega.'],
+ ['trail:hebra', 'Estela de hebra', 'h2', 220, .49, 'Para que siempre sepas por dónde viniste.'],
+ ['pet:carrete', 'Carrete', 'h4', 520, .99, 'Se desenrolla cuando corre. Hay que esperarlo un poquito.'],
+ ['theme:telar', 'Interfaz Telar', 'h6', 260, .49, 'Tejida a mano por una máquina que tenía tiempo.'],
+ ['hull:remiendo', 'Casco Remiendo', 'h8', 620, .99, 'Se nota dónde se rompió. Ahí es donde más aguanta.'],
+ ['pet:puertita', 'Puertita', 'h10', 780, 1.49, 'Va contigo a todas partes y siempre está abierta.']
 ];
 const CAT = { pet: 'Mascotas', acc: 'Accesorios', hair: 'Peinados', hc: 'Color de pelo', eyes: 'Ojos', suit: 'Trajes', trail: 'Estelas', hull: 'Pintura de la nave', theme: 'Interfaz' };
 const ITEM = {}; RAW.forEach(r => { ITEM[r[0]] = { id: r[0], cat: r[0].split(':')[0], v: r[0].split(':')[1], n: r[1], lv: r[2], co: r[3], usd: r[4], lore: r[5] }; });
-if (CFG.DLC !== false) DRAW.forEach(r => { ITEM[r[0]] = { id: r[0], cat: r[0].split(':')[0], v: r[0].split(':')[1], n: r[1], lv: 0, dl: r[2], co: r[3], usd: r[4], lore: r[5] }; });
-const from = it => it.dl ? (it.dl[0] === 'v' ? 'El Jardín' : 'La Caída') + ', capítulo ' + it.dl.slice(1) : 'nivel ' + it.lv;
+DRAW.forEach(r => { if ((r[2][0] === 'h' ? CFG.DLC2 : CFG.DLC) === false) return; ITEM[r[0]] = { id: r[0], cat: r[0].split(':')[0], v: r[0].split(':')[1], n: r[1], lv: 0, dl: r[2], co: r[3], usd: r[4], lore: r[5] }; });
+const from = it => it.dl ? ({ v: 'El Jardín', g: 'La Caída', h: 'El Bucle' }[it.dl[0]]) + ', capítulo ' + it.dl.slice(1) : 'nivel ' + it.lv;
 const full = () => CANAL !== 'tienda' || !!S().full || !!(S().set && S().set.aula);
 const fin = () => DE.levelDone(S(), LEVELS.length);
 const owned = id => { const it = ITEM[id]; if (!it) return true; return full() || !!S().own[id] || (it.dl ? DE.dlc.done(it.dl[0], +it.dl.slice(1)) : fin() || DE.levelDone(S(), it.lv)); };
@@ -121,7 +126,7 @@ function paint() {
     else if (LOOKC.includes(it.cat)) { c.translate(46, 80); c.scale(.86, .86); F.person(c, DE.CH.clean(Object.assign({}, S().look, { [it.cat]: /^\d+$/.test(it.v) ? +it.v : it.v })), 'd', 0, 0, { t: .3, coat: 1 }); }
     else if (it.cat === 'trail') { const q = DE.world.TRAIL[it.v]; for (let i = 0; i < 16; i++) F.circ(c, 14 + i * 4.6, 56 - Math.sin(i * .5) * 18 - (i * 7) % 11, 2 + i * .32, q[i % q.length], 0); }
     else if (it.cat === 'hull') { const h = DE.world.HULLS[it.v]; c.translate(6, 14); c.beginPath(); c.moveTo(4, 8); c.lineTo(58, 4); c.quadraticCurveTo(84, 14, 86, 28); c.quadraticCurveTo(84, 42, 58, 52); c.lineTo(4, 48); c.closePath(); F.fs(c, h[0], 3); F.box(c, 10, 40, 48, 5, 2, h[1], 0); F.box(c, 6, 20, 5, 16, 2, h[2], 2); F.circ(c, 66, 28, 8, '#a5dcd6', 3); }
-    else { const q = { atardecer: ['#3a1d4a', '#ff9a56', '#ffd86b'], bosque: ['#14352b', '#5ec27a', '#f0e08a'], papel: ['#f3ead6', '#c2503f', '#2f4a7a'], neon: ['#12191c', '#7a62b0', '#6cc0c4'], herbario: ['#e6efd8', '#4f8a4a', '#d9a04a'], plano: ['#173a6a', '#ffcf4a', '#a8d8ff'] }[it.v]; F.box(c, 10, 12, 76, 54, 8, q[0], 3); F.box(c, 18, 22, 40, 9, 4, q[2], 2); F.box(c, 18, 38, 26, 14, 5, q[1], 2); F.box(c, 50, 38, 28, 14, 5, F.mix(q[0], .15), 2); } c.restore(); });
+    else { const q = { atardecer: ['#3a1d4a', '#ff9a56', '#ffd86b'], bosque: ['#14352b', '#5ec27a', '#f0e08a'], papel: ['#f3ead6', '#c2503f', '#2f4a7a'], neon: ['#12191c', '#7a62b0', '#6cc0c4'], herbario: ['#e6efd8', '#4f8a4a', '#d9a04a'], plano: ['#173a6a', '#ffcf4a', '#a8d8ff'], telar: ['#4a2f4a', '#ff8a6f', '#ffd9a8'] }[it.v]; F.box(c, 10, 12, 76, 54, 8, q[0], 3); F.box(c, 18, 22, 40, 9, 4, q[2], 2); F.box(c, 18, 38, 26, 14, 5, q[1], 2); F.box(c, 50, 38, 28, 14, 5, F.mix(q[0], .15), 2); } c.restore(); });
 }
 let CATN = 'pet';
 function sheet(cat) {

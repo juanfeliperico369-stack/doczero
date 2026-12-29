@@ -4,7 +4,7 @@
    ============================================================ */
 'use strict';
 const CFG = {
-  VERSION: '6.0.2',
+  VERSION: '7.0.0',
   URL: 'https://juanfeliperico369-stack.github.io/doczero/',
   CANAL: 'web',             // 'web' (página oficial: todo abierto) · 'tienda' (Play/App Store: gratis por niveles, con versión completa) · 'premium' (Steam, Epic, Microsoft, Amazon: pagado, sin anuncios). Lo cambia tools/build.mjs --canal
   ADS: true,                // un anuncio por nivel completado (nunca al perder); sin ADMOB se muestra un aviso propio del equipo
@@ -13,6 +13,7 @@ const CFG = {
   STORES: {},               // { play, ios, steam, epic, ms, amazon, gog }: enlaces cuando existan
   DONATE_URL: '',           // Página Oficial → donaciones (vacío = "próximamente")
   CHANNEL_URL: '',          // canal multiplataforma con los videos de cada nivel
+  DLC2: true,               // expansión «El Bucle»: igual que la anterior, se vende aparte en premium (--dlc2 la incluye)
   DLC: true,                // expansión «Biología y Gravedad»: incluida en web, tienda y pc; en premium se vende aparte (tools/build.mjs --canal premium --dlc la incluye)
   SAVE_KEY: 'docelement.v1',
   MAX_ENERGY: 999,
