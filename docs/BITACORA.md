@@ -1,5 +1,12 @@
 # Bitácora de Doc Element
 
+## v7.1.1 — Otras frecuencias (2026-12-29)
+Pedido del autor: un puente entre sus historias, sin que ninguna dependa de otra.
+1. **La Antena** guarda ahora el cuaderno de Duarte: seis anotaciones de señales que no eran para la nave. Aparecen al terminar los niveles 62, 66, 72, 78, 84 y 90. Código: `LEJOS` en `src/ui/6-nave-gente.js`.
+2. No nombran otro juego, no dan nada y no tocan el final. Reglas y mapa del puente: `PUENTE.md`.
+3. **Idiomas:** 8 textos nuevos en los nueve; van 8206.
+4. **Falta:** publicar esta versión en la página y rehacer el APK (la página sigue en la 7.1.0).
+
 ## v7.1.0 — Expansiones más completas (2026-12-29)
 Pedido del autor: «Mejora los DLC, hazlos más completos». Faltaba variedad en El Jardín, un taller libre en La Caída y El Bucle, practicar un tema suelto y que la nave recordara las decisiones.
 1. **`src/dlc_mas.js`:** capítulos 11 y 12 en los tres modos (60 retos más, van 360) y 15 clases de reto: 3 minijuegos en El Jardín, 6 problemas en La Caída y 6 en El Bucle.
