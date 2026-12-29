@@ -1,6 +1,6 @@
 # Evidencias de autoría y fecha · Doc Element
 
-> Generado por `node tools/evidencias.mjs` el 2026-12-28. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
+> Generado por `node tools/evidencias.mjs` el 2026-12-29. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
 
 ## 1. Historial de versiones (rama principal)
 
@@ -65,6 +65,10 @@
 | `cfa56f4` | 2026-12-28 19:17:51 | Doc Element 5.0.1: mesa del Jardín en PC y todos los documentos al día |
 | `c72c57b` | 2026-12-28 19:17:52 | Evidencias de la 5.0.1 |
 | `57d9460` | 2026-12-28 22:36:53 | Doc Element 5.1.0: descarga por idioma, cuatro formas nuevas de pelear y ventanas del Jardín corregidas |
+| `88dbf9c` | 2026-12-28 22:36:55 | Evidencias de la 5.1.0 |
+| `ea712ee` | 2026-12-29 00:44:48 | Doc Element 6.0.0: luz de cine (WebGL2 propio), italiano e hindi completos y resto de la auditoría |
+| `29dd2fe` | 2026-12-29 05:06:27 | 6.0.0: fondo iluminado en todos los retos y material de tienda con la luz nueva |
+| `e7aa74d` | 2026-12-29 05:07:59 | Documentos de la 6.0.0: motor de luz, respuesta a la auditoría, plan y relevo |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -96,6 +100,7 @@
 | `34d3d4c` | 2026-12-28 19:08:04 | Publica Doc Element 5.0.0: Biología y Gravedad |
 | `3d4b3c8` | 2026-12-28 19:17:53 | Publica Doc Element 5.0.1 |
 | `3373f8c` | 2026-12-28 22:35:17 | Publicar 5.1.0: descarga más liviana, batallas con cuatro formas nuevas y ventanas del Jardín corregidas |
+| `a3bc377` | 2026-12-29 05:06:23 | Publicar 6.0.0: luz de cine sobre el dibujo de tinta, italiano e hindi completos y auditoría aplicada |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -103,16 +108,13 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-GooglePlay-v5.1.0-prueba.apk | 8131 KB | `32af84a9ab144c6317c8e0823b880e2121298b599f92d9078902ba176a0f4118` |
-| DocElement-musica.zip | 26405 KB | `e21b113d45143a9c30de760b96950dd6f0bcb0b6eb0a89c44c79697c9ebed645` |
-| DocElement-trailer-en-1080p.mp4 | 32427 KB | `e53b9a8ba3d4becb05370d4cd1567adbc89f37ec8104fc41b5b9e1d455f9028f` |
-| DocElement-trailer-es-1080p.mp4 | 32165 KB | `ea8b40d7af9789c93060929c54f1e591309dc55163d06c2369917ee243c5a796` |
-| DocElement-v5.1.0-Linux.zip | 103529 KB | `7908eff62bbf265134492bb1d6346638a15c7b3fc61047452aff397f058da069` |
-| DocElement-v5.1.0-Mac-Apple.zip | 111948 KB | `5d49088da8b434678dd5446d0b14f3799855ee940cf9a317badca35ebcd2c885` |
-| DocElement-v5.1.0-Mac-Intel.zip | 113697 KB | `9967bbfbbfcf128efebc78dc06da0505bcd2bdffa18209225e6f7e41953580b9` |
-| DocElement-v5.1.0-Windows.zip | 114052 KB | `c79721bda95f31e632d22c64a858d829191c2a2ab72f04523daf9c7968868756` |
-| DocElement-v5.1.0-prueba.apk | 8870 KB | `38eb3e33d52124362003a73ca0adb60aa73f634c6764b19871d3a39dbd73259b` |
-| DocElement-v5.1.0.html | 2477 KB | `7657ef10a9e7b4cf58983beb1885075898e178abd06962ed71a8b596d9332069` |
+| DocElement-GooglePlay-v6.0.0-prueba.apk | 8412 KB | `791b2e6cc8afca9537fb8516c1a4767427d021fd81c0fb5b7f396ba5f3e4a1b0` |
+| DocElement-v6.0.0-Linux.zip | 103804 KB | `b810f45a006d9b74990ce723d1276f7583d36a91afac882481d82f355a0269c3` |
+| DocElement-v6.0.0-Mac-Apple.zip | 112223 KB | `33db558263a80f4334325378843e235f77cf28461b91b94df38fe26aada2d9f3` |
+| DocElement-v6.0.0-Mac-Intel.zip | 113973 KB | `a9660b9ab928450e83a98f42b5d8f847022ba5e5124cb4d265a16cba0ffb755a` |
+| DocElement-v6.0.0-Windows.zip | 114327 KB | `f534c34254558dc64d93fac1dfa96242281cf705ece753d6a2986ef08cebd6d9` |
+| DocElement-v6.0.0-prueba.apk | 9395 KB | `cea2d25c41853dd80f8fc50d8265ea23d6fdc64f2c62f0e3f79abff6420c6ce4` |
+| DocElement-v6.0.0.html | 2852 KB | `e7f0ab8a7969ccaa1477eb103881149f41f04022513806c255393bb9508676e6` |
 
 ## 4. Certificados de firma de los APK
 
