@@ -30,6 +30,8 @@ const FIGHT = () => { const W = DE.world, v = W.inv(), m = W.me; if (!v) return;
 /* ---------- capturas ---------- */
 const W = (p, ms) => p.waitForTimeout(ms);
 const abre = p => p.evaluate(() => { DE.VD.LIST.slice(0, 120).forEach(s => { DE.dlc.st('v').k[s.id] = 1; }); for (const m of 'vgh') for (let c = 1; c <= 10; c++) { for (let i = 1; i <= 10; i++) DE.dlc.st(m).p[c + '-' + i] = 3; DE.k.S().seen['d' + m + c] = 1; } });
+/* El Bucle: escribe el programa como un jugador y lo ejecuta sin saltarse la animación */
+const TEJER = `DE.k.S().set.cal = 0; { const A = DE.ACTX, Q = DE.bucle.q, pon = (a, L, id) => a.forEach(b => { A.bkFin(id); A.bkAdd(b.o); const n = L[L.length - 1]; if (b.o === 'r') { while (n.n !== b.n) A.bkNum(n.n < b.n ? 1 : -1); } if (b.b) pon(b.b, n.b, n.id); }); pon(Q.sol, Q.P, 'P'); A.bkGo(); }`;
 const SHOTS = [
   ['01-laboratorio', ['Arma moléculas átomo por átomo', 'Build molecules atom by atom'], async p => { await save(p, 15); await act(p, 'go', '15,1'); await W(p, 700); await smiles(p, 'DOPA'); await W(p, 900); }],
   ['02-comic', ['Una novela gráfica que se juega', 'A graphic novel you can play'], async p => { await save(p, 51); await act(p, 'story', 's6i'); await W(p, 1500); }],
@@ -43,7 +45,7 @@ const SHOTS = [
   ['10-vuelo', ['Sal a buscar lo que falta', 'Go out and find what is missing'], async p => { await save(p, 87); await act(p, 'go', '87,6'); await W(p, 4200); }],
   ['11-jardin', ['Recrea la vida, desde la primera célula', 'Rebuild life from the very first cell'], async p => { await save(p, 40); await abre(p); await p.evaluate(() => { const k = DE.dlc.st('v').k; k.naraa = k.manna = 1; }); await act(p, 'dlcGo', 'v,8,2'); await W(p, 500); await act(p, 'vdOp', '*'); await act(p, 'vdPick', 'naraa'); await W(p, 300); }],
   ['12-gravedad', ['Calcula la caída y mírala pasar', 'Work out the fall and watch it happen'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'g,8,3'); await W(p, 500); await p.evaluate(() => DE.grav.solve()); await W(p, 60); }],
-  ['13-bucle', ['Aprende a programar desarmando bucles', 'Learn to code by taking loops apart'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'h,9,2'); await W(p, 500); await p.evaluate(() => DE.bucle.solve()); await W(p, 700); }]
+  ['13-bucle', ['Aprende a programar desarmando bucles', 'Learn to code by taking loops apart'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'h,10,2'); await W(p, 500); await p.evaluate(TEJER); await W(p, 5000); await p.evaluate(() => { DE.bucle.tick = () => { }; DE.k.S().set.cal = 1; }); }]
 ];
 const CSS = `position:fixed;inset:0;z-index:99999;background:#f0b435;overflow:hidden`;
 async function capturas(lang) {
@@ -92,7 +94,7 @@ const FPS = 30, TR = [ // [nombre, segundos, preparar, en cada cuadro (dentro de
   ['genes', 2.6, async p => { await save(p, 60); await act(p, 'go', '60,5'); }, f => { if (f % 6 === 4) { const g = DE.genes.state(); if (g && g.pos < 14) DE.genes.tap(g.tgt[g.pos]); } }, 'Escribe el código de la vida', 'Write the code of life'],
   ['jardin', 4.4, async p => { await save(p, 40); await abre(p); await p.evaluate(() => { const k = DE.dlc.st('v').k; k.naraa = k.manna = 1; delete k.naran; }); await act(p, 'dlcGo', 'v,8,2'); await W(p, 400); await p.evaluate(() => window.toca = (a, g) => { const x = document.createElement('button'); x.dataset.act = a; if (g != null) x.dataset.arg = g; document.body.append(x); x.click(); x.remove(); }); await act(p, 'vdOp', '*'); }, f => { const k = { 14: ['vdPick', 'naraa'], 34: ['vdPick', 'manna'], 60: ['vdMake'] }[f]; if (k) toca(...k); }, 'Recrea la vida, cruce a cruce', 'Rebuild life, cross by cross'],
   ['gravedad', 4.4, async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'g,8,3'); await W(p, 400); }, f => { if (f === 24) { const q = DE.grav.q; q.v = { ...q.sol }; const x = document.createElement('button'); x.dataset.act = 'gvGo'; document.body.append(x); x.click(); x.remove(); } }, 'Calcula la caída y mírala pasar', 'Work out the fall and watch it'],
-  ['bucle', 4.4, async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'h,6,3'); await W(p, 400); }, f => { if (f === 20) DE.bucle.solve(); }, 'Aprende a programar desarmando bucles', 'Learn to code by taking loops apart'],
+  ['bucle', 4.4, async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'h,2,2'); await W(p, 400); await p.evaluate(q => { window.tejer = q; }, TEJER); }, f => { if (f === 12) (0, eval)(window.tejer); }, 'Aprende a programar desarmando bucles', 'Learn to code by taking loops apart'],
   ['c3', .9, async p => { await save(p, 21); await act(p, 'story', 's3i'); await act(p, 'snext'); }, null], ['c6', .9, async p => { await save(p, 51); await act(p, 'story', 's6i'); }, null], ['c8', .9, async p => { await save(p, 71); await act(p, 'story', 's8i'); await act(p, 'snext'); }, null], ['c9', .9, async p => { await save(p, 81); await act(p, 'story', 's9i'); }, null],
   ['decision', 3.6, async p => { await save(p, 70); await act(p, 'story', 's7e'); await act(p, 'snext'); await act(p, 'snext'); }, f => { if (f === 66) { const x = document.querySelectorAll('#decO .btn')[1]; if (x) x.style.background = 'var(--t2)'; } if (f === 78) document.querySelectorAll('#decO .btn')[1]?.click(); }, null],
   ['cierre', 5, null, null]
