@@ -69,6 +69,8 @@
 | `ea712ee` | 2026-12-29 00:44:48 | Doc Element 6.0.0: luz de cine (WebGL2 propio), italiano e hindi completos y resto de la auditoría |
 | `29dd2fe` | 2026-12-29 05:06:27 | 6.0.0: fondo iluminado en todos los retos y material de tienda con la luz nueva |
 | `e7aa74d` | 2026-12-29 05:07:59 | Documentos de la 6.0.0: motor de luz, respuesta a la auditoría, plan y relevo |
+| `1ac8dca` | 2026-12-29 05:08:00 | Evidencias de la 6.0.0 con huellas y fechas |
+| `2b96354` | 2026-12-29 05:28:01 | 6.0.1: reto de la célula y letreros traducidos; prueba de idiomas más estricta |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -101,6 +103,7 @@
 | `3d4b3c8` | 2026-12-28 19:17:53 | Publica Doc Element 5.0.1 |
 | `3373f8c` | 2026-12-28 22:35:17 | Publicar 5.1.0: descarga más liviana, batallas con cuatro formas nuevas y ventanas del Jardín corregidas |
 | `a3bc377` | 2026-12-29 05:06:23 | Publicar 6.0.0: luz de cine sobre el dibujo de tinta, italiano e hindi completos y auditoría aplicada |
+| `dabcfc1` | 2026-12-29 05:27:58 | Publicar 6.0.1: los nueve idiomas sin restos de español |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -108,13 +111,13 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-GooglePlay-v6.0.0-prueba.apk | 8412 KB | `791b2e6cc8afca9537fb8516c1a4767427d021fd81c0fb5b7f396ba5f3e4a1b0` |
-| DocElement-v6.0.0-Linux.zip | 103804 KB | `b810f45a006d9b74990ce723d1276f7583d36a91afac882481d82f355a0269c3` |
-| DocElement-v6.0.0-Mac-Apple.zip | 112223 KB | `33db558263a80f4334325378843e235f77cf28461b91b94df38fe26aada2d9f3` |
-| DocElement-v6.0.0-Mac-Intel.zip | 113973 KB | `a9660b9ab928450e83a98f42b5d8f847022ba5e5124cb4d265a16cba0ffb755a` |
-| DocElement-v6.0.0-Windows.zip | 114327 KB | `f534c34254558dc64d93fac1dfa96242281cf705ece753d6a2986ef08cebd6d9` |
-| DocElement-v6.0.0-prueba.apk | 9395 KB | `cea2d25c41853dd80f8fc50d8265ea23d6fdc64f2c62f0e3f79abff6420c6ce4` |
-| DocElement-v6.0.0.html | 2852 KB | `e7f0ab8a7969ccaa1477eb103881149f41f04022513806c255393bb9508676e6` |
+| DocElement-GooglePlay-v6.0.1-prueba.apk | 8418 KB | `175da7c93580c0f10f9acb8bb2114cdda9833b61598911ce31738ec04d32f086` |
+| DocElement-v6.0.1-Linux.zip | 103809 KB | `166a46448524b32339080ee27d3c05863290ece1e6dd430c975e729dd36fb019` |
+| DocElement-v6.0.1-Mac-Apple.zip | 112228 KB | `befef0141e374a30578838e3ed6970b5f11de8454accba7b4f806eda3f2d26cb` |
+| DocElement-v6.0.1-Mac-Intel.zip | 113977 KB | `2af3798970be5dc422e6dcc78f1d7891db09783a8c5a7603d8c11a955cb4550d` |
+| DocElement-v6.0.1-Windows.zip | 114332 KB | `db630a511808d4f93df58846ef5a575c642ddbfe1f4475562bfe016ee5d6cdb6` |
+| DocElement-v6.0.1-prueba.apk | 9405 KB | `e9f15ad81afc67bac7a08743b5706c9a316a24a76a0388bb51a1f9c10e6e8f3e` |
+| DocElement-v6.0.1.html | 2860 KB | `d7f6bd47703b06926502dff03ff5c41e5f07e03e50040d375fb00da47cffdc48` |
 
 ## 4. Certificados de firma de los APK
 
