@@ -832,6 +832,8 @@ crear vida
 a Gravedad
 Gravedad
 matemáticas y física
+al Telar
+Telar
 a la Antena
 Antena
 reto diario y duelos
@@ -1393,6 +1395,10 @@ Cuentas claras
 Consigue 100 estrellas en La Caída.
 Caer sin chocar
 Termina La Caída.
+La puerta
+Termina El Bucle.
+Primero piensa, después corre
+Consigue 100 estrellas en El Bucle.
 Un poco más
 Llega a 20 aciertos seguidos en un modo sin fin.
 Ente de la Creación
@@ -1515,6 +1521,7 @@ Saltar
 Niveles
 El Jardín
 La Caída
+El Bucle
 Logros
 Tu personaje
 Guía
@@ -1738,6 +1745,16 @@ Casco Nadir
 Morado de tanto mirar un mundo sin sol.
 Luna de bolsillo
 Cae a tu alrededor todo el tiempo. Nunca llega.
+Estela de hebra
+Para que siempre sepas por dónde viniste.
+Carrete
+Se desenrolla cuando corre. Hay que esperarlo un poquito.
+Interfaz Telar
+Tejida a mano por una máquina que tenía tiempo.
+Casco Remiendo
+Se nota dónde se rompió. Ahí es donde más aguanta.
+Puertita
+Va contigo a todas partes y siempre está abierta.
 Mascotas
 Accesorios
 Peinados
@@ -2420,6 +2437,7 @@ Entre las rocas
 Reacción violenta
 Lo que no quiere ser entendido
 Raíces
+Otra vez
 ÉTER habla
 Botica
 Doble hélice
@@ -2536,6 +2554,7 @@ La Brújula
 Capítulos
 Nave
 Expansión
+Aprende a programar desarmando costumbres que se volvieron bucles. Diez capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.
 Biología y Gravedad
 Dos modos nuevos, veinte capítulos y retos sin fin. Se consigue como expansión en esta misma tienda.
 Ver la historia
@@ -2546,7 +2565,6 @@ Terminaste «{}».
 Casi
 Intentar otra vez
 {} seguidos
-Otra vez
 ¡Récord nuevo!
 Tu récord es {}.
 Aciertos {} · Intentos {}
@@ -2931,6 +2949,338 @@ Cuaderno
 La balanza no quedó pareja.
 Te pasaste por {} {}.
 Te faltaron {} {}.
+Avanzar
+Izquierda
+Derecha
+Cortar
+Si hay anzuelo
+Mientras haya camino
+Hasta llegar
+Si hay camino a la izquierda
+Si hay camino a la derecha
+Rutina
+Avanzar n
+Sumar 1 a n
+Restar 1 a n
+Sacar n de la lista
+Una orden a la vez
+Lleva el hilo desde el carrete hasta la puerta. La máquina hace exactamente lo que escribes, en ese orden, y nada más.
+Un programa es una lista de órdenes. Izquierda y derecha giran al hilo sin moverlo: mira hacia dónde apunta antes de avanzar.
+Sin que nadie apure la fila, una cosa va después de la otra.
+Los anzuelos
+Hay anzuelos en el camino, con su carnada brillante. Córtalos antes de pisarlos.
+Cortar quita el anzuelo que está justo adelante. Si no hay ninguno, la tijera se traba. El orden importa: cortar y luego avanzar.
+Un aviso brillante también es una orden. La diferencia es quién la escribió.
+Quién guarda a quién
+Una caja con nombre guarda un número. ¿Qué muestra este programa?
+mostrar a
+mostrar b
+Las líneas se leen de arriba abajo. «b = a» copia el número de ese momento: si a cambia después, b no se entera.
+El cambio
+Se quiere pasar de una caja a la otra sin perder nada. ¿Qué muestra este programa?
+mostrar a − b
+Para cambiar dos cajas hace falta una tercera, vacía. Sigue las tres con un dedo.
+Otra vez, pero corta
+El camino es largo y hay pocos bloques. Busca el pedazo que se repite y escríbelo una sola vez.
+Repetir ejecuta varias veces lo que lleva adentro. Toca el bloque y cambia el número con − y +.
+Un bucle que sabe cuántas vueltas da es una herramienta. El problema es el que no sabe.
+Una más
+Los anzuelos siguen un ritmo. Encuéntralo y mételo en un solo bucle.
+Escribe a mano la primera vuelta. Si la segunda es idéntica, ya tienes lo que va dentro de Repetir.
+Quien pone los anzuelos también conoce el ritmo. Verlo es empezar a salir.
+Cuánto suma
+«Una partida más» suma minutos. ¿Qué muestra este programa?
+mostrar n
+Lo que está corrido a la derecha queda dentro del bucle y se repite. Lo demás ocurre una vez.
+Un bucle dentro de otro
+Un bucle vive dentro de otro. ¿Qué muestra este programa?
+El bucle de adentro se completa entero en cada vuelta del de afuera.
+Cada vez más
+La caja n empieza en 1. Cada tramo es un paso más largo que el anterior: haz que n crezca dentro del bucle.
+«Avanzar n» da tantos pasos como diga la caja. Si sumas 1 a n en cada vuelta, el siguiente tramo sale más largo.
+Eso es la tolerancia: el cuerpo se acostumbra y el bucle pide más para llegar al mismo lugar.
+Poco a poco
+La espiral al revés. Mira cuánto vale n al empezar y haz que cada tramo sea un paso más corto.
+El mismo bucle, con la resta en lugar de la suma. El orden importa: primero avanza, después resta.
+Bajar de a uno también es bajar. Con algunas sustancias, además, se hace con ayuda médica.
+La taza que rinde menos
+La caja n es cuánto despierta cada bebida. La caja u, cuántas hacen falta. ¿Qué muestra este programa?
+mostrar u
+Son dos cajas que cambian a la vez. Haz una tabla: una columna para n, otra para u.
+Nadie sabe dónde
+El mismo programa debe servir en las tres redes. Los anzuelos cambian de sitio: no los adivines, pregúntale a la máquina.
+«Si hay anzuelo» mira adelante y solo entonces ejecuta lo que lleva adentro. Ponlo antes de cada paso.
+Un programa que pregunta sirve para lo que todavía no ha pasado.
+Si no
+Solo uno de los dos caminos se ejecuta. ¿Qué muestra este programa?
+si x > {}:
+si no:
+si x es impar:
+mostrar x
+Primero responde la pregunta con sí o no. Después sigue una sola rama y tacha la otra.
+La caja sorpresa
+Tienes 100 monedas. Abres {} cajas a {} cada una, y {} traen premio de {}. ¿Con cuánto terminas?
+Quien vende las cajas ya hizo esta cuenta. Hazla tú también: lo que sale menos lo que entra.
+100 − {} + {} = {}. El premio existe y la cuenta igual pierde: así está diseñada.
+Hasta que se acabe
+Los tramos miden distinto en cada red. No cuentes pasos: escribe cuándo hay que parar.
+«Mientras haya camino» revisa antes de cada vuelta. Cuando la respuesta es no, sigue con lo que está después.
+La parte más importante de un bucle es la línea que dice cuándo termina.
+La noche larga
+No sabes cuánto mide el camino ni dónde están los anzuelos. Una pregunta va dentro de la otra.
+Mientras haya camino, pregunta si hay anzuelo. Luego avanza. Tres ideas, tres bloques.
+Un plan que se revisa a cada paso aguanta noches que nadie calculó.
+La condición de salida
+Un bucle sin salida no se cansa. ¿Qué muestra este programa?
+mientras n > {}:
+mostrar v
+Nada: nunca termina
+Haz una vuelta a la vez y vuelve a hacer la pregunta. Fíjate si n se acerca a la salida o se aleja.
+n = {} → {} → {}… Nunca baja de {}. Por dentro, así funciona no poder parar.
+Ponerle nombre
+Un mismo movimiento aparece varias veces. Escríbelo una vez en la Rutina y llámala desde el programa.
+Una función es un pedazo de programa con nombre. Toca el recuadro de la Rutina para escribir adentro.
+Lo que tiene nombre se puede llamar. También se puede cambiar.
+Cambiar la rutina
+El programa principal está cerrado: la señal y la hora no se pueden borrar. Lo único tuyo es lo que haces en medio.
+Mira qué hace el programa entre una llamada y otra. La Rutina debe servir igual en todas.
+La señal va a llegar. Lo que sigue a la señal sí se puede reescribir.
+Entra y sale
+Una función recibe algo, lo cambia y lo devuelve. ¿Qué muestra este programa?
+función f(x):
+devolver x × {} + {}
+mostrar f({})
+mostrar f(f({}))
+mostrar f({}) + f({})
+Empieza por el paréntesis de más adentro. Lo que sale de ahí es lo que entra en el siguiente.
+La lista
+Cada red trae su propia lista de números: lo que mide cada tramo. El mismo programa debe leer las dos.
+«Sacar n de la lista» toma el primer número y lo guarda en n. La próxima vez tomará el siguiente.
+Una lista no pide comprarlo todo: solo dice qué sigue.
+Sumar el carrito
+El programa pasa por cada precio de la lista. ¿Qué muestra?
+para cada x en [{}]:
+mostrar s
+La caja s empieza vacía y guarda lo que llevas. Suma uno por uno.
+Lo que era necesario
+De lo que hay en el carrito, el programa cuenta solo lo que cumple la regla. ¿Qué muestra?
+Tacha primero los números que no cumplen. Suma los que quedan.
+El más grande
+La caja m recuerda algo de toda la lista. ¿Qué muestra?
+si x > m:
+La caja m solo cambia cuando aparece un número mayor que el que ya guarda.
+Ordenar de a dos
+El programa recorre la lista una sola vez y compara vecinos. ¿Cómo queda?
+El programa recorre la lista dos veces y compara vecinos. ¿Cómo queda?
+para cada pareja de vecinos:
+si están al revés:
+cambiarlos de lugar
+Empieza por la izquierda. Compara dos, cámbialos si hace falta y avanza un puesto. El más grande viaja hasta el final.
+Un bloque torcido
+Este programa casi funciona. Pruébalo, mira dónde se rompe y cambia solo lo necesario.
+Funciona a veces
+En una red sale bien y en otra no. Busca el bloque que falla y arréglalo para las tres.
+mientras n < 0:
+mientras n > 0:
+La línea que falla
+Debe empezar en {}, bajar de a {} y mostrar el 0 al terminar. ¿En qué línea está el error?
+Compara cada línea con lo que el programa debería hacer. Una sola no cumple.
+La clave
+Arriba, el mensaje cifrado. Abajo, lo que debe decir. Enciende en la clave los puestos que hay que voltear.
+Se llama XOR: un 1 en la clave voltea el bit y un 0 lo deja igual. La misma clave que cierra es la que abre.
+Un secreto cifrado solo pesa menos cuando alguien más tiene la clave.
+Cualquier red
+Tres caminos que no se parecen y un solo programa. No escribas el camino: escribe cómo encontrarlo.
+Hasta llegar: avanza y mira a los lados. Si hay camino a la izquierda, gira. Si lo hay a la derecha, también.
+Ya no te sabes el camino de memoria. Sabes buscarlo.
+Todo junto
+Caminos distintos y anzuelos donde nadie avisó. Un programa corto para lo que venga.
+Es el programa de «Cualquier red» con una pregunta más al principio: ¿hay anzuelo?
+Ocho bloques para un mundo que cambia. No hace falta más.
+Por mitades
+Hay {} páginas en orden y buscas una. Cada vez abres por el centro y descartas la mitad. ¿Cuántas veces, como mucho?
+mientras n > 1:
+Se llama búsqueda binaria. Divide a la mitad hasta que quede una y cuenta las veces.
+Un error no es un fracaso: es un lugar exacto. Toca el bloque torcido, quítalo y pon otro, o cambia su número.
+Se arregló un bloque, no se botó el programa entero.
+Avisarle a alguien
+Hay ganas
+Está a solas
+Ya es tarde
+Dejar que suene
+La escribe una persona
+Es urgente
+Es de noche
+Dejar entrar
+Trae la clave
+Viene de un equipo conocido
+Quiere cambiar los datos
+Escribir la regla
+La tabla dice qué debe pasar en cada caso. Ajusta la regla hasta que todos salgan bien.
+Con «y también» se necesitan las dos cosas. Con «o bien» basta una. Negar le da la vuelta a la respuesta.
+Una regla escrita con la cabeza fría trabaja cuando la cabeza no está fría.
+Una cosa después de otra
+EL MÓDULO DE AFUERA
+¿Otra vez? Perdón. Es lo único que digo. ¿Otra vez? Llevo cuarenta años dando la misma vuelta en este telar.
+EL TELAR
+Está acoplado por fuera, Doc. Diez personas de la Tierra escribieron sus costumbres como programas y nos dejaron la copia. Con permiso, para quien la necesitara.
+¿Entramos en su cabeza?
+No. En la cabeza de nadie se entra. Esto es lo que contaron. La primera miraba el teléfono antes de abrir los ojos: aviso, mirar, aviso, mirar. Empieza por poner las cosas en orden.
+El teléfono suena mientras alguien te habla. ¿Qué haces?
+Terminar la conversación
+El aviso va a seguir ahí. Lo que esa persona iba a decir, no siempre.
+Pedir un momento y mirar
+Lo dijiste en voz alta. Un aviso que pide permiso ya manda menos.
+LA PARTIDA
+El segundo decía «una más» cada noche. No mentía: siempre era una más.
+¿Y era un mal juego?
+Era un juego buenísimo. Lo malo no era jugar. Era no saber cuántas vueltas llevaba.
+Para la mayoría, un juego es un juego. Se vuelve problema cuando empuja afuera el sueño, el estudio y la gente.
+Este también es un juego, Doc. ¿Cómo sabes cuándo parar?
+Lo decido antes de empezar
+Una condición de salida escrita con calma. Es la mejor clase.
+Le pido a alguien que me llame
+Una puerta que se abre desde afuera. También cuenta.
+LA LATA
+La tercera estudiaba de noche con bebidas energéticas. Una la despertaba. Después, dos. Después ni cuatro.
+El cerebro hace cuentas. Si le sobra señal, baja el volumen.
+Se llama tolerancia, y no es falta de carácter: es química tratando de volver al equilibrio.
+Yo también, si me riegan de más, dejo de beber.
+Tu costumbre favorita ya no se siente como antes. ¿Qué haces?
+Descansar de ella un tiempo
+El volumen vuelve a subir solo. Despacio, pero vuelve.
+Contárselo a alguien
+A veces el otro ya lo había notado y no sabía cómo decirlo.
+Tal vez ahora
+LA CAJA SORPRESA
+El cuarto abría cajas en un juego, y después apostaba. Si siempre perdiera, lo habría dejado. Si siempre ganara, se habría aburrido.
+Entonces lo que engancha es el «tal vez».
+Me metí porque hablan de probabilidades. Cada caja es nueva: no recuerda que perdiste las anteriores. No te debe nada.
+Y quien la fabricó ya hizo la suma. No se arriesga: cobra.
+«Casi gano», dijo. ¿Qué es un casi?
+Una pérdida con buen maquillaje
+Y el maquillaje lo eligió alguien. Bien visto.
+Una señal para levantarse
+Es la mejor hora: cuando la silla pide quedarse.
+Hasta cuándo
+LA COPA
+La quinta escribió su bucle con buena letra: mientras duela, tomar. Le pregunté cuándo dejaba de doler.
+¿Qué te respondió?
+Que el alcohol también dolía. La condición nunca se hacía falsa. Era un bucle infinito con buena intención.
+Bitácora: si el cuerpo ya depende del alcohol, parar de golpe puede ser peligroso. Se hace con ayuda médica. No es debilidad: es seguridad.
+Alguien que quieres toma para no sentir. ¿Qué le dices?
+Estoy aquí y no me asusta oírte
+No arregla nada y lo empieza todo.
+Te acompaño a pedir ayuda
+Dos en una sala de espera pesan menos que uno. Lo tengo medido.
+La rutina
+EL VAPEADOR
+El sexto vapeaba al salir de clase, al esperar el bus, al discutir. Decía que la nicotina lo calmaba.
+Calmaba las ganas que la nicotina misma había puesto.
+Eso lo vio cuando lo escribió. La señal no la podía borrar: el bus siempre iba a demorarse. Pero la rutina era una función, y una función se reescribe.
+Cambió el vapor por una llamada a su hermana. Y buscó tratamiento, que existe y ayuda.
+Quieres dejar una costumbre. ¿Por dónde empiezas?
+Por poner otra en su lugar
+Un hueco llama a lo que había antes. Una planta, no.
+Por quitar lo que me la recuerda
+Mover la silla de sitio también es programar.
+Lo que falta
+EL CARRITO
+La séptima compraba de madrugada. Abría la caja, y a los diez minutos ya quería la siguiente.
+¿Y lo que había comprado?
+Seguía en la bolsa. Lo que le gustaba era esperar que llegara. El cerebro celebra más la promesa que el paquete.
+Las flores saben eso. Por eso huelen antes de dar fruto.
+¿Qué haces con las ganas de tener algo?
+Anotarlo y esperar tres días
+La mitad de la lista se borra sola. La otra mitad era de verdad.
+Preguntarme qué falta en realidad
+Casi nunca cabe en una caja. Es una pista, no una mala noticia.
+Volver a caer
+LA RECETA
+El octavo empezó con pastillas para el dolor de una operación. Las recetó un médico y las necesitaba. Nadie le explicó que podían enganchar.
+Salió, ¿verdad?
+Salió. Volvió a caer. Llamó a su médica al otro día. Eso último es lo que no estaba en el programa anterior.
+Entre cuatro y seis de cada diez personas recaen, más o menos como en el asma o la presión alta. A quien le vuelve el asma nadie le pide disculpas: le ajustan el tratamiento.
+Tu programa falló después de cien días funcionando. ¿Qué borras?
+Nada: busco la línea
+Los cien días siguen contando. Solo falla un renglón.
+Llamo a quien lo escribió conmigo
+Cuatro ojos encuentran el error más rápido. Y se siente menos frío.
+El secreto
+LA CARPETA
+La novena lo escondía todo. Tenía claves para cada cosa, y una carpeta con un nombre aburrido.
+Yo podría abrirla.
+Poder no es permiso, Doc. Abrir lo ajeno sin preguntar es romper una puerta, aunque uno sepa hacerlo con elegancia.
+Ella le dio la clave a su mejor amigo. Dijo que fue el día más miedoso y el más liviano de su vida. Tú puedes leerla porque ella lo escribió aquí: «para quien venga».
+Encuentras abierto el teléfono de alguien que te preocupa. ¿Lo miras?
+No. Le pregunto cómo está
+Tarda más y no deja una puerta rota.
+Le cuento que lo vi y que me preocupa
+Cuidar de frente. Es incómodo y es limpio.
+LA DÉCIMA
+¿Otra vez? Falta la décima. Fue la que me escribió. Programaba de día y de noche se le iba la vida en lo suyo. No dijo qué era. Pidió que no se lo preguntaran.
+¿Y tú qué haces?
+Preguntar. Mi programa tiene una sola línea: mientras nadie responda, preguntar otra vez. Ella se fue a pedir ayuda y me dejó andando.
+Cuarenta años, Doc. Y nosotros creíamos que estaba dañado.
+LA RESPUESTA
+Hilo. Sí. Estoy aquí. Te respondo.
+La condición es falsa. Es falsa. Doc: se acabó el bucle.
+LA ÚLTIMA CARTA
+Apareció un archivo que solo se abría al terminar. Es de ella: «Día 1. Día 1. Día 2. Día 1. Día 40. Día 1. Día 400. Hoy no conté. Hice sopa para mis amigos».
+Le fue bien. No de un tirón. Le fue bien.
+LA PUERTA
+Ya puedes parar, si quieres.
+Ahora que puedo, me quedo. No es lo mismo dar vueltas que volver.
+¿Qué hace que un bucle se abra?
+Que alguien responda
+Una línea. Cuarenta años. Era eso.
+Que uno se atreva a preguntar
+También es cierto. Alguien tuvo que escribir la pregunta.
+Hilo
+Escribir aquí
+Toca una orden para escribirla aquí
+Así empieza una solución:
+Red {}
+Lista:
+Bloques {} / {}
+Rutina (la escribes tú)
+Programa
+✕ Quitar
+Menos veces
+Más veces
+Programa (cerrado)
+Ocultar el código
+Verlo en Python
+▶ Ejecutar
+Línea {}
+Tu regla
+En la tabla, 1 es sí y 0 es no. Toca una condición para negarla. Toca «y también» para cambiarlo por «o bien».{}
+y también
+= no
+Se lee de izquierda a derecha.
+Cifrado
+Clave
+Mensaje
+▶ Abrir
+No caben más bloques. Quita uno o usa un bucle.
+La Rutina no puede llamarse a sí misma aquí
+El hilo se salió del camino.
+El hilo mordió un anzuelo.
+Cortaste donde no había anzuelo y la tijera se trabó.
+El programa da vueltas y nunca sale. Le falta una condición que se cumpla.
+El programa terminó antes de llegar a la puerta.
+La lista se acabó y el programa pidió otro número.
+Hay casos que no salen como la tabla.
+Algunos puestos no coinciden con el mensaje.
+Escribe al menos un bloque
+Van diez más. Este bucle también tiene puerta: si quieres, descansa un rato. Tu récord queda guardado.
+No es esa. Vuelve a leer línea por línea.
+El Telar
+Hablar de esto
+Una adicción no es falta de voluntad ni un castigo. Es algo que le pasa al cerebro, y tiene tratamiento.
+Si algo de aquí se parece a tu vida o a la de alguien que quieres, cuéntaselo a una persona de confianza: alguien de tu familia, una profe, un amigo. También sirve un centro de salud o la línea de ayuda de tu país.
+Si alguien está en peligro ahora mismo, llama al número de emergencias.
+Este modo enseña a programar. No diagnostica ni reemplaza a un profesional. Nadie debería dejar un medicamento o el alcohol de golpe sin hablarlo antes con uno.
 LUCA
 El último antepasado común: todo lo vivo que conoces es su familia.
 Bacteria
@@ -3635,6 +3985,9 @@ haluro
 alcohol
 amina
 anillo
+mostrar m
+repetir {} veces:
+o bien
 escucha…
 repite: {}
 premio: {}
@@ -5814,7 +6167,6 @@ Los nombres de los siete
 Vega, Ibarra, Nakamura, Adeyemi, Ríos, Quispe, Duarte. ÉTER miró la lista más tiempo del necesario.
 «Hecho lejos de casa»
 Lo escribiste con lápiz. Los lápices son carbono. Todo es una carta.
-LA PUERTA
 Donde acaba la tabla hay algo cerrado.
 Límite de lo conocido
 Se entreabre
@@ -6665,7 +7017,6 @@ Un mensaje guardado
 Lo escribió ÉTER el primer día.
 Un inventario
 Ocho sustancias. Todas estaban en ti.
-La lista
 ÉTER te pide elegir qué escribir en la primera página del próximo diario.
 «Pregúntale a ÉTER cómo está»
 Lo subrayó ella.
