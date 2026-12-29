@@ -263,8 +263,8 @@ function inkAtom(c, x, y, r, col, z, open) {
 /* la luz del cuarto detrás de la mesa: color de la temporada, del tema y de la batalla */
 let tonT = 0, tono = null;
 function luzMesa(t, dt) {
-  if (!tono || (tonT -= dt) < 0) { tonT = 1; const v = getComputedStyle(document.body).getPropertyValue('--bg').trim(), P = DE.tinta.PRINT[DE.tinta.season() - 1]; tono = { a: BT ? '#ffb08a' : '#ffe0b0', b: BT ? P[2] : P[1], f: /^#[0-9a-f]{6}$/i.test(v) ? v : '#17343a', alarma: BT ? 1 - BT.b.integ / 100 : 0 }; }
-  const o = $('.fullov:not([hidden])'); if (o ? !DE.retos.flying() : TAB === 'lab') DE.luz.ambiente(o || $('#t-lab'), t, dt, tono);
+  const cl = document.body.className + !!BT; if (!tono || tono.cl !== cl || (tonT -= dt) < 0) { tonT = 1; const v = getComputedStyle(document.body).getPropertyValue('--bg').trim(), P = DE.tinta.PRINT[DE.tinta.season() - 1]; tono = { a: BT ? '#ffb08a' : '#ffe0b0', b: BT ? P[2] : P[1], f: /^#[0-9a-f]{6}$/i.test(v) ? v : '#17343a', cl, claro: /^#[c-f]/i.test(v), alarma: BT ? 1 - BT.b.integ / 100 : 0 }; }
+  const o = $('.fullov:not([hidden])'); DE.luz.ambiente(!tono.claro && (o ? !DE.retos.flying() : TAB === 'lab') ? o || $('#t-lab') : null, t, dt, tono); // los temas claros se leen mejor sin lámpara
 }
 function draw() {
   if (!ctx) return; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, CW, CHh);

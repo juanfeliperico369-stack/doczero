@@ -11,8 +11,9 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 
 const open = async (lang, o = {}) => {
   const p = await b.newPage({ viewport: { width: o.w || 960, height: o.h || 540 }, deviceScaleFactor: o.d || 2 }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.addInitScript(() => { const G = WebGL2RenderingContext.prototype, g = G.getParameter; G.getParameter = function (k) { return k === 37446 ? 'tienda' : g.call(this, k); }; }); // aquí sí se acepta el procesador como tarjeta gráfica
   if (o.clock) await p.clock.install({ time: new Date('2027-01-15T10:00:00') }); // para el tráiler: el tiempo avanza cuadro a cuadro
-  await p.goto('file://' + root + 'index.html?lang=' + lang); await p.waitForSelector('#cover .btn'); await p.evaluate(() => { DE.k.S().set.cal = 3; DE.luz.reset(); DE.luz.fijar(.42); return document.fonts.ready; }); return p;
+  await p.goto('file://' + root + 'index.html?lang=' + lang); await p.waitForSelector('#cover .btn'); await p.evaluate(() => { DE.k.S().set.cal = 1; DE.luz.fijar(.42); return document.fonts.ready; }); return p;
 };
 /* partida de muestra: alguien que ya va por el nivel «cur» */
 const save = (p, cur, extra) => p.evaluate(([cur, extra]) => {
@@ -20,6 +21,7 @@ const save = (p, cur, extra) => p.evaluate(([cur, extra]) => {
   DE.ELEMENTS.forEach(e => { if (e && (!extra.z || e.z <= extra.z)) S.el[e.sym] = 1; }); for (const id in DE.DB.comp) S.fr[id] = { c: 1, s: 3 }; for (let L = 1; L < cur; L++) for (let i = 0; i < 10; i++) S.prog[L + '-' + i] = 3; DE.ui.ACH.forEach(a => { S.ach[a[0]] = 1; }); if (extra.eq) { Object.keys(extra.eq).forEach(k => { S.own[k + ':' + extra.eq[k]] = 1; }); S.eq = Object.assign({}, S.eq, extra.eq); }
   document.querySelector('#cover')?.remove(); document.body.classList.remove('oncover'); DE.k.hud();
 }, [cur, extra || {}]);
+const luz = (p, cal = 3) => p.evaluate(cal => { const q = DE.k.S().set; q.cal = cal; q.f30 = 1; DE.luz.reset(); DE.k.resize(); }, cal); // se enciende al final: preparar la escena sin luz es mucho más rápido
 const act = (p, a, g) => p.evaluate(([a, g]) => { const x = document.createElement('button'); x.dataset.act = a; if (g != null) x.dataset.arg = g; document.body.append(x); x.click(); x.remove(); }, [a, g]);
 const smiles = (p, id) => p.evaluate(id => { DE.ui.clearLab(true); DE.ui.buildSmiles(DE.DB.comp[id].smiles[0]); DE.k.Lab.ghost = null; const t = LEVELS[DE.k.S().cur - 1].talk[0]; if (t && !DE.k.BT()) DE.k.line(t); document.querySelector('[data-act=fit]')?.click(); }, id);
 
@@ -39,13 +41,13 @@ const SHOTS = [
   ['08-decision', ['Tus decisiones cambian la historia', 'Your choices change the story'], async p => { await save(p, 70); await act(p, 'story', 's7e'); await act(p, 'snext'); await act(p, 'snext'); await W(p, 1500); }],
   ['09-genetica', ['Escribe el código de la vida', 'Write the code of life'], async p => { await save(p, 60); await act(p, 'go', '60,5'); await W(p, 400); await p.evaluate(() => { for (let i = 0; i < 9; i++) { const g = DE.genes.state(); DE.genes.tap(g.tgt[g.pos]); } }); await W(p, 900); }],
   ['10-vuelo', ['Sal a buscar lo que falta', 'Go out and find what is missing'], async p => { await save(p, 87); await act(p, 'go', '87,6'); await W(p, 4200); }],
-  ['11-jardin', ['Recrea la vida, desde la primera célula', 'Rebuild life from the very first cell'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'v,8,2'); await W(p, 500); await act(p, 'vdOp', '*'); await act(p, 'vdPick', 'pomel'); await W(p, 900); }],
-  ['12-gravedad', ['Calcula la caída y mírala pasar', 'Work out the fall and watch it happen'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'g,8,3'); await W(p, 500); await p.evaluate(() => DE.grav.solve()); await W(p, 1500); }]
+  ['11-jardin', ['Recrea la vida, desde la primera célula', 'Rebuild life from the very first cell'], async p => { await save(p, 40); await abre(p); await p.evaluate(() => { const k = DE.dlc.st('v').k; k.naraa = k.manna = 1; }); await act(p, 'dlcGo', 'v,8,2'); await W(p, 500); await act(p, 'vdOp', '*'); await act(p, 'vdPick', 'naraa'); await W(p, 300); }],
+  ['12-gravedad', ['Calcula la caída y mírala pasar', 'Work out the fall and watch it happen'], async p => { await save(p, 40); await abre(p); await act(p, 'dlcGo', 'g,8,3'); await W(p, 500); await p.evaluate(() => DE.grav.solve()); await W(p, 60); }]
 ];
 const CSS = `position:fixed;inset:0;z-index:99999;background:#f0b435;overflow:hidden`;
 async function capturas(lang) {
   const raw = dir('capturas/' + lang + '/limpias'), cap = dir('capturas/' + lang + '/con-frase'), L = SHOTS.filter(q => !process.env.SOLO || process.env.SOLO.split(',').includes(q[0]));
-  await Promise.all([0, 1, 2, 3].map(async () => { while (L.length) { const [n, t, f] = L.shift(), p = await open(lang); await f(p); const buf = await p.screenshot({ path: raw + n + '.png' });
+  await Promise.all([0, 1, 2].map(async () => { while (L.length) { const [n, t, f] = L.shift(), p = await open(lang); await f(p); await luz(p); await W(p, 1600); const buf = await p.screenshot({ path: raw + n + '.png', timeout: 90000 }); await p.evaluate(() => { DE.k.S().set.cal = 1; });
     /* versión con frase: la misma captura dentro de una viñeta */
     await p.evaluate(([src, txt, css]) => { const d = document.createElement('div'); d.style.cssText = css; d.innerHTML = `<div style="position:absolute;inset:-20%;background:radial-gradient(circle at 25% 25%,#d9981f 0 3px,transparent 3.4px),radial-gradient(circle at 75% 75%,#d9981f 0 3px,transparent 3.4px);background-size:16px 16px;transform:rotate(12deg)"></div><div style="position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;justify-content:center;font:400 58px/1 Titulos;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #12121f,-2px -2px 0 #12121f,2px -2px 0 #12121f,-2px 2px 0 #12121f,6px 6px 0 #d9563f;transform:rotate(-1deg)">${txt}</div><div style="position:absolute;left:76px;top:88px;width:808px;height:454.5px;border:6px solid #12121f;outline:5px solid #f6ecd2;box-shadow:12px 12px 0 #12121f;background:url(${src}) center/cover"></div>`; document.body.append(d); }, ['data:image/png;base64,' + buf.toString('base64'), t[lang === 'es' ? 0 : 1], CSS]);
     await p.waitForTimeout(120); await p.screenshot({ path: cap + n + '.png' }); await p.close(); } }));
@@ -102,6 +104,7 @@ async function trailer(lang) {
     else await p.evaluate(([src, en]) => { const d = document.createElement('div'); document.body.append(d); d.innerHTML = `<div style="position:fixed;inset:0;z-index:99999;background:#17343a"><div style="position:absolute;inset:0;background:url(data:image/png;base64,${src}) center/cover;animation:zz 6s linear both"></div><div style="position:absolute;left:52px;bottom:26px;color:#fff;font:700 20px/1.4 Cuerpo,sans-serif"><b style="color:#f0b435">One Zero</b> · Infinite Tree<br>${en ? '100 levels · one story' : '100 niveles · una historia'} · <span style="border:2px solid #fff;border-radius:5px;padding:0 6px">13+</span></div></div><style>@keyframes zz{from{transform:scale(1.06)}to{transform:scale(1)}}</style>`; }, [cover, lang !== 'es']);
     for (let q = 400; ; q *= 2) try { await p.clock.pauseAt(await p.evaluate(() => Date.now()) + q); break; } catch (e) { if (q > 9000) throw e; } if (warm) for (let i = 0; i < warm * 10; i++) { await p.clock.runFor(100); if (n === 'vuelo') await p.evaluate(tick, i); if (n === 'defensa' && i > 12 && await p.evaluate(() => DE.world.inv().foes.some(f => Math.hypot(f.x - DE.world.me.x, f.y - DE.world.me.y) < 340))) break; }
     if (es) await p.evaluate(CAP, lang === 'es' ? es : en); await p.evaluate(() => { window.FXL = []; window.FR = 0; DE.audio.sfx = k => window.FXL.push([window.FR, k]); });
+    await luz(p, 2); await p.clock.runFor(100);
     for (let f = 0; f < N; f++) {
       if (tick) await p.evaluate(tick, f); if (n === 'defensa' && f % 9 === 0) await p.evaluate(FIGHT); await p.clock.runFor(f % 3 ? 33 : 34);
       await p.evaluate(() => { window.FR++; document.getAnimations().forEach(a => { try { if (a.playState === 'finished') return; a.pause(); const e = a.effect.getComputedTiming().endTime, t = (+a.currentTime || 0) + 33.34; if (t >= e) a.finish(); else a.currentTime = t; } catch (e) { } }); });
