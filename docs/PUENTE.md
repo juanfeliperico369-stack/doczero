@@ -14,7 +14,6 @@ En cada historia, **alguien dejó hecha una pregunta sin saber quién iba a cont
 | **God Of The Gods** | «¿Quién anda ahí?» | La silla vacía |
 | **Polarización** | ¿Quién se sienta, y para qué? | La Silla, desde que era una piedra |
 | **God of the Existence** (`Creator`) | ¿Qué hace un dios cuando ya no lo necesitan? | La última página de la libreta de Nona |
-| **Water Eggs** | *La define el autor* | Algo pequeño dentro del agua |
 
 Los once minutos de Doc Element y los de Planets At War ya estaban escritos por separado. De ahí salió el puente.
 
@@ -39,7 +38,7 @@ Los once minutos de Doc Element y los de Planets At War ya estaban escritos por 
 | Cordón de nudos | Space No Limits | Nahia |
 | Piedra gastada | Polarización | Varek |
 | Libreta de otra letra | God of the Existence | Ilán |
-| Esfera de agua | Water Eggs | Sool |
+| Esfera de agua | De ninguna: es un huevo de pascua propio | Sool |
 
 ### Doc Element → todas · en el juego (7.1.1)
 «Otras frecuencias»: el cuaderno del radista Duarte en la Antena. Seis anotaciones, al terminar los niveles 62, 66, 72, 78, 84 y 90. Código: `LEJOS` en `src/ui/6-nave-gente.js`; diez idiomas. No toca el final.
@@ -59,8 +58,8 @@ Textos listos para la próxima versión de cada juego. Los decide el autor.
 
 La de God of the Existence roza el final de Doc Element: no lo cuenta, pero el autor debe aprobarla.
 
-## Water Eggs
-No hay repositorio con ese nombre, ni una mención en los demás. Aquí solo se dejó una puerta: agua que no se derrama y algo pequeño adentro. No dice qué es, para que la historia del autor quepa completa.
+## Huevos de pascua
+El pedido decía «Easter eggs» y el corrector escribió «water eggs» (aclarado por el autor el 30‑dic). No hay un proyecto con ese nombre. Todo este puente son huevos de pascua: detalles escondidos para quien mire con cuidado. La esfera de agua se queda como uno propio de Planets At War y no apunta a otra historia.
 
 ## Para quien siga
 - Un juego nuevo entra agregando **un** objeto o sonido suyo en el cajón de Asterion o en el cuaderno de Duarte, no una escena.
