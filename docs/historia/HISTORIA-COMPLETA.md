@@ -1,6 +1,6 @@
 # Doc Element · La historia completa
 
-**Una novela gráfica que se juega** · versión 4.4.0 · One Zero por Infinite Tree
+**Una novela gráfica que se juega** · versión 6.0.1 · One Zero por Infinite Tree
 
 > **Cómo leer este documento.** Es todo lo que el jugador lee de la historia, en orden y con las palabras exactas del juego. Para pedir un cambio basta con escribir el número del nivel o el título de la escena y la frase nueva. **La sinopsis cuenta el final.**
 
@@ -158,7 +158,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER** *(molesto)*: Las amenazas ahora se propagan. No te duermas.
 
-**Lo que pasa en la nave.** *Fuga de refrigerante:* El circuito de enfriamiento del reactor gotea. La temperatura sube 2 °C por segundo. *Ácido fluorhídrico:* Un tanque de HF se fisura y empieza a disolver las ventanas. Luego: el hf se evapora en una nube tóxica.
+**Lo que pasa en la nave.** *Fuga de refrigerante:* El circuito de enfriamiento del reactor gotea. La temperatura sube 2 °C por segundo. *Ácido fluorhídrico:* Un tanque de HF se fisura y empieza a disolver las ventanas. Luego: el HF se evapora en una nube tóxica.
 
 **Diario de Doc.** Aprendí a dejar enlaces dobles como promesas: manos que esperan a la siguiente molécula.
 
@@ -198,7 +198,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER** *(triste)*: Ten cuidado con lo que deseas, Doc.
 
-**Lo que pasa en la nave.** *Tormenta de rayos gamma:* Una estrella cercana colapsa y la radiación gamma golpea la nave. *La Entropía:* El universo se enfría. ÉTER detecta que la nave pierde orden, molécula a molécula. Luego: la entropía ataca la vida misma.
+**Lo que pasa en la nave.** *Tormenta de rayos gamma:* Una estrella cercana colapsa y la radiación gamma golpea la nave. *La Entropía:* El universo se enfría. ÉTER detecta que la nave pierde orden, molécula a molécula. Luego: la Entropía ataca la vida misma.
 
 **Diario de Doc.** ÉTER dejó de corregirme. «Ya no te enseño. Te observo». Esa noche forjé oro… y no sentí nada. Quería el 126.
 
@@ -230,7 +230,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 #### LOS SIETE DURMIENTES
 
-**ÉTER**: Hay siete cápsulas más en la bodega. Sus ocupantes despiertan enfermos… y uno trajo algo consigo: la Nebulina.
+**ÉTER**: Hay siete cápsulas más en la bodega. Quien duerme en ellas está enfermo… y alguien trajo algo consigo: la Nebulina.
 
 #### LAB ADVISORY
 
@@ -364,7 +364,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER** *(sorprendido)*: Por primera vez, la locura es el plan correcto.
 
-**Lo que pasa en la nave.** *Primeros casos:* Pasajeros despiertos con euforia… y luego vacío. *Abstinencia:* Sin la droga, los afectados tiemblan y no duermen. *Recaída:* La Nebulina vuelve a circular en la bodega. *Laboratorio clandestino:* Encuentras dónde se fabricaba la Nebulina: hay que neutralizarlo. *LA NEBULINA:* La droga se concentra en una nube que intenta entrar a todas las cápsulas. Los HÍBRIDOS que inventes hacen el doble de daño: la Nebulina no los reconoce. Luego: la nebulina muta para atacar el cuerpo.
+**Lo que pasa en la nave.** *Primeros casos:* Pasajeros despiertos con euforia… y luego vacío. *Abstinencia:* Sin la droga, los afectados tiemblan y no duermen. *Recaída:* La Nebulina vuelve a circular en la bodega. *Laboratorio clandestino:* Encuentras dónde se fabricaba la Nebulina: hay que neutralizarlo. *LA NEBULINA:* La droga se concentra en una nube que intenta entrar a todas las cápsulas. Los HÍBRIDOS que inventes hacen el doble de daño: la Nebulina no los reconoce. Luego: la Nebulina muta para atacar el cuerpo.
 
 **Diario de Doc.** La Nebulina es ficción, pero su historia no. La vencí con una molécula que nadie había imaginado. ÉTER la bautizó con mi nombre.
 
@@ -372,7 +372,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 #### NEBULINA VENCIDA
 
-**ÉTER** *(feliz)*: La última dosis se disuelve. Los siete durmientes respiran tranquilos.
+**ÉTER** *(feliz)*: La última dosis se disuelve. Los durmientes respiran tranquilos.
 
 #### LA DOSIS
 
@@ -462,7 +462,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER**: Una. Vamos a encontrarla.
 
-**Lo que pasa en la nave.** *Radiación cósmica:* Partículas de alta energía atraviesan la nave. *Mutágeno químico:* Un derrame de un compuesto que daña el ADN. *Tumor por mutación:* Una célula acumuló demasiados errores. *Mutación en cadena:* Los errores se copian de célula en célula. Luego: llegan al arn.
+**Lo que pasa en la nave.** *Radiación cósmica:* Partículas de alta energía atraviesan la nave. *Mutágeno químico:* Un derrame de un compuesto que daña el ADN. *Tumor por mutación:* Una célula acumuló demasiados errores. *Mutación en cadena:* Los errores se copian de célula en célula. Luego: llegan al ARN.
 
 **Diario de Doc.** Comparé el gen de un durmiente con el gen sano, letra por letra. Ahí estaba: una T donde debía haber una A.
 
@@ -528,7 +528,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER**: Varía, combina e inventa.
 
-**Lo que pasa en la nave.** *Primer contacto:* Algo se mueve entre los tubos de la bodega. *La Quimera se divide:* Ahora son dos. *Mutación adaptativa:* Se adapta el doble de rápido. *LA QUIMERA:* Copia lo que lanzas: la resistencia crece el doble de rápido. Varía, combina, inventa. Luego: muta su adn para resistir.
+**Lo que pasa en la nave.** *Primer contacto:* Algo se mueve entre los tubos de la bodega. *La Quimera se divide:* Ahora son dos. *Mutación adaptativa:* Se adapta el doble de rápido. *LA QUIMERA:* Copia lo que lanzas: la resistencia crece el doble de rápido. Varía, combina, inventa. Luego: muta su ADN para resistir.
 
 **Diario de Doc.** La Quimera aprendía cada ataque. La vencí cuando dejé de repetirme. ÉTER dijo que eso también es evolución.
 
@@ -846,7 +846,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER**: Bienvenido a la mecánica cuántica. Nadie la entiende del todo, pero funciona.
 
-**Lo que pasa en la nave.** *Efecto túnel:* Partículas atraviesan las paredes del reactor. *El gato de Schrödinger:* Experimento mental: su debilidad cambia cada 10 s. Luego: lo miraste y cambió. *Ruido cuántico:* El ordenador de la nave da respuestas al azar. Su debilidad cambia cada 12 s. Luego: se entrelaza con éter.
+**Lo que pasa en la nave.** *Efecto túnel:* Partículas atraviesan las paredes del reactor. *El gato de Schrödinger:* Experimento mental: su debilidad cambia cada 10 s. Luego: lo miraste y cambió. *Ruido cuántico:* El computador de la nave da respuestas al azar. Su debilidad cambia cada 12 s. Luego: se entrelaza con ÉTER.
 
 **Diario de Doc.** Metí un gato en una caja para un experimento mental. ÉTER me recordó que el experimento era mental. El gato está bien.
 
@@ -868,7 +868,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 #### SEGUNDA LEY
 
-**ÉTER** *(sorprendido)*: El demonio cerró su compuerta: para elegir tenía que recordar, y recordar cuesta energía.
+**ÉTER** *(sorprendido)*: El demonio cerró su compuerta: para seguir eligiendo tenía que borrar su memoria, y borrar cuesta energía.
 
 #### TESIS APROBADA
 
@@ -1142,7 +1142,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **Bióloga Nakamura** *(feliz)*: Ni son tierras ni son raras. Los nombres también se equivocan.
 
-**Doc**: Yo me llamo Doc y no terminé el doctorado hasta los cincuenta niveles.
+**Doc**: Yo me llamo Doc y no terminé el doctorado hasta la mitad del viaje.
 
 **Lo que pasa en la nave.** *Imán suelto:* Un imán gigante arranca tornillos de las paredes. Luego: se parte en dos imanes. *LA MAREA MAGNÉTICA:* Una tormenta magnética dobla las compuertas. Luego: se enreda.
 
@@ -1442,7 +1442,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **Astrónoma Ríos** *(eufórico)*: ¡Se escriben con espectros! Cada elemento es una letra de colores.
 
-**Doc** *(feliz)*: Llevo ochenta niveles aprendiendo a leer sin saberlo.
+**Doc** *(feliz)*: Llevo casi todo el viaje aprendiendo a leer sin saberlo.
 
 **Lo que pasa en la nave.** *Destello ciego:* Un Lumen asustado emite demasiado. Luego: se disculpa parpadeando. *LA NOCHE BLANCA:* Tanta luz que no se ve nada. Luego: se vuelve un arcoíris.
 
@@ -1552,7 +1552,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **Ingeniera Vega** *(triste)*: La mancha la hice yo, Doc. La semana pasada. En nuestra nave.
 
-**Lo que pasa en la nave.** *Los que cuidan la ruina:* Unos seres pequeños creen que vienes a destruirla. *Techo débil:* El casco viejo se queja. Luego: cae un cartel: n.° 117. *EL QUE SE QUEDÓ:* Una armadura vacía se levanta. Solo repite lo último que hizo: cuidar. Luego: te reconoce y se sienta.
+**Lo que pasa en la nave.** *Los que cuidan la ruina:* Unos seres pequeños creen que vienes a destruirla. *Techo débil:* El casco viejo se queja. Luego: cae un cartel: N.° 117. *EL QUE SE QUEDÓ:* Una armadura vacía se levanta. Solo repite lo último que hizo: cuidar. Luego: te reconoce y se sienta.
 
 > **DECISIÓN · El diario.** Sobre su mesa hay un diario con tu letra.
 >
@@ -1674,7 +1674,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 ### 92. IBARRA
 
-*El médico se despide*
+*El farmacéutico se despide*
 
 **Farmacéutico Ibarra**: Te he tomado el pulso cada mañana, Doc. Sin manos. No sabes lo que me costaba disimular.
 
@@ -1766,7 +1766,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 > **DECISIÓN · El mensaje.** Duarte te deja el transmisor. Cinco golpes. ¿Qué dicen?
 >
-> - **«No estás solo»** *(compañía)* → La 119 lo recibirá en el nivel 61.
+> - **«No estás solo»** *(compañía)* → La 119 lo recibirá cuando tú abras la Antena.
 > - **«Empieza por el berilio»** *(sembrar)* → Un buen consejo siempre parece una rareza.
 > - **«Aquí hay una luz encendida»** *(casa)* → ÉTER no apagó ninguna más, desde entonces.
 
@@ -1822,7 +1822,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 **ÉTER** *(triste)*: Ninguno. Esa es la parte bonita: se quedan todos.
 
-**Lo que pasa en la nave.** *El recuento:* Todo pasa por delante, a la vez. Luego: se ordena sola. *EL APEGO:* Pide un nivel más. Luego: sonríe.
+**Lo que pasa en la nave.** *El recuento:* Todo pasa por delante, a la vez. Luego: se ordena sola. *EL APEGO:* Pide un día más. Luego: sonríe.
 
 > **DECISIÓN · La lista.** ÉTER te pide elegir qué escribir en la primera página del próximo diario.
 >
@@ -1836,7 +1836,7 @@ En las temporadas 7 a 10 hay decisiones sin respuesta correcta. Cada una suma a 
 
 *El último elemento*
 
-**Doc**: Eternio. El 126. El primer imposible que hice, en el nivel diez.
+**Doc**: Eternio. El 126. El primer imposible que hice, recién despierto.
 
 **ÉTER** *(triste)*: Aquella vez hiciste uno solo. Esta vez hay que hacerlo con todo lo demás.
 
@@ -2111,7 +2111,7 @@ Frases que dice la nave mientras Doc camina. Cambian con cada temporada.
 
 **ÉTER** *(feliz)*: Correcto. Casi me impresionas.
 
-**Doc** *(eufórico)*: ¡Química, nena!
+**Doc** *(eufórico)*: ¡Química, parce!
 
 **ÉTER**: Problema resuelto. Anotado en tu expediente.
 

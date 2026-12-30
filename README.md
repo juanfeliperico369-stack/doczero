@@ -17,7 +17,7 @@ Lo que construyes es tu arma contra los problemas de la nave.
 | Jugar en línea o instalar | https://juanfeliperico369-stack.github.io/doczero/ |
 | Android, Windows, Mac, Linux y HTML | https://juanfeliperico369-stack.github.io/doczero/descargas/ |
 
-**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 14 cuartos y 7 tripulantes, en diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: ocho idiomas, dibujo de novela gráfica, modo educativo, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
+**Contenido:** 100 niveles, 1000 problemas, 160 compuestos, los 118 elementos, 17 cuartos y 7 tripulantes. Incluye **Biología y Gravedad**: 264 especies con receta y 36 problemas de física y matemáticas; y **El Bucle**: aprender a programar desarmando costumbres que se volvieron bucles. Diez temporadas: Núcleo, Fármacos, Genes, Organismos, Tesis, Génesis, Tabla, Isla, Contacto y Disolución. Además: diez idiomas, dibujo de novela gráfica con luz de cine, modo educativo, escuela para principiantes, reto diario, duelo por QR, personaje, mascotas y nave personalizables, y herramientas para docentes.
 
 ## Para desarrolladores
 
@@ -36,6 +36,8 @@ node tools/pc.mjs [pc|premium]          # Windows, Mac y Linux
 |---|---|
 | [`docs/BIBLIA.md`](docs/BIBLIA.md) | La biblia del proyecto: visión, historia, personajes, mecánicas, arte y reglas |
 | [`docs/RELEVO.md`](docs/RELEVO.md) | Reporte de relevo: estado, llaves, cómo publicar y pendientes |
+| [`docs/ESTADO-ACTUAL.md`](docs/ESTADO-ACTUAL.md) · [`docs/PLAN-10-FASES.md`](docs/PLAN-10-FASES.md) | Qué hay hoy y qué sigue |
+| [`docs/PROMPT-MAESTRO.md`](docs/PROMPT-MAESTRO.md) | Para que otra IA continúe |
 | [`docs/GUIA_IA.md`](docs/GUIA_IA.md) | Guía técnica completa para continuar el desarrollo |
 | [`docs/BITACORA.md`](docs/BITACORA.md) | Historial de versiones |
 | [`docs/estrategia/`](docs/estrategia/PLAN_DE_NEGOCIO.md) | Plan de negocios, simulación, lanzamiento y mercado |

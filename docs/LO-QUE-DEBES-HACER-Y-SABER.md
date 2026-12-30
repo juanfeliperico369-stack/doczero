@@ -1,6 +1,6 @@
 # Lo que debes hacer y saber
 
-**Para el autor de Doc Element** · versión 4.1 · diciembre de 2026
+**Para el autor de Doc Element** · versión 5.0 · diciembre de 2026
 
 ## 1. Lo que solo puedes hacer tú
 
@@ -33,14 +33,18 @@ Además hay que instalar y probar los complementos de anuncios y compras. **Hoy 
 ## 3. Lo que debes saber
 
 **Del dinero**
-- Lo más probable es ganar poco al principio: unos 1.800 USD el primer año si haces todo el plan, contando colegios y convocatorias.
+- Lo más probable es ganar poco al principio: unos 1.110 USD el primer año si haces todo el plan. Con todos los gastos opcionales, lo más probable es no recuperarlos: gasta poco hasta ver que la gente vuelve.
 - Las tiendas pagan con uno o dos meses de retraso y desde un monto mínimo.
 - Los ingresos se declaran a la DIAN. Habla con un contador antes de cobrar la primera licencia a un colegio, porque te pedirán factura o cuenta de cobro.
 
 **De la edad y los menores**
-- El juego es para **mayores de 13 años**. En el cuestionario de edad contesta que sí hay referencias a drogas, alcohol y violencia de fantasía. La tienda decide el número final.
-- El modo educativo quita las drogas, El Espejo y los anuncios. Es el que debe usarse en clase.
+- El juego es para **mayores de 13 años**. En el cuestionario de edad contesta que sí hay referencias a drogas, alcohol, tabaco y apuestas, y violencia de fantasía. La tienda decide el número final.
+- El modo educativo quita las drogas (tampoco se pueden crear), El Espejo y los anuncios. Es el que debe usarse en clase.
 - El juego no recoge datos. Si activas anuncios, eso cambia: hay que declararlo en la ficha de Google y actualizar la política de privacidad.
+
+**De El Bucle**
+- Habla de adicciones reales. Antes de venderlo, pídele a un profesional de salud mental y a alguien que haya vivido una adicción que lean `historia/HISTORIA-EL-BUCLE.md`.
+- Se inspira en la idea general de *Hackers*, de Trickster Arts. No uses ese nombre en la publicidad.
 
 **De los derechos**
 - Las ideas y las reglas de juego no se protegen; sí el código, el dibujo, la música, el texto y el nombre.
@@ -60,5 +64,5 @@ Además hay que instalar y probar los complementos de anuncios y compras. **Hoy 
 - No subir la llave de firma ni contraseñas a ningún repositorio o chat.
 - No comprar reseñas ni instalaciones: Google puede cerrar la cuenta para siempre.
 - No gastar en publicidad antes de ver que la gente vuelve al día siguiente.
-- Los ocho idiomas están completos, pero ninguno de los siete traducidos fue revisado por una persona nativa. Hazlo revisar antes de vender en ese idioma.
+- Los diez idiomas están completos, pero ninguno de los nueve traducidos fue revisado por una persona nativa. Hazlo revisar antes de vender en ese idioma.
 - No quitar el mensaje final sobre hablar con alguien de confianza.

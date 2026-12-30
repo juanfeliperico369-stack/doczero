@@ -1,6 +1,6 @@
-# Reporte de relevo · Doc Element 4.4.0
+# Reporte de relevo · Doc Element 7.1.1
 
-**Para la persona o la IA que continúe el proyecto** · 25 de diciembre de 2026 (antes: 20‑dic, v3.5.0)
+**Para la persona o la IA que continúe el proyecto** · 29 de diciembre de 2026
 
 ## 0. Cómo trabajamos (pedido del autor, 20‑dic, manda sobre todo)
 - Cuatro IA en relevo trabajan como una sola. No se auditan entre sí: lo nuevo se añade de inmediato y el autor avisa los fallos.
@@ -34,8 +34,17 @@
 | 13 | Documentos: historia completa, plan de negocios, simulación, lanzamiento y lista del autor | ✅ Completado |
 | 14 | Repositorio privado con código y documentos; en el público solo el juego. Por ahora todo está aquí, en `main` y en la rama de trabajo, por decisión del autor (25-dic); se pasa cuando él cree el privado | 🔄 En proceso |
 | 15 | Cambios que pida el autor después de leer la historia | ⏳ No completado |
-| 16 | Auditoría total por otra IA con `docs/PROMPT-AUDITORIA.md`; deja sus notas en `docs/auditoria/`. Excepción a «no se auditan entre sí», pedida por el autor (26-dic) | ⏳ No completado |
-| 17 | Plan de negocios y simulación definitivos, con lo que diga la auditoría | ⏳ No completado |
+| 16 | Primera auditoría por otra IA (`docs/auditoria/`) y sus notas graves aplicadas | ✅ Completado; estado de cada nota en `auditoria/ESTADO.md` |
+| 17 | «Biología y Gravedad» (5.0): El Jardín y La Caída, publicado | ✅ Completado; falta que el autor lo juegue |
+| 17b | Plan de negocios, simulación y precios nuevos (5 USD; expansión 3 USD) | ✅ Completado |
+| 18 | Repetir la auditoría sobre la 7.1 con `docs/PROMPT-AUDITORIA.md` | ⏳ No completado |
+| 19 | Italiano e hindi | ✅ Completado; falta revisión nativa |
+| 20 | Motor de luz propio (`src/luz.js`, `docs/RENDER.md`) | ✅ Completado; falta medirlo en equipos reales |
+| 21 | «El Bucle» (7.0): programación y adicciones, `src/bucle.js`, publicado | ✅ Completado; falta que lo lean un profesional de salud mental y alguien que haya vivido una adicción |
+| 22 | Expansiones más completas (7.1): capítulos 11 y 12, 15 clases de reto nuevas, dos talleres libres, práctica por tema, reto de hoy y finales según las decisiones (`src/dlc_mas.js`) | ✅ Completado; falta que el autor lo juegue |
+| 23 | Puente con las otras historias del autor: el cuaderno de Duarte en la Antena (7.1.1, `docs/PUENTE.md`) | 🔄 En `main`; falta publicarlo en la página y en el APK |
+
+El plan de 10 fases de la expansión está en [`PLAN-10-FASES.md`](PLAN-10-FASES.md). Para pasarle el proyecto a otra IA: [`PROMPT-MAESTRO.md`](PROMPT-MAESTRO.md).
 
 Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía técnica completa, y [`BIBLIA.md`](BIBLIA.md), que explica qué es el juego y por qué.
 
@@ -45,11 +54,11 @@ Lee primero este archivo, después [`GUIA_IA.md`](GUIA_IA.md), que es la guía t
 
 | Tema | Estado |
 |---|---|
-| Juego | 10 temporadas, 100 niveles, 1000 problemas, 160 compuestos, 14 cuartos, 7 tripulantes |
+| Juego | 10 temporadas, 100 niveles, 1000 problemas, 160 compuestos, 17 cuartos, 7 tripulantes; expansiones con 264 especies, 36 problemas de física y 34 clases de reto de programación |
 | Ediciones | Una sola. Canales `web`, `pc`, `tienda` y `premium` (Biblia §11) |
-| Pruebas | `node tools/bot.mjs 1`: 1000/1000, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
+| Pruebas | `node tools/bot.mjs 1`: 1000/1000 y 360/360, 0 errores. `node tools/seguridad.mjs`: 0 problemas. CI en `.github/workflows/pruebas.yml` |
 | Web | `https://juanfeliperico369-stack.github.io/doczero/`; descargas en `…/descargas/`; `…/lab/` redirige |
-| Android | APK 4.4.0 con firma de prueba. **No se ha probado en un teléfono físico** |
+| Android | APK 7.1.0 con firma de prueba. **No se ha probado en un teléfono físico** |
 | PC | Zip de Windows, Mac y Linux (`tools/pc.mjs`). Linux abre y carga; **Windows y Mac no se han probado en un equipo real**. Sin firma comercial |
 | Seguridad | Ver `SECURITY.md`: CSP con huellas, partidas validadas, Android endurecido y secretos fuera del repositorio. La protección de ramas y las alertas de GitHub las activa el dueño (pendiente) |
 | Legal | `docs/legal/`: derechos de autor, propiedad intelectual y patentes, y `EVIDENCIAS.md` con huellas y fechas |
@@ -66,6 +75,8 @@ tools/bot.mjs        node tools/bot.mjs 6
 tools/seguridad.mjs  auditoría
 tools/biblia.mjs     regenera docs/biblia/CONTENIDO.md
 tools/historia.mjs   regenera docs/historia/HISTORIA-COMPLETA.md
+tools/historia-dlc.mjs  historias y ficha de las expansiones
+tools/todo.mjs       un HTML con documentos y código
 tools/idiomas.mjs    cobertura y textos por traducir
 tools/letra.py       letras del juego (tools/signos.py: íconos)
 tools/tienda.mjs     portadas, capturas y tráiler

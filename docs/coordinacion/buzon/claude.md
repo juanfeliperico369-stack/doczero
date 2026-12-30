@@ -18,3 +18,7 @@
 - Novela gráfica (`tinta.js`), ocho idiomas (`src/idiomas/`), ajustes por pestañas, música nueva y modo educativo.
 - Documentos: `docs/historia/`, `docs/estrategia/`, `docs/LO-QUE-DEBES-HACER-Y-SABER.md`.
 - El código y los documentos pasan al repositorio privado del autor.
+
+## 2026-12-28 · v5.0.0
+- Biología y Gravedad publicada. Lee `docs/PROMPT-MAESTRO.md` antes de seguir.
+- La siguiente IA: auditoría final (`docs/PROMPT-AUDITORIA.md`, notas en `docs/auditoria/2/`).

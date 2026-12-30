@@ -1,6 +1,6 @@
 # Biblia de Doc Element
 
-**Documento maestro del proyecto** · versión 4.4.0 · diciembre de 2026
+**Documento maestro del proyecto** · versión 7.1.0 · diciembre de 2026
 Autoría y dirección: **One Zero · Infinite Tree**. Desarrollo asistido por IA bajo dirección del autor.
 Anexo con todos los datos del juego, generado desde el código: [`docs/biblia/CONTENIDO.md`](biblia/CONTENIDO.md).
 
@@ -51,7 +51,7 @@ La historia trata de la soledad, la compañía y lo que dejamos. Los secretos (n
 - Doc se llama Elías Aurelio Mar y es muy viejo. Al final su tiempo se cumple y se vuelve uno con la nave y el cosmos, en partículas.
 - El final es un paso natural, **nunca** una decisión de morir. El cierre le recuerda al jugador que hablar con alguien de confianza ayuda.
 
-**Las decisiones** suman a uno de tres ejes: **sembrar**, **compañía** o **casa** (`S.dec`, `axis()` en `ui.js`). El eje cambia diálogos y el epílogo.
+**Las decisiones** suman a uno de tres ejes: **sembrar**, **compañía** o **casa** (`S.dec`, `axis()` en `src/ui/`). El eje cambia diálogos y el epílogo.
 
 ### 2.2 Arco por temporadas
 
@@ -89,6 +89,9 @@ Ciencia rigurosa con humor seco. ÉTER es sarcástico, pero nunca cruel. Doc es 
 | **Astrónoma Ríos** | Despierta al terminar la temporada 5 | Rizos, visor y órbitas | Consejos de luz y orbitales |
 | **Cosmólogo Quispe** | Despierta al terminar la temporada 6 | Pelo corto y visor | Consejos de cosmología |
 | **Radista Duarte** | Despierta al terminar la temporada 7 | Audífonos y traje nebulosa | Señales y contacto |
+| **La Ceiba** | Voz de El Jardín: la última temporada de un árbol, guardada en los cables | Tronco con cara y copa redonda | Lenta, tierna, habla de generaciones |
+| **La Brújula** | Voz de La Caída: computadora de navegación apagada por grosera | Brújula de latón con ceño | Seca, exacta, se ablanda con amabilidad |
+| **Hilo** | Voz de El Bucle: un carrete que lleva cuarenta años preguntando «¿Otra vez?» | Carrete coral con cara y hebra suelta | Corta, repite, aprende a quedarse callado |
 
 Todos son diseños **originales**, dibujados en SVG por código (`src/chars.js`). Regla: nunca imitar a personajes de otras obras.
 
@@ -99,7 +102,7 @@ Todos son diseños **originales**, dibujados en SVG por código (`src/chars.js`)
 Desde la 4.0 la nave **se camina** (`src/world.js`, dibujo en `src/figuras.js`). Vista panorámica desde arriba, cámara que sigue a Doc y se ajusta con 🔍 (o la rueda y el pellizco); alrededor se ven el casco, el espacio y las estrellas. Con 🔍 lejos se ve la nave entera.
 
 - **Moverse:** palanca en pantalla o tocar el suelo; en PC, flechas o WASD. ✦ o Espacio usa lo que hay cerca.
-- **14 cuartos,** que se abren al avanzar: Forja, Reactor, Laboratorio, Genética, Puente, Bodega, Destilería, ÉTER, Criogenia, Cultivo, Transmisiones, Observatorio, Antena y Camarote.
+- **17 cuartos** (con El Jardín, La Caída y el Telar, acoplado por fuera), que se abren al avanzar: Forja, Reactor, Laboratorio, Genética, Puente, Bodega, Destilería, ÉTER, Criogenia, Cultivo, Transmisiones, Observatorio, Antena y Camarote.
 - **Tripulantes** despiertos en sus cuartos; se conversa con ellos.
 - **En pantalla:** nivel, monedas, energía, minimapa (al tocarlo, el mapa completo), los botones Tabla, Recetas, Tienda, Zoom y Menú, y la tarjeta de la misión siguiente.
 - **Invasiones:** algunas especies atacan. Se defiende la nave desde dentro con cuatro reactivos: base contra ácido, ácido contra base, oxidante contra reductor y al revés.
@@ -139,6 +142,11 @@ Puzle de ordenar líquidos: cada color es una sustancia y la meta es un color po
 - **Fatiga:** repetir la misma molécula le resta 15 % de efecto por uso (con un mínimo de 35 %). Los jefes con `fat:2` se adaptan el doble de rápido.
 - **Mutación:** las amenazas con `mut:N` cambian de debilidad cada N segundos.
 - **Ventana crítica:** si lanzas cuando el anillo dorado toca a la amenaza, el daño se multiplica por 1,5.
+- **Formas de pelear (5.1):** desde el nivel 11, las batallas que no son de jefe ni mutan se turnan entre la normal y cuatro más.
+  - **Golpe cargado:** cada 13 segundos la amenaza junta fuerza; un acierto en ese rato corta el golpe y pega más.
+  - **Aguanta:** la nave se desgasta más rápido y cada acierto la repara. Resistir hasta el final también es ganar.
+  - **Punto débil:** cambia cada 10 segundos; acertar ahí pega más.
+  - **Coraza:** para la mitad del daño hasta que la golpean dos sustancias distintas o tres golpes.
 
 ### 5.6 Genética (temporada 3)
 
@@ -171,7 +179,46 @@ La **tabla completa** muestra los 118 elementos, el Eternio y los siete imposibl
 
 En la Ouroboros **todo se puede crear, también lo oscuro** (`src/sombra.js`, pedido del autor). Al crear una sustancia que ha hecho daño, la historia muestra lo que le hizo a la gente, deja una pregunta y cuenta qué lo repara. No premia ni castiga. El límite está en §9.
 
-### 5.12 Modos adicionales
+### 5.12 El Jardín: biología (5.0)
+
+Cuarto con **la Ceiba**. Se parte de LUCA y se llega a **264 especies** con cuatro verbos (`src/vida_datos.js`, `src/vida.js`):
+
+| Verbo | Qué hace | Ejemplo |
+|---|---|---|
+| Evolucionar | Una especie en un ambiente, durante muchísimo tiempo | Alga verde + Tierra |
+| Cultivar | Elegir una parte y repetir por generaciones | Col silvestre + Flor = brócoli |
+| Cruzar | Dos especies cercanas | Yegua y burro = mula |
+| Aliar | Dos seres que se ayudan | Hongo + alga = liquen |
+
+Cada capítulo tiene 6 recetas, un cuadro de herencia, un terrario que debe durar 60 semanas, una criatura diseñada para su mundo y un dilema. Desde la 7.1 los capítulos mezclan tres minijuegos más: leer la letra (de ADN a proteína), árbol de familia (unir parientes más cercanos) y quién se come a quién (cadenas, efectos y energía). Lo de ciencia ficción está rotulado.
+
+### 5.13 La Caída: matemáticas y física (5.0)
+
+Cuarto con **la Brújula**. Treinta y seis problemas (`src/gravedad.js` y `src/dlc_mas.js`), de sumar agua a la relatividad. Se mueve un control y la escena muestra el resultado. Los números son nuevos en cada partida y la solución se comprueba al crearlos. El cuaderno enseña la idea; tras dos fallos, también la cuenta. El **Patio de órbitas** es libre: se ponen planetas y lunas y todos se atraen con todos; trae el ocho de tres cuerpos, una solución real.
+
+Los tres modos tienen versión sin fin, práctica de un tema suelto, reto de hoy (sin castigo por no venir) y «Lo que elegiste». El capítulo 12 cierra distinto según hayas elegido más compañía, casa o sembrar, y al terminar los tres sale una escena común. La ficha completa está en [`CONTENIDO-DLC.md`](biblia/CONTENIDO-DLC.md) y la historia en [`HISTORIA-BIOLOGIA-Y-GRAVEDAD.md`](historia/HISTORIA-BIOLOGIA-Y-GRAVEDAD.md).
+
+### 5.13b El Bucle: programación (7.0)
+
+Módulo acoplado por fuera, con un telar e **Hilo**. Se aprende a programar con diez costumbres que se volvieron bucles (`src/bucle.js`). Hay 34 clases de reto, con números y caminos nuevos en cada partida:
+
+| Clase | Qué se hace |
+|---|---|
+| Camino | Escribir un programa de bloques que lleve el hilo del carrete a la puerta y corte los anzuelos |
+| Lectura | Decir qué muestra un programa: cajas, bucles, condiciones, funciones, listas, búsqueda |
+| Regla | Ajustar una condición con «y», «o» y «no» hasta que cumpla una tabla |
+| Clave | Abrir un mensaje cifrado con XOR |
+| Ordenar | Poner en su sitio las líneas de un programa desarmado |
+| Estados | Completar la tabla de una máquina hasta que cada prueba termine bien |
+| Taller de redes | Dibujar una red propia, programarla y compartirla con un código corto |
+
+Orden: secuencia, repetición, variables, condiciones, «mientras», funciones, listas, depurar, cifrar y permiso, y un programa que sirve para cualquier red. Cada programa de bloques se puede ver en Python. Los caminos salen de un programa que los resuelve, así que siempre tienen solución.
+
+**Cuidado del tema:** la adicción se cuenta como algo que le pasa al cerebro y se trata, nunca como falta de voluntad. Recaer es arreglar una línea. Las diez personas dieron permiso. Un botón, «Hablar de esto», dice a quién acudir y que nadie deje de golpe el alcohol o un medicamento sin ayuda. El *hacking* es de ficción y la lección es el permiso.
+
+La historia está en [`HISTORIA-EL-BUCLE.md`](historia/HISTORIA-EL-BUCLE.md).
+
+### 5.14 Modos adicionales
 
 Escuela de ÉTER, reto diario, contrarreloj, expedición, simulacro de defensa, repaso, retos del profe con código, duelo LAN por QR, duelo por código, cartas imprimibles, voz e informe CSV para docentes.
 
@@ -246,7 +293,7 @@ En el Espejo del camarote se cambian nombre, piel, peinado, pelo, ojos, traje, a
 
 ## 8. Audio
 
-Música procedural (Web Audio): 18 temas con parte A y B e instrumentos calculados por el juego, uno por temporada y por situación; sube con el peligro en batalla; con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
+Música procedural (Web Audio): 21 temas con parte A y B e instrumentos calculados por el juego, uno por temporada y por situación; sube con el peligro en batalla; con volúmenes separados y sala de música en Ajustes. Efectos sintetizados (sin archivos de audio) y vibración opcional. Voz con el sintetizador del dispositivo (opcional), con un tono distinto para cada personaje.
 
 ## 9. Reglas de contenido y seguridad (obligatorias)
 
@@ -269,14 +316,14 @@ La edición Lab se integró en el juego en la 4.0. `/doczero/lab/` redirige y la
 
 | Canal | Dónde | Precio | Qué trae |
 |---|---|---|---|
-| `web` | Página oficial | Gratis | Todo abierto, un anuncio por nivel, donación, descargas y enlaces a tiendas |
+| `web` | Página oficial | Gratis | Todo abierto, expansión incluida, un anuncio por nivel (máximo 100), donación, descargas y enlaces a tiendas |
 | `pc` | Descarga gratis para Windows, Mac y Linux | Gratis | Igual que la web |
-| `tienda` | Google Play e iOS | Gratis | Se abre por etapas, un anuncio por nivel, objetos sueltos y **versión completa por 2,99 USD** |
-| `premium` | Steam, Epic, Microsoft Store e itch.io | 2,99 USD | Sin anuncios y todo abierto |
+| `tienda` | Google Play e iOS | Gratis | Se abre por etapas, un anuncio por nivel, objetos sueltos y **todo abierto y sin anuncios por 5 USD** |
+| `premium` | Steam, Epic, Microsoft Store y GOG | 5 USD; cada expansión, 3 USD | Sin anuncios y todo abierto. Las expansiones se compilan con `--dlc` (Biología y Gravedad) y `--dlc2` (El Bucle) |
 
 ## 12. Hoja de ruta
 
-El contenido está completo (100 niveles). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`PLAN_DE_LANZAMIENTO.md`](estrategia/PLAN_DE_LANZAMIENTO.md).
+El contenido está completo (100 niveles y tres modos de expansión). Lo que sigue es probar con personas, conectar las tiendas y lanzar por etapas: [`PLAN_DE_LANZAMIENTO.md`](estrategia/PLAN_DE_LANZAMIENTO.md).
 
 ## 13. Glosario
 

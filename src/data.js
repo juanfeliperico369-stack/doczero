@@ -4,15 +4,17 @@
    ============================================================ */
 'use strict';
 const CFG = {
-  VERSION: '4.4.0',
+  VERSION: '7.1.1',
   URL: 'https://juanfeliperico369-stack.github.io/doczero/',
   CANAL: 'web',             // 'web' (página oficial: todo abierto) · 'tienda' (Play/App Store: gratis por niveles, con versión completa) · 'premium' (Steam, Epic, Microsoft, Amazon: pagado, sin anuncios). Lo cambia tools/build.mjs --canal
   ADS: true,                // un anuncio por nivel completado (nunca al perder); sin ADMOB se muestra un aviso propio del equipo
   ADMOB: '',                // identificador del bloque intersticial (lo pone el autor)
   IAP: false,               // compras dentro de la tienda: se activan con las cuentas del autor
-  STORES: {},               // { play, ios, steam, epic, ms, amazon }: enlaces cuando existan
+  STORES: {},               // { play, ios, steam, epic, ms, amazon, gog }: enlaces cuando existan
   DONATE_URL: '',           // Página Oficial → donaciones (vacío = "próximamente")
   CHANNEL_URL: '',          // canal multiplataforma con los videos de cada nivel
+  DLC2: true,               // expansión «El Bucle»: igual que la anterior, se vende aparte en premium (--dlc2 la incluye)
+  DLC: true,                // expansión «Biología y Gravedad»: incluida en web, tienda y pc; en premium se vende aparte (tools/build.mjs --canal premium --dlc la incluye)
   SAVE_KEY: 'docelement.v1',
   MAX_ENERGY: 999,
   STUDIO: 'One Zero', PUBLISHER: 'Infinite Tree'
@@ -147,7 +149,7 @@ const REACTIONS = [
  ['R_HABER','Proceso Haber-Bosch','N2+3H2=2NH3',-92,'Fabrica amoníaco con el aire. Sin él, la mitad de la humanidad no tendría comida.'],
  ['R_CO2','Combustión del carbono','@C+O2=CO2',-394,'El carbón arde y se vuelve gas invisible.'],
  ['R_CH4','Combustión del metano','CH4+2O2=CO2+2H2O',-890,'La llama azul de una estufa de gas.'],
- ['R_H2CO3','Agua con gas','CO2+H2O=H2CO3',20,'El CO₂ disuelto en agua forma ácido carbónico: las burbujas ácidas de los refrescos.'],
+ ['R_H2CO3','Agua con gas','CO2+H2O=H2CO3',-20,'El CO₂ disuelto en agua forma ácido carbónico: las burbujas ácidas de los refrescos.'],
  ['R_LIOH','Filtro del Apolo 13','2LiOH+CO2=Li2CO3+H2O',-90,'El hidróxido de litio atrapa el CO₂ del aire que exhalas.'],
  ['R_ETOH','Hidratación del etileno','C2H4+H2O=C2H5OH',-45,'Así se fabrica casi todo el etanol industrial.'],
  ['R_VIN','Del vino al vinagre','C2H5OH+O2=CH3COOH+H2O',-493,'Bacterias acéticas oxidan el alcohol del vino y lo agrian.'],
@@ -212,7 +214,7 @@ const DIALOG = {
   first:[['eter','feliz','Primera molécula estable. Los océanos tiemblan de envidia.'],['doc','loco','¡Dos átomos y ya me siento un dios!']],
   hybrid:[['eter','sorpresa','Eso no está en mi base de datos. Lo registraré como HÍBRIDO… con cautela.'],['doc','loco','¡Una molécula que el universo no se atrevió a inventar!'],['eter','neutral','Teóricamente estable. Prácticamente… ya veremos.']],
   unstable:[['eter','enojado','Manos libres = radicales = explosión. Cierra todos los enlaces.'],['doc','triste','Otra vez me quemé las cejas.'],['eter','neutral','Cuenta los puntos rosados: cada uno es una mano esperando.']],
-  win:[['eter','feliz','Correcto. Casi me impresionas.'],['doc','loco','¡Química, nena!'],['eter','neutral','Problema resuelto. Anotado en tu expediente.'],['doc','feliz','La materia empieza a obedecerme.']],
+  win:[['eter','feliz','Correcto. Casi me impresionas.'],['doc','loco','¡Química, parce!'],['eter','neutral','Problema resuelto. Anotado en tu expediente.'],['doc','feliz','La materia empieza a obedecerme.']],
   lose:[['eter','triste','Fallaste. La buena noticia: la nave sigue entera. Casi.'],['doc','enojado','¡Era una prueba! …Una que perdí.'],['eter','neutral','Lee el escáner otra vez. La respuesta siempre está en las propiedades.']],
   element:[['eter','sorpresa','Elemento nuevo en la forja. Las estrellas tardaron millones de años en eso.'],['doc','loco','¡Soy una supernova con bata!']],
   react:[['eter','feliz','Reacción balanceada. Lavoisier estaría orgulloso: nada se crea ni se destruye.'],['doc','loco','¡Mezclar es crear!']],
@@ -237,7 +239,7 @@ const LEVELS = [
    {k:'r',id:'R_H2O',t:'La explosión controlada',d:'Abre el REACTOR. Pon H₂ y O₂: ÉTER balancea la ecuación 2H₂ + O₂ → 2H₂O. Pulsa REACCIONAR. Esta vez, a propósito.',T:120},
    {k:'m',id:'H2O',t:'Agua a mano',d:'Ahora construye el agua átomo por átomo: un oxígeno en el centro y un hidrógeno en cada mano.',T:120},
    {k:'f',z:1,a:2,t:'Deuterio',d:'Abre la FORJA. Un protón y un neutrón, unidos por la fuerza nuclear fuerte, forman deuterio: hidrógeno pesado.',r:'p+n',T:120},
-   {k:'b',t:'Sed del invernadero',d:'Las plantas de la bodega 3 se marchitan. La humedad cayó al 4 %. Construye agua en el laboratorio y pulsa ⚗ LANZAR.',sc:'Humedad 4 % · tierra agrietada · hojas sin agua',w:'solv3',h:'',hp:40,T:60,dps:0.9},
+   {k:'b',t:'Sed del invernadero',d:'Las plantas de la bodega 3 se marchitan. La humedad cayó al 4 %. Construye agua en el laboratorio y pulsa ⚗ LANZAR.',sc:'Humedad 4 % · tierra agrietada · hojas sin agua',w:'solv3,cool1',h:'',hp:75,T:75,dps:0.9},
    {k:'f',z:2,a:4,t:'Helio: el gas del Sol',d:'En el núcleo del Sol el hidrógeno se fusiona en helio. Une dos deuterios en la forja.',r:'D+D',T:120},
    {k:'s',n:2,mix:['H2O','H2O2'],t:'Decantación',d:'Una fuga mezcló agua y agua oxigenada en los tubos. Toca un tubo y luego otro para verter: deja cada líquido solo en su tubo.',T:120},
    {k:'b',t:'Fuego en el ducto',d:'Una chispa encendió una fuga de hidrógeno. La llama es casi invisible.',sc:'Llama de 2000 °C · combustible H₂ · alimentada por O₂',w:'inert3,cool1',h:'oxi2,fuel2',hp:50,T:60,dps:0.9},

@@ -1,4 +1,4 @@
-# Anexo de contenido de Doc Element (v4.4.0)
+# Anexo de contenido de Doc Element (v5.0.1)
 
 > Generado automáticamente por `node tools/biblia.mjs` desde los datos del juego. No editar a mano.
 
@@ -99,7 +99,7 @@
 | 89 | Contacto | PARIENTES | De dónde vinieron todos | Pregunta 1, Síntesis 1, Reacción 1, Genética 1, Cultivo/Clasificar 1, Decisión 1, Vuelo 1, Polímero 1, Batalla 2 | LA SOLEDAD ANTIGUA |
 | 90 | Contacto | EMBAJADOR | La última cena | Pregunta 1, Síntesis 3, Reacción 1, Señales 1, Observatorio 1, Decisión 1, Defensa 1, Batalla 1 | Sombras en la puerta, LA VERDAD |
 | 91 | Disolución | VEGA | La ingeniera se despide | Pregunta 1, Reacción 1, Polímero 1, Forja 1, Vuelo 1, Señales 1, Decisión 1, Síntesis 1, Batalla 2 | EL SILENCIO EN EL TALLER |
-| 92 | Disolución | IBARRA | El médico se despide | Pregunta 1, Síntesis 2, Genética 1, Reacción 1, Cultivo/Clasificar 2, Decisión 1, Batalla 2 | EL CANSANCIO |
+| 92 | Disolución | IBARRA | El farmacéutico se despide | Pregunta 1, Síntesis 2, Genética 1, Reacción 1, Cultivo/Clasificar 2, Decisión 1, Batalla 2 | EL CANSANCIO |
 | 93 | Disolución | NAKAMURA | La genetista se despide | Genética 3, Pregunta 1, Síntesis 2, Señales 1, Decisión 1, Batalla 2 | EL OLVIDO |
 | 94 | Disolución | ADEYEMI | El ecólogo se despide | Reacción 1, Pregunta 1, Cultivo/Clasificar 3, Síntesis 1, Decisión 1, Destilación 1, Batalla 2 | EL INVIERNO |
 | 95 | Disolución | RÍOS Y QUISPE | Dos despedidas | Observatorio 2, Pregunta 1, Forja 1, Cultivo/Clasificar 1, Vuelo 1, Decisión 1, Señales 1, Batalla 2 | LA NOCHE GRANDE |
@@ -746,7 +746,7 @@
 7. **Bromo** (Observatorio) — Treinta y cinco electrones.
 8. **Estrella lejana** (Observatorio) — Tres elementos en su luz.
 9. **El gato de Schrödinger** (Batalla) — Experimento mental: su debilidad cambia cada 10 s.
-10. **Ruido cuántico** (Batalla, jefe) — El ordenador de la nave da respuestas al azar. Su debilidad cambia cada 12 s.
+10. **Ruido cuántico** (Batalla, jefe) — El computador de la nave da respuestas al azar. Su debilidad cambia cada 12 s.
 
 ### 50. EL DEMONIO DE MAXWELL
 
@@ -1348,7 +1348,7 @@
 
 ### 96. DUARTE
 
-1. **La primera señal** (Señales) — Es la misma que oíste en el nivel 61, entera.
+1. **La primera señal** (Señales) — Es la misma que oíste en la Antena, entera.
 2. **Cartas al futuro** (Pregunta) — La luz como correo.
 3. **Aislar el transmisor** (Síntesis) — Un último envío, limpio.
 4. **Erbio para la voz** (Forja) — Amplifica la señal: que llegue más lejos. Amplifica la luz de internet en la fibra óptica.
@@ -1396,7 +1396,7 @@
 7. **La lista** (Decisión) — ÉTER te pide elegir qué escribir en la primera página del próximo diario.
 8. **Todas las voces** (Señales) — Doce sonidos: siete de ellos, cuatro de otros mundos, y uno tuyo.
 9. **El recuento** (Batalla) — Todo pasa por delante, a la vez.
-10. **EL APEGO** (Batalla, jefe) — Pide un nivel más.
+10. **EL APEGO** (Batalla, jefe) — Pide un día más.
 
 ### 100. DISOLUCIÓN
 
@@ -1604,7 +1604,7 @@
 | R_HABER | Proceso Haber-Bosch | N2+3H2=2NH3 | -92 | Fabrica amoníaco con el aire. Sin él, la mitad de la humanidad no tendría comida. |
 | R_CO2 | Combustión del carbono | C+O2=CO2 | -394 | El carbón arde y se vuelve gas invisible. |
 | R_CH4 | Combustión del metano | CH4+2O2=CO2+2H2O | -890 | La llama azul de una estufa de gas. |
-| R_H2CO3 | Agua con gas | CO2+H2O=H2CO3 | 20 | El CO₂ disuelto en agua forma ácido carbónico: las burbujas ácidas de los refrescos. |
+| R_H2CO3 | Agua con gas | CO2+H2O=H2CO3 | -20 | El CO₂ disuelto en agua forma ácido carbónico: las burbujas ácidas de los refrescos. |
 | R_LIOH | Filtro del Apolo 13 | 2LiOH+CO2=Li2CO3+H2O | -90 | El hidróxido de litio atrapa el CO₂ del aire que exhalas. |
 | R_ETOH | Hidratación del etileno | C2H4+H2O=C2H5OH | -45 | Así se fabrica casi todo el etanol industrial. |
 | R_VIN | Del vino al vinagre | C2H5OH+O2=CH3COOH+H2O | -493 | Bacterias acéticas oxidan el alcohol del vino y lo agrian. |
@@ -1640,7 +1640,7 @@
 | R_ETOX | El hígado trabaja | 2C2H5OH+O2=2ACET+2H2O | -370 | La alcohol deshidrogenasa del hígado convierte el etanol en acetaldehído. |
 | R_ACOX | Del acetaldehído al vinagre | 2ACET+O2=2CH3COOH | -540 | Una segunda enzima lo transforma en ácido acético, inofensivo. |
 | R_NAC | Fabricar el antídoto | CYS+AC2O=NAC+CH3COOH | -50 | La cisteína recibe un grupo acetilo: nace la N-acetilcisteína. |
-| R_ETHER | Éter de Valerius Cordus | 2C2H5OH=ETER+H2O | 25 | En 1540 Cordus calentó alcohol con ácido sulfúrico y obtuvo éter. |
+| R_ETHER | Éter de Valerius Cordus | 2C2H5OH=ETER+H2O | -11 | En 1540 Cordus calentó alcohol con ácido sulfúrico y obtuvo éter. |
 | R_KCL | Sales de potasio | 2K+Cl2=2KCL | -873 | El potasio arde en cloro con llama violeta. |
 | R_ZNO | Quemar zinc | 2Zn+O2=2ZNO | -700 | El zinc arde con llama verdosa y deja un polvo blanco: el óxido de zinc. |
 | R_PEP | Enlace peptídico | GLY+ALA=DIP+H2O | 8 | Dos aminoácidos se unen y sueltan una molécula de agua: así se fabrican todas las proteínas. |
@@ -1653,7 +1653,7 @@
 | R_DAN | Pila de Daniell | Zn+CuSO4=ZNSO4+Cu | -217 | El zinc cede electrones al cobre a través de un cable: así fluye la corriente. |
 | R_LIAIR | Batería de litio-aire | 4Li+O2=2LI2O | -1196 | El litio «respira» oxígeno y libera mucha energía: una batería del futuro. |
 | R_SICL | Silicio a cloruro | Si+2Cl2=SICL4 | -657 | El silicio impuro se convierte en un líquido que se destila hasta quedar purísimo. |
-| R_SIEM | Proceso Siemens | SICL4+2H2=Si+4HCl | 240 | El hidrógeno devuelve el silicio, ahora con una impureza en mil millones. |
+| R_SIEM | Proceso Siemens | SICL4+2H2=Si+4HCl | 291 | El hidrógeno devuelve el silicio, ahora con una impureza en mil millones. |
 | R_MEOH | Metanol desde CO₂ | CO2+3H2=CH3OH+H2O | -49 | Un catalizador de cobre y zinc convierte CO₂ en combustible líquido. |
 | R_AGCL | Fotografía | 2AGCL=2Ag+Cl2 | 254 | La luz rompe el cloruro de plata: aparecen granos de plata oscura, la imagen. |
 | R_TIO2 | Titanio en llamas | Ti+O2=TIO2 | -944 | El titanio arde con luz blanca muy brillante. |
@@ -1721,7 +1721,7 @@
 
 ### s2e
 
-- **ÉTER** (feliz) · *NEBULINA VENCIDA* — La última dosis se disuelve. Los siete durmientes respiran tranquilos.
+- **ÉTER** (feliz) · *NEBULINA VENCIDA* — La última dosis se disuelve. Los durmientes respiran tranquilos.
 - **Doc** (feliz) · *LA DOSIS* — Una molécula puede curar o destruir. La diferencia está en la dosis, la intención y el conocimiento.
 - **ÉTER** (sorpresa) · *TEMPORADA 3* — Ahora quieres mejorar el cuerpo: fuerza, velocidad, genes. Niveles 21–30… con cuidado, Doc.
 

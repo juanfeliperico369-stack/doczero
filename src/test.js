@@ -36,6 +36,8 @@ function simBattle(p, cards, L) {
   const loss = p.dps * t + Math.floor(t / 5) * p.dps * 2;
   return { ok: hp <= 0 && t <= p.T * 0.85 && loss <= 85, t, loss };
 }
+/* energías de referencia (kJ por la ecuación escrita, 25 °C, tablas estándar de entalpías de formación): el bot falla si una se aleja más del 6 % o cambia de signo */
+const DH = { R_H2O: -571.6, R_ELEC: 571.6, R_H2O2: -196, R_HABER: -91.8, R_CO2: -393.5, R_CH4: -890.3, R_H2CO3: -20, R_C2H2: -2511, R_NEUT: -56, R_NACL: -822.4, R_MGO: -1203.2, R_CAL: 178.3, R_CALA: -65.2, R_SO2: -296.8, R_SO3: -197.8, R_FE: -1648.4, R_TERM: -851.5, R_PIRO: 376.8, R_FOTO: 2803, R_RESP: -2803, R_KCL: -873, R_ZNO: -701, R_ETHER: -11.5, R_DAN: -217, R_LIAIR: -1195.8, R_MEOH: -49.3, R_METG: -164.7, R_AGCL: 254, R_TIO2: -944, R_TITAN: 65 };
 function selfTest() {
   const E = [], W = [];
   if (D.ELEMENTS.length !== 119) E.push('Tabla periódica incompleta: ' + (D.ELEMENTS.length - 1));
@@ -122,6 +124,8 @@ function selfTest() {
   });
   if (D.ui && D.ui.chalList) for (let sd = 1; sd <= 40; sd++) { const l = D.ui.chalList(sd * 7919); if (l.length !== 5 || new Set(l).size !== 5 || l.some(id => !DB.comp[id])) E.push('Reto con semilla ' + sd + ' mal formado'); }
   if (D.net) { try { const sdp = 'v=0\r\na=ice-ufrag:abcd\r\na=ice-pwd:0123456789abcdefghijklmn\r\na=fingerprint:sha-256 ' + Array.from({ length: 32 }, (_, i) => ((i * 37) & 255).toString(16).padStart(2, '0').toUpperCase()).join(':') + '\r\na=candidate:1 1 udp 2122260223 192.168.1.20 50000 typ host generation 0\r\n', c = D.net.pack({ type: 'offer', sdp }), u = D.net.unpack(c); if (!/192\.168\.1\.20 50000/.test(u.sdp) || !/ice-pwd:0123456789abcdefghijklmn/.test(u.sdp) || !u.sdp.includes(sdp.match(/sha-256 (\S+)/)[1])) E.push('Código LAN no reconstruye la sesión'); const bt = D.net.btDecode(D.net.btEncode(4242, 83.4)); if (bt.seed !== 4242 || bt.el !== 83.4) E.push('Código Bluetooth no reconstruye el reto'); } catch (e) { E.push('Códigos de duelo: ' + e.message); } }
+  for (const k in DH) { const r = REACT.rx[k]; if (!r) E.push('energía: falta ' + k); else if (Math.sign(r.dH) !== Math.sign(DH[k]) || Math.abs(r.dH - DH[k]) > Math.max(3, Math.abs(DH[k]) * .06)) E.push('energía de ' + k + ': ' + r.dH + ' y la tabla dice ' + DH[k]); }
+  for (const k in REACT.rx) if (!(Math.abs(REACT.rx[k].dH) < 3000)) E.push('energía fuera de rango: ' + k);
   return { ok: !E.length, errors: E, warnings: W, stats: Object.keys(DB.comp).length + ' compuestos · ' + Object.keys(DB.poly).length + ' polímeros · ' + Object.keys(REACT.rx).length + ' reacciones · ' + n.m + ' síntesis · ' + n.r + ' reacciones · ' + n.f + ' forjas · ' + n.p + ' polímeros · ' + n.s + ' destilaciones · ' + n.b + ' batallas' };
 }
 
@@ -171,6 +175,19 @@ function fight(U, S, out) { // batalla: munición primero; luego construir y lan
     U.synth(); out.launches++; U.tick(buildT(best));
   }
 }
+/* la expansión entera: 360 retos, practicar, el reto de hoy, los talleres, las historias y los dos modos sin fin, con las mismas funciones que usa la persona */
+function dlc(bad) {
+  if (CFG.DLC === false) return 0; const U = D.ui; let n = 0; DE.VD.errors.forEach(e => bad.push('Jardín: ' + e)); DE.grav.check(25).forEach(e => bad.push('Caída: ' + e)); DE.bucle.check(25).forEach(e => bad.push('Bucle: ' + e));
+  const s = U.state(), tale = () => { const o = document.querySelector('#story'); if (o) o.remove(); };
+  const SV = { v: DE.vida, g: DE.grav, h: DE.bucle };
+  for (const m of ['v', 'g', 'h']) {
+    for (let c = 1; c <= 12; c++) { s.seen['d' + m + c] = 1; for (let i = 1; i <= 10; i++) { const tag = 'expansión ' + m + c + '-' + i; try { DE.dlc.go(m, c, i); if (i === 10) { DE.ACTX.dlcDec('0'); DE.ACTX.dlcFin(); } else SV[m].solve(); if (DE.dlc.st(m).p[c + '-' + i]) n++; else bad.push(tag + ' sin resolver'); const o = document.querySelector('#ov'), e = !o.hidden && document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (e && e.closest('.fullov')) bad.push(tag + ': la ventana del resultado queda tapada'); } catch (e) { bad.push(tag + ': ' + e.message); } tale(); U.closeModal(); } }
+    DE.dlc.inf.start(m); for (let k = 0; k < 14; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).b < 14) bad.push('sin fin ' + m + ': ' + DE.dlc.st(m).b); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
+    for (const [id] of DE.dlc.M[m].tipos()) { DE.ACTX.dlcTema(m + ',' + id); for (let k = 0; k < 2; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (DE.dlc.st(m).m[id] !== 2) bad.push('practicar ' + m + ' ' + id + ': ' + DE.dlc.st(m).m[id]); } DE.dlc.back(); DE.ACTX.dlcHoy(m); for (let k = 0; k < 3; k++) { SV[m].solve(); U.closeModal(); DE.dlc.inf.next(); } if (!DE.dlc.st(m).h) bad.push('reto de hoy ' + m); DE.dlc.back(); DE.dlc.hide(); U.closeModal();
+  }
+  DE.taller.check().concat(DE.patio.check()).forEach(e => bad.push(e)); DE.dlc.hide(); U.closeModal();
+  const g = D.sanitize(JSON.parse(JSON.stringify(s))).dlc; if (JSON.stringify(g) !== JSON.stringify(s.dlc)) bad.push('la partida de la expansión no se conserva al guardar'); return n;
+}
 function solver() {
   const U = D.ui, keep = JSON.stringify(U.state()), out = { solved: 0, failed: [], farm: 0, guided: 0, launches: 0 };
   U.quiet(true);
@@ -218,6 +235,7 @@ function solver() {
       if (L.n < LEVELS.length && U.state().unl !== L.n + 1) out.failed.push('No se abrió el nivel ' + (L.n + 1));
     }
     out.eternio = !!U.state().eternio; out.stars = D.totalStars(U.state()); out.total = LEVELS.length * 10;
+    out.dlc = dlc(out.failed);
     // reto diario completo con la UI
     const d = new Date(); U.startChallenge('daily', d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
     for (let q = 0; q < 6 && U.CH(); q++) { U.clearLab(true); U.buildSmiles(DB.comp[U.MIS().p.id].smiles[0]); U.synth(); }
@@ -303,5 +321,5 @@ function monkey(n, seed) {
   finally { U.quiet(false); U.setState(JSON.parse(keep)); U.clearLab(true); U.closeModal(); }
   return { games: n, actions, errors };
 }
-DE.test = { selfTest, solver, monkey, simBattle, launchable, buildT };
+DE.test = { dlc, selfTest, solver, monkey, simBattle, launchable, buildT };
 })();

@@ -15,6 +15,9 @@ const ROOMS = [
   { id: 'tx', a: 'a Transmisiones', n: 'Transmisiones', s: 'videos de Doc', ic: '▶' },
   { id: 'obs', a: 'al Observatorio', n: 'Observatorio', s: 'átomos y luz', ic: '✺' },
   { id: 'camarote', a: 'al Camarote', n: 'Camarote', s: 'ropero y tienda', ic: '🛏' },
+  { id: 'jardin', a: 'al Jardín', n: 'Jardín', s: 'crear vida', ic: '❦' },
+  { id: 'grav', a: 'a Gravedad', n: 'Gravedad', s: 'matemáticas y física', ic: '⊕' },
+  { id: 'telar', a: 'al Telar', n: 'Telar', s: 'programar', ic: '∞' },
   { id: 'antena', a: 'a la Antena', n: 'Antena', s: 'reto diario y duelos', ic: '📡' }
 ];
 const ROOM = {}; ROOMS.forEach(r => ROOM[r.id] = r);

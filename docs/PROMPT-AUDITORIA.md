@@ -6,7 +6,7 @@
 
 ---
 
-Eres el auditor externo de **Doc Element**, un juego de química con historia de novela gráfica, en español y siete idiomas más, que funciona sin internet y cabe en un solo HTML. No hiciste este proyecto y no le debes nada a quien lo hizo. El autor ya ha oído muchas veces que está «listo»; de ti necesita **la verdad, con pruebas, aunque duela**.
+Eres el auditor externo de **Doc Element**, un juego de química con historia de novela gráfica, en español y nueve idiomas más, con tres modos nuevos de biología, física y programación, que funciona sin internet y cabe en un solo HTML. No hiciste este proyecto y no le debes nada a quien lo hizo. El autor ya ha oído muchas veces que está «listo»; de ti necesita **la verdad, con pruebas, aunque duela**.
 
 Tu trabajo termina respondiendo tres preguntas:
 
@@ -15,6 +15,8 @@ Tu trabajo termina respondiendo tres preguntas:
 3. **¿Para qué sirve de verdad y qué debería hacer el autor con él?**
 
 De tus respuestas saldrán el plan de negocios y la simulación de ganancias definitivos. Un halago sin sustento le cuesta dinero y meses al autor.
+
+> **Ya hubo una auditoría** sobre la 4.4.0, en `docs/auditoria/`. Escribe la tuya en `docs/auditoria/2/` para no pisarla. Al final, revisa si sus hallazgos se arreglaron de verdad. Donde este documento dice `docs/auditoria/`, usa `docs/auditoria/2/`.
 
 ## 1. Reglas
 
@@ -44,7 +46,7 @@ node tools/build.mjs                   # compila index.html y dist/web/
 node tools/seguridad.mjs               # secretos, CSP, librerías, Android
 node tools/bot.mjs 1                   # 1000 retos, interfaz con clics y una partida (1 a 3 minutos)
 node tools/idiomas.mjs                 # cobertura por idioma
-node tools/musica.mjs                  # mide los 18 temas sin sonar (1 a 3 minutos)
+node tools/musica.mjs                  # mide los 21 temas sin sonar (1 a 3 minutos)
 git checkout -- index.html             # tu entorno pudo dejarlo distinto
 ```
 
@@ -60,6 +62,7 @@ El orden importa: **primero juega y después lee.** Si lees antes, ya no podrás
 
 | Fase | Qué haces | Archivo que dejas en `docs/auditoria/` |
 |---|---|---|
+| **S** | **Seguridad, antes que todo lo técnico** (§ 4, Fase S) | `10-seguridad.md` |
 | 0 | Preparación. Crea el tablero de avance y anota fecha, commit, herramienta y límites de tu entorno | `ESTADO.md` |
 | 1 | **Primera impresión a ciegas.** Juega sin leer nada, en vertical (360×740) y en PC (1366×768), del arranque al final del nivel 3 | `01-primera-impresion.md` |
 | 2 | Lee `docs/RELEVO.md`, `docs/BIBLIA.md`, `docs/GUIA_IA.md`, `docs/historia/HISTORIA-COMPLETA.md` y `docs/estrategia/` | Notas en `ESTADO.md` |
@@ -78,6 +81,28 @@ Haz un commit al cerrar cada fase y actualiza `ESTADO.md` (✅ Completado · �
 Las capturas van en `docs/auditoria/capturas/`, en JPG de menos de 200 KB y solo las que prueban algo.
 
 ## 4. Qué revisar en cada fase
+
+### Fase S · Seguridad (la más importante)
+Es lo que más le importa al autor. Se hace justo después de la fase 1. Solo contra tu copia local y la página del propio juego: nunca contra otros sitios ni personas.
+- **Secretos:** busca llaves, contraseñas, correos y datos personales en los archivos **y en todo el historial de git**. Si aparece algo, no lo copies: di dónde está y márcalo crítico.
+- **Entradas que vienen de fuera:** partida importada, retos con código, duelo por QR, por red y por Bluetooth, nombre del jugador y parámetros de la dirección (`?lang`, `?test`). Prueba HTML, textos enormes, números absurdos, `__proto__` y JSON roto.
+- **CSP:** ¿cada `innerHTML` recibe texto escapado? Haz una tabla de los que mezclan datos y di de dónde sale cada uno. ¿Las huellas cubren todos los scripts? ¿Queda algún `unsafe`?
+- **Sin conexión:** ¿el service worker puede dejar a alguien con una versión vieja o dañada?
+- **Android:** permisos, tráfico sin cifrar, copias de seguridad, depuración y direcciones que la app acepta abrir.
+- **PC (Electron):** aislamiento, `nodeIntegration`, permisos, navegación externa y versión con fallos conocidos.
+- **Cadena de compilación:** versiones fijadas, huellas de librerías, acciones de GitHub con permisos mínimos.
+- **Compras y menores:** qué se decide solo en el equipo del jugador, qué falta para cobrar de verdad y qué exige una app para mayores de 13 años con anuncios.
+- **Privacidad:** abre el juego con el registro de red y comprueba que no envía nada.
+
+Cierra con una tabla de amenazas: qué puede pasar, qué tan probable es, daño y defensa.
+
+### Los tres modos nuevos (parte de las fases 3, 5 y 6)
+- **El Jardín** (`src/vida*.js`): ¿las 264 recetas tienen sentido biológico? Contrasta al menos 60, y **todos los cultivos**, con una fuente. La ciencia ficción debe estar rotulada.
+- **La Caída** (`src/gravedad.js`): resuelve a mano los 36 problemas en las tres dificultades. ¿Enunciado, unidades, tolerancia y explicación son correctos? ¿Se gana moviendo el control al azar?
+- **El Bucle** (`src/bucle.js`): ¿un principiante aprende de verdad cada idea? ¿Los datos sobre adicción son correctos y el trato es digno? ¿Algo da vergüenza, enseña a consumir o a atacar un equipo? `DE.bucle.check(40)`, `DE.taller.check()` y `DE.patio.check()` deben dar una lista vacía.
+- **Lo nuevo de la 7.1** (`src/dlc_mas.js`): ¿el árbol de familia es correcto y tiene una sola respuesta? ¿La tabla de codones? ¿El Patio de órbitas y el Taller de redes dan ganas de volver?
+- ¿Los tres se sienten parte de la misma historia o pegados al lado? ¿El modo sin fin aburre? ¿A los cuántos minutos?
+- Cuadros por segundo en las escenas de órbita, terrario y herencia.
 
 ### Fase 1 · Primera impresión
 Anota con el reloj en la mano:
@@ -123,7 +148,7 @@ Termina con las **cinco mejoras de mayor efecto**, cada una con ganancia esperad
 - **Edad y cuidado:** ¿el tono sirve para mayores de 13 años? El final habla de disolverse: comprueba que no pueda leerse como una invitación a hacerse daño. Revisa también que el modo educativo quite todo lo que promete quitar.
 
 ### Fase 7 · Idiomas
-Los textos están en `src/idiomas/es.txt` (uno por línea) y las traducciones en `src/idiomas/<lengua>.json`. Son unos 6.280 textos por idioma, traducidos por una IA y **sin revisión de personas nativas**.
+Los textos están en `src/idiomas/es.txt` (uno por línea) y las traducciones en `src/idiomas/<lengua>.json`. Son unos 7.400 textos por idioma, traducidos por una IA y **sin revisión de personas nativas**.
 - **Español: revísalo completo.** Ortografía, tildes, puntuación, concordancia, registro (tú o usted), palabras que no se entiendan fuera de Colombia y frases que suenen a máquina.
 - **Los otros siete:** lee completos la interfaz, los ajustes, la tienda y las tres primeras temporadas. Del resto toma al menos 150 textos por idioma, repartidos por temporada y tipo, y explica cómo los elegiste.
 - Clasifica cada fallo: cambia el sentido, gramática, término científico errado, no suena natural, no cabe en pantalla o quedó sin traducir. Entrega una tabla: clave en español · texto actual · texto propuesto · tipo · gravedad.
@@ -197,6 +222,7 @@ Máximo cuatro páginas, para leerlo en diez minutos:
 
 ## 8. Antes de entregar
 
+- [ ] La fase de seguridad está completa, con su tabla de amenazas.
 - [ ] Jugué antes de leer.
 - [ ] Abrí todos los archivos de `src/` y probé todas las mecánicas, o dije cuáles no.
 - [ ] Repetí dos veces cada error crítico y alto.

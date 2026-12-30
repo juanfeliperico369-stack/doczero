@@ -2,7 +2,7 @@
 //   node tools/seguridad.mjs            → revisa el repositorio y lo compilado en dist/ (compila antes los dos canales)
 //   node tools/seguridad.mjs --sin-build → no compila (útil en CI después de build.mjs)
 // Termina con código 1 si encuentra un problema. Lo corre la CI en cada push (.github/workflows/pruebas.yml).
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -41,7 +41,7 @@ for (const f of tracked) {
 OK.push('Sin secretos en el texto de ' + scanned + ' archivos');
 
 /* 3. El código del juego no usa funciones peligrosas ni habla con servidores */
-const SRC = tracked.filter(f => /^src\/[^/]+\.js$/.test(f));
+const SRC = tracked.filter(f => /^src\/(ui\/)?[^/]+\.js$/.test(f));
 for (const f of SRC) {
   const t = rd(f);
   if (/\beval\s*\(|new\s+Function\s*\(|setTimeout\s*\(\s*['"`]/.test(t)) E.push('Código dinámico (eval/Function) en ' + f);
@@ -79,7 +79,11 @@ for (const [ed, p] of [['Web', 'dist/web/index.html'], ['Tienda', 'dist/web-tien
   const scripts = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => "'sha256-" + createHash('sha256').update(m[1], 'utf8').digest('base64') + "'");
   const miss = scripts.filter(s => !ss.includes(s));
   if (miss.length) E.push(ed + ': ' + miss.length + ' scripts sin huella en la CSP');
-  if (/<script[^>]+src=|<iframe|<object|<embed/i.test(h)) E.push(ed + ': carga scripts o marcos externos');
+  if (ss.includes("'self'")) { /* solo la página web: los idiomas van en archivos del mismo sitio, con huella en el nombre y nada más que datos */
+    const D = p.replace('index.html', 'idiomas/'), fs = existsSync(ROOT + D) ? readdirSync(ROOT + D) : []; const mal = fs.filter(f => { const t = rd(D + f); return f.slice(3, 15) !== createHash('sha256').update(t).digest('hex').slice(0, 12) || !/^Object\.assign\(window\.DE_IDIOMAS,\{("[a-z]{2}":"[A-Za-z0-9+/=]*",?)+\}\);\n$/.test(t); });
+    if (!fs.length || mal.length) E.push(ed + ': archivos de idioma con algo más que datos: ' + mal.join(' ')); else OK.push(ed + ': ' + fs.length + ' archivos de idioma, solo datos y con su huella');
+  }
+  if (/<script[^>]+src=(?!"' ?\+)|<iframe|<object|<embed/i.test(h)) E.push(ed + ': carga scripts o marcos externos');
   if (!/name="referrer" content="no-referrer"/.test(h)) W.push(ed + ': sin política de referrer');
   OK.push(`${ed}: CSP estricta, ${scripts.length} scripts firmados por SHA-256, sin recursos externos`);
   const sw = p.replace('index.html', 'sw.js');

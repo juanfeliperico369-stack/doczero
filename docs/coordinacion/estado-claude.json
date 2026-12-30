@@ -1,10 +1,10 @@
 {
   "agente": "claude",
   "rama": "claude/affectionate-newton-sn6uq8",
-  "timestamp_utc": "2026-12-25T23:30:00Z",
-  "version": "4.4.0",
-  "estado": "4.4 lista; falta conectar tiendas, probar en equipos reales y revisión nativa de las traducciones",
-  "resumen": "Diseño «Taller» con letras e íconos propios, novela gráfica, ocho idiomas completos, ajustes, música, 13+ con modo educativo y documentos de negocio e historia.",
+  "timestamp_utc": "2026-12-29T19:00:00Z",
+  "version": "7.1.0",
+  "estado": "Sección de apoyo cerrada por pedido del autor; la IA central verifica y continúa",
+  "resumen": "Entrega completa en docs/ENTREGA-IA-DE-APOYO.md",
   "invariantes": [
     "bot.mjs en OK con 0 errores",
     "seguridad.mjs en 0 problemas",
@@ -12,5 +12,5 @@
     "llaves fuera del repositorio",
     "créditos One Zero por Infinite Tree"
   ],
-  "relevo": "docs/RELEVO.md §0 y §0b"
+  "relevo": "docs/ENTREGA-IA-DE-APOYO.md y docs/RELEVO.md"
 }

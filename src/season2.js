@@ -60,7 +60,7 @@ REACTIONS.push(
  ['R_ETOX','El hígado trabaja','2C2H5OH+O2=2ACET+2H2O',-370,'La alcohol deshidrogenasa del hígado convierte el etanol en acetaldehído.'],
  ['R_ACOX','Del acetaldehído al vinagre','2ACET+O2=2CH3COOH',-540,'Una segunda enzima lo transforma en ácido acético, inofensivo.'],
  ['R_NAC','Fabricar el antídoto','CYS+AC2O=NAC+CH3COOH',-50,'La cisteína recibe un grupo acetilo: nace la N-acetilcisteína.'],
- ['R_ETHER','Éter de Valerius Cordus','2C2H5OH=ETER+H2O',25,'En 1540 Cordus calentó alcohol con ácido sulfúrico y obtuvo éter.'],
+ ['R_ETHER','Éter de Valerius Cordus','2C2H5OH=ETER+H2O',-11,'En 1540 Cordus calentó alcohol con ácido sulfúrico y obtuvo éter.'],
  ['R_KCL','Sales de potasio','2@K+Cl2=2KCL',-873,'El potasio arde en cloro con llama violeta.'],
  ['R_ZNO','Quemar zinc','2@Zn+O2=2ZNO',-700,'El zinc arde con llama verdosa y deja un polvo blanco: el óxido de zinc.']
 );
@@ -72,12 +72,12 @@ DIFF.push(
 STORY.s2i = [
   ['eter','sorpresa','DESPUÉS DEL ETERNIO','El Eternio no te hizo inmortal: te hizo consciente. Y la consciencia duele.'],
   ['doc','triste','LA DEUDA QUÍMICA','Me late la cabeza, no duermo y tiemblo. Años de criogenia cobran su precio.'],
-  ['eter','neutral','LOS SIETE DURMIENTES','Hay siete cápsulas más en la bodega. Sus ocupantes despiertan enfermos… y uno trajo algo consigo: la Nebulina.'],
+  ['eter','neutral','LOS SIETE DURMIENTES','Hay siete cápsulas más en la bodega. Quien duerme en ellas está enfermo… y alguien trajo algo consigo: la Nebulina.'],
   ['eter','enojado','LAB ADVISORY','Aquí todo es química real con fines educativos, no consejo médico. Ningún medicamento se toma sin un profesional de la salud.'],
   ['doc','loco','TEMPORADA 2: FÁRMACOS','Medicinas, drogas, antídotos. Si aprendo cómo una molécula cambia el cuerpo y la mente… aprenderé a curar.']
 ];
 STORY.s2e = [
-  ['eter','feliz','NEBULINA VENCIDA','La última dosis se disuelve. Los siete durmientes respiran tranquilos.'],
+  ['eter','feliz','NEBULINA VENCIDA','La última dosis se disuelve. Los durmientes respiran tranquilos.'],
   ['doc','feliz','LA DOSIS','Una molécula puede curar o destruir. La diferencia está en la dosis, la intención y el conocimiento.'],
   ['eter','sorpresa','TEMPORADA 3','Ahora quieres mejorar el cuerpo: fuerza, velocidad, genes. Niveles 21–30… con cuidado, Doc.']
 ];

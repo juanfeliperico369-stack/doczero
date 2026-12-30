@@ -82,8 +82,8 @@ function done() {
   k.say('win'); k.win(g.L, g.i, stars, Math.max(0, Math.round(g.t)) * 2);
 }
 function part(key) {
-  if (!OG || OG.p.mode !== 'cel' || OG.found[key] || !ORG.PART[key]) return; const want = OG.p.q[OG.pos], P = ORG.PART[key];
-  if (key !== want) return wrong(`Eso es ${P[0].toLowerCase()}: ${P[1]}.`);
+  if (!OG || OG.p.mode !== 'cel' || OG.found[key] || !ORG.PART[key]) return; const want = OG.p.q[OG.pos], P = ORG.PART[key].map(x => DE.i18n.t(x));
+  if (key !== want) return wrong(`Eso es ${/^([A-ZÀ-Þ]{3}|Golgi|ДНК)/.test(P[0]) || DE.i18n.lang === 'de' ? P[0] : P[0][0].toLowerCase() + P[0].slice(1)}: ${P[1]}.`);
   OG.found[key] = 1; OG.pos++; if (OG.pos >= OG.p.q.length) return done(); right(`✓ ${P[0]}: ${P[1]}.`);
 }
 function pick(j) {

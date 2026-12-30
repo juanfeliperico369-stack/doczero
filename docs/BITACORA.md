@@ -1,5 +1,70 @@
 # Bitácora de Doc Element
 
+## v7.1.1 — Otras frecuencias (2026-12-29)
+Pedido del autor: un puente entre sus historias, sin que ninguna dependa de otra.
+1. **La Antena** guarda ahora el cuaderno de Duarte: seis anotaciones de señales que no eran para la nave. Aparecen al terminar los niveles 62, 66, 72, 78, 84 y 90. Código: `LEJOS` en `src/ui/6-nave-gente.js`.
+2. No nombran otro juego, no dan nada y no tocan el final. Reglas y mapa del puente: `PUENTE.md`.
+3. **Idiomas:** 8 textos nuevos en los nueve; van 8206.
+4. **Falta:** publicar esta versión en la página y rehacer el APK (la página sigue en la 7.1.0).
+
+## v7.1.0 — Expansiones más completas (2026-12-29)
+Pedido del autor: «Mejora los DLC, hazlos más completos». Faltaba variedad en El Jardín, un taller libre en La Caída y El Bucle, practicar un tema suelto y que la nave recordara las decisiones.
+1. **`src/dlc_mas.js`:** capítulos 11 y 12 en los tres modos (60 retos más, van 360) y 15 clases de reto: 3 minijuegos en El Jardín, 6 problemas en La Caída y 6 en El Bucle.
+2. **El Jardín:** los minijuegos nuevos entran en los doce capítulos, así ya no se repiten los mismos tres.
+3. **Talleres libres:** Patio de órbitas (gravedad real de todos con todos) y Taller de redes (se dibuja, se programa y se comparte con un código).
+4. **En los tres:** practicar un tema, reto de hoy, «Lo que elegiste», finales que cambian según las decisiones y una escena común al terminar los tres.
+5. Seis objetos y cinco logros nuevos. Los logros viejos siguen pidiendo diez capítulos: nadie pierde nada.
+6. **Idiomas:** 359 textos nuevos en los nueve; van 8198. `tools/idiomas-vivo.mjs` recorre también lo nuevo.
+7. **Falta:** que el autor lo juegue; que un profesional de salud mental lea también los capítulos 11 y 12 de El Bucle.
+
+## v7.0.0 — El Bucle (2026-12-29)
+Pedido del autor: otra expansión sobre adicciones, resolviendo problemas al estilo *hacking* y aprendiendo a programar.
+1. **Tercer modo, `src/bucle.js`:** lenguaje de bloques propio, 28 clases de reto, 10 capítulos, 100 retos, 10 dilemas, modo sin fin y vista en Python.
+2. **Historia:** un telar acoplado por fuera, Hilo y diez personas que escribieron sus costumbres. Con cuarto, tema de música, dos mascotas, tema, casco y estela.
+3. **Trato del tema:** sin vergüenza, sin cantidades ni ataques reales, y con ayuda en pantalla. Datos y fuentes en `historia/SINOPSIS-EL-BUCLE.md`.
+4. **Idiomas:** 363 textos nuevos en los nueve; van 7844.
+5. **Fallo viejo corregido:** en La Caída, doce explicaciones salían en español en los otros idiomas. `tools/idiomas-vivo.mjs` ahora recorre los tres modos y las habría visto.
+6. Se vende aparte: `--dlc2`. **Falta:** que lo lean un profesional de salud mental y alguien que haya vivido una adicción.
+
+## v6.0.2 — Teclado y lector de pantalla (2026-12-29)
+1. `src/lector.js`: cada ventana se anuncia con su título, recibe el foco, no lo deja salir y lo devuelve al cerrar. Lo de atrás queda quieto.
+2. Nombre para el lienzo del laboratorio y el botón de vaciar del reactor.
+3. No se bloquea nunca la ficha de resultados (`#ov`): al probarlo, tapaba el botón de seguir por un instante. El bot lo atrapó antes de publicar.
+4. **Falta:** describir con palabras el laboratorio y la nave, y probarlo con alguien que use lector de pantalla.
+
+## v6.0.1 — Sin restos de español (2026-12-29)
+1. En los otros idiomas quedaban en español el reto de las partes de la célula, dos letreros de la defensa y algunas palabras sueltas («premio», «Fórmula», «escucha…»). Son 54 textos nuevos, traducidos a los nueve idiomas: van 7481.
+2. `tools/idiomas-vivo.mjs` ahora juega también ese reto y detecta frases traducidas a medias. Da cero en los nueve.
+3. **Ojo:** después de `unir`, corre `node tools/idiomas.mjs` sin argumentos antes de compilar. Es lo que actualiza las claves.
+
+## v6.0.0 — Luz de cine (2026-12-29)
+Pedido del autor: aplicar los recursos de renderizado sin perder el arte, aplicar la auditoría y dejar la versión definitiva.
+1. **Motor de luz propio** (`src/luz.js`): los 22 recursos pedidos, uno por uno, en `docs/RENDER.md`. El dibujo de tinta queda debajo; si el equipo no puede, se apaga solo.
+2. **Italiano e hindi completos.** Van diez idiomas, con 7427 textos cada uno.
+3. **Auditoría:** `ui.js` partido en siete, ficha de batalla corta, zonas de 44 px, energías comparadas con tablas y una prueba que juega en cada idioma y falla si ve español. Encontró 30 textos; corregidos. Estado de cada nota en `docs/auditoria/ESTADO.md`.
+4. **Ciencia:** *Deinococcus* no forma esporas y en el demonio de Maxwell cuesta borrar, no recordar.
+5. **Material de tienda** y tráiler rehechos con la luz nueva.
+6. **Publicado.** Bot 1000/1000 y 200/200, seguridad en 0. **Pendiente:** verlo en un teléfono y una tarjeta gráfica reales, personas, revisión nativa, cuentas de tiendas y repositorio privado.
+
+## v5.1.0 — Más liviana y con más formas de pelear (2026-12-28)
+Pedido del autor: seguir con el plan.
+1. **Fallo grave corregido.** En la 5.0.0 y la 5.0.1, las ventanas de acierto, de fallo y del herbario de El Jardín y La Caída quedaban detrás de la pantalla. El bot no lo vio porque llama funciones; ahora comprueba que la ventana se vea.
+2. **Descarga web (R-01):** cada quien baja solo su idioma. De 1,5 MB a 0,5 MB comprimidos en español y 0,74 MB en inglés. El HTML único, el APK y los programas traen todos.
+3. **Batallas (J-01):** cuatro formas nuevas desde el nivel 11, sin jefes ni las que mutan: golpe cargado, aguanta, punto débil y coraza. Textos en ocho idiomas.
+4. **Cultivos:** cruces comprobados con estudios (`estrategia/INVESTIGACION-DLC.md`). Se corrigió la lechuga: no fue la primera verdura comida en el espacio.
+5. **Tráiler** nuevo de 58 s, en español e inglés, con los dos modos.
+6. **Publicado.** Bot 1000/1000 y 200/200, seguridad en 0, página OK. **Pendiente:** italiano e hindi, notas del autor, auditoría final.
+
+## v5.0.1 — Biología y Gravedad (2026-12-28)
+Pedido del autor: dos modos nuevos, biología y matemáticas con física, precios nuevos y todos los documentos al día.
+1. **El Jardín:** 264 especies con receta, herencia, terrario, taller de criaturas y la Ceiba.
+2. **La Caída:** 30 problemas con escena, de sumar agua a la relatividad, y la Brújula.
+3. **Los dos:** 20 capítulos, 200 retos, 20 dilemas, modo sin fin, diez premios, dos temas de música y dos cuartos.
+4. **Ocho idiomas:** 1146 textos nuevos en cada uno. **Auditoría:** energías, modo educativo, botones y textos corregidos antes de esto.
+5. **Negocio:** todo por 5 USD, máximo 100 anuncios, GOG en la lista y simulación con supuestos prudentes: lo más probable es no recuperar todos los gastos opcionales.
+6. **La 5.0.1** corrige la mesa del Jardín en PC: se cortaba la última columna. **Publicado** en la web, con APK de prueba y paquetes de PC compilados. Bot 1000/1000 y 200/200; seguridad en 0.
+7. **Pendiente:** teléfonos y personas reales, revisión nativa, cuentas de tiendas, italiano e hindi, auditoría final.
+
 ## Prompt de auditoría (2026-12-26)
 Pedido del autor: un prompt para que otra IA audite todo el proyecto, deje sus notas en el repositorio y diga con crudeza qué le espera.
 1. **`docs/PROMPT-AUDITORIA.md`:** once fases (juego, código, rendimiento, ciencia, historia, idiomas, arte, negocio y reflexión), formato de hallazgos, notas e informe final. El auditor no arregla nada: solo escribe en `docs/auditoria/`.

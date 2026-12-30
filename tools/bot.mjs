@@ -159,7 +159,7 @@ const runView = async v => { const LOG = [], log = (...a) => LOG.push(a.join(' '
   log('UI:', ui.join(' · '));
   log('Datos:', res.a.stats, '| errores', res.a.errors.length, '| avisos', res.a.warnings.length);
   res.a.errors.forEach(e => log('  ✕', e)); res.a.warnings.slice(0, 8).forEach(w => log('  ⚠', w));
-  log(`Solver: ${res.s.solved}/${res.s.total} resueltos · ${res.s.stars}★ · Eternio ${res.s.eternio} · guía ${res.s.guided} · lanzamientos ${res.s.launches} · reto diario ${res.s.daily} · recargas ${res.s.farm}`); res.s.failed.forEach(e => log('  ✕', e));
+  log(`Solver: ${res.s.solved}/${res.s.total} resueltos · ${res.s.stars}★ · Eternio ${res.s.eternio} · guía ${res.s.guided} · lanzamientos ${res.s.launches} · expansión ${res.s.dlc}/360 · reto diario ${res.s.daily} · recargas ${res.s.farm}`); res.s.failed.forEach(e => log('  ✕', e));
   log(`Monkey: ${res.m.games} partidas · ${res.m.actions} acciones · ${res.m.errors.length} errores`); res.m.errors.slice(0, 15).forEach(e => log('  ✕', e));
   log('Consola/página:', errs.length); errs.slice(0, 10).forEach(e => log('  ✕', e));
   await ctx.close(); return LOG;

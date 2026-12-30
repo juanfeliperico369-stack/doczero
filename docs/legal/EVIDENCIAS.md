@@ -1,6 +1,6 @@
 # Evidencias de autoría y fecha · Doc Element
 
-> Generado por `node tools/evidencias.mjs` el 2026-12-26. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
+> Generado por `node tools/evidencias.mjs` el 2026-12-29. Repositorio público: https://github.com/juanfeliperico369-stack/doczero
 
 ## 1. Historial de versiones (rama principal)
 
@@ -48,6 +48,40 @@
 | `eadd799` | 2026-12-25 23:27:38 | Relevo: por ahora todo queda en este repositorio |
 | `06ff962` | 2026-12-25 23:27:47 | index.html: vuelve a la compilación comprimida de la 4.4.0 |
 | `2a56dae` | 2026-12-25 23:31:10 | Relevo y evidencias: la 4.4.0 queda en la rama principal |
+| `109ca41` | 2026-12-26 03:07:10 | Prompt de auditoría total para otra IA |
+| `dfa30e3` | 2026-12-26 03:54:13 | Prompt de auditoría: evaluar todo |
+| `7f15259` | 2026-12-26 02:55:51 | Auditoría: fase 0 y 1, primera impresión |
+| `189087d` | 2026-12-26 03:01:56 | Auditoría: fase 6 (ciencia) verificada con RDKit y periodictable |
+| `a6f01bb` | 2026-12-26 03:04:37 | Auditoría: fase 7 (idiomas), parcial |
+| `9af4e3e` | 2026-12-26 03:25:11 | Auditoría: fases 3, 4, 5, 6, 7, 8 (jugabilidad, código, rendimiento, ciencia, idiomas, arte y sonido) |
+| `c84ee18` | 2026-12-26 03:27:09 | Auditoría: fase 9 (negocio) |
+| `e22cecc` | 2026-12-26 03:28:59 | Auditoría: fases 10 y 11 (reflexión, informe) y estado final |
+| `2baae6b` | 2026-12-26 12:16:51 | Auditoría: corrige N-02 (la caída no es solo por colegios) con sensibilidad |
+| `e56583a` | 2026-12-26 12:35:25 | Auditoría: segunda pasada (modo educativo, energías, redondeo, vuelo, historia, documentos) |
+| `dc7e311` | 2026-12-28 13:08:10 | Aplica la auditoría: modo educativo cerrado de verdad, energías, preguntas que cuestan, textos, vertical, botones de 44 px y ayuda para daltonismo |
+| `8dae1fc` | 2026-12-28 13:30:14 | Biología y Gravedad: El Jardín (264 especies con receta, herencia, terrario y criaturas) y La Caída (30 problemas con simulación), 20 capítulos, dos cuartos, voces, música, premios y pruebas |
+| `920e7f6` | 2026-12-28 13:47:49 | Lo nuevo traducido a siete idiomas; datos de la soya y del coral corregidos |
+| `40b501f` | 2026-12-28 19:08:02 | Doc Element 5.0.0: Biología y Gravedad, pantallas ajustadas y pruebas solo en el canal web |
+| `cfa56f4` | 2026-12-28 19:17:51 | Doc Element 5.0.1: mesa del Jardín en PC y todos los documentos al día |
+| `c72c57b` | 2026-12-28 19:17:52 | Evidencias de la 5.0.1 |
+| `57d9460` | 2026-12-28 22:36:53 | Doc Element 5.1.0: descarga por idioma, cuatro formas nuevas de pelear y ventanas del Jardín corregidas |
+| `88dbf9c` | 2026-12-28 22:36:55 | Evidencias de la 5.1.0 |
+| `ea712ee` | 2026-12-29 00:44:48 | Doc Element 6.0.0: luz de cine (WebGL2 propio), italiano e hindi completos y resto de la auditoría |
+| `29dd2fe` | 2026-12-29 05:06:27 | 6.0.0: fondo iluminado en todos los retos y material de tienda con la luz nueva |
+| `e7aa74d` | 2026-12-29 05:07:59 | Documentos de la 6.0.0: motor de luz, respuesta a la auditoría, plan y relevo |
+| `1ac8dca` | 2026-12-29 05:08:00 | Evidencias de la 6.0.0 con huellas y fechas |
+| `2b96354` | 2026-12-29 05:28:01 | 6.0.1: reto de la célula y letreros traducidos; prueba de idiomas más estricta |
+| `ae8cd87` | 2026-12-29 05:28:03 | Evidencias de la 6.0.1 |
+| `34bc91d` | 2026-12-29 05:29:53 | Estado: el programa de Linux abre |
+| `f94e69b` | 2026-12-29 05:45:05 | 6.0.2: teclado y lector de pantalla; estado del proyecto |
+| `3b2d315` | 2026-12-29 05:45:06 | Evidencias de la 6.0.2 |
+| `2449dab` | 2026-12-29 11:23:24 | El Bucle: tercer modo, aprender a programar desarmando costumbres que se volvieron bucles |
+| `2903889` | 2026-12-29 11:32:33 | El Bucle en los diez idiomas, con la corrección de la lista |
+| `645902e` | 2026-12-29 11:45:52 | 7.0.0: El Bucle, documentos, tienda y doce frases de La Caída sin traducir |
+| `24fffe0` | 2026-12-29 11:53:00 | 7.0.0: página reducida y freno para no publicar sin reducir |
+| `402eadb` | 2026-12-29 11:53:47 | Evidencias de la 7.0.0 |
+| `a4f2923` | 2026-12-29 12:30:05 | Tienda: El Bucle se ve en la captura y en el tráiler |
+| `85a63a7` | 2026-12-29 17:45:34 | Doc Element 7.1.0: expansiones más completas |
 
 ## 2. Publicaciones web (rama gh-pages)
 
@@ -76,6 +110,14 @@
 | `1d9c8c8` | 2026-12-25 17:26:19 | Publicar Doc Element 4.2.1 |
 | `2a0dfd2` | 2026-12-25 18:20:26 | Publica Doc Element 4.3.0: diseño con sello propio |
 | `a3e08c1` | 2026-12-25 22:59:31 | Publica Doc Element 4.4.0: ocho idiomas completos |
+| `34d3d4c` | 2026-12-28 19:08:04 | Publica Doc Element 5.0.0: Biología y Gravedad |
+| `3d4b3c8` | 2026-12-28 19:17:53 | Publica Doc Element 5.0.1 |
+| `3373f8c` | 2026-12-28 22:35:17 | Publicar 5.1.0: descarga más liviana, batallas con cuatro formas nuevas y ventanas del Jardín corregidas |
+| `a3bc377` | 2026-12-29 05:06:23 | Publicar 6.0.0: luz de cine sobre el dibujo de tinta, italiano e hindi completos y auditoría aplicada |
+| `dabcfc1` | 2026-12-29 05:27:58 | Publicar 6.0.1: los nueve idiomas sin restos de español |
+| `7a20946` | 2026-12-29 05:45:00 | Publicar 6.0.2: teclado y lector de pantalla |
+| `c96a059` | 2026-12-29 11:52:25 | Publica Doc Element 7.0.0: El Bucle |
+| `3b96c45` | 2026-12-29 11:52:58 | Doc Element 7.0.0: página reducida |
 
 ## 3. Huellas SHA-256 de los archivos entregados
 
@@ -83,16 +125,13 @@ Para verificar un archivo: `sha256sum archivo` (Linux/Mac) o `certutil -hashfile
 
 | Archivo | Tamaño | SHA-256 |
 |---|---|---|
-| DocElement-GooglePlay-v4.4.0-prueba.apk | 7919 KB | `41adaafd53fe68bf9e0ce1088c56744f963a8656e201742d241d3c1d92543436` |
-| DocElement-musica.zip | 26405 KB | `e21b113d45143a9c30de760b96950dd6f0bcb0b6eb0a89c44c79697c9ebed645` |
-| DocElement-trailer-en-1080p.mp4 | 29777 KB | `4894168e6023e3a1a279d893aad94e66d9c06f120716c06ff27597fc0e5eb704` |
-| DocElement-trailer-es-1080p.mp4 | 30079 KB | `9e669c7db8f483eb37fae2f21beee889f95d881d1746e882c134dd54b2c7fb7c` |
-| DocElement-v4.4.0-Linux.zip | 103327 KB | `2831c9b3937703045ee2c513753ce42fc770b661a8e538deb2784f01bd8d4963` |
-| DocElement-v4.4.0-Mac-Apple.zip | 111746 KB | `951ddb01e6f9b518f9eadf0508fc96a2c644d51d95418e83320727553faa659a` |
-| DocElement-v4.4.0-Mac-Intel.zip | 113495 KB | `3317d13c8f3364e12c365fdfa742c2715b770ace0465756e664fa780bd4b1a1c` |
-| DocElement-v4.4.0-Windows.zip | 113850 KB | `1f94086f03a1a3dfbe0ddc2f1cbfe01b71253c6b0f3aed12ad1cb33d46149e71` |
-| DocElement-v4.4.0-prueba.apk | 7920 KB | `76774e293271b10834a445e2fb37cdfc8c8fd60fd9350ecbf85681dc5fdb3fb4` |
-| DocElement-v4.4.0.html | 2153 KB | `b3c5dc6c66efd0e4f9f6d1cb80773ab3b827d0f060f54669c212fd08e353aac1` |
+| DocElement-v7.1.0-Linux.zip | 103993 KB | `a739c924705dd6f108532dffc9058a038cc55032b4a7bca07f939dc15e7d695f` |
+| DocElement-v7.1.0-Mac-Apple.zip | 112412 KB | `726b606a8da3b1db2dc658de6aef816c06d3226895bc33d737db12b1e65d8da9` |
+| DocElement-v7.1.0-Mac-Intel.zip | 114161 KB | `f3a076c1ac83eab353b1b666c426e3183dc9a817c29bb653efd676650c130207` |
+| DocElement-v7.1.0-Windows.zip | 114516 KB | `57f120389e71aac0fce693c73867661c420d7267b5fae18ee00acc096178ce0d` |
+| DocElement-v7.1.0-debug.apk | 8611 KB | `5fa2a712957c8fc34a79cb374d23dc197144e0e4b31d844cc4867ae634af625c` |
+| DocElement-web-v7.1.0-debug.apk | 9704 KB | `30f735a24f65a6f3214d968823ef240e4970ccce7e2a5f8cccf9ba4f2587297a` |
+| DocElement.html | 3157 KB | `8a57b5d54f96d82e0285aa9e7348fa4d2fcabd49e593a1974e0893a0f039cf9d` |
 
 ## 4. Certificados de firma de los APK
 

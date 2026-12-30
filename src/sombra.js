@@ -50,5 +50,5 @@ function sheet() {
   <div class="grid">${ids.map(id => { const c = DE.DB.comp[id], s = seen(id); return `<button class="card ${s ? 'mol' : 'off'}" data-act="${s ? 'espVer' : 'recC'}" data-arg="${id}"><span class="k">${s ? '☾ visto' : 'sin crear'}</span><span class="f">${DE.fHTML(c.f)}</span><span class="nm">${DE.esc(c.name)}</span></button>`; }).join('')}</div>`);
 }
 Object.assign(DE.ACTX = DE.ACTX || {}, { espejo: () => sheet(), espVer: id => { k().closeModal(); scene(id); } });
-DE.sombra = { M, ids, on, scene, sheet, n };
+DE.sombra = { M, DARK: new Set(['MORF', 'COCA', 'THC', 'METN', 'FOSG', 'DDT', 'TEL']), ids, on, scene, sheet, n };
 })();

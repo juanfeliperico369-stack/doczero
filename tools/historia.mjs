@@ -7,7 +7,7 @@ const ctx = { console, URLSearchParams, location: { search: '' } }; ctx.window =
 vm.runInContext(['data', 'season2', 'season3', 'season4', 'season5', 'season6', 'season7', 'season8', 'season9', 'season10', 'engine', 'recetas', 'sombra'].map(f => rd('src/' + f + '.js')).join('\n') + '\n;globalThis.__D={LEVELS,STORY,DIALOG,CFG,C:Object.fromEntries(COMPOUNDS.map(c=>[c[0],{name:c[2]}])),M:DE.sombra.M};', ctx);
 const { LEVELS, STORY, DIALOG, CFG, C, M } = ctx.__D;
 const lit = (f, a, b) => { const s = rd(f), i = s.indexOf(a); return vm.runInNewContext('(' + s.slice(i + a.length, s.indexOf(b, i) + b.length - 1) + ')'); };
-const CREW = lit('src/ui.js', 'const CREW = ', '\n];'), THINK = lit('src/nave.js', 'const THINK = ', '\n];');
+const CREW = lit('src/ui/6-nave-gente.js', 'const CREW = ', '\n];'), THINK = lit('src/nave.js', 'const THINK = ', '\n];');
 const SN = ['Núcleo', 'Fármacos', 'Genes', 'Organismos', 'Tesis', 'Génesis', 'Tabla', 'Isla', 'Contacto', 'Disolución'];
 const AX = { sem: 'si más ha sembrado', com: 'si más ha buscado compañía', cas: 'si más ha buscado su casa' }, AXC = { sem: 'sembrar', com: 'compañía', cas: 'casa' };
 const EMO = { feliz: 'feliz', triste: 'triste', enojado: 'molesto', sorpresa: 'sorprendido', loco: 'eufórico' };
@@ -23,7 +23,7 @@ for (let s = 1; s <= 10; s++) {
   md += `## Temporada ${s} · ${SN[s - 1]}\n\n`; if (STORY[`s${s}i`]) md += `### Apertura\n\n${slides(STORY[`s${s}i`])}\n\n`;
   LEVELS.filter(l => Math.ceil(l.n / 10) === s).forEach(l => {
     md += `### ${l.n}. ${l.t}\n\n*${l.s}*\n\n` + l.talk.map(t => say(...t)).join('\n\n') + '\n\n';
-    const b = l.P.filter(p => p.k === 'b' || p.k === 'n'); if (b.length) md += `**Lo que pasa en la nave.** ` + b.map(p => `*${p.t}:* ${String(p.d || '').trim()}${p.ph2 ? ' Luego: ' + String(p.ph2.d).toLowerCase().replace(/[.\s]*$/, '') + '.' : ''}`).join(' ') + '\n\n';
+    const b = l.P.filter(p => p.k === 'b' || p.k === 'n'); if (b.length) md += `**Lo que pasa en la nave.** ` + b.map(p => `*${p.t}:* ${String(p.d || '').trim()}${p.ph2 ? ' Luego: ' + String(p.ph2.d).replace(/^[A-ZÁÉÍÓÚ](?=[a-záéíóúñ ])/, c => c.toLowerCase()).replace(/[.\s]*$/, '') + '.' : ''}`).join(' ') + '\n\n';
     l.P.filter(p => p.mode === 'dil').forEach(p => { md += dec(p.t, p.d, p.o) + '\n\n'; });
     if (l.tx && l.tx.fic) md += `**Diario de Doc.** ${ttl(l.tx.fic)}\n\n`;
   });

@@ -84,19 +84,19 @@ const TIPS = {
   tip_react: () => [
     { t: 'El Reactor', p: 'Aquí abajo están tus frascos. Toca <b>dos sustancias</b> para mezclarlas, por ejemplo H₂ y O₂.', target: '#reactPane .nucs', btn: 'Entendido', done: () => K().React.L.length >= 2 },
     { t: 'La receta', p: 'Los números grandes dicen <b>cuántas</b> moléculas de cada una. Si los átomos de los dos lados salen en <span class="ok">verde</span>, la receta está balanceada.', target: '#reactPane .eq', btn: 'Entendido' },
-    { t: '¡A mezclar!', p: 'Pulsa <b class="hl">⚗ REACCIONAR</b>. Si los números no cuadran, cámbialos con + y −.', target: '#reactPane [data-act=react]', btn: '¡Vale!' }],
+    { t: '¡A mezclar!', p: 'Pulsa <b class="hl">⚗ REACCIONAR</b>. Si los números no cuadran, cámbialos con + y −.', target: '#reactPane [data-act=react]', btn: '¡Listo!' }],
   tip_forge: () => [
     { t: 'La Forja', p: 'Estos son <b>núcleos</b>, las semillas de los átomos: p⁺ es un protón y n un neutrón. Toca dos para meterlos en la máquina.', target: '#forgePane .nucs', btn: 'Entendido', done: () => K().Forge.slots.filter(Boolean).length + (K().Forge.flux ? 1 : 0) >= 2 },
     { t: '¿Qué saldrá?', p: 'Aquí ves el resultado antes de fusionar. <b>Z</b> = protones: dice qué elemento es. <b>A</b> = la masa.', target: '#fprev', btn: 'Entendido' },
-    { t: '¡Fusión!', p: 'Pulsa <b class="hl">☢ FUSIONAR</b>. Unir núcleos ligeros te da energía ⚡.', target: '#forgePane [data-act=fuse]', btn: '¡Vale!' }],
+    { t: '¡Fusión!', p: 'Pulsa <b class="hl">☢ FUSIONAR</b>. Unir núcleos ligeros te da energía ⚡.', target: '#forgePane [data-act=fuse]', btn: '¡Listo!' }],
   tip_sort: () => [
-    { t: 'Destilación', p: 'Cada color es un líquido. Toca un tubo para levantarlo y luego otro para verter la capa de arriba. Solo cae sobre el <b>mismo color</b> o en un tubo <b>vacío</b>. Meta: un color por tubo.', target: '.tubes', btn: '¡Vale!' }],
+    { t: 'Destilación', p: 'Cada color es un líquido. Toca un tubo para levantarlo y luego otro para verter la capa de arriba. Solo cae sobre el <b>mismo color</b> o en un tubo <b>vacío</b>. Meta: un color por tubo.', target: '.tubes', btn: '¡Listo!' }],
   tip_gene: () => [
-    { t: 'Sala de Genética', p: 'El ADN se escribe con cuatro letras. Las parejas son fijas: <b>A con T</b> + <b>G con C</b> (en el ARN, la T se cambia por <b>U</b>). Toca la letra que falta y la sala te dice si acertaste.', target: '#geneOv .gbody', btn: '¡Vale!' }],
+    { t: 'Sala de Genética', p: 'El ADN se escribe con cuatro letras. Las parejas son fijas: <b>A con T</b> + <b>G con C</b> (en el ARN, la T se cambia por <b>U</b>). Toca la letra que falta y la sala te dice si acertaste.', target: '#geneOv .gbody', btn: '¡Listo!' }],
   tip_org: () => [
-    { t: 'Sala de Cultivo', p: 'Aquí estudias seres vivos sin tocar ninguno. Lee la pregunta de arriba y toca la respuesta: un círculo <b>?</b>, un botón o una casilla. Si fallas, la sala te explica por qué.', target: '#orgOv .gbody', btn: '¡Vale!' }],
+    { t: 'Sala de Cultivo', p: 'Aquí estudias seres vivos sin tocar ninguno. Lee la pregunta de arriba y toca la respuesta: un círculo <b>?</b>, un botón o una casilla. Si fallas, la sala te explica por qué.', target: '#orgOv .gbody', btn: '¡Listo!' }],
   tip_obs: () => [
-    { t: 'Observatorio', p: 'Aquí miras los átomos por dentro. <b>Orbitales</b>: toca la caja más baja libre; primero uno por caja y luego en parejas. <b>Espectros</b>: busca el elemento con las mismas rayas de color que la muestra.', target: '#obsOv .gbody', btn: '¡Vale!' }],
+    { t: 'Observatorio', p: 'Aquí miras los átomos por dentro. <b>Orbitales</b>: toca la caja más baja libre; primero uno por caja y luego en parejas. <b>Espectros</b>: busca el elemento con las mismas rayas de color que la muestra.', target: '#obsOv .gbody', btn: '¡Listo!' }],
   tip_battle: () => [
     { t: 'La batalla', p: 'Este es el problema. La barra <span class="bad">rosada</span> es su vida; la <span class="ok">verde</span>, tu nave. El reloj está en pausa mientras te explico.', target: '#bstrip', btn: 'Entendido' },
     { t: 'Construye', p: 'Arma moléculas aquí, como siempre. Si ves un plano punteado, síguelo: es la molécula que más daño hace.', target: '#cvWrap', btn: 'Entendido' },

@@ -4,8 +4,8 @@
 
 | Versión | Soporte |
 |---|---|
-| 4.0.x | ✅ Recibe arreglos de seguridad |
-| 3.4.x y anteriores | ❌ Actualiza a la 3.5 |
+| 5.0.x | ✅ Recibe arreglos de seguridad |
+| 4.x y anteriores | ❌ Actualiza a la 5.0 |
 
 ## Cómo reportar una vulnerabilidad
 
