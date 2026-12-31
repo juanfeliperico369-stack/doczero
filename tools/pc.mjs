@@ -14,12 +14,20 @@ const VER = readFileSync(ROOT + 'src/data.js', 'utf8').match(/VERSION: '([^']+)'
 const W = ROOT + 'dist/pc-work/', OUT = ROOT + 'dist/pc/'; mkdirSync(W, { recursive: true }); mkdirSync(OUT, { recursive: true });
 if (!process.env.PC_SIN_COMPILAR) run('node', [ROOT + 'tools/build.mjs', '--canal', canal], { stdio: 'inherit' });
 const MAIN = `// Ventana de Doc Element: el juego es local, no se abre ninguna otra página dentro y los enlaces salen al navegador.
-const { app, BrowserWindow, shell, session, Menu } = require('electron'); const path = require('path');
+const { app, BrowserWindow, shell, session, Menu, ipcMain, screen } = require('electron'); const path = require('path');
 const HOME = 'file://' + path.join(__dirname, 'web', 'index.html').split(path.sep).join('/');
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   session.defaultSession.setPermissionRequestHandler((w, p, cb) => cb(['media', 'fullscreen', 'clipboard-sanitized-write'].includes(p)));
-  const w = new BrowserWindow({ width: 1280, height: 760, minWidth: 800, minHeight: 480, backgroundColor: '#0a0d26', title: 'Doc Element', icon: path.join(__dirname, 'icon.png'), webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  const w = new BrowserWindow({ width: 1280, height: 760, minWidth: 800, minHeight: 480, backgroundColor: '#0a0d26', title: 'Doc Element', icon: path.join(__dirname, 'icon.png'), webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: path.join(__dirname, 'preload.js') } });
+  /* La Órbita: ventana delgada sobre la barra de tareas; la principal se minimiza y recibe la partida al volver */
+  let bar = null;
+  ipcMain.on('barra', e => { if (e.sender !== w.webContents || bar) return; const a = screen.getPrimaryDisplay().workArea, W = Math.min(760, a.width - 16), H = 84;
+    bar = new BrowserWindow({ width: W, height: H, x: a.x + a.width - W - 8, y: a.y + a.height - H - 4, frame: false, alwaysOnTop: true, resizable: true, minHeight: 64, maxHeight: 160, minWidth: 420, skipTaskbar: false, backgroundColor: '#0b0f2a', title: 'Doc Element · La Órbita', icon: path.join(__dirname, 'icon.png'), webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: path.join(__dirname, 'preload.js') } });
+    bar.setAlwaysOnTop(true, 'floating'); bar.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); bar.webContents.on('will-navigate', ev => ev.preventDefault());
+    bar.loadFile(path.join(__dirname, 'web', 'index.html'), { search: 'barra=1' }); w.minimize();
+    bar.on('closed', () => { bar = null; if (!w.isDestroyed()) { w.restore(); w.webContents.executeJavaScript('DE.orbita && DE.orbita.sync()').catch(() => { }); } }); });
+  ipcMain.on('barra-fin', e => { if (bar && e.sender === bar.webContents) bar.close(); });
   w.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\\/\\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   w.webContents.on('will-navigate', e => e.preventDefault());
   w.webContents.on('before-input-event', (e, k) => { if (k.type === 'keyDown' && k.key === 'F11') w.setFullScreen(!w.isFullScreen()); });
@@ -29,7 +37,7 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => app.quit());
 `;
 const P = { win: ['win32-x64', 'Windows'], mac: ['darwin-arm64', 'Mac-Apple'], macintel: ['darwin-x64', 'Mac-Intel'], linux: ['linux-x64', 'Linux'] };
-const app = dir => { mkdirSync(dir, { recursive: true }); cpSync(ROOT + 'dist/web-' + canal, dir + '/web', { recursive: true }); ['sw.js', '.nojekyll'].forEach(f => rmSync(dir + '/web/' + f, { force: true })); cpSync(ROOT + 'assets/icon-512.png', dir + '/icon.png'); writeFileSync(dir + '/main.js', MAIN); writeFileSync(dir + '/package.json', JSON.stringify({ name: 'doc-element', productName: 'Doc Element', version: VER, main: 'main.js' })); };
+const app = dir => { mkdirSync(dir, { recursive: true }); cpSync(ROOT + 'dist/web-' + canal, dir + '/web', { recursive: true }); ['sw.js', '.nojekyll'].forEach(f => rmSync(dir + '/web/' + f, { force: true })); cpSync(ROOT + 'assets/icon-512.png', dir + '/icon.png'); writeFileSync(dir + '/main.js', MAIN); writeFileSync(dir + '/preload.js', "// Solo dos mensajes: abrir y cerrar La Órbita. El juego no recibe nada más de Node.\nconst { contextBridge, ipcRenderer } = require('electron');\ncontextBridge.exposeInMainWorld('docPC', { barra: () => ipcRenderer.send('barra'), cerrar: () => ipcRenderer.send('barra-fin') });\n"); writeFileSync(dir + '/package.json', JSON.stringify({ name: 'doc-element', productName: 'Doc Element', version: VER, main: 'main.js' })); };
 const locales = d => { if (existsSync(d)) readdirSync(d).forEach(f => { if (!/^(es|es-419|en-US)\.pak$/.test(f)) rmSync(d + '/' + f); }); };
 /* .icns y .ico a partir de los PNG */
 const png = f => readFileSync(ROOT + 'assets/' + f);

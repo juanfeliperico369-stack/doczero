@@ -1,6 +1,6 @@
 # Estado actual · 29 de diciembre de 2026
 
-**Versión publicada: 7.1.0.** Web, APK de prueba y paquetes de PC compilados desde el mismo código.
+**Versión en `main`: 7.2.0 (La Órbita y controles).** Publicada en la página: la última que haya subido `gh-pages`. Web, APK de prueba y paquetes de PC compilados desde el mismo código.
 
 ## Qué hay
 
@@ -14,7 +14,9 @@
 | Nave | 17 cuartos, 7 tripulantes y tres voces nuevas |
 | Música | 21 temas creados por código |
 | Imagen | Dibujo de tinta con motor de luz propio ([detalle](RENDER.md)) |
-| Idiomas | 10 completos: 8198 textos cada uno |
+| La Órbita (7.2) | Juego de barra de tareas (PC), ventana flotante (navegador) y expediciones por notificación (Android) |
+| Controles (7.2) | Cuatro gestos, hoja según la zona y mando en menús |
+| Idiomas | 10 completos: 8317 textos cada uno |
 
 ## Qué se comprobó y qué no
 

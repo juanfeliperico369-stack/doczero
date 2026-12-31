@@ -17,9 +17,9 @@ VERSION="$(grep -o "VERSION: '[^']*'" "$ROOT/src/data.js" | cut -d"'" -f2)"
 APPID=com.infinitetree.docelement; NAME="Doc Element"; WEB="$ROOT/dist/web"; [ "$ED" = web ] || WEB="$ROOT/dist/web-$ED"
 OUT="DocElement-v$VERSION"; [ "$ED" = tienda ] || OUT="DocElement-$ED-v$VERSION"; node "$ROOT/tools/build.mjs" --canal "$ED"
 W="${APK_WORK:-$ROOT/dist/apk-work-original}"
-if [ ! -d "$W/node_modules/@capacitor/android" ]; then
+if [ ! -d "$W/node_modules/@capacitor/local-notifications" ]; then
   rm -rf "$W"; mkdir -p "$W"; cd "$W"; npm init -y >/dev/null
-  npm i --silent --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/share@7
+  npm i --silent --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/share@7 @capacitor/local-notifications@7
 fi
 cd "$W"; rm -rf www android capacitor.config.json capacitor.config.ts; mkdir -p www && cp -r "$WEB/." www/
 cat > capacitor.config.json <<JSON

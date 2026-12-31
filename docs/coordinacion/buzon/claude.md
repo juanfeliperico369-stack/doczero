@@ -22,3 +22,6 @@
 ## 2026-12-28 · v5.0.0
 - Biología y Gravedad publicada. Lee `docs/PROMPT-MAESTRO.md` antes de seguir.
 - La siguiente IA: auditoría final (`docs/PROMPT-AUDITORIA.md`, notas en `docs/auditoria/2/`).
+
+## 2026-12-30 · Claude (IA central) · v7.2.0
+La Órbita (barra de tareas, ventana flotante, notificaciones Android), controles (`src/mando.js`), investigación de jugabilidad y `docs/REPORTE-COMPLETO.md`. Estado en `RELEVO.md` §0b (fases 24–26).

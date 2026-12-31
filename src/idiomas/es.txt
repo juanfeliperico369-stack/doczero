@@ -851,12 +851,16 @@ Leer en voz alta
 Lee lo que dicen los personajes con la voz de tu equipo.
 Vibración
 En celulares, al fallar, golpear o ganar.
+🎮 Controles
+🛰 La Órbita
 📖 Guía
 ⚗ Química desde cero
 Ayuda que se adapta
 Si fallas varias veces, ÉTER da más pistas y quita la prisa.
 Controles para zurdos
 Pasa los botones de acción al lado izquierdo.
+Expediciones por notificación
+En la app de Android, la sonda de La Órbita te escribe desde la barra de notificaciones y decides con un botón. Pocas al día.
 Laboratorio libre
 Todos los elementos comunes en la bandeja, para experimentar.
 ⛶ Pantalla completa
@@ -1542,6 +1546,7 @@ La Caída
 El Bucle
 Logros
 Tu personaje
+La Órbita
 Guía
 Química desde cero
 Repaso rápido
@@ -3641,6 +3646,120 @@ Yo digo que la sopa necesita tiempo.
 Necesita dieciocho minutos. Lo calculé.
 Necesita que alguien la pruebe, le falte sal y la vuelva a probar. Es un bucle. De los buenos.
 Bitácora: tres máquinas viejas discuten por una sopa que ninguna puede tomarse. Hay un plato servido. Es el suyo, Doc.
+HCl
+H Cl
+NaCl
+Na Cl
+LiH
+Li H
+MgO
+Mg O
+CaO
+Ca O
+NaOH
+Na O H
+SiO₂
+Si O O
+FeO
+Fe O
+CuO
+Cu O
+Cl₂
+Cl Cl
+Átomos que pasan junto a la sonda. Tócalos o pulsa Espacio cuando estén en la red.
+Pedido
+Mejor cadena
+Llevar a una ventana flotante
+Ventana flotante
+Modo concentración: todo va más lento y el dron trabaja más
+Concentración (F)
+Vaciar la carga
+Vaciar (X)
+Cómo se juega
+Cerrar La Órbita
+¡Radical libre! Se perdió la carga
+Cometa: +3 🪙
+¡pedido!
+Pedido completo: +5 🪙
+Esa mezcla no forma nada: carga vaciada
+Toca un átomo o pulsa Espacio cuando cruce la red amarilla. Junta los que forman el pedido.
+Una mezcla que no forma nada se vacía. Evita las estrellas rojas: son radicales libres.
+El dron verde de tu tripulación ayuda solo. 🐢 Concentración: todo va lento mientras trabajas.
+moléculas
+Doc Element · {}
+La sonda siguió en órbita
+Un cometa de hielo cruza la ruta de la sonda.
+Atrapar hielo (H₂O)
+Seguir rumbo
+Nube de hidrógeno en el radar.
+Llenar tanques (H₂)
+Rodearla
+Restos de una sonda vieja flotan cerca.
+Rescatar el hierro
+Dejarlos
+Tormenta solar a la vista.
+Escudos arriba
+Acelerar y arriesgar
+Las expediciones por notificación funcionan en la app de Android.
+Sin permiso de notificaciones: actívalo en los ajustes del teléfono.
+Aceleraste a tiempo: botín doble.
+La tormenta te alcanzó. Sin botín, pero la sonda está bien.
+La sonda siguió su ruta sin riesgos.
+Los escudos aguantaron.
+Carga recogida y guardada en la nave.
+Arrastra para mover
+Caminar
+Arrastra el dedo: palanca flotante
+Palanca izquierda
+Usar o hablar
+E Espacio
+Toca la puerta o la persona
+Acercar y alejar
+Pellizca
+Esc
+Start
+Menú › La Órbita
+Poner un átomo
+Su letra: H C O N…
+Toca el frasco de la bandeja
+A sobre el frasco
+Unir dos átomos
+Arrastra de un átomo a otro
+Subir el enlace (doble, triple)
+Toca el enlace
+Supr
+Mantén pulsado el átomo
+Ctrl Z
+Sintetizar
+⚗ Sintetizar
+A sobre el botón
+Lanzar carta 1 a 4
+Toca la carta
+A sobre la carta
+Atrapar el átomo de la red
+Espacio Enter
+Toca el átomo
+Concentración
+Pausa
+Siempre
+Aceptar
+Enter Espacio
+Volver o cerrar
+Toca fuera de la ventana
+Moverse entre botones
+Tab ⇧ Tab
+Cruceta o palanca
+Esta hoja
+Ajustes › Controles
+Select
+aquí estás
+Acción
+Teclado
+Toque
+Mando
+Controles
+Los mismos cuatro gestos sirven en todo el juego: tomar, soltar, volver y pedir ayuda. Zurdos: Ajustes › Juego.
+Mando conectado: Select muestra los controles
 LUCA
 El último antepasado común: todo lo vivo que conoces es su familia.
 Bacteria
@@ -7456,7 +7575,6 @@ LiOH
 Hidróxido de litio
 [Li]O
 Absorbió el CO₂ que casi asfixia a la tripulación del Apolo 13 (1970).
-LiH
 Hidruro de litio
 [Li][H]
 Sólido que guarda hidrógeno; blindaje de neutrones en reactores espaciales.
@@ -7484,13 +7602,10 @@ Acetona
 Disolvente de esmaltes y pinturas; tu cuerpo la produce cuando ayunas.
 Benceno
 Anillo aromático. Kekulé contó que soñó su forma: una serpiente mordiéndose la cola, como el emblema de esta nave.
-HCl
 Tu estómago lo produce a pH 1–2 para digerir.
-NaOH
 Hidróxido de sodio
 [Na]O
 Soda cáustica: jabones y destapacaños.
-NaCl
 Cloruro de sodio
 [Na]Cl
 Sal común. Enlace iónico: el sodio cede un electrón al cloro.
@@ -7506,7 +7621,6 @@ NaClO
 Hipoclorito de sodio
 [Na]OCl
 La lejía o “cloro” de casa.
-MgO
 Óxido de magnesio
 [Mg]=O
 Resiste 2800 °C: recubre el interior de los hornos.
@@ -7540,7 +7654,6 @@ El químico industrial más producido del mundo. Las nubes de Venus están hecha
 Da acidez a las bebidas de cola; base de los fertilizantes.
 Fosfina
 Su posible detección en Venus (2020) desató un debate sobre vida extraterrestre.
-CaO
 Óxido de calcio
 [Ca]=O
 Cal viva: con agua libera tanto calor que puede hervirla.
@@ -7561,7 +7674,6 @@ Fe2O3
 Óxido de hierro (III)
 O=[Fe]O[Fe]=O
 La herrumbre. Marte es rojo por él.
-FeO
 Óxido de hierro (II)
 [Fe]=O
 Wüstita: abunda en el manto terrestre.
@@ -7577,7 +7689,6 @@ FeCl3
 Cloruro férrico
 Cl[Fe](Cl)Cl
 Graba placas de circuitos y limpia agua turbia.
-CuO
 Óxido de cobre (II)
 [Cu]=O
 Polvo negro que tiñe vidrios y cerámicas de verde y azul.

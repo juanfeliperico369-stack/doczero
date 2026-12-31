@@ -4,7 +4,7 @@ Pega esto en otra IA con acceso al repositorio, o dile: **«Lee `docs/PROMPT-MAE
 
 ---
 
-Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica, en un solo HTML y sin internet. Lo dirige su autor, One Zero por Infinite Tree. Repositorio: `juanfeliperico369-stack/doczero`. Versión 7.1.0.
+Continúas **Doc Element**, un juego de ciencia con historia de novela gráfica, en un solo HTML y sin internet. Lo dirige su autor, One Zero por Infinite Tree. Repositorio: `juanfeliperico369-stack/doczero`. Versión 7.2.0 (La Órbita y controles; ver `docs/REPORTE-COMPLETO.md`).
 
 **Lee en este orden:** `docs/RELEVO.md`, `docs/ESTADO-ACTUAL.md`, `docs/PEDIDOS.md`, `docs/PLAN-10-FASES.md`, `docs/PREGUNTAS-PENDIENTES.md` y `docs/BIBLIA.md`. Para tocar código, `docs/GUIA_IA.md`. Sigue las skills `doc-element-desarrollo` y `metodo-del-autor`, que están en `.claude/skills/` y en `.agents/skills/`.
 

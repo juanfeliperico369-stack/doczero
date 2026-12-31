@@ -12,7 +12,7 @@ s = re.sub(r'(<activity\b)', r'\1 android:screenOrientation="sensorLandscape"', 
 s = re.sub(r'android:allowBackup="true"', 'android:allowBackup="false"', s)
 if 'android:allowBackup' not in s: s = s.replace('<application', '<application android:allowBackup="false"', 1)
 s = s.replace('<application', '<application android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules"', 1)
-s = s.replace('</manifest>', '    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>')
+s = s.replace('</manifest>', '    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>')
 open(man, 'w', encoding='utf-8').write(s)
 res = os.path.join(android, 'app/src/main/res'); xml = os.path.join(res, 'xml'); os.makedirs(xml, exist_ok=True)
 open(os.path.join(xml, 'network_security_config.xml'), 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n    <base-config cleartextTrafficPermitted="false">\n        <trust-anchors><certificates src="system" /></trust-anchors>\n    </base-config>\n</network-security-config>\n')

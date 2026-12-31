@@ -1,4 +1,4 @@
-# Reporte de relevo · Doc Element 7.1.1
+# Reporte de relevo · Doc Element 7.2.0
 
 **Para la persona o la IA que continúe el proyecto** · 29 de diciembre de 2026
 
@@ -42,6 +42,9 @@
 | 20 | Motor de luz propio (`src/luz.js`, `docs/RENDER.md`) | ✅ Completado; falta medirlo en equipos reales |
 | 21 | «El Bucle» (7.0): programación y adicciones, `src/bucle.js`, publicado | ✅ Completado; falta que lo lean un profesional de salud mental y alguien que haya vivido una adicción |
 | 22 | Expansiones más completas (7.1): capítulos 11 y 12, 15 clases de reto nuevas, dos talleres libres, práctica por tema, reto de hoy y finales según las decisiones (`src/dlc_mas.js`) | ✅ Completado; falta que el autor lo juegue |
+| 24 | **La Órbita** (7.2): juego de barra de tareas en PC, ventana flotante en navegador y expediciones por notificación en Android (`src/orbita.js`) | ✅ Completado; falta probar en Windows, Mac y un teléfono |
+| 25 | Controles: cuatro gestos, hoja según la zona y mando en menús (`src/mando.js`, `docs/CONTROLES.md`) | ✅ Completado; falta probar con mandos reales |
+| 26 | Reporte completo del juego (`docs/REPORTE-COMPLETO.md`) | ✅ Completado |
 | 23 | Puente con las otras historias del autor: el cuaderno de Duarte en la Antena (7.1.1, `docs/PUENTE.md`) | 🔄 En `main`; falta publicarlo en la página y en el APK |
 
 El plan de 10 fases de la expansión está en [`PLAN-10-FASES.md`](PLAN-10-FASES.md). Para pasarle el proyecto a otra IA: [`PROMPT-MAESTRO.md`](PROMPT-MAESTRO.md).

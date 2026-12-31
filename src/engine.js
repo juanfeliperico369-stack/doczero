@@ -386,7 +386,7 @@ function cardPow(c) { return c.kind === 'el' ? 1 : c.kind === 'poly' ? 1.6 : c.k
 /* ---------- partida ---------- */
 function newState() {
   return { v: 1, intro: 0, unl: 1, cur: 1, prog: {}, el: { H: 1, O: 1 }, nuc: { p: 1, n: 1 }, fr: {}, hyb: {}, en: 100, sc: 0,
-    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0, adap: 1, izq: 0, shk: 1, tin: 1, f30: 0, dal: 0, cal: 0, luz: 1, vm: 7, vs: 7, vv: 8 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, dlc: { v: { p: {}, k: { luca: 1 }, f: [], b: 0, m: {}, h: '' }, g: { p: {}, b: 0, m: {}, h: '' }, h: { p: {}, b: 0, m: {}, h: '', t: '' } }, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
+    set: { snd: 1, mus: 1, vib: 1, sandbox: 0, voz: 0, kids: 0, big: 0, hc: 0, calm: 0, aula: 0, adap: 1, izq: 0, shk: 1, tin: 1, f30: 0, dal: 0, cal: 0, luz: 1, vm: 7, vs: 7, vv: 8, ntf: 0 }, ach: {}, seen: {}, pt: {}, daily: { last: '', streak: 0, best: {} }, name: 'Doc', look: {}, xp: 0, co: 0, own: {}, eq: {}, dec: {}, full: 0, v4: 0, eternio: 0, end: 0, dlc: { v: { p: {}, k: { luca: 1 }, f: [], b: 0, m: {}, h: '' }, g: { p: {}, b: 0, m: {}, h: '' }, h: { p: {}, b: 0, m: {}, h: '', t: '' } }, st: { synth: 0, fuse: 0, win: 0, fail: 0, hyb: 0 } };
 }
 /* Valida una partida (de localStorage o importada de un archivo) campo por campo.
    Todo lo que no tenga la forma esperada se descarta: así un archivo manipulado no puede inyectar HTML ni romper el juego. */
@@ -399,6 +399,7 @@ function sanitize(S) {
   const txt = (x, n) => String(x == null ? '' : x).replace(/[<>"'`&\\\u0000-\u001f\u007f]/g, '').slice(0, n);
   const key = (k, n) => typeof k === 'string' && k.length <= (n || 40) && /^[A-Za-z0-9_:+.\-]+$/.test(k);
   const haveDB = DB && DB.comp && Object.keys(DB.comp).length > 0, U126 = elem(126).sym;
+  { const o = obj(S.orb); d.orb = { b: int(o.b, 0, 99999, 0), m: int(o.m, 0, 1e7, 0), t: int(o.t, 0, 9e12, 0) }; }
   d.intro = S.intro ? 1 : 0; d.eternio = S.eternio ? 1 : 0;
   d.unl = clamp(S.unl | 0, 1, LEVELS.length); d.cur = clamp(S.cur | 0, 1, LEVELS.length);
   d.xp = int(S.xp, 0, 1e7, 0); d.co = int(S.co, 0, 1e6, 0); d.full = S.full ? 1 : 0; d.v4 = S.v4 ? 1 : 0;

@@ -29,3 +29,7 @@
 | Repositorio privado | ⏳ | Tienes que crearlo tú |
 | Programas de PC en la página de versiones | ⏳ | Un botón que solo tú puedes pulsar |
 | Pruebas en equipos y con personas | ⏳ | Solo tú |
+| Investigar partidas reales de las referencias | ✅ | `estrategia/INVESTIGACION-JUGABILIDAD.md`; no se pudieron ver videos, solo capturas reales |
+| Controles más detallados, originales e intuitivos | ✅ | `CONTROLES.md`; falta probar con mandos reales |
+| Jugar desde la barra de tareas (PC) y desde las notificaciones (celular) | ✅ | La Órbita; falta probar en Windows, Mac y un teléfono |
+| Reporte completo y entrega de todo | ✅ | `REPORTE-COMPLETO.md` |

@@ -1,5 +1,14 @@
 # Bitácora de Doc Element
 
+## v7.2.0 — La Órbita y controles (2026-12-30)
+Pedido del autor: investigar partidas reales de las referencias, diseñar controles más detallados e intuitivos, mecánicas nuevas para jugar desde la barra de tareas del PC o desde las notificaciones del celular, y un reporte completo.
+1. **Investigación:** capturas reales de Steam de Task Bar Hero, Rusty's Retirement, Opus Magnum y otros (`estrategia/INVESTIGACION-JUGABILIDAD.md`). Las capturas no entran al repositorio.
+2. **La Órbita (`src/orbita.js`):** atrapar átomos que forman moléculas reales, pedido ×3, cadena de aciertos, dron de la tripulación, modo concentración, radicales y cometas. En PC es una ventana sobre la barra de tareas (`tools/pc.mjs`: `preload.js` con solo dos mensajes). En el navegador, una ventana flotante o una franja. En Android, expediciones por notificación (`@capacitor/local-notifications`, ajuste `ntf`). Partida: `S.orb` en `sanitize`.
+3. **Controles (`src/mando.js`, `CONTROLES.md`):** cuatro gestos, hoja según la zona (F1, ? o Select), mando en menús con foco por dirección, Start abre el menú y F2 abre La Órbita.
+4. **Idiomas:** 111 textos nuevos en los nueve; van 8317. `tools/idiomas.mjs` ya lee los dos módulos nuevos.
+5. **Pruebas:** seguridad 0 problemas, `bot.mjs 1` OK y en inglés no queda nada sin traducir. **Falta:** probar en Windows, Mac, un teléfono y con mandos reales.
+6. `REPORTE-COMPLETO.md`: el juego entero en una página.
+
 ## v7.1.1 — Otras frecuencias (2026-12-29)
 Pedido del autor: un puente entre sus historias, sin que ninguna dependa de otra.
 1. **La Antena** guarda ahora el cuaderno de Duarte: seis anotaciones de señales que no eran para la nave. Aparecen al terminar los niveles 62, 66, 72, 78, 84 y 90. Código: `LEJOS` en `src/ui/6-nave-gente.js`.

@@ -218,6 +218,9 @@ Orden: secuencia, repetición, variables, condiciones, «mientras», funciones, 
 
 La historia está en [`HISTORIA-EL-BUCLE.md`](historia/HISTORIA-EL-BUCLE.md).
 
+### 5.13c La Órbita (7.2)
+Juego corto en el borde de la pantalla: átomos que pasan, una red, una carga de cuatro casillas y un pedido. En PC vive sobre la barra de tareas, en el navegador en una ventana flotante y en Android también con expediciones por notificación. Da poco y no abre niveles: acompaña, no reemplaza la historia. Controles: `docs/CONTROLES.md`.
+
 ### 5.14 Modos adicionales
 
 Escuela de ÉTER, reto diario, contrarreloj, expedición, simulacro de defensa, repaso, retos del profe con código, duelo LAN por QR, duelo por código, cartas imprimibles, voz e informe CSV para docentes.
