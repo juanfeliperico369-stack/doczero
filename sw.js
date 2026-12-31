@@ -1,8 +1,8 @@
 /* Doc Element · service worker: guarda el juego para abrir sin internet. Solo responde a pedidos GET del mismo origen. */
-const CACHE = 'doc-element-v7.1.0';
+const CACHE = 'doc-element-v7.2.0';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 /* al actualizar, trae la versión nueva de los idiomas que esta persona ya tenía */
-const IDIOMAS = ["de-80447ca58d2c.js","en-f112378a005d.js","fr-eef2d49bea94.js","hi-c7562545eafd.js","it-a398e70b6fbd.js","ja-339a678ada88.js","pt-92ecbbec4cda.js","ru-b1c3dd3df041.js","zh-461074088c4a.js"];
+const IDIOMAS = ["de-b295d8f2288a.js","en-0f8a912d87a2.js","fr-ed6230f3884c.js","hi-f13a3a127727.js","it-e478c996e369.js","ja-425c02ddb991.js","pt-da53a6a3d495.js","ru-2f853c0e9cfc.js","zh-69d8caa1b60e.js"];
 const idiomas = async c => { const v = new Set(); for (const k of await caches.keys()) if (k.startsWith('doc-element-v')) for (const q of await (await caches.open(k)).keys()) { const m = /\/idiomas\/([a-z]{2})-/.exec(q.url); if (m) v.add(m[1]); } await Promise.all(IDIOMAS.filter(f => v.has(f.slice(0, 2))).map(f => c.add('./idiomas/' + f).catch(() => {}))); };
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).then(() => idiomas(c))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('doc-element-v') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
